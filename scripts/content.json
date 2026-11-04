@@ -1,0 +1,2004 @@
+{
+ "generated": "2026-11-04",
+ "source": "index.htm as served on 2026-11-04 (commit c40bfc8), audited by hand",
+ "person": {
+  "name": {
+   "kaa": "Бахтияр Абдикамалов",
+   "ru": "Бахтияр Абдикамалов",
+   "en": "Bakhtiyar Abdikamalov"
+  },
+  "role": {
+   "kaa": "Физика профессоры",
+   "ru": "Профессор физики",
+   "en": "Professor of Physics"
+  },
+  "university": {
+   "kaa": "Қарақалпақ мәмлекетлик университети",
+   "ru": "Каракалпакский государственный университет",
+   "en": "Karakalpak State University"
+  },
+  "department": {
+   "kaa": "Физика кафедрасы",
+   "ru": "Кафедра физики",
+   "en": "Department of Physics"
+  },
+  "address": {
+   "kaa": "Нөкис, Қарақалпақстан, Өзбекстан. Абдиров көшеси, 1",
+   "ru": "Нукус, Каракалпакстан, Узбекистан. Ул. Абдирова, 1",
+   "en": "Nukus, Karakalpakstan, Uzbekistan. Abdirov str. 1"
+  },
+  "phone": "+998 97 500 02 51",
+  "phone_href": "tel:+998975000251",
+  "email": "bakh.abdik@gmail.com",
+  "scholar": "https://scholar.google.com/citations?user=F96WeW0AAAAJ&hl=ru",
+  "photo": {
+   "webp640": "assets/img/abdikamalov-640.webp",
+   "webp320": "assets/img/abdikamalov-320.webp",
+   "webp1000": "assets/img/abdikamalov-1000.webp",
+   "jpg640": "assets/img/abdikamalov-640.jpg",
+   "original": "abdikamalov_profile.jpg",
+   "aspect": "1073/1316"
+  }
+ },
+ "counter": {
+  "img": "https://abdikamalov-counter.vercel.app/badge.svg",
+  "width": 110,
+  "height": 74,
+  "alt": "Visitors"
+ },
+ "last_updated": {
+  "iso": "2026-11-04",
+  "kaa": "2026-жыл 4-ноябрь",
+  "ru": "4 ноября 2026 г.",
+  "en": "4 November 2026"
+ },
+ "lost_files": [
+  "files/astro_k_graph.pdf",
+  "files/astro_l_graph.pdf",
+  "files/berdakh.pdf",
+  "files/hist_kir_08.pdf",
+  "files/intern_web.pdf",
+  "files/miyneti.djvu",
+  "files/progr_tp.pdf",
+  "files/sazlar.pdf"
+ ],
+ "sections": [
+  {
+   "id": "literature",
+   "title": {
+    "kaa": "Қарақалпақ әдебияты",
+    "ru": "Каракалпакская литература",
+    "en": "Karakalpak literature"
+   },
+   "items": [
+    {
+     "desc": "Қарақалпақ поэзиясынынг антологиясы. Қарақалпақ Мамлекет Баспасы. Нөкис. 1956-жыл. 316 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/antology.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Анталогия каракалпакской поэзии. Составитель И. Юсупов. Под редакцией С. Северцева. Издательство художественной литературы имени Гафура Гуляма. Ташкент. 1968. 608 с.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/ant_k_p.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Алпамыс. Өгиз жыраў варианты.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "html",
+       "href": "files/alpamis.htm"
+      },
+      {
+       "format": "pdf",
+       "href": "files/alpamis.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Библиотека всемирной литературы. Серия первая. Том 14. Литература Древнего Востока, античного мира, средних веков, возрождения. XVII и XVIII веков. Героический эпос народов СССР. Том второй. Издательство \"Художественная литература\". Москва. 1975. Сорок девушек (Кырк кыз). Каракалпакский народный эпос.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/sorok.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Әжинияз. Зийўар. Таңламалы шығармалары. Нөкис. \"Қарақалпақстан\" баспасы. 1988-жыл.152 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/ajiniyaz.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Berdaq. Saylandi' shi;g'armalari'. No'kis. \"Qaraqalpaqstan\" baspasi;. 1997. 220 bet.",
+     "lang": "kaa-Latn",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/berdakh.djvu"
+      },
+      {
+       "format": "pdf",
+       "href": "files/berdakh.pdf",
+       "missing": true
+      }
+     ]
+    },
+    {
+     "desc": "Бердақ. Таңламалы шығармаларының жыйнағы. «Қарақалпақстан» баспасы. Нөкис. 1977-жыл.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/berdak_1.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "Бердақ. Танланган асарлар (Бердах. Избранные произведения. На узбекском языке).",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/berdak.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрагим Юсупов. Бахыт лирикасы. Қарақалпақ Мамлекет баспасы. Нөкис - 1955 - Самарқанд. 69 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/bakhit_lir.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрайым Юсупов. Куншығыс жолаушысына. Қарақалпақ Мамлекет баспасы. Нөкис. 1959-жыл.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/ibragim.pdf"
+      },
+      {
+       "format": "djvu",
+       "href": "files/kunshigis.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрайым Юсупов. Ойлар. Қосықлар ҳамь поэмалар. Қарақалпақ Мамлекет баспасы. Нөкис. 1960. 170 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/oylar.pdf"
+      },
+      {
+       "format": "djvu",
+       "href": "files/oylar.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрайым Юсупов. Жети асырым. Қосықлар ҳәм поэмалар. Қарақалпақ мәмлекет баспасы. Нөкис. 1961. 168 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/jeti_asirim.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрайым Юсупов. Ғарры туттағы гүз. Қарақалпақ мәмлекетлик баспасы. Нөкис. 1963. 106 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/gtg.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрайым Юсупов. Заман ағымы. Нөкис. \"Қарақалпақстан\" баспасы. 1968. 260 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/zaman_agimi.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрайым Юсупов. Кеўил кеўилден суў ишер. \"Қарақалпақстан\" баспасы. Нөкис. 1971. 148 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/kksi.pdf"
+      },
+      {
+       "format": "djvu",
+       "href": "files/kksi.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрайым Юсупов. Тумарис ҳәм басқа поэмалар. Нөкис. \"Қарақалпақстан\" баспасы. 1974. 287 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/poems.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрайым Юсупов. Йош. Қосықлар. \"Қарақалпақстан\" баспасы. Нөкис. 1977-жыл. 194 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/yosh.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрайым Юсупов. Шығармаларының еки томлығы. 1-том. Нөкис. \"Қарақалпақстан\" баспасы. 1978. 340 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/jusupov_1_78.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрайым Юсупов. Шығармаларының еки томлығы. 2-том. Нөкис. \"Қарақалпақстан\" баспасы. 1979. 291 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/jusupov_2_78.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрайым Юсупов. Дәўир самаллары. Нөкис. \"Қарақалпақстан\" баспасы. 1982-жыл. 130 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/ds.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрагим Юсупов. Глаза ящерицы. Стихи и поэма. Перевод с каракалпакского. Советский писатель. Москва. 1973.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/jusupov6.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрагим Юсупов. Стихи. Перевод с каракалпакского. Москва. \"Художественная литература\" 1976. 168 с.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/stixi.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрайым Юсупов. Дослық қуяшы ҳаққында қосық. Песня о солнце дружбы. На каракалпакском и русском языках. \"Қарақалпақстан\" баспасы. Нөкис. 1985. 44 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/ibr.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрагим Юсупов. Стремлюсь всей душой. Нукус. Издательство \"Каракалпакстан\". 1986. 316 с.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/jusupov5.djvu"
+      },
+      {
+       "format": "pdf",
+       "href": "files/stremlius.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрайым Юсупов. Аласатлы дүнья бул. Қосықлар ҳәм поэма. Нөкис. \"Қарақалпақстан\" баспасы. 1987. 160 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/al_dun_bul.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрайым Юсупов. Дузлы самаллар. Қосықлар. \"Әжинияз\" (Опера ушын либеретто). Нөкис. \"Қарақалпақстан\" баспасы. 1988. 152 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/duz_samallar.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрайым Юсупов. Үмит жағасы (қосықлар ҳәм поэма). Нөкис. \"Қарақалпақстан\" баспасы. 1990. 152 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/umit_jagasi.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрайым Юсупов. Таңлаўлы шығармаларының еки томлығы. I том. Нөкис. \"Қарақалпақстан\" баспасы. 1992. 224 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/first.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрайым Юсупов. Таңлаўлы шығармаларының еки томлығы. II том. Нөкис. \"Қарақалпақстан\" баспасы. 1992. 244 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/second.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ibrayi'm Yusupov. Tan'lawli shig'armalari'ni'n' eki tomli'g'i'. I tom. No'kis. \"Qaraqalpaqstan\" baspasi'. 1992. 224 bet.",
+     "lang": "kaa-Latn",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/jusupov2.djvu"
+      },
+      {
+       "format": "pdf",
+       "href": "files/tom1.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ibrayi'm Yusupov. Tan'lawli' shi'g'armalari'ni'n' eki tomli'g'i'. II tom. No'kis. \"Qaraqalpaqstan\" baspasi'. 1992. 244 bet.",
+     "lang": "kaa-Latn",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/jusupov3.djvu"
+      },
+      {
+       "format": "pdf",
+       "href": "files/tom2.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ibrayi'm Yusupov. Begligin'di buzba sen. No'kis. \"Qaraqalpaqstan\" baspasi'. 1995. 96 bet.",
+     "lang": "kaa-Latn",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/jusupov4.djvu"
+      },
+      {
+       "format": "pdf",
+       "href": "files/begligin.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрайым Юсупов. Бүлбил уясы. Қосықлар ҳәм поэма. Нөкис. \"Билим\" баспасы. 1997-жыл. 232 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/bu.pdf"
+      },
+      {
+       "format": "html",
+       "href": "files/bu.htm"
+      }
+     ]
+    },
+    {
+     "desc": "Ibrayi'm Yusupov. Bu'lbil uyasi. Qosi'qlar ha'm poema. No'kis. \"Bilim\" baspasi'. 1997. 232 bet.",
+     "lang": "kaa-Latn",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/bu_lat.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ibrayi'm Yusupov. Bu'lbil uyasi'. Qosi'qlar ha'm poema. No'kis. \"Bilim\" baspasi'. 1997. 232 bet.",
+     "lang": "kaa-Latn",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/jusupov2_1.djvu"
+      },
+      {
+       "format": "pdf",
+       "href": "files/bulbul.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрайым Юсупов. Өмир,саған ашықпан. Сайланды шығармалары. Нөкис. \"Қарақалпақстан\" баспасы. 1999. 528 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/osa.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "İbrayi'm Yusupov. O’mir, sag’an ashi'qpan. Saylandi' shi'g’armalari'. No’kis, “Qaraqalpaqstan” baspasi', 1999. 528 bet (Lati'n imlasi'nda).",
+     "lang": "kaa-Latn",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/osa_l.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрайым Юсупов. Кеўилдеги кең дүнья. Қосықлар. \"Қарақалпақстан\" баспасы. Нөкис. 1989. 176 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/jusupov1.djvu"
+      },
+      {
+       "format": "pdf",
+       "href": "files/kewildegi.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ибрайым Юсупов. Ҳәр кимниң өз заманы бар. Қосықлар ҳәм қысса. «Қарақалпақстан» баспасы. Нөкис. 2004. 112 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/har_kimnin_oz.pdf"
+      },
+      {
+       "format": "djvu",
+       "href": "files/jusupov_04.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "Поэты Советской Каракалпакии. КАРАКАЛПАКГОСИЗДАТ. Нукус. 1956 г. 306 стр.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/psk.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Степные струны. Стихи каракалпакских поэтов. Москва. \"Художественная литература\". 1973. 416 с.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/stepn.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Поэты Каракалпакии. Издательство \"Советский писатель\". Ленинградское отделение. 1980. 252 стр.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/poet_kk.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Библиотека всемирной литературы. Серия вторая. Том 102. Литература XIX века. Из каракалпакских поэтов. Издательство \"Художественная литература\". Москва. 1977.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/bvl.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Tólepbergen Qayıpbergenov. Qaraqalpaq dástanı. Birinshi kitap. Maman biy ápsanası.",
+     "lang": "kaa-Latn",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/tom_1_kayp_l.pdf"
+      },
+      {
+       "format": "djvu",
+       "href": "files/tom_1_kayp_l.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "Төлепберген Кайыпбергенов. Қарақалпақ дәстаны. Биринши китап. Маман бий әпсанасы.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/tom_1_kayp_k.pdf"
+      },
+      {
+       "format": "djvu",
+       "href": "files/tom_1_kayp_k.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "Tólepbergen Qayıpbergenov. Qaraqalpaq dástanı. Еkinshi kitap. Baxıtsızlar.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/tom_2_kayp_l.pdf"
+      },
+      {
+       "format": "djvu",
+       "href": "files/tom_2_kayp_l.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "Төлепберген Кайыпбергенов. Қарақалпақ дәстаны. Екинши китап. Бахытсызлар.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/tom_2_kayp_k_new.pdf"
+      },
+      {
+       "format": "djvu",
+       "href": "files/tom_2_kayp_k_new.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "Tólepbergen Qayıpbergenov. Qaraqalpaq dástanı. Úshinshi kitap. Túsinsksizler.",
+     "lang": "kaa-Latn",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/kaypb_3_l.pdf"
+      },
+      {
+       "format": "djvu",
+       "href": "files/kaypb_3_l.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "Төлепберген Кайыпбергенов. Қарақалпақ дәстаны. Үшинши китап. Түсиниксизлер",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/kaypb_3_k.pdf"
+      },
+      {
+       "format": "djvu",
+       "href": "files/kaypb_3_k.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "Төлепберген Қайыпбергенов. Қарақалпақ дәстаны. Екинши ҳәм үшинши китаплар. II. Бахытсызлар. III. Түсиниксизлер. Нөкис. \"Қарақалпақстан\" баспасы. 1989-жыл, 704 б.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/kaypbergenov_2-3.pdf"
+      },
+      {
+       "format": "djvu",
+       "href": "files/kaipb_2_3.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "Төлепберген Кайыпбергенов. Қарақалпақ қызы.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/k_k_2.pdf"
+      },
+      {
+       "format": "djvu",
+       "href": "files/k_k_1.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "Tólepbergen Qayıpbergenov. Uyqısız túnler. Povest.",
+     "lang": "kaa-Latn",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/uykisiz_tunler_l.pdf"
+      },
+      {
+       "format": "djvu",
+       "href": "files/uykisiz_tunler_l.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "Төлепберген Кайыпбергенов. Уйқысыз түнлер. Повесть",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/uykisiz_tunler_k.pdf"
+      },
+      {
+       "format": "djvu",
+       "href": "files/uykisiz_tunler_k.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "Тулепберген Каипбергенов. Дастан о каракалпаках. Трилогия. Сказание о Маман-бие. Книга первая. Часть первая (на русском языке).",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "html",
+       "href": "files/maman1.htm"
+      }
+     ]
+    },
+    {
+     "desc": "Тулепберген Каипбергенов. Дастан о каракалпаках. Трилогия. Сказание о Маман-бие. Книга первая. Часть вторая (на русском языке).",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "html",
+       "href": "files/maman2.htm"
+      }
+     ]
+    },
+    {
+     "desc": "Тулепберген Каипбергенов. Дастан о каракалпаках. Трилогия. Сказание о Маман-бие. Книга первая. Часть третья (на русском языке).",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "html",
+       "href": "files/maman3.htm"
+      }
+     ]
+    },
+    {
+     "desc": "Тулепберген Каипбергенов. Дастан о каракалпаках. Трилогия. Неприкаянные. Книга вторая (на русском языке).",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "html",
+       "href": "files/neprikayannie.htm"
+      }
+     ]
+    },
+    {
+     "desc": "Тулепберген Каипбергенов. Дастан о каракалпаках. Трилогия. Непонятные. Книга третья (на русском языке).",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "html",
+       "href": "files/neponyatnie.htm"
+      }
+     ]
+    },
+    {
+     "desc": "Тулепберген Каипбергенов. Зеница ока. Роман (на русском языке)",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "html",
+       "href": "files/zenisa_oka.htm"
+      }
+     ]
+    },
+    {
+     "desc": "Тулепберген Каипбергенов. Письма на тот свет, дедушке (на русском языке).",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "html",
+       "href": "files/pisma.htm"
+      }
+     ]
+    },
+    {
+     "desc": "Тулепберген Каипбергенов. Каракалпак-намэ. Роман-эссе (на русском языке).",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "html",
+       "href": "files/kkname.htm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "translated-books",
+   "title": {
+    "kaa": "Қарақалпақ тилине аўдарылған китаплар",
+    "ru": "Книги, переведённые на каракалпакский язык",
+    "en": "Books translated into Karakalpak"
+   },
+   "items": [
+    {
+     "desc": "Мақтымқулы. Қосықлар. Аўдарғанлар Ибрайым Юсупов ҳәм Узақбай Пиржановлар. Нөкис. «Қарақалпақстан» баспасы. 1984-жыл. 174 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/maqtimquli.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "А. С. Пушкин. Қосықлар ҳәм поэмалар. (Арнаўлы редактор И. Юсупов). Нөкис. «Қарақалпақстан» баспасы. 1985-жыл. 128 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/pushkin.djvu"
+      },
+      {
+       "format": "pdf",
+       "href": "files/pushkin.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Мәңги булақлар (вечные родники). Стихи и поэмы из мировой поэзии. Перевод на каракалпакский язык Ибрагима Юсупова. Издательство «Каракалпакстан». Нукус. 1985. 1985.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/mangi.djvu"
+      },
+      {
+       "format": "pdf",
+       "href": "files/mangibul.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Михаил Шолохов. Ашылған тың (Поднятая целина). Роман. 2-китап. Қарақалпақ тилинде. Қарақалпақ тилине аўдарғанлар Есемурат Бердимуратов, К. Жалалов. Қарақалпақстан баспасы. Нөкис. 1965-жыл. 444 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/msh.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Н. В. Гоголь. Тарас Бульба. Қарақалпақ тилинде (на каракалпакском языке, к 200-летию со дня рождения великого русского писателя). Толыбай Қабулов пенен Жаңабай Нарымбетовлердиң аўдармасы). Нөкис. «Қарақалпақстан» баспасы. 1964-жыл. 136 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/taras.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "Шекспир. Сонетлери қарақалпақ, рус ҳәм инглиз тиллеринде (Сонеты Шекспира на каракалпакском, русском и английском языках).",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "html",
+       "href": "sh/maz.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "music",
+   "title": {
+    "kaa": "Қарақалпақ музыкасы",
+    "ru": "Каракалпакская музыка",
+    "en": "Karakalpak music"
+   },
+   "items": [
+    {
+     "desc": "D. Allanazarov. Qaraqalpaq sazlari'. Nokis. \"Bilim\" baspasi'. 2004.",
+     "lang": "en",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/sazlar.djvu"
+      },
+      {
+       "format": "pdf",
+       "href": "files/sazlar.pdf",
+       "missing": true
+      }
+     ]
+    },
+    {
+     "desc": "Ғ. Aманиязов. Mениң жигит ўақтым, сениң қыз ўақтың. Hөкис. Билим баспасы. 1998-жыл. 348 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/songs_kk.djvu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "popular-science",
+   "title": {
+    "kaa": "Илимий ҳәм илимий-көпшилик әдебият",
+    "ru": "Научная и научно-популярная литература",
+    "en": "Scientific and popular-science literature"
+   },
+   "items": [
+    {
+     "desc": "Бахтияр Абдикамалов. Әлемниң тарийхы ҳәм дүзилиси ҳаққында қарапайым жолаўшылар ушын түсиникли болған мағлыўматлар. Әмиўдәрья журналы. 2010-жыл, 5-сан. 87-99 бетлер.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/amiwdarya.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Б. Әбдикамалов, Қ. Әметов, Е. Өтениязов. Улуғбек ҳәм астрономия. Нөкис. Қарақалпақстан баспасы. 1994. 40 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/ulugbek.djvu"
+      },
+      {
+       "format": "pdf",
+       "href": "files/ulugbek.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Стивен Хокинг. Краткая история времени: от большого взрыва до черных дыр. Stephen W. Hawking. A Brief History of Time From the Big Bang to Black Holes.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/howking.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Бахтияр Абдикамалов. Гравитациялық толқынлардың ашылыўы, Альберт Эйнштейн ҳәм оның улыўмалық салыстырмалық теориясының 100 жыллығы.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/gravitation.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "course-packs",
+   "title": {
+    "kaa": "Оқыў-методикалық комплекслер",
+    "ru": "Учебно-методические комплексы",
+    "en": "Course packs (teaching and methodological sets)"
+   },
+   "items": [
+    {
+     "desc": "Optika hám atomlıq fizika boyınsha laboratoriyalıq jumıslar",
+     "lang": "kaa-Latn",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/optica_atom_lat.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Квантлық механика",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/km.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Квантлық механика бойынша мәселелер топламы",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/km_maseleler.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Kvantlıq mexanika boyınsha konspektler",
+     "lang": "kaa-Latn",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/konspekty_kvantovaja_mekhanika.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Fizika (Enciklopediyalıq maqala)",
+     "lang": "kaa-Latn",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/physics_wiki_lat.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Mexanika (lat)",
+     "lang": "en",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/mexanice_lat.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Механика (kir)",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/mechanice_kir.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Relyativistlik gravitaciya teoriyasi (lat)",
+     "lang": "en",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/reljativistlik_gravitacija_teorijasy_lat.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Релятивистлик гравитация теориясы (kir)",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/reljativistlik_gravitacija_teorijasy_kir.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Молекулалық физика",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/tech_mol_ph.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Физика тарийхы",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/tech_hist_phys.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Ядролық физика",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/tex_nuklear_phys.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Қатты денелер физикасы",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/tech_pss.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Кристаллофизика",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/tech_cryst_phys.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Улыўмалық салыстырмалық теориясы",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/tech_salist_teoriyasi.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Астрономия ҳәм астрофизика тийкарлары",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/tech_astronony_astrophys.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Физикалық материалтаныў",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/mater.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Қатты денелерди дифракциялық изертлеў усыллары",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/qddiu.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Конденсацияланған орталықлар физикасы",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/kof.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Механика курсы бойынша лабораториялық жумыслар",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/mech_lab_kir.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Mexanika kursi' boyi'nsha laboratoriyali'q jumi'slar",
+     "lang": "kaa-Latn",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/mech_lab_lat.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Молекулалық физика курсы бойынша лабораториялық жумыслар",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/mol_phys_kir_lab.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Molekulali'q fizika kursi' boyi'nsha laboratoriyali'q jumi'slar",
+     "lang": "kaa-Latn",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/mol_phys_lat.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Улыўма физика бойынша лабораториялық практикумда өткерилген экспериментлер нәтийжелерин қайта ислеў усыллары",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/obrabot_kir.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Uli'wma fizika boyi'nsha laboratoriyali'q praktikumda o'tkerilgen eksperimentler na'tiyjelerin qayta islew usi'llari'",
+     "lang": "kaa-Latn",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/obrabot_lat.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "educational",
+   "title": {
+    "kaa": "Оқыў әдебияты",
+    "ru": "Учебная литература",
+    "en": "Educational literature"
+   },
+   "items": [
+    {
+     "desc": "Б. А. Абдикамалов. Механика пәни бойынша лекциялар текстлери. Физика қәнигелигиниң 1-курс студентлери ушын дүзилген. 2008-жыл. Кирилицада, pdf-форматта.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/mech_kir_2008.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "B. А. Аbdikamalov. Mexanika pa'ni bоyi'nsha lektsiyalar tekstleri. Fizika qanigeliginin’ 1-kurs studentleri ushi'n du’zilgen. 2008-ji'l.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/mech_08_lat.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Б. А. Абдикамалов. Молекулалық физика пәни бойынша лекциялар текстлери. Физика қәнигелигиниң 1-курс студентлери ушын дүзилген. 2008-жыл.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/mol_phys_2008_kir.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "B. A. Abdikamalоv. Molekulali'q fizika pa'ni bоyi'nsha lektsiyalar tekstleri. Fizika qanigeliginin’ 1-kurs studentleri ushi'n du’zilgen. 2008-ji'l.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/mol_phys_2008_lat.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Б. А. Абдикамалов. Электр ҳәм магнетизм бойынша лекциялар текстлери. Физика қәнигелигиниң 2-курс студентлери ушын дүзилген. 2008-жыл. Pdf-форматта.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/e_m_kir.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "B. A. Abdikamalоv. Elektr ha'm magnetizm pa'ni bоyi'nsha lektsiyalar tekstleri. Fizika qanigeliginin’ 1-kurs studentleri ushi'n du’zilgen. 2008-ji'l.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/e_m_lat.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Б. А. Абдикамалов. Астрономия ҳәм астрофизика тийкарлары (лекциялар текстлери ҳәм методикалық көрсетпелер) 2008-жыл.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/astron_asrtop_kir.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "B. A. Abdikamalov. Astronomiya ha'm astrofizika tiykarlari' (lektsiyalar tekstleri ha'm metodikali'q ko'rsetpeler). 2008-ji'l.",
+     "lang": "kaa-Latn",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/astron_asrtop_lat.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Б. А. Абдикамалов. \"Физика тарийхы\" бойынша лекциялар текстлери. Физика қәнигелигиниң 1- ҳәм 2-курс студентлери ушын дүзилген. 2008-жыл. Pdf-форматта.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/hist_kir_08.pdf",
+       "missing": true
+      }
+     ]
+    },
+    {
+     "desc": "B. A. Abdikamalоv. \"Fizika fariyxi'\" pa'ni bоyi'nsha lektsiyalar tekstleri. Fizika qanigeliginin’ 1- ha'm 2-kurs studentleri ushi'n du’zilgen. 2008-ji'l.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/hist_l_08.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Б. А. Абдикамалов. Ядролық физика бойынша лекциялар текстлери",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/nuclear_phusics_2009.pdf"
+      }
+     ]
+    }
+   ],
+   "subsections": [
+    {
+     "title": {
+      "kaa": "2007",
+      "ru": "2007",
+      "en": "2007"
+     },
+     "items": [
+      {
+       "desc": "Б. A. Aбдикамалов. Астрономия ҳәм астрофизика тийкарлары (лекциялар текстлери ҳәм методикалық көрсетпелер).",
+       "lang": "kaa",
+       "links": [
+        {
+         "format": "pdf",
+         "href": "files/astrophys.pdf"
+        }
+       ]
+      },
+      {
+       "desc": "Б. Абдикамалов. Механика пәни бойынша лекциялар текстлери. Мәмлекетлик университетлердиң физика қәнигелигиниң 1-курс студентлери ушын дүзилген. 2007-жыл.",
+       "lang": "kaa",
+       "links": [
+        {
+         "format": "pdf",
+         "href": "files/mech_2007_kir.pdf"
+        }
+       ]
+      },
+      {
+       "desc": "B. Abdikamalov. Mexanika pa'ni boyinsha lektsiyalar tekstleri. Ma'mleketlik universitetlerdin' fizika qa'nigeliginin' 1-kurs studentleri ushi'n du'zilgen. 2007-ji'l.",
+       "lang": "kaa-Latn",
+       "links": [
+        {
+         "format": "pdf",
+         "href": "files/mech_internet.pdf"
+        }
+       ]
+      },
+      {
+       "desc": "Б. Абдикамалов. Молекулалық физика пәни бойынша лекциялар текстлери. Физика қәнигелигиниң 1-курс студентлери ушын дүзилген. 2007-жыл.",
+       "lang": "kaa",
+       "links": [
+        {
+         "format": "pdf",
+         "href": "files/mol_p_07.pdf"
+        }
+       ]
+      },
+      {
+       "desc": "B. Abdikamalоv. Molekulali'q fizika pani bоyi'nsha lektsiyalar tekstleri (2007-ji'l). Fizika qanigeliginin’ 1-kurs studentleri ushi'n du’zilgen.",
+       "lang": "ru",
+       "links": [
+        {
+         "format": "pdf",
+         "href": "files/mol_p_l_07.pdf"
+        }
+       ]
+      },
+      {
+       "desc": "Б. А. Абдикамалов, Ж. О. Акимова. Физика курсының молекулалық физика бөлиминен лабораториялық жумыслар. Жоқары оқыў орынларының физика ҳәм басқа тәбийий пәнлер қәнигелиги студентлери ушын лаборатория жумысларын орынлаў бойынша методикалық қолланба.",
+       "lang": "kaa",
+       "links": [
+        {
+         "format": "pdf",
+         "href": "files/akimova.pdf"
+        }
+       ]
+      },
+      {
+       "desc": "Б. A. Aбдикамалов. Кристаллофизика. Магистратура ушын лекциялар текстлери.",
+       "lang": "ru",
+       "links": [
+        {
+         "format": "pdf",
+         "href": "files/cryst_phys.pdf"
+        }
+       ]
+      },
+      {
+       "desc": "Aзиза Aбдикамалова. Органикалық химия.",
+       "lang": "kaa",
+       "links": [
+        {
+         "format": "pdf",
+         "href": "files/aziza.pdf"
+        }
+       ]
+      },
+      {
+       "desc": "Б. Әбдикамалов. Тәбияттаныў тийкарлары. Арнаўлы сыртқы бөлимниң 1-курс студентлери ушын.",
+       "lang": "kaa",
+       "links": [
+        {
+         "format": "pdf",
+         "href": "files/tabi.pdf"
+        }
+       ]
+      },
+      {
+       "desc": "Б. А. Абдикамалов. Internet ҳәм ҳәзирги заман информациялық технологиялары. Оқыy қолланбасы. Нөкис. 2004. 130 б.",
+       "lang": "kaa",
+       "links": [
+        {
+         "format": "pdf",
+         "href": "files/intern_web.pdf",
+         "missing": true
+        }
+       ]
+      },
+      {
+       "desc": "Б. А. Абдикамалов. Web технологиялары тийкарлары пәни бойынша оқыy қолланбасы. Нөкис. 2004. 55 б.",
+       "lang": "kaa",
+       "links": [
+        {
+         "format": "pdf",
+         "href": "files/html_1.pdf"
+        }
+       ]
+      },
+      {
+       "desc": "M. Mamadazimov. Astronomiya. Akademiyali'q litseyler ha’m ka’sip-o’ner kolledjleri ushin sabaqli'q. Tashkent. «O’qituvchi» 2003. Перевод на каракалпакский язык Б. Абдикамалова.",
+       "lang": "ru",
+       "links": [
+        {
+         "format": "pdf",
+         "href": "files/astro_l_graph.pdf",
+         "missing": true
+        }
+       ]
+      },
+      {
+       "desc": "М. Мамадазимов. Aстрономия. Aкадемиялық лицейлер ҳәм кәсип-өнер колледжлери ушын сабақлық. Ташкент. «Ўқитувчи» 2003. Перевод на каракалпакский язык Б. Абдикамалова.",
+       "lang": "kaa",
+       "links": [
+        {
+         "format": "pdf",
+         "href": "files/astro_k_graph.pdf",
+         "missing": true
+        }
+       ]
+      },
+      {
+       "desc": "Б. Абдикамалов. Turbo Pascal ҳәм әмелий математиканың базы бир усыллары. Оқыў қуралы. Нөкис. 2003. 132 б.",
+       "lang": "kaa",
+       "links": [
+        {
+         "format": "pdf",
+         "href": "files/progr_tp.pdf",
+         "missing": true
+        }
+       ]
+      },
+      {
+       "desc": "G'. Yormatov, Y. Isamuhamedov. Miynetti qorgaw. Nokis. \"Bilim\". 2003. (перевод на каракалпакский язык выполнен E. Отениязовым).",
+       "lang": "ru",
+       "links": [
+        {
+         "format": "djvu",
+         "href": "files/miyneti.djvu",
+         "missing": true
+        }
+       ]
+      },
+      {
+       "desc": "Б. А. Абдикамалов, E. Отениязов. Tолковый словарь физических терминов (на каракалпакском языке). Изд. «Билим», Нукус, 2001. 180 с.(на кириллице).",
+       "lang": "ru",
+       "links": [
+        {
+         "format": "pdf",
+         "href": "files/DEF_DICT.pdf"
+        }
+       ]
+      },
+      {
+       "desc": "Б. А. Абдикамалов, E. Отениязов. Толковый словарь физических терминов (на каракалпакском языке). Изд. «Билим», Нукус, 2001. 180 с. (латынская графика).",
+       "lang": "ru",
+       "links": [
+        {
+         "format": "pdf",
+         "href": "files/DEF_D_L.pdf"
+        }
+       ]
+      },
+      {
+       "desc": "B. A. Abdikamalov. Mexanika. Lektsiyalar tekstleri. Universitettin' fizika fakultetinin' I kurs studentleri ushi'n.",
+       "lang": "kaa-Latn",
+       "links": [
+        {
+         "format": "pdf",
+         "href": "files/mechanica.pdf"
+        }
+       ]
+      },
+      {
+       "desc": "B. A. Abdikamalov. Molekulali'q fizika. Lektsiyalar tekstleri. Universitettin' fizika fakultetinin' I kurs studentleri ushi'n.",
+       "lang": "kaa-Latn",
+       "links": [
+        {
+         "format": "pdf",
+         "href": "files/mol_phys_l.pdf"
+        }
+       ]
+      },
+      {
+       "desc": "Б. А. Абдикамалов. Молекулалық физика. Лекциялар текстлери. Университеттиң физика факультетиниң I курс студентлери ушын.",
+       "lang": "kaa",
+       "links": [
+        {
+         "format": "pdf",
+         "href": "files/mol_phys_k.pdf"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "articles",
+   "title": {
+    "kaa": "Илимий мақалалар",
+    "ru": "Научные статьи",
+    "en": "Scientific articles"
+   },
+   "items": [
+    {
+     "desc": "Б. Абдикамалов. Об изменениях симметрии при фазовых переходах.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "html",
+       "href": "files/a2.htm"
+      }
+     ]
+    },
+    {
+     "desc": "Б. Абдикамалов. Әлемниң тарийхы ҳәм дүзилиси ҳаққында қарапайым жолаўшылар ушын түсиникли болған мағлыўматлар. \"Әмиўдәрья\" журналы. 2010-жыл, 5-сан, 87-99 бетлер.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/amiwdarya.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "translations",
+   "title": {
+    "kaa": "Б. Абдикамалов қарақалпақ тилине аўдарған китаплар ҳәм илимий мақалалар",
+    "ru": "Книги и научные статьи, переведённые на каракалпакский язык Б. Абдикамаловым",
+    "en": "Books and papers translated into Karakalpak by B. Abdikamalov"
+   },
+   "items": [
+    {
+     "desc": "S. E. Frish hám V. V. Timоrеvа. Ulıwmа fizikа kursı. I tоm. Mехаnikаnıń fizikаlıq tiykаrlаrı. Mоlеkulаlıq fizikа. Tеrbеlislеr hám tоlqınlаr. Stеrеоtiplik оn birinshi bаsılımnаn qаrаqаlpаq tilinе аwdаrıldı.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/frash_tom_1_lat.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "С. Э. Фриш ҳәм А. В. Тиморева. Улыўма физика курсы. Том I. Механиканың физикалық тийкарлары. Молекулалық физика. Тербелислер ҳәм Толқынлар. Рус тилиндеги он биринши басылыўынан қарақалпақ тилине аўдарылған.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/frish_tom_1.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "S. E. Frish hám V. V. Timоrеvа. Ulıwmа fizikа kursı. II tоm. Elektrlik hám elektromagnit qubılıslar. Dúzetilgen hám tolıqtırılǵan toǵızınshı basılıwınan qaraqalpaq tiline awdarıldı.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/Frish_2_l.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "С. Э. Фриш ҳәм А. В. Тиморева. Улыўма физика курсы. Том II. Электрлик ҳәм электромагнит қубылыслар. Рус тилиндеги дүзетилген ҳәм толықтырылған тоғызыншы басылыўынан қарақалпақ тилине аўдарылды.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/Frish_2_k.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "S. E. Frish hám V. V. Timоrеvа. Ulıwmа fizikа kursı. III tоm. Optika. Atonlıq fizika. Rus tilindegi dúzetilgen hám tolıqtırılǵan altınshı basılıwınan qaraqalpaq tiline awdarıldı.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/Frish_Tom_3_l.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "С. Э. Фриш ҳәм А. В. Тиморева. Улыўма физика курсы. Том III. Оптика. Атомлық физика. Рус тилиндеги дүзетилген ҳәм толықтырылған алтыншы басылыўынан қарақалпақ тилине аўдарылды.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/Frish_Tom_3_k.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "И. В. Савельев. Улыўма физика курсы. II том. Электр. Рус тилиндеги дүзетилген төртинши басылыўынан қарақалпақ тилине аўдарылған.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/savelev_2.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Г. С. Ландсберг. Оптика. Оқыў қуралы. Жоқары оқыў орынлары ушын арналған. Рус тилинде 2003-жарық көрген 6-басылымнан қарақалпақ тилине аўдарылды.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/landsberg.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "В. Фредерикс. Общий принцип относительности Эйнштейна (Эйнштейнниң улыўмалық салыстырмалық принципи).",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/frederics.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "А. Эйнштейн. К электродинамике движущихся тел (Қозғалыўшы денелердиң электродинамикасына).",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/eynstin.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "А. Эйнштейн. Об одной точке зрения, касающейся возникновения и превращения света (Жақтылықтың пайда болыўы ҳәм басқа түрге айланыўына байланыслы болған бир эвристикалық көз-қарас ҳаққында).",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/photo_effect.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "А. Эйнштейн. Основы общей теории относительности (Улыўмалық салыстырмалық теориясының тийкарлары).",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/oto.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "А. Эйнштейн. Вопросы космологии и общая теория относительности (Космология мәселелери ҳәм улыўмалық салыстырмалық теориясы).",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/cosmolog.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "А. Эйнштейн. Зависит ли инерция тела от содержащейся в нем энергии? (Денениң инерциясы ондағы энергиядан ғәрезли ме?)",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/mc2.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Л. Б. Окунь. Масса. Энергия. Относительность (Масса, энергия, салыстырмалық).",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/massa.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "М. П. Бронштейн. Современное состояние релятивистской космологии (Релятивистлик космологияның ҳәзирги замандағы жағдайы).",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/bronst.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Э. Резерфорд. α- ҳәм β-бөлекшелериниң затлар тәрепинен шашыратылыўы ҳәм атомның қурылысы.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/rezer1.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Э. Резерфорд. Физиканың қырық жыл даўамындағы раўажланыўы.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/rezer2.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Нильс Бор. Атомлар менен молекулалардың қурылысы ҳаққында.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/bor1.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Л. Б. Окунь. Элементар бөлекшелер физикасы. Қайта исленген ҳәм толықтырылған екинши басылымнан қарақалпақ тилине аўдарылды.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/okun.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "L. B. Okun. Elementar bóleksheler fizikası. Qayta islengen hám tolıqtırılǵan ekinshi basılımnan qaraqalpaq tiline awdarıldı.",
+     "lang": "kaa-Latn",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/okunlat.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Cosimo Bambi, Alexandre D. Dolgov. Introduction to Particle Cosmology. The Standard Model of Cosmology and its Open Problems. Козимо Бэмби, Александр Д. Долгов. Элементар бөлекшелер космологиясына кирисиў. Космологияның стандарт модели ҳәм оның ашылмаған машқалалары.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/bambi.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "Л. Д. Ландау, А. И. Ахиезер, E. М. Лифшиц. Улыўма физика курсы. Механика ҳәм молекулалық физика. Русша екинши басылыyынан қарақалпақ тилине Б. Әбдикамалов тәрепинен аўдарылған.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/landaw_kir.pdf"
+      }
+     ]
+    },
+    {
+     "desc": "L. D. Landaw, A. I. Axiezer, E. M. Lifshic. Ulıwma fizika kursı. Mexanika hám mоlekulalıq fizika. Русша екинши басылыyынан қарақалпақ тилине Б. Әбдикамалов тәрепинен аўдарылған.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/landaw_lat.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ansatbaev",
+   "title": {
+    "kaa": "Нажиматдин Аңсатбаевтың 70 жыллығы",
+    "ru": "70-летие Нажиматдина Ансатбаева",
+    "en": "Nazhimatdin Ansatbaev at 70"
+   },
+   "items": [
+    {
+     "desc": "70 жыллық мерекесине арналған мақала.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "pdf",
+       "href": "files/ansatbaev.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "explanatory-dictionary",
+   "title": {
+    "kaa": "Қарақалпақ тилиниң түсиндирме сөзлиги",
+    "ru": "Толковый словарь каракалпакского языка",
+    "en": "Explanatory dictionary of the Karakalpak language"
+   },
+   "items": [
+    {
+     "desc": "I том.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/ts_1_tom.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "II том.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/ts_2_tom.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "III том.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/ts_3_tom.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "IV том.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/ts_4_tom.djvu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beruni",
+   "title": {
+    "kaa": "Әбиў Райхан Беруний. Таңламалы шығармалары",
+    "ru": "Абу Райхан Беруни. Избранные произведения",
+    "en": "Al-Biruni. Selected works"
+   },
+   "items": [
+    {
+     "desc": "Избранные произведения. Том I. Хронология (Памятники минувших поколений, Аль-Асар аль-Бакия). Издательство Академии наук Узбекистана. Ташкент. 1957. 488 с.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/chronology1.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "Избранные произведения. Том V. Канон Масъуда. Издательство \"Фан\" Узбекистана. Ташкент. 1976.",
+     "lang": "ru",
+     "note": {
+      "kaa": "Биринши – бесинши китаплар: файл жоқ. Алтыншы – он биринши китаплар ҳәм қосымшалар (сиглалар, ат-атаўлар, географиялық ҳәм этникалық атамалар, шығармалар, астрономиялық терминлер көрсеткишлери, мазмуны):",
+      "ru": "Книги первая – пятая: файл отсутствует. Книги шестая – одиннадцатая и приложения (указатели сиглов, имён, географических и этнических названий, сочинений, астрономических терминов; оглавление):",
+      "en": "Books one to five: no file. Books six to eleven with the appendices (indexes of sigla, names, place and ethnic names, works, astronomical terms; contents):"
+     },
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/kanon.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "Избранные произведения. Том VI. Книга вразумления начаткам науки о звездах (Тафхим). Издательство \"ФАН\". Ташкент. 1975. 328 с.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/tafxim.djvu"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dictionaries",
+   "title": {
+    "kaa": "Сөзликлер",
+    "ru": "Словари",
+    "en": "Dictionaries"
+   },
+   "items": [
+    {
+     "desc": "РУССКО-КАРАКАПАКСКИЙ СЛОВАРЬ. Около 47000 слов. Русша-қарақалпақша сөзлик. Сөзликте 47000 ға жақын сөз бар. Издательство \"Советская энциклопедия\". Москва. 1967. 1124 с.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/dist1.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "КАРАКАЛПАКСКО-РУССКИЙ СЛОВАРЬ. Қарақалпақша-русша сөзлик. Государственное издательство иностранных и национальных словарей. Москва. 1958. 892 стр.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/karak_rus_dist.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "УЗБЕКСКО-РУССКИЙ СЛОВАРЬ. Под редакцией С. Ф. Акобирова и Г. Н. Михайлова. Около 50 000 слов и выражений. Главная редакция Узбекской Советской энциклопедии. Ташкент. 1988. 728 с.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/urd1.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "ҚАРАҚАЛПАҚ ТИЛИНИҢ ОРФОГРФИЯЛЫҚ СӨЗЛИГИ. 44000 ға жақын сөз. Толықтырылып екинши басылыўы. Профессор Д. С. Насыровтың редакторлаўында. Нөкис. \"Қарақалпақстан\" баспасы. 1990-жыл. 400 бет.",
+     "lang": "kaa",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/orf_distonary.djvu"
+      }
+     ]
+    },
+    {
+     "desc": "Н. А. Баскаков КАРАКАЛПАКСКИЙ ЯЗЫК Том I. Материалы по диалектологии (тексты и словарь) Издательство Академии Наук СССР. Москва. 1951.",
+     "lang": "ru",
+     "links": [
+      {
+       "format": "djvu",
+       "href": "files/baskakov_1a.djvu"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "intro": {
+  "kaa": "Физика бойынша лекциялар ҳәм оқыў қолланбалары, қарақалпақ тилине аўдарылған илимий китаплар, қарақалпақ әдебияты ҳәм сөзликлердиң электрон китапханасы.",
+  "ru": "Электронная библиотека: лекции и учебные пособия по физике, научные книги в переводе на каракалпакский язык, каракалпакская литература и словари.",
+  "en": "A digital library: physics lecture texts and course packs, scientific books translated into Karakalpak, Karakalpak literature and dictionaries."
+ }
+}

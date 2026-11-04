@@ -25,3 +25,7 @@ Thumbs.db
 *.tmp
 *.temp
 *.logmissing_files/
+
+# Redesign working files (2026-11): briefs, screenshots, alternate builds
+dev/
+index-*.html

@@ -4,25 +4,32 @@ This repository hosts the personal website of Professor Bakhtiyar Abdikamalov, f
 
 ## 🌐 Website URLs
 
-- **Main Website:** https://abdikamalov.com
-- **Modern Version:** https://abdikamalov.com/new
+- **Main Website:** https://abdikamalov.com (home page redesigned 2026-11-04)
+- **Previous home page:** https://abdikamalov.com/classic.htm
 - **GitHub Pages:** https://beknazar.github.io/abdikamalov-website/
 
 ## 📁 Project Structure
 
 ```
-├── index.htm              # Classic version (original design)
-├── new/                   # Modern multilingual version
-│   └── index.html        # Responsive design with EN/RU/KAA support
+├── index.html             # Home page (2026 redesign: one file, inline CSS/JS, kaa/ru/en chrome, search)
+├── classic.htm            # Previous home page (original design, kept for reference)
+├── new/index.html         # Older prototype, unused
 ├── files/                 # Academic documents (PDFs, DJVU, etc.)
-├── sh/                    # Poetry collection (HTML files)
-├── scripts/               # Utility scripts
+├── sh/                    # Shakespeare sonnets (HTML files)
+├── assets/                # Self-hosted fonts (Fira Sans, Karakalpak-verified) and portrait images
+├── PRODUCT.md / DESIGN.md # Product truth and the visual system + maintenance recipe
+├── scripts/
+│   ├── content.json              # Audited inventory of every entry/link on the home page
+│   ├── check_home_links.py       # Verify a home page against content.json
+│   ├── render_catalog.py         # Catalogue markup from content.json (+ i18n.json)
+│   ├── check_font_coverage.py    # Karakalpak glyph coverage of a font
+│   ├── fetch_fonts.py            # Self-host Google Fonts woff2 subsets
 │   ├── download_main_files.py    # Download files from files.json
 │   ├── download_sh_files.py      # Download sh/ content
 │   ├── update_links.py           # Update narod.ru links
 │   ├── fix_links.py              # Fix file paths
 │   └── check_missing_files.py    # Check for missing files
-├── abdikamalov_profile.jpg       # Profile image
+├── abdikamalov_profile.jpg       # Profile image (original)
 ├── files.json             # Main files manifest
 ├── sh_files.json          # Poetry files manifest
 └── DNS_SETUP.md          # DNS configuration guide
@@ -30,22 +37,15 @@ This repository hosts the personal website of Professor Bakhtiyar Abdikamalov, f
 
 ## 🚀 Features
 
-### Classic Version (index.htm)
-- Original design preserving the historical layout
-- Complete academic works collection
-- Links to physics textbooks, Karakalpak literature, and cultural materials
+### Home page (index.html)
+- Karakalpak felt-border frame (black band and rail, madder-red ornament), Fira Sans self-hosted with full Karakalpak Cyrillic coverage
+- 168 entries / 194 files in 12 sections, every link of the previous page preserved; 8 files lost with the old host are shown as unavailable
+- Search (Cyrillic and Latin spellings match), PDF / DjVu / HTML filters, section rail; works without JavaScript
+- Chrome in Karakalpak, Russian and English (toggle, remembered); content stays in its original language
+- Responsive from 320px phones to wide desktops; WCAG AA contrast; keyboard accessible
 
-### Modern Version (/new)
-- **Responsive Design** - Works on all devices
-- **Multilingual Support** - English, Russian, and Karakalpak (Cyrillic)
-- **Search Functionality** - Find content across all categories
-- **Organized Categories**:
-  - Karakalpak Literature
-  - Physics Textbooks
-  - Scientific Articles
-  - Educational Materials
-  - Translations
-  - Cultural Heritage
+### Classic Version (classic.htm)
+- The original design, kept unchanged for reference
 
 ## 🛠️ Local Development
 

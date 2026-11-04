@@ -1,63 +1,49 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code when working in this repository.
 
 ## Project Overview
 
-This is a static academic website for Professor Bakhtiyar Abdikamalov, hosted on GitHub Pages at abdikamalov.com. The project contains:
-- 245+ academic documents (PDFs, DJVU files) in the `/files/` directory
-- 147 poetry HTML files in the `/sh/` directory
-- Two website versions: classic (index.htm) and modern (/new/index.html)
-- Python utility scripts for content management in `/scripts/`
+Static academic website of Professor Bakhtiyar Abdikamalov, hosted on GitHub Pages at abdikamalov.com (push to `main` = deploy, 1–2 min).
+- `index.html` — the home page (redesigned 2026-11-04: Karakalpak felt-border frame, one HTML file, inline CSS/JS, trilingual chrome kaa/ru/en, search + format filters, self-hosted Fira Sans in `assets/fonts/`).
+- `classic.htm` — the previous home page (kept for reference and linked from the footer). Not maintained.
+- `new/index.html` — an older "modern" prototype, unused.
+- `files/` (≈250 PDF/DjVu/HTM documents) and `sh/` (Shakespeare sonnet pages) — the content. Never rename or move files here; links point at them from everywhere.
+- `PRODUCT.md` — product truth (who the visitors are, what must be preserved). `DESIGN.md` — the visual system of index.html and the maintenance recipe.
+- `scripts/content.json` — audited inventory of every entry and link shown on the home page; `scripts/check_home_links.py <html>` verifies a page against it.
 
-## Common Development Commands
+## Common commands
 
-### Content Management
 ```bash
-# Download academic files from files.json manifest
-python3 scripts/download_main_files.py
+# Verify the home page still has every document link and entry text
+python3 scripts/check_home_links.py index.html
 
-# Download poetry collection from sh_files.json
-python3 scripts/download_sh_files.py
+# Regenerate the catalogue markup from scripts/content.json (reference only; index.html is hand-maintained)
+python3 scripts/render_catalog.py kaa > dev/catalog-fragment.html
 
-# Update old narod.ru links to abdikamalov.com
-python3 scripts/update_links.py
+# Check that a font covers Karakalpak letters before using it
+python3 scripts/check_font_coverage.py font.ttf
+# Fetch self-hosted woff2 subsets + @font-face CSS
+python3 scripts/fetch_fonts.py "Fira Sans:wght@400" --out assets/fonts
 
-# Verify file integrity
-python3 scripts/check_missing_files.py
+# Screenshots with headless Chrome (desktop + mobile)
+dev/shot.sh index.html dev/shots/check
+
+# Legacy content scripts
+python3 scripts/download_main_files.py; python3 scripts/download_sh_files.py; python3 scripts/check_missing_files.py
 ```
 
-### Local Development
-This is a static website - simply open HTML files in a browser:
-```bash
-# Classic version
-open index.htm
+## How to edit the home page
 
-# Modern version
-open new/index.html
-```
+1. Add a document: copy one `<li class="entry">` inside the right `<section class="cat">` in index.html, change the text and href; add the same entry to `scripts/content.json`; run `check_home_links.py`.
+2. A lost file that comes back: remove `is-missing`, `data-missing`, `aria-disabled`, `tabindex` and the `<span class="missing-label">` from its link; delete it from `lost_files` in content.json.
+3. Chrome text (headings, buttons, footer) lives in the embedded i18n JSON in index.html in three languages; keep the three dictionaries in sync.
+4. Never remove the visitor counter image (self-hosted badge at abdikamalov-counter.vercel.app) or the Google Scholar link.
+5. Surname spelling is «Абдикамалов». Section titles in Karakalpak use Karakalpak orthography (ҳәм, -ыў), never Kazakh forms.
 
-## Architecture
+## Constraints
 
-### Static Website Structure
-- **No build process** - Pure HTML/CSS/JavaScript
-- **No package.json** - No Node.js dependencies
-- **No testing framework** - Static content only
-- **GitHub Pages hosting** - CNAME file points to abdikamalov.com
-
-### Content Organization
-- `/files/` - Academic content organized by type (physics, literature, translations)
-- `/sh/` - Poetry collection with numbered HTML files (1.html to 154.html)
-- `files.json` and `sh_files.json` - Content manifests with metadata
-
-### Key Files
-- `index.htm` - Classic website preserving original design
-- `new/index.html` - Modern responsive version with multilingual support (EN/RU/KAA)
-- `scripts/*.py` - Utility scripts for downloading and managing content
-
-## Important Considerations
-
-1. **Preserve Academic Content**: All changes must maintain access to the 245+ academic files and 147 poetry files
-2. **Domain Migration**: The site was migrated from abdikamalov.narod.ru - ensure all links use abdikamalov.com
-3. **Static Nature**: This is a pure static site - avoid adding build tools or frameworks unless absolutely necessary
-4. **GitHub Pages**: Changes pushed to main branch auto-deploy to abdikamalov.com
+- Pure static site: no build step, no frameworks, no external JS/CSS. Fonts are self-hosted; verify Karakalpak glyph coverage (Ә Ғ Қ Ң Ө Ү Ў Ҳ, Latin ǵ ń ı) before changing a font.
+- `dev/` holds working files for redesign rounds (briefs, screenshots) and is git-ignored except what is needed to regenerate the catalogue.
+- Preserve access to every document: any change to index.html must pass `scripts/check_home_links.py`.
+- Verify the live site after each push (curl + screenshot); the professor relays fixes through Bek and cannot check himself.
