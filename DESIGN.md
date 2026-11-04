@@ -1,5 +1,3 @@
-> **Revision 2026-11-04 (evening), owner's decision:** the мүйиз ornament bands, the ornament-based marks and the felt/жийек metaphor were removed; the page is deliberately neutral and global. The language switch is hidden (`.lang[hidden]`) and English is the default and the static markup; the kaa/ru dictionaries remain in the embedded JSON. Where this file still describes the ornament, the felt metaphor or Karakalpak-default chrome, the built page wins: band edges are a 3px red rule, rail marks are a 10px red square, the phone summary mark is a chevron.
-
 ---
 name: abdikamalov.com
 description: A black band-and-rail frame around a 168-entry digital library. Off-white field, one red for the active only; no ornament; English chrome by default.
@@ -154,6 +152,9 @@ components:
     typography: "{typography.label}"
     padding: "12px 16px"
 ---
+
+> **Revision 2026-11-04 (evening), owner's decision:** the мүйиз ornament bands, the ornament-based marks and the felt/жийек metaphor were removed; the page is deliberately neutral and global. The language switch is hidden (`.lang[hidden]`) and English is the default and the static markup; the kaa/ru dictionaries remain in the embedded JSON. Where this file still describes the ornament, the felt metaphor or Karakalpak-default chrome, the built page wins: band edges are a 3px red rule, rail marks are a 10px red square, the phone summary mark is a chevron.
+
 
 # Design System: abdikamalov.com
 
