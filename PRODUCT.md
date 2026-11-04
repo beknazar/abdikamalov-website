@@ -53,6 +53,7 @@ The only place on the web where these Karakalpak-language physics textbooks, tra
 - Existing portrait: `abdikamalov_profile.jpg` (1073×1316) and optimized copies in `assets/img/`.
 - Voice: plain, scholarly, factual. No marketing language, no invented biography, no slogans.
 - The previous page used blue headings on white and English section labels; this is not a commitment, only history.
+- No national or ethnic symbolism (ornament, flags, folk motifs): the owner wants the page global and neutral (2026-11-04).
 
 ## Evidence on Hand
 
@@ -65,7 +66,7 @@ The only place on the web where these Karakalpak-language physics textbooks, tra
 
 1. Every document reachable in two taps, on a phone, without JavaScript.
 2. The catalogue is the hero: bibliographic entries are the content, typography carries the beauty.
-3. Karakalpak first, trilingual chrome (kaa/ru/en) without duplicating content.
+3. English chrome by default for a global audience (owner's decision 2026-11-04); Karakalpak and Russian dictionaries stay in the code with the switch hidden. Content stays in its original language.
 4. Honest about what is missing; never a dead link dressed as a live one.
 5. Easy to maintain by hand in one HTML file.
 

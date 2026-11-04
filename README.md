@@ -11,7 +11,7 @@ This repository hosts the personal website of Professor Bakhtiyar Abdikamalov, f
 ## 📁 Project Structure
 
 ```
-├── index.html             # Home page (2026 redesign: one file, inline CSS/JS, kaa/ru/en chrome, search)
+├── index.html             # Home page (2026 redesign: one file, inline CSS/JS, English chrome, search)
 ├── classic.htm            # Previous home page (original design, kept for reference)
 ├── new/index.html         # Older prototype, unused
 ├── files/                 # Academic documents (PDFs, DJVU, etc.)
@@ -38,10 +38,10 @@ This repository hosts the personal website of Professor Bakhtiyar Abdikamalov, f
 ## 🚀 Features
 
 ### Home page (index.html)
-- Karakalpak felt-border frame (black band and rail, madder-red ornament), Fira Sans self-hosted with full Karakalpak Cyrillic coverage
+- Black band-and-rail frame with one red accent, Fira Sans self-hosted with full Karakalpak Cyrillic coverage
 - 168 entries / 194 files in 12 sections, every link of the previous page preserved; 8 files lost with the old host are shown as unavailable
 - Search (Cyrillic and Latin spellings match), PDF / DjVu / HTML filters, section rail; works without JavaScript
-- Chrome in Karakalpak, Russian and English (toggle, remembered); content stays in its original language
+- English interface by default (Karakalpak and Russian dictionaries kept in the code, switch hidden); entries stay in their original language
 - Responsive from 320px phones to wide desktops; WCAG AA contrast; keyboard accessible
 
 ### Classic Version (classic.htm)

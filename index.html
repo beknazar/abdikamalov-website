@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="kaa">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Бахтияр Абдикамалов — физика профессоры, Қарақалпақ мәмлекетлик университети</title>
-<meta name="description" content="Профессор Бахтияр Абдикамаловтың электрон китапханасы: физика бойынша лекциялар, қарақалпақ тилине аўдарылған илимий китаплар, қарақалпақ әдебияты, сөзликлер.">
+<title>Bakhtiyar Abdikamalov — Professor of Physics, Karakalpak State University</title>
+<meta name="description" content="Professor Bakhtiyar Abdikamalov&#x27;s digital library: physics lecture texts, scientific books translated into Karakalpak, Karakalpak literature, dictionaries.">
 <meta name="theme-color" content="#0e1218">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230e1218'/%3E%3Cpath fill='%23a92227' d='M0 0h16v16H0V8h8v4h4V4H0z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230e1218'/%3E%3Crect y='12' width='16' height='4' fill='%23a92227'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://abdikamalov.com/">
-<meta property="og:title" content="Бахтияр Абдикамалов — физика профессоры, Қарақалпақ мәмлекетлик университети">
-<meta property="og:description" content="Профессор Бахтияр Абдикамаловтың электрон китапханасы: физика бойынша лекциялар, қарақалпақ тилине аўдарылған илимий китаплар, қарақалпақ әдебияты, сөзликлер.">
+<meta property="og:title" content="Bakhtiyar Abdikamalov — Professor of Physics, Karakalpak State University">
+<meta property="og:description" content="Professor Bakhtiyar Abdikamalov&#x27;s digital library: physics lecture texts, scientific books translated into Karakalpak, Karakalpak literature, dictionaries.">
 <meta property="og:image" content="https://abdikamalov.com/assets/img/abdikamalov-640.jpg">
 <meta property="og:image:width" content="522">
 <meta property="og:image:height" content="640">
@@ -94,7 +94,7 @@ p{margin:0}
 
 /* ---- жийек: the top band carries identity, language and search ---- */
 .band{background:var(--ink);color:var(--ground)}
-.hero{padding:clamp(18px,2.6vw,28px) var(--gutter) clamp(22px,2.8vw,30px)}
+.hero{padding:clamp(18px,2.6vw,28px) var(--gutter) clamp(22px,2.8vw,30px);border-bottom:3px solid var(--signal)}
 .hero-grid{display:grid;grid-template-columns:148px minmax(0,1fr) minmax(400px,520px);grid-template-areas:"photo text side" "photo intro side" "photo contact side";column-gap:clamp(24px,3.2vw,48px);row-gap:0;max-width:1320px;align-items:start}
 .hero-photo{grid-area:photo;margin:0}
 .hero-photo img{width:148px;height:auto;aspect-ratio:1073/1316;object-fit:cover;outline:2px solid var(--wool-ink);outline-offset:5px;margin:7px}
@@ -109,6 +109,7 @@ p{margin:0}
 .side{grid-area:side;display:flex;flex-direction:column;align-items:stretch;gap:20px;min-width:0}
 
 .lang{display:flex;align-self:flex-end}
+.lang[hidden]{display:none !important}
 .lang .tile{margin-left:-2px;border-color:var(--chip-edge)}
 .lang .tile:first-child{margin-left:0}
 .lang .tile:hover{border-color:var(--ground);position:relative;z-index:1}
@@ -134,15 +135,6 @@ p{margin:0}
 .count{font:500 14px/1.3 var(--f-cond);color:var(--ground);font-variant-numeric:tabular-nums}
 .count.is-none{color:var(--signal-hi)}
 
-/* ---- мүйиз ornament band: drawn from the 8px module, two dyes ---- */
-.orn{background:var(--ink);height:48px;overflow:hidden}
-.ornament{display:block;width:100%;height:48px}
-.orn-bg{fill:var(--ink)}
-.motif{fill:var(--signal)}
-@media (prefers-reduced-motion:no-preference){
-  .orn--hero .ornament{animation:weave 700ms cubic-bezier(.22,1,.36,1) both}
-}
-@keyframes weave{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 
 /* ---- frame: black rail + wool field ---- */
 .frame{display:grid;grid-template-columns:var(--rail-w) minmax(0,1fr);align-items:start}
@@ -155,7 +147,7 @@ p{margin:0}
 .toc-search{display:none}
 .toc a{display:grid;grid-template-columns:14px minmax(0,1fr) auto;column-gap:10px;align-items:start;padding:7px 30px 7px 24px;color:var(--ground);text-decoration:none;font:500 15px/1.3 var(--f-cond)}
 .toc a:hover{background:var(--rail-hover)}
-.toc .mark{width:14px;height:14px;margin-top:2px;fill:var(--signal-hi);visibility:hidden}
+.toc .mark{width:10px;height:10px;margin-top:5px;background:var(--signal-hi);visibility:hidden}
 .toc a.is-current .mark{visibility:visible}
 .toc a.is-current .toc-label{color:var(--ground)}
 .toc-n{color:var(--wool-ink);font-size:13px;font-variant-numeric:tabular-nums;padding-top:1px}
@@ -177,7 +169,6 @@ p{margin:0}
 .cat>h2{margin:68px 0 16px;padding-top:14px;border-top:4px solid var(--ink);font:600 clamp(25px,2.2vw,31px)/1.12 var(--f-xcond);letter-spacing:.07em;text-transform:uppercase;text-wrap:balance}
 .cat>h2[data-n]::after{content:attr(data-n);margin-left:.55em;font:500 .55em/1 var(--f-cond);letter-spacing:.04em;color:var(--wool);vertical-align:.22em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cat:first-of-type>h2{margin-top:40px}
-.orn--sep+.cat>h2{margin-top:44px}
 .cat h3{margin:36px 0 8px;font:700 14px/1.2 var(--f-cond);letter-spacing:.12em;text-transform:uppercase;color:var(--wool)}
 .cat-list{list-style:none;margin:0;padding:0;border-bottom:2px solid var(--line)}
 .entry{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"desc links" "note links";column-gap:28px;row-gap:4px;align-items:start;position:relative;isolation:isolate;margin:0;padding:12px 0 14px;border-top:2px solid var(--line)}
@@ -190,7 +181,6 @@ p{margin:0}
 .fmt:hover{background:var(--ink);color:var(--ground)}
 .fmt.is-missing,.fmt.is-missing:hover{border-style:dashed;border-color:var(--wool);color:var(--wool);background:transparent;pointer-events:none;cursor:default}
 .missing-label{margin-left:8px;font:400 13px/1 var(--f-body);letter-spacing:0;text-transform:none}
-.orn--sep{margin:72px calc(-1*var(--gutter)) 0}
 
 /* ---- contact ---- */
 .contact dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px 36px;margin:0;max-width:980px}
@@ -201,6 +191,7 @@ p{margin:0}
 .contact-desc{display:block;margin-top:4px;font-size:15px;color:var(--wool)}
 
 /* ---- colophon band closes the frame ---- */
+footer.band{border-top:3px solid var(--signal)}
 .foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:end;max-width:calc(1320px + 2*var(--gutter));padding:40px var(--gutter) 48px}
 .foot-text p{margin:0 0 10px;max-width:62ch;font-size:15px;line-height:1.5;color:var(--wool-ink)}
 .foot-text p:last-child{margin-bottom:0}
@@ -266,7 +257,6 @@ p{margin:0}
   .search-field{flex-basis:100%}
   .filters{width:100%}
   .filters .tile{flex:1 1 0;padding-inline:6px}
-  .orn--sep{margin-top:56px}
   .cat>h2{margin-top:52px}
   .cat:first-of-type>h2{margin-top:24px}
   .entry{grid-template-columns:minmax(0,1fr);grid-template-areas:"desc" "note" "links";row-gap:8px}
@@ -287,7 +277,7 @@ p{margin:0}
   .filters .tile:nth-child(n+3){margin-top:-2px}
 }
 @media print{
-  .skip,.lang,.search,.orn,.rail,.visitors,.foot-links,.hero-photo,.empty{display:none !important}
+  .skip,.lang,.search,.rail,.visitors,.foot-links,.hero-photo,.empty{display:none !important}
   html,body,.band{background:#fff;color:#000}
   .hero{padding:0 0 12px}
   .hero-grid{display:block;max-width:none}
@@ -311,20 +301,16 @@ p{margin:0}
 </head>
 <body>
 <!--
-THESIS: A Karakalpak felt carpet's border band (жийек) as a working library frame: black band and rail carry name, contact, search, sections; the wool field carries 168 entries; madder red marks only the active.
-OWN-WORLD: ала-қийиз geometry: flat colour, two dyes on black felt, square tiles, 2px rules, no curves, мүйиз hooks built from an 8px module.
+THESIS: A black band-and-rail frame around a 168-entry digital library: the band carries name, contact and search, the rail carries the twelve sections, the light field carries the entries; red marks only what is active. English chrome by default, bibliographic entries in their original languages.
+OWN-WORLD: flat colour, black and one red on an off-white field, square tiles, 2px rules, no curves, no ornament, one family (Fira Sans).
 STORY: read name and phone on the band; tap a format tile; the field thins to matches; jump by the rail; leave at the colophon.
 FIRST VIEWPORT: black band: photo, name, role, intro, contact, language tiles, search, counted format tiles; ornament band; first counted heading beside the rail.
-FORM: synthesized from A (direction A, seed c61d1ae9). One family, Fira Sans. L-frame: top band, left rail, footer band; on phones the rail folds to a sticky bar.
-FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quint); then nothing moves.
+FORM: synthesized from direction A (seed c61d1ae9), then neutralised on the owner's request (2026-11-04): ornament removed, language switch hidden, English default. L-frame: top band, left rail, footer band; on phones the rail folds into a sticky bar.
+FINISH: no motion beyond colour transitions. Hover fills tiles black; focus ring red; lost files are hollow dashed tiles.
 -->
-<a class="skip" href="#catalog" data-i18n="skip">Мазмунға өтиў</a>
+<a class="skip" href="#catalog" data-i18n="skip">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
  <defs>
-  <pattern id="jiyek" width="96" height="40" patternUnits="userSpaceOnUse">
-   <path class="motif" d="M8 0h80v8H8zM8 8h8v24H8zM16 24h16v8H16zM24 16h8v8h-8zM40 8h16v32H40zM80 8h8v24h-8zM64 24h16v8H64zM64 16h8v8h-8z"/>
-  </pattern>
-  <symbol id="muyiz" viewBox="0 0 16 16"><path d="M0 0h16v16H0V8h8v4h4V4H0z"/></symbol>
  </defs>
 </svg>
 
@@ -332,74 +318,73 @@ FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quin
  <div class="hero-grid">
   <picture class="hero-photo">
    <source type="image/webp" srcset="assets/img/abdikamalov-320.webp 261w, assets/img/abdikamalov-640.webp 522w, assets/img/abdikamalov-1000.webp 815w" sizes="(max-width:359px) 80px, (max-width:720px) 96px, 148px">
-   <img src="assets/img/abdikamalov-640.jpg" width="522" height="640" alt="Бахтияр Абдикамалов" data-i18n-alt="person.name" fetchpriority="high">
+   <img src="assets/img/abdikamalov-640.jpg" width="522" height="640" alt="Bakhtiyar Abdikamalov" data-i18n-alt="person.name" fetchpriority="high">
   </picture>
   <div class="hero-text">
-   <h1 data-i18n="person.name">Бахтияр Абдикамалов</h1>
-   <p class="hero-role" data-i18n="person.role">Физика профессоры</p>
-   <p class="hero-uni"><span data-i18n="person.university">Қарақалпақ мәмлекетлик университети</span> · <span data-i18n="person.department">Физика кафедрасы</span></p>
+   <h1 data-i18n="person.name">Bakhtiyar Abdikamalov</h1>
+   <p class="hero-role" data-i18n="person.role">Professor of Physics</p>
+   <p class="hero-uni"><span data-i18n="person.university">Karakalpak State University</span> · <span data-i18n="person.department">Department of Physics</span></p>
   </div>
-  <p class="hero-intro" data-i18n="intro">Физика бойынша лекциялар ҳәм оқыў қолланбалары, қарақалпақ тилине аўдарылған илимий китаплар, қарақалпақ әдебияты ҳәм сөзликлердиң электрон китапханасы.</p>
+  <p class="hero-intro" data-i18n="intro">A digital library: physics lecture texts and course packs, scientific books translated into Karakalpak, Karakalpak literature and dictionaries.</p>
   <p class="hero-contact"><a href="tel:+998975000251">+998 97 500 02 51</a><a href="mailto:bakh.abdik@gmail.com">bakh.abdik@gmail.com</a><a class="hero-scholar" href="https://scholar.google.com/citations?user=F96WeW0AAAAJ&amp;hl=ru" rel="noopener">Google Scholar</a></p>
   <div class="side">
-   <div class="lang" role="group" aria-label="Тил" data-i18n-aria="lang.switch">
+   <div class="lang" role="group" hidden aria-label="Language" data-i18n-aria="lang.switch">
     <button type="button" class="tile" lang="kaa" data-lang="kaa" aria-pressed="true">Қарақалпақша</button>
     <button type="button" class="tile" lang="ru" data-lang="ru" aria-pressed="false">Русский</button>
     <button type="button" class="tile" lang="en" data-lang="en" aria-pressed="false">English</button>
    </div>
    <form class="search" role="search" action="#catalog" onsubmit="return false">
-    <div class="search-head"><label class="search-label" for="q" data-i18n="search.label">Китапханадан излеў</label><span class="count" id="count" role="status">168 басылым · 187 файл</span></div>
+    <div class="search-head"><label class="search-label" for="q" data-i18n="search.label">Search the library</label><span class="count" id="count" role="status">168 басылым · 187 файл</span></div>
     <div class="search-row">
      <div class="search-field">
-      <input id="q" type="search" name="q" autocomplete="off" spellcheck="false" autocapitalize="off" enterkeyhint="search" aria-describedby="search-hint" placeholder="Автор, атама, жыл…" data-i18n-placeholder="search.placeholder" title="Кирилл ямаса латын ҳәриплери менен жазыўға болады" data-i18n-title="search.hint">
-      <button type="button" class="tile tile--clear" id="clear" hidden data-i18n="search.clear">Тазалаў</button>
+      <input id="q" type="search" name="q" autocomplete="off" spellcheck="false" autocapitalize="off" enterkeyhint="search" aria-describedby="search-hint" placeholder="Author, title, year…" data-i18n-placeholder="search.placeholder" title="Type in Cyrillic or Latin" data-i18n-title="search.hint">
+      <button type="button" class="tile tile--clear" id="clear" hidden data-i18n="search.clear">Clear</button>
      </div>
-     <div class="filters" role="group" aria-label="Формат" data-i18n-aria="filter.label">
-      <button type="button" class="tile" data-fmt="all" aria-pressed="true"><span data-i18n="filter.all">Барлығы</span><span class="tile-n" data-fmt-n="all">168</span></button>
+     <div class="filters" role="group" aria-label="Format" data-i18n-aria="filter.label">
+      <button type="button" class="tile" data-fmt="all" aria-pressed="true"><span data-i18n="filter.all">All</span><span class="tile-n" data-fmt-n="all">168</span></button>
       <button type="button" class="tile" data-fmt="pdf" aria-pressed="false"><span data-i18n="filter.pdf">PDF</span><span class="tile-n" data-fmt-n="pdf">132</span></button>
       <button type="button" class="tile" data-fmt="djvu" aria-pressed="false"><span data-i18n="filter.djvu">DjVu</span><span class="tile-n" data-fmt-n="djvu">43</span></button>
       <button type="button" class="tile" data-fmt="html" aria-pressed="false"><span data-i18n="filter.html">HTML</span><span class="tile-n" data-fmt-n="html">12</span></button>
      </div>
     </div>
-    <p class="search-meta"><span class="hint" id="search-hint" data-i18n="search.hint">Кирилл ямаса латын ҳәриплери менен жазыўға болады</span></p>
+    <p class="search-meta"><span class="hint" id="search-hint" data-i18n="search.hint">Type in Cyrillic or Latin</span></p>
    </form>
   </div>
  </div>
 </header>
-<div class="orn orn--hero"><svg class="ornament" aria-hidden="true" focusable="false" height="48"><rect class="orn-bg" width="100%" height="48"/><rect y="4" width="100%" height="40" fill="url(#jiyek)"/></svg></div>
 
 <div class="frame">
  <nav class="rail" aria-labelledby="toc-h">
   <details class="toc-dd" id="toc-dd" open>
-  <summary class="toc-sum"><span data-i18n="toc.heading">Бөлимлер</span><svg class="toc-sum-mark" aria-hidden="true" focusable="false"><use href="#muyiz" xlink:href="#muyiz"/></svg><span class="toc-sum-cur" id="toc-cur" aria-hidden="true"></span></summary>
+  <summary class="toc-sum"><span data-i18n="toc.heading">Sections</span><svg class="toc-sum-mark" aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M2 5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="toc-sum-cur" id="toc-cur" aria-hidden="true"></span></summary>
   <div class="toc-panel">
-  <h2 class="toc-h" id="toc-h" data-i18n="toc.heading">Бөлимлер</h2>
+  <h2 class="toc-h" id="toc-h" data-i18n="toc.heading">Sections</h2>
   <ol class="toc" id="toc">
-   <li><a href="#literature"><svg class="mark" aria-hidden="true" focusable="false"><use href="#muyiz" xlink:href="#muyiz"/></svg><span class="toc-label" data-i18n="sec.literature">Қарақалпақ әдебияты</span><span class="toc-n" data-count="literature">61</span></a></li>
-   <li><a href="#translated-books"><svg class="mark" aria-hidden="true" focusable="false"><use href="#muyiz" xlink:href="#muyiz"/></svg><span class="toc-label" data-i18n="sec.translated-books">Қарақалпақ тилине аўдарылған китаплар</span><span class="toc-n" data-count="translated-books">6</span></a></li>
-   <li><a href="#music"><svg class="mark" aria-hidden="true" focusable="false"><use href="#muyiz" xlink:href="#muyiz"/></svg><span class="toc-label" data-i18n="sec.music">Қарақалпақ музыкасы</span><span class="toc-n" data-count="music">2</span></a></li>
-   <li class="gap"><a href="#popular-science"><svg class="mark" aria-hidden="true" focusable="false"><use href="#muyiz" xlink:href="#muyiz"/></svg><span class="toc-label" data-i18n="sec.popular-science">Илимий ҳәм илимий-көпшилик әдебият</span><span class="toc-n" data-count="popular-science">4</span></a></li>
-   <li><a href="#course-packs"><svg class="mark" aria-hidden="true" focusable="false"><use href="#muyiz" xlink:href="#muyiz"/></svg><span class="toc-label" data-i18n="sec.course-packs">Оқыў-методикалық комплекслер</span><span class="toc-n" data-count="course-packs">25</span></a></li>
-   <li><a href="#educational"><svg class="mark" aria-hidden="true" focusable="false"><use href="#muyiz" xlink:href="#muyiz"/></svg><span class="toc-label" data-i18n="sec.educational">Оқыў әдебияты</span><span class="toc-n" data-count="educational">31</span></a></li>
-   <li><a href="#articles"><svg class="mark" aria-hidden="true" focusable="false"><use href="#muyiz" xlink:href="#muyiz"/></svg><span class="toc-label" data-i18n="sec.articles">Илимий мақалалар</span><span class="toc-n" data-count="articles">2</span></a></li>
-   <li><a href="#translations"><svg class="mark" aria-hidden="true" focusable="false"><use href="#muyiz" xlink:href="#muyiz"/></svg><span class="toc-label" data-i18n="sec.translations">Б. Абдикамалов қарақалпақ тилине аўдарған китаплар ҳәм илимий мақалалар</span><span class="toc-n" data-count="translations">24</span></a></li>
-   <li><a href="#ansatbaev"><svg class="mark" aria-hidden="true" focusable="false"><use href="#muyiz" xlink:href="#muyiz"/></svg><span class="toc-label" data-i18n="sec.ansatbaev">Нажиматдин Аңсатбаевтың 70 жыллығы</span><span class="toc-n" data-count="ansatbaev">1</span></a></li>
-   <li class="gap"><a href="#explanatory-dictionary"><svg class="mark" aria-hidden="true" focusable="false"><use href="#muyiz" xlink:href="#muyiz"/></svg><span class="toc-label" data-i18n="sec.explanatory-dictionary">Қарақалпақ тилиниң түсиндирме сөзлиги</span><span class="toc-n" data-count="explanatory-dictionary">4</span></a></li>
-   <li><a href="#beruni"><svg class="mark" aria-hidden="true" focusable="false"><use href="#muyiz" xlink:href="#muyiz"/></svg><span class="toc-label" data-i18n="sec.beruni">Әбиў Райхан Беруний. Таңламалы шығармалары</span><span class="toc-n" data-count="beruni">3</span></a></li>
-   <li><a href="#dictionaries"><svg class="mark" aria-hidden="true" focusable="false"><use href="#muyiz" xlink:href="#muyiz"/></svg><span class="toc-label" data-i18n="sec.dictionaries">Сөзликлер</span><span class="toc-n" data-count="dictionaries">5</span></a></li>
-   <li class="gap"><a href="#contact"><svg class="mark" aria-hidden="true" focusable="false"><use href="#muyiz" xlink:href="#muyiz"/></svg><span class="toc-label" data-i18n="nav.contact">Байланыс</span></a></li>
+   <li><a href="#literature"><span class="mark" aria-hidden="true"></span><span class="toc-label" data-i18n="sec.literature">Karakalpak literature</span><span class="toc-n" data-count="literature">61</span></a></li>
+   <li><a href="#translated-books"><span class="mark" aria-hidden="true"></span><span class="toc-label" data-i18n="sec.translated-books">Books translated into Karakalpak</span><span class="toc-n" data-count="translated-books">6</span></a></li>
+   <li><a href="#music"><span class="mark" aria-hidden="true"></span><span class="toc-label" data-i18n="sec.music">Karakalpak music</span><span class="toc-n" data-count="music">2</span></a></li>
+   <li class="gap"><a href="#popular-science"><span class="mark" aria-hidden="true"></span><span class="toc-label" data-i18n="sec.popular-science">Scientific and popular-science literature</span><span class="toc-n" data-count="popular-science">4</span></a></li>
+   <li><a href="#course-packs"><span class="mark" aria-hidden="true"></span><span class="toc-label" data-i18n="sec.course-packs">Course packs (teaching and methodological sets)</span><span class="toc-n" data-count="course-packs">25</span></a></li>
+   <li><a href="#educational"><span class="mark" aria-hidden="true"></span><span class="toc-label" data-i18n="sec.educational">Educational literature</span><span class="toc-n" data-count="educational">31</span></a></li>
+   <li><a href="#articles"><span class="mark" aria-hidden="true"></span><span class="toc-label" data-i18n="sec.articles">Scientific articles</span><span class="toc-n" data-count="articles">2</span></a></li>
+   <li><a href="#translations"><span class="mark" aria-hidden="true"></span><span class="toc-label" data-i18n="sec.translations">Books and papers translated into Karakalpak by B. Abdikamalov</span><span class="toc-n" data-count="translations">24</span></a></li>
+   <li><a href="#ansatbaev"><span class="mark" aria-hidden="true"></span><span class="toc-label" data-i18n="sec.ansatbaev">Nazhimatdin Ansatbaev at 70</span><span class="toc-n" data-count="ansatbaev">1</span></a></li>
+   <li class="gap"><a href="#explanatory-dictionary"><span class="mark" aria-hidden="true"></span><span class="toc-label" data-i18n="sec.explanatory-dictionary">Explanatory dictionary of the Karakalpak language</span><span class="toc-n" data-count="explanatory-dictionary">4</span></a></li>
+   <li><a href="#beruni"><span class="mark" aria-hidden="true"></span><span class="toc-label" data-i18n="sec.beruni">Al-Biruni. Selected works</span><span class="toc-n" data-count="beruni">3</span></a></li>
+   <li><a href="#dictionaries"><span class="mark" aria-hidden="true"></span><span class="toc-label" data-i18n="sec.dictionaries">Dictionaries</span><span class="toc-n" data-count="dictionaries">5</span></a></li>
+   <li class="gap"><a href="#contact"><span class="mark" aria-hidden="true"></span><span class="toc-label" data-i18n="nav.contact">Contact</span></a></li>
   </ol>
-  <a class="toc-top" href="#top" data-i18n="top">Жоқарыға</a>
+  <a class="toc-top" href="#top" data-i18n="top">Back to top</a>
   </div>
   </details>
-  <a class="toc-search" href="#q" data-i18n="nav.search">Излеў</a>
+  <a class="toc-search" href="#q" data-i18n="nav.search">Search</a>
  </nav>
  <script>if(window.matchMedia&&window.matchMedia('(max-width:1023px)').matches){document.getElementById('toc-dd').removeAttribute('open');}</script>
 
  <main class="main" id="catalog">
-  <p class="empty" id="empty" hidden data-i18n="search.none">Ҳеш нәрсе табылмады. Басқаша жазып көриң.</p>
+  <p class="empty" id="empty" hidden data-i18n="search.none">Nothing found. Try another spelling.</p>
 <section class="cat" id="literature" aria-labelledby="h-literature">
- <h2 id="h-literature" data-n="61" data-i18n="sec.literature">Қарақалпақ әдебияты</h2>
+ <h2 id="h-literature" data-n="61" data-i18n="sec.literature">Karakalpak literature</h2>
  <ol class="cat-list">
   <li class="entry" id="e1" data-formats="pdf" data-lang="kaa">
    <p class="entry-desc" lang="kaa">Қарақалпақ поэзиясынынг антологиясы. Қарақалпақ Мамлекет Баспасы. Нөкис. 1956-жыл. 316 бет.</p>
@@ -436,7 +421,7 @@ FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quin
    <p class="entry-desc" lang="kaa-Latn">Berdaq. Saylandi&#x27; shi;g&#x27;armalari&#x27;. No&#x27;kis. &quot;Qaraqalpaqstan&quot; baspasi;. 1997. 220 bet.</p>
    <ul class="entry-links">
     <li><a class="fmt fmt-djvu" href="files/berdakh.djvu" type="image/vnd.djvu" title="DjVu файлларды ашыў ушын DjVu оқыў бағдарламасы керек (мысалы, DjVu Reader ямаса SumatraPDF).">DjVu</a></li>
-    <li><a class="fmt fmt-pdf is-missing" href="files/berdakh.pdf" data-missing aria-disabled="true" tabindex="-1" title="Бул файл ески сайт менен бирге жоғалған. Түп нусқасы табылса, қайта қойылады.">PDF <span class="missing-label" data-i18n="missing.label">файл сақланбаған</span></a></li>
+    <li><a class="fmt fmt-pdf is-missing" href="files/berdakh.pdf" data-missing aria-disabled="true" tabindex="-1" title="Бул файл ески сайт менен бирге жоғалған. Түп нусқасы табылса, қайта қойылады.">PDF <span class="missing-label" data-i18n="missing.label">file lost</span></a></li>
    </ul>
   </li>
   <li class="entry" id="e7" data-formats="djvu" data-lang="kaa">
@@ -793,7 +778,7 @@ FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quin
  </ol>
 </section>
 <section class="cat" id="translated-books" aria-labelledby="h-translated-books">
- <h2 id="h-translated-books" data-n="6" data-i18n="sec.translated-books">Қарақалпақ тилине аўдарылған китаплар</h2>
+ <h2 id="h-translated-books" data-n="6" data-i18n="sec.translated-books">Books translated into Karakalpak</h2>
  <ol class="cat-list">
   <li class="entry" id="e62" data-formats="pdf" data-lang="kaa">
    <p class="entry-desc" lang="kaa">Мақтымқулы. Қосықлар. Аўдарғанлар Ибрайым Юсупов ҳәм Узақбай Пиржановлар. Нөкис. «Қарақалпақстан» баспасы. 1984-жыл. 174 бет.</p>
@@ -836,13 +821,13 @@ FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quin
  </ol>
 </section>
 <section class="cat" id="music" aria-labelledby="h-music">
- <h2 id="h-music" data-n="2" data-i18n="sec.music">Қарақалпақ музыкасы</h2>
+ <h2 id="h-music" data-n="2" data-i18n="sec.music">Karakalpak music</h2>
  <ol class="cat-list">
   <li class="entry" id="e68" data-formats="djvu pdf" data-lang="en">
    <p class="entry-desc" lang="en">D. Allanazarov. Qaraqalpaq sazlari&#x27;. Nokis. &quot;Bilim&quot; baspasi&#x27;. 2004.</p>
    <ul class="entry-links">
     <li><a class="fmt fmt-djvu" href="files/sazlar.djvu" type="image/vnd.djvu" title="DjVu файлларды ашыў ушын DjVu оқыў бағдарламасы керек (мысалы, DjVu Reader ямаса SumatraPDF).">DjVu</a></li>
-    <li><a class="fmt fmt-pdf is-missing" href="files/sazlar.pdf" data-missing aria-disabled="true" tabindex="-1" title="Бул файл ески сайт менен бирге жоғалған. Түп нусқасы табылса, қайта қойылады.">PDF <span class="missing-label" data-i18n="missing.label">файл сақланбаған</span></a></li>
+    <li><a class="fmt fmt-pdf is-missing" href="files/sazlar.pdf" data-missing aria-disabled="true" tabindex="-1" title="Бул файл ески сайт менен бирге жоғалған. Түп нусқасы табылса, қайта қойылады.">PDF <span class="missing-label" data-i18n="missing.label">file lost</span></a></li>
    </ul>
   </li>
   <li class="entry" id="e69" data-formats="djvu" data-lang="kaa">
@@ -853,9 +838,8 @@ FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quin
   </li>
  </ol>
 </section>
-<div class="orn orn--sep"><svg class="ornament" aria-hidden="true" focusable="false" height="48"><rect class="orn-bg" width="100%" height="48"/><rect y="4" width="100%" height="40" fill="url(#jiyek)"/></svg></div>
 <section class="cat" id="popular-science" aria-labelledby="h-popular-science">
- <h2 id="h-popular-science" data-n="4" data-i18n="sec.popular-science">Илимий ҳәм илимий-көпшилик әдебият</h2>
+ <h2 id="h-popular-science" data-n="4" data-i18n="sec.popular-science">Scientific and popular-science literature</h2>
  <ol class="cat-list">
   <li class="entry" id="e70" data-formats="pdf" data-lang="kaa">
    <p class="entry-desc" lang="kaa">Бахтияр Абдикамалов. Әлемниң тарийхы ҳәм дүзилиси ҳаққында қарапайым жолаўшылар ушын түсиникли болған мағлыўматлар. Әмиўдәрья журналы. 2010-жыл, 5-сан. 87-99 бетлер.</p>
@@ -885,7 +869,7 @@ FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quin
  </ol>
 </section>
 <section class="cat" id="course-packs" aria-labelledby="h-course-packs">
- <h2 id="h-course-packs" data-n="25" data-i18n="sec.course-packs">Оқыў-методикалық комплекслер</h2>
+ <h2 id="h-course-packs" data-n="25" data-i18n="sec.course-packs">Course packs (teaching and methodological sets)</h2>
  <ol class="cat-list">
   <li class="entry" id="e74" data-formats="pdf" data-lang="kaa-Latn">
    <p class="entry-desc" lang="kaa-Latn">Optika hám atomlıq fizika boyınsha laboratoriyalıq jumıslar</p>
@@ -1040,7 +1024,7 @@ FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quin
  </ol>
 </section>
 <section class="cat" id="educational" aria-labelledby="h-educational">
- <h2 id="h-educational" data-n="31" data-i18n="sec.educational">Оқыў әдебияты</h2>
+ <h2 id="h-educational" data-n="31" data-i18n="sec.educational">Educational literature</h2>
  <ol class="cat-list">
   <li class="entry" id="e99" data-formats="pdf" data-lang="kaa">
    <p class="entry-desc" lang="kaa">Б. А. Абдикамалов. Механика пәни бойынша лекциялар текстлери. Физика қәнигелигиниң 1-курс студентлери ушын дүзилген. 2008-жыл. Кирилицада, pdf-форматта.</p>
@@ -1093,7 +1077,7 @@ FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quin
   <li class="entry" id="e107" data-formats="pdf" data-lang="kaa">
    <p class="entry-desc" lang="kaa">Б. А. Абдикамалов. &quot;Физика тарийхы&quot; бойынша лекциялар текстлери. Физика қәнигелигиниң 1- ҳәм 2-курс студентлери ушын дүзилген. 2008-жыл. Pdf-форматта.</p>
    <ul class="entry-links">
-    <li><a class="fmt fmt-pdf is-missing" href="files/hist_kir_08.pdf" data-missing aria-disabled="true" tabindex="-1" title="Бул файл ески сайт менен бирге жоғалған. Түп нусқасы табылса, қайта қойылады.">PDF <span class="missing-label" data-i18n="missing.label">файл сақланбаған</span></a></li>
+    <li><a class="fmt fmt-pdf is-missing" href="files/hist_kir_08.pdf" data-missing aria-disabled="true" tabindex="-1" title="Бул файл ески сайт менен бирге жоғалған. Түп нусқасы табылса, қайта қойылады.">PDF <span class="missing-label" data-i18n="missing.label">file lost</span></a></li>
    </ul>
   </li>
   <li class="entry" id="e108" data-formats="pdf" data-lang="ru">
@@ -1168,7 +1152,7 @@ FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quin
   <li class="entry" id="e119" data-formats="pdf" data-lang="kaa">
    <p class="entry-desc" lang="kaa">Б. А. Абдикамалов. Internet ҳәм ҳәзирги заман информациялық технологиялары. Оқыy қолланбасы. Нөкис. 2004. 130 б.</p>
    <ul class="entry-links">
-    <li><a class="fmt fmt-pdf is-missing" href="files/intern_web.pdf" data-missing aria-disabled="true" tabindex="-1" title="Бул файл ески сайт менен бирге жоғалған. Түп нусқасы табылса, қайта қойылады.">PDF <span class="missing-label" data-i18n="missing.label">файл сақланбаған</span></a></li>
+    <li><a class="fmt fmt-pdf is-missing" href="files/intern_web.pdf" data-missing aria-disabled="true" tabindex="-1" title="Бул файл ески сайт менен бирге жоғалған. Түп нусқасы табылса, қайта қойылады.">PDF <span class="missing-label" data-i18n="missing.label">file lost</span></a></li>
    </ul>
   </li>
   <li class="entry" id="e120" data-formats="pdf" data-lang="kaa">
@@ -1180,25 +1164,25 @@ FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quin
   <li class="entry" id="e121" data-formats="pdf" data-lang="ru">
    <p class="entry-desc" lang="ru">M. Mamadazimov. Astronomiya. Akademiyali&#x27;q litseyler ha’m ka’sip-o’ner kolledjleri ushin sabaqli&#x27;q. Tashkent. «O’qituvchi» 2003. Перевод на каракалпакский язык Б. Абдикамалова.</p>
    <ul class="entry-links">
-    <li><a class="fmt fmt-pdf is-missing" href="files/astro_l_graph.pdf" data-missing aria-disabled="true" tabindex="-1" title="Бул файл ески сайт менен бирге жоғалған. Түп нусқасы табылса, қайта қойылады.">PDF <span class="missing-label" data-i18n="missing.label">файл сақланбаған</span></a></li>
+    <li><a class="fmt fmt-pdf is-missing" href="files/astro_l_graph.pdf" data-missing aria-disabled="true" tabindex="-1" title="Бул файл ески сайт менен бирге жоғалған. Түп нусқасы табылса, қайта қойылады.">PDF <span class="missing-label" data-i18n="missing.label">file lost</span></a></li>
    </ul>
   </li>
   <li class="entry" id="e122" data-formats="pdf" data-lang="kaa">
    <p class="entry-desc" lang="kaa">М. Мамадазимов. Aстрономия. Aкадемиялық лицейлер ҳәм кәсип-өнер колледжлери ушын сабақлық. Ташкент. «Ўқитувчи» 2003. Перевод на каракалпакский язык Б. Абдикамалова.</p>
    <ul class="entry-links">
-    <li><a class="fmt fmt-pdf is-missing" href="files/astro_k_graph.pdf" data-missing aria-disabled="true" tabindex="-1" title="Бул файл ески сайт менен бирге жоғалған. Түп нусқасы табылса, қайта қойылады.">PDF <span class="missing-label" data-i18n="missing.label">файл сақланбаған</span></a></li>
+    <li><a class="fmt fmt-pdf is-missing" href="files/astro_k_graph.pdf" data-missing aria-disabled="true" tabindex="-1" title="Бул файл ески сайт менен бирге жоғалған. Түп нусқасы табылса, қайта қойылады.">PDF <span class="missing-label" data-i18n="missing.label">file lost</span></a></li>
    </ul>
   </li>
   <li class="entry" id="e123" data-formats="pdf" data-lang="kaa">
    <p class="entry-desc" lang="kaa">Б. Абдикамалов. Turbo Pascal ҳәм әмелий математиканың базы бир усыллары. Оқыў қуралы. Нөкис. 2003. 132 б.</p>
    <ul class="entry-links">
-    <li><a class="fmt fmt-pdf is-missing" href="files/progr_tp.pdf" data-missing aria-disabled="true" tabindex="-1" title="Бул файл ески сайт менен бирге жоғалған. Түп нусқасы табылса, қайта қойылады.">PDF <span class="missing-label" data-i18n="missing.label">файл сақланбаған</span></a></li>
+    <li><a class="fmt fmt-pdf is-missing" href="files/progr_tp.pdf" data-missing aria-disabled="true" tabindex="-1" title="Бул файл ески сайт менен бирге жоғалған. Түп нусқасы табылса, қайта қойылады.">PDF <span class="missing-label" data-i18n="missing.label">file lost</span></a></li>
    </ul>
   </li>
   <li class="entry" id="e124" data-formats="djvu" data-lang="ru">
    <p class="entry-desc" lang="ru">G&#x27;. Yormatov, Y. Isamuhamedov. Miynetti qorgaw. Nokis. &quot;Bilim&quot;. 2003. (перевод на каракалпакский язык выполнен E. Отениязовым).</p>
    <ul class="entry-links">
-    <li><a class="fmt fmt-djvu is-missing" href="files/miyneti.djvu" data-missing aria-disabled="true" tabindex="-1" title="Бул файл ески сайт менен бирге жоғалған. Түп нусқасы табылса, қайта қойылады.">DjVu <span class="missing-label" data-i18n="missing.label">файл сақланбаған</span></a></li>
+    <li><a class="fmt fmt-djvu is-missing" href="files/miyneti.djvu" data-missing aria-disabled="true" tabindex="-1" title="Бул файл ески сайт менен бирге жоғалған. Түп нусқасы табылса, қайта қойылады.">DjVu <span class="missing-label" data-i18n="missing.label">file lost</span></a></li>
    </ul>
   </li>
   <li class="entry" id="e125" data-formats="pdf" data-lang="ru">
@@ -1234,7 +1218,7 @@ FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quin
  </ol>
 </section>
 <section class="cat" id="articles" aria-labelledby="h-articles">
- <h2 id="h-articles" data-n="2" data-i18n="sec.articles">Илимий мақалалар</h2>
+ <h2 id="h-articles" data-n="2" data-i18n="sec.articles">Scientific articles</h2>
  <ol class="cat-list">
   <li class="entry" id="e130" data-formats="html" data-lang="ru">
    <p class="entry-desc" lang="ru">Б. Абдикамалов. Об изменениях симметрии при фазовых переходах.</p>
@@ -1251,7 +1235,7 @@ FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quin
  </ol>
 </section>
 <section class="cat" id="translations" aria-labelledby="h-translations">
- <h2 id="h-translations" data-n="24" data-i18n="sec.translations">Б. Абдикамалов қарақалпақ тилине аўдарған китаплар ҳәм илимий мақалалар</h2>
+ <h2 id="h-translations" data-n="24" data-i18n="sec.translations">Books and papers translated into Karakalpak by B. Abdikamalov</h2>
  <ol class="cat-list">
   <li class="entry" id="e132" data-formats="pdf" data-lang="ru">
    <p class="entry-desc" lang="ru">S. E. Frish hám V. V. Timоrеvа. Ulıwmа fizikа kursı. I tоm. Mехаnikаnıń fizikаlıq tiykаrlаrı. Mоlеkulаlıq fizikа. Tеrbеlislеr hám tоlqınlаr. Stеrеоtiplik оn birinshi bаsılımnаn qаrаqаlpаq tilinе аwdаrıldı.</p>
@@ -1400,7 +1384,7 @@ FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quin
  </ol>
 </section>
 <section class="cat" id="ansatbaev" aria-labelledby="h-ansatbaev">
- <h2 id="h-ansatbaev" data-n="1" data-i18n="sec.ansatbaev">Нажиматдин Аңсатбаевтың 70 жыллығы</h2>
+ <h2 id="h-ansatbaev" data-n="1" data-i18n="sec.ansatbaev">Nazhimatdin Ansatbaev at 70</h2>
  <ol class="cat-list">
   <li class="entry" id="e156" data-formats="pdf" data-lang="kaa">
    <p class="entry-desc" lang="kaa">70 жыллық мерекесине арналған мақала.</p>
@@ -1410,9 +1394,8 @@ FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quin
   </li>
  </ol>
 </section>
-<div class="orn orn--sep"><svg class="ornament" aria-hidden="true" focusable="false" height="48"><rect class="orn-bg" width="100%" height="48"/><rect y="4" width="100%" height="40" fill="url(#jiyek)"/></svg></div>
 <section class="cat" id="explanatory-dictionary" aria-labelledby="h-explanatory-dictionary">
- <h2 id="h-explanatory-dictionary" data-n="4" data-i18n="sec.explanatory-dictionary">Қарақалпақ тилиниң түсиндирме сөзлиги</h2>
+ <h2 id="h-explanatory-dictionary" data-n="4" data-i18n="sec.explanatory-dictionary">Explanatory dictionary of the Karakalpak language</h2>
  <ol class="cat-list">
   <li class="entry" id="e157" data-formats="djvu" data-lang="ru">
    <p class="entry-desc" lang="ru">I том.</p>
@@ -1441,7 +1424,7 @@ FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quin
  </ol>
 </section>
 <section class="cat" id="beruni" aria-labelledby="h-beruni">
- <h2 id="h-beruni" data-n="3" data-i18n="sec.beruni">Әбиў Райхан Беруний. Таңламалы шығармалары</h2>
+ <h2 id="h-beruni" data-n="3" data-i18n="sec.beruni">Al-Biruni. Selected works</h2>
  <ol class="cat-list">
   <li class="entry" id="e161" data-formats="djvu" data-lang="ru">
    <p class="entry-desc" lang="ru">Избранные произведения. Том I. Хронология (Памятники минувших поколений, Аль-Асар аль-Бакия). Издательство Академии наук Узбекистана. Ташкент. 1957. 488 с.</p>
@@ -1451,7 +1434,7 @@ FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quin
   </li>
   <li class="entry" id="e162" data-formats="djvu" data-lang="ru">
    <p class="entry-desc" lang="ru">Избранные произведения. Том V. Канон Масъуда. Издательство &quot;Фан&quot; Узбекистана. Ташкент. 1976.</p>
-   <p class="entry-note" data-i18n="note.beruni-kanon">Биринши — бесинши китаплар: файл жоқ. Алтыншы — он биринши китаплар ҳәм қосымшалар (сиглалар, ат-атаўлар, географиялық ҳәм этникалық атамалар, шығармалар ҳәм астрономиялық терминлер көрсеткишлери, мазмуны):</p>
+   <p class="entry-note" data-i18n="note.beruni-kanon">Books one to five: no file. Books six to eleven with the appendices (indexes of sigla, names, place and ethnic names, works, astronomical terms; contents):</p>
    <ul class="entry-links">
     <li><a class="fmt fmt-djvu" href="files/kanon.djvu" type="image/vnd.djvu" title="DjVu файлларды ашыў ушын DjVu оқыў бағдарламасы керек (мысалы, DjVu Reader ямаса SumatraPDF).">DjVu</a></li>
    </ul>
@@ -1465,7 +1448,7 @@ FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quin
  </ol>
 </section>
 <section class="cat" id="dictionaries" aria-labelledby="h-dictionaries">
- <h2 id="h-dictionaries" data-n="5" data-i18n="sec.dictionaries">Сөзликлер</h2>
+ <h2 id="h-dictionaries" data-n="5" data-i18n="sec.dictionaries">Dictionaries</h2>
  <ol class="cat-list">
   <li class="entry" id="e164" data-formats="djvu" data-lang="ru">
    <p class="entry-desc" lang="ru">РУССКО-КАРАКАПАКСКИЙ СЛОВАРЬ. Около 47000 слов. Русша-қарақалпақша сөзлик. Сөзликте 47000 ға жақын сөз бар. Издательство &quot;Советская энциклопедия&quot;. Москва. 1967. 1124 с.</p>
@@ -1500,23 +1483,23 @@ FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quin
  </ol>
 </section>
 <section class="cat contact" id="contact" aria-labelledby="h-contact">
- <h2 id="h-contact" data-i18n="contact.heading">Байланыс</h2>
+ <h2 id="h-contact" data-i18n="contact.heading">Contact</h2>
  <dl>
   <div>
-   <dt data-i18n="person.department">Физика кафедрасы</dt>
-   <dd><span data-i18n="person.university">Қарақалпақ мәмлекетлик университети</span><br><span data-i18n="person.address">Нөкис, Қарақалпақстан, Өзбекстан. Абдиров көшеси, 1</span></dd>
+   <dt data-i18n="person.department">Department of Physics</dt>
+   <dd><span data-i18n="person.university">Karakalpak State University</span><br><span data-i18n="person.address">1 Abdirov Street, Nukus, Karakalpakstan, Uzbekistan</span></dd>
   </div>
   <div>
-   <dt data-i18n="contact.phone">Телефон</dt>
+   <dt data-i18n="contact.phone">Phone</dt>
    <dd><a href="tel:+998975000251">+998 97 500 02 51</a></dd>
   </div>
   <div>
-   <dt data-i18n="contact.email">Электрон почта</dt>
+   <dt data-i18n="contact.email">Email</dt>
    <dd><a href="mailto:bakh.abdik@gmail.com">bakh.abdik@gmail.com</a></dd>
   </div>
   <div>
-   <dt data-i18n="contact.scholar">Google Scholar профили</dt>
-   <dd><a href="https://scholar.google.com/citations?user=F96WeW0AAAAJ&amp;hl=ru" rel="noopener">scholar.google.com</a><span class="contact-desc" data-i18n="contact.scholar.desc">Илимий ҳәм илимий-методикалық мийнетлер топламы</span></dd>
+   <dt data-i18n="contact.scholar">Google Scholar profile</dt>
+   <dd><a href="https://scholar.google.com/citations?user=F96WeW0AAAAJ&amp;hl=ru" rel="noopener">scholar.google.com</a><span class="contact-desc" data-i18n="contact.scholar.desc">Collection of scientific and methodological works</span></dd>
   </div>
  </dl>
 </section>
@@ -1524,15 +1507,14 @@ FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quin
 </div>
 
 <footer class="band">
- <div class="orn"><svg class="ornament" aria-hidden="true" focusable="false" height="48"><rect class="orn-bg" width="100%" height="48"/><rect y="4" width="100%" height="40" fill="url(#jiyek)"/></svg></div>
  <div class="foot">
   <div class="foot-text">
-   <p data-i18n="footer.updated">Соңғы жаңаланыў: 2026-жыл 4-ноябрь</p>
-   <p data-i18n="djvu.hint">DjVu файлларды ашыў ушын DjVu оқыў бағдарламасы керек (мысалы, DjVu Reader ямаса SumatraPDF).</p>
-   <p data-i18n="footer.rights">Материаллар авторлардың меншиги, билимлендириў мақсетинде жайластырылған.</p>
-   <div class="foot-links"><a href="classic.htm" data-i18n="footer.classic">Сайттың ески нусқасы</a><a href="#top" data-i18n="top">Жоқарыға</a></div>
+   <p data-i18n="footer.updated">Last updated 4 November 2026</p>
+   <p data-i18n="djvu.hint">DjVu files need a DjVu reader (for example DjVu Reader or SumatraPDF).</p>
+   <p data-i18n="footer.rights">All materials belong to their authors and are shared for educational purposes.</p>
+   <div class="foot-links"><a href="classic.htm" data-i18n="footer.classic">Classic version of the site</a><a href="#top" data-i18n="top">Back to top</a></div>
   </div>
-  <figure class="visitors"><img src="https://abdikamalov-counter.vercel.app/badge.svg" alt="Visitors" width="110" height="74"><figcaption data-i18n="footer.visitors">Келиўшилер</figcaption></figure>
+  <figure class="visitors"><img src="https://abdikamalov-counter.vercel.app/badge.svg" alt="Visitors" width="110" height="74"><figcaption data-i18n="footer.visitors">Visitors</figcaption></figure>
  </div>
 </footer>
 
@@ -1542,7 +1524,7 @@ FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quin
   'use strict';
   var doc = document, root = doc.documentElement;
   var I18N = JSON.parse(doc.getElementById('i18n-data').textContent);
-  var lang = 'kaa';
+  var lang = 'en';
   var input = doc.getElementById('q'), clearBtn = doc.getElementById('clear'), countEl = doc.getElementById('count'), emptyEl = doc.getElementById('empty');
   var filterBtns = doc.querySelectorAll('.filters .tile');
   var entries = [].slice.call(doc.querySelectorAll('.entry'));
@@ -1561,7 +1543,7 @@ FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quin
   }
   function each(sel, fn) { var els = doc.querySelectorAll(sel); for (var i = 0; i < els.length; i++) fn(els[i]); }
   function applyLang(code) {
-    lang = I18N[code] ? code : 'kaa';
+    lang = I18N[code] ? code : 'en';
     root.setAttribute('lang', t('html.lang'));
     doc.title = t('site.title');
     var meta = doc.querySelector('meta[name="description"]');
@@ -1646,8 +1628,6 @@ FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quin
     emptyEl.hidden = !(state.active && shown === 0);
     clearBtn.hidden = !state.active;
     if (typeof updateCurrent === 'function') updateCurrent();
-    if (state.active) { [].forEach.call(doc.querySelectorAll('.orn--sep'), function (o) { o.hidden = true; }); }
-    else { [].forEach.call(doc.querySelectorAll('.orn--sep'), function (o) { o.hidden = false; }); }
     syncUrl();
   }
   function syncUrl() {
@@ -1723,9 +1703,10 @@ FINISH: one motion: the ornament weaves in once (clip-path, 700ms, ease-out-quin
   census();
   syncDd();
   var saved = null;
-  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var langUI = doc.querySelector('.lang');
+  if (langUI && !langUI.hidden) { try { saved = localStorage.getItem('lang'); } catch (e) {} }
   try { var qm = /[?&]q=([^&#]*)/.exec(location.search); if (qm) { input.value = decodeURIComponent(qm[1].replace(/\+/g, ' ')); state.q = input.value; } } catch (e) {}
-  applyLang(saved || 'kaa');
+  applyLang(saved || 'en');
   if (state.q) run();
   updateCurrent();
 

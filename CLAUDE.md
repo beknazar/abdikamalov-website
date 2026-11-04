@@ -5,7 +5,7 @@ Guidance for Claude Code when working in this repository.
 ## Project Overview
 
 Static academic website of Professor Bakhtiyar Abdikamalov, hosted on GitHub Pages at abdikamalov.com (push to `main` = deploy, 1–2 min).
-- `index.html` — the home page (redesigned 2026-11-04: Karakalpak felt-border frame, one HTML file, inline CSS/JS, trilingual chrome kaa/ru/en, search + format filters, self-hosted Fira Sans in `assets/fonts/`).
+- `index.html` — the home page (redesigned 2026-11-04: black band-and-rail frame, one HTML file, inline CSS/JS, English chrome by default with kaa/ru dictionaries kept but the switch hidden, search + format filters, self-hosted Fira Sans in `assets/fonts/`).
 - `classic.htm` — the previous home page (kept for reference and linked from the footer). Not maintained.
 - `new/index.html` — an older "modern" prototype, unused.
 - `files/` (≈250 PDF/DjVu/HTM documents) and `sh/` (Shakespeare sonnet pages) — the content. Never rename or move files here; links point at them from everywhere.
@@ -37,7 +37,8 @@ python3 scripts/download_main_files.py; python3 scripts/download_sh_files.py; py
 
 1. Add a document: copy one `<li class="entry">` inside the right `<section class="cat">` in index.html, change the text and href; add the same entry to `scripts/content.json`; run `check_home_links.py`.
 2. A lost file that comes back: remove `is-missing`, `data-missing`, `aria-disabled`, `tabindex` and the `<span class="missing-label">` from its link; delete it from `lost_files` in content.json.
-3. Chrome text (headings, buttons, footer) lives in the embedded i18n JSON in index.html in three languages; keep the three dictionaries in sync.
+3. Chrome text (headings, buttons, footer) lives in the embedded i18n JSON in index.html in three languages (en is the default and the static markup; the language switch is hidden with the `hidden` attribute on `.lang`, do not delete it); keep the three dictionaries in sync.
+   No ornament, flags or folk motifs: the owner wants the page neutral and global.
 4. Never remove the visitor counter image (self-hosted badge at abdikamalov-counter.vercel.app) or the Google Scholar link.
 5. Surname spelling is «Абдикамалов». Section titles in Karakalpak use Karakalpak orthography (ҳәм, -ыў), never Kazakh forms.
 

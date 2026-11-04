@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Render the semantic catalogue fragment from scripts/content.json.
-Usage: python3 scripts/render_catalog.py [lang] > dev/catalog-fragment.html   (lang = kaa|ru|en, default kaa)
+Usage: python3 scripts/render_catalog.py [lang] > dev/catalog-fragment.html   (lang = kaa|ru|en, default en)
 The fragment is the content skeleton every home-page build must embed verbatim (text + hrefs);
 wrappers, classes and attributes may be added, text and hrefs may not change."""
 import json, sys, os, html
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 c = json.load(open(os.path.join(root, 'scripts', 'content.json'), encoding='utf-8'))
 i18n = json.load(open(os.path.join(root, 'scripts', 'i18n.json'), encoding='utf-8'))
-lang = sys.argv[1] if len(sys.argv) > 1 else 'kaa'
+lang = sys.argv[1] if len(sys.argv) > 1 else 'en'
 T = i18n[lang]
 FMT = {'pdf': 'PDF', 'djvu': 'DjVu', 'html': 'HTML'}
 MIME = {'pdf': 'application/pdf', 'djvu': 'image/vnd.djvu', 'html': 'text/html'}
