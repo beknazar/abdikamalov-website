@@ -73,3 +73,13 @@ The only place on the web where these Karakalpak-language physics textbooks, tra
 ## Accessibility & Inclusion
 
 - WCAG 2.2 AA contrast; keyboard reachable filters and links; visible focus; skip link; `lang` attributes per language where practical (kaa, ru, en); respects prefers-reduced-motion. Older readers: comfortable body size (≥17px on desktop), generous line-height.
+
+## Media archive (2026-12-07)
+
+- `/media/` adds interviews, television reports, public appearances, literary tributes, and family programmes from the supplied archive.
+- Home-page links expose the archive without mixing recordings into the document catalogue or its format filters.
+- Each recording has a reviewed title, description, source-based date, duration, and a thumbnail from the recording itself.
+- Date labels distinguish programme dates, publication dates, and the earliest verified archive copy when the broadcast date is unknown.
+- Videos use compressed H.264/AAC MP4 files with fast-start metadata. GitHub release storage keeps large videos outside the existing Pages library and Git history.
+- Players support seeking, volume, fullscreen, and keyboard control. Only one recording plays at a time. The interface offers no download command.
+- The full weekly news programme remains available, with a direct jump to the professor's anniversary report.

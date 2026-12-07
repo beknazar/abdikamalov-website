@@ -1,0 +1,310 @@
+{
+  "updated": "2026-12-07",
+  "entries": [
+    {
+      "slug": "fivecity",
+      "title": "Арнаулы репортаж",
+      "subtitle": "КМУ профессоры Бахтыяр Абдикамалов ҳаққында",
+      "description": "A special report with interviews, physics books, classroom scenes, and students at Karakalpak State University.",
+      "category": "reports",
+      "type_label": "Special report",
+      "credit": "Qaraqalpaqstan television · Fivecity 5 Qala archive",
+      "date": {
+        "value": "2020-10-15",
+        "label": "Archived 15 October 2020",
+        "kind": "archive",
+        "precision": "day",
+        "evidence": "Earlier duplicate filename and Drive shortcut date: 15 October 2020. Its internal creation time is 2020-10-15T02:48:48Z."
+      },
+      "source_notes": "Fivecity 5 Qala published another copy on 17 July 2021. This page uses the higher-quality copy once. The broadcast date is unconfirmed.",
+      "duration_seconds": 922.685011,
+      "poster": "posters/fivecity.webp",
+      "video_url": "https://github.com/beknazar/abdikamalov-website/releases/download/media-2026-12-07/fivecity.mp4",
+      "title_lang": "kaa",
+      "featured": true
+    },
+    {
+      "slug": "xabar-2026",
+      "title": "Xabar",
+      "subtitle": "News report with Bakhtiyar Abdikamalov",
+      "description": "A Xabar report with archival photographs and an outdoor interview with Bakhtiyar Abdikamalov.",
+      "category": "reports",
+      "type_label": "News report",
+      "credit": "Qaraqalpaqstan MTRK",
+      "date": {
+        "value": "2026-03-18",
+        "label": "18 March 2026",
+        "kind": "programme",
+        "precision": "day",
+        "evidence": "Source filename: Xabar(18.03.2026)-compressed.mp4. XABAR appears on screen."
+      },
+      "source_notes": "The date comes from the source filename. A separate recording date is unconfirmed.",
+      "duration_seconds": 375.133333,
+      "poster": "posters/xabar-2026.webp",
+      "video_url": "https://github.com/beknazar/abdikamalov-website/releases/download/media-2026-12-07/xabar-2026.mp4",
+      "title_lang": "kaa"
+    },
+    {
+      "slug": "men-basqan-izler",
+      "title": "Men basqan izler",
+      "subtitle": "A conversation with Bakhtiyar Abdikamalov",
+      "description": "Bakhtiyar Abdikamalov joins fellow guests for a conversation filmed among books at a library.",
+      "category": "interviews",
+      "type_label": "Television programme",
+      "credit": "Qaraqalpaqstan MTRK",
+      "date": {
+        "value": "2024-07-18",
+        "label": "Published 18 July 2024",
+        "kind": "publication",
+        "precision": "day",
+        "evidence": "Qaraqalpaqstan MTRK published an edition on 18 July 2024: https://www.youtube.com/watch?v=gy2ZDwKA-Us"
+      },
+      "source_notes": "The public edition runs 42:10. This archive copy runs 43:58. The broadcast date is unconfirmed.",
+      "duration_seconds": 2638.739002,
+      "poster": "posters/men-basqan-izler.webp",
+      "video_url": "https://github.com/beknazar/abdikamalov-website/releases/download/media-2026-12-07/men-basqan-izler.mp4",
+      "title_lang": "kaa"
+    },
+    {
+      "slug": "yusupov-93",
+      "title": "Ibrayım Yusupov — 93 jasta",
+      "subtitle": "Readings and reflections on the poet’s 93rd anniversary",
+      "description": "Bakhtiyar Abdikamalov discusses Ibrayım Yusupov and reads from books in this anniversary recording.",
+      "category": "talks",
+      "type_label": "Literary tribute",
+      "credit": "Personal archive",
+      "date": {
+        "value": "2023-05-19",
+        "label": "Archived 19 May 2023",
+        "kind": "archive",
+        "precision": "day",
+        "evidence": "Drive shortcut created on 19 May 2023. The opening card reads Ibrayım Yusupov 93-jasta."
+      },
+      "source_notes": "The 93rd anniversary falls in 2022. UzA confirms Yusupov was born on 5 May 1929. The recording date is unconfirmed.",
+      "duration_seconds": 1258.541995,
+      "poster": "posters/yusupov-93.webp",
+      "video_url": "https://github.com/beknazar/abdikamalov-website/releases/download/media-2026-12-07/yusupov-93.mp4",
+      "title_lang": "kaa"
+    },
+    {
+      "slug": "ayaziy",
+      "title": "Ayaziy",
+      "subtitle": "A studio conversation with Bakhtiyar Abdikamalov",
+      "description": "Bakhtiyar Abdikamalov joins a studio conversation with readings from printed pages.",
+      "category": "interviews",
+      "type_label": "Television programme",
+      "credit": "Qaraqalpaqstan television",
+      "date": {
+        "value": "2023-02-13",
+        "label": "Archived 13 February 2023",
+        "kind": "archive",
+        "precision": "day",
+        "evidence": "Drive created time: 13 February 2023. AYAZIY appears on the studio screen."
+      },
+      "source_notes": "The recording and broadcast dates are unconfirmed. No matching public edition was found.",
+      "duration_seconds": 919.28,
+      "poster": "posters/ayaziy.webp",
+      "video_url": "https://github.com/beknazar/abdikamalov-website/releases/download/media-2026-12-07/ayaziy.mp4",
+      "title_lang": "kaa"
+    },
+    {
+      "slug": "haptelik-2021",
+      "title": "Ҳәптелик",
+      "subtitle": "Full weekly programme, including the professor’s 70th-birthday report",
+      "description": "The full weekly news programme includes a report on Bakhtiyar Abdikamalov’s 70th birthday, starting at 4:00.",
+      "category": "reports",
+      "type_label": "Weekly news programme",
+      "credit": "Qaraqalpaqstan MTRK · MEGALINE archive",
+      "date": {
+        "value": "2021-02-21",
+        "label": "21 February 2021",
+        "kind": "programme",
+        "precision": "day",
+        "evidence": "Source filename: ҲӘПТЕЛИК 21.02.2021.mp4. Public original https://www.youtube.com/watch?v=omzcSFCStCs carries the same date."
+      },
+      "source_notes": "The full programme is preserved. The anniversary report runs from about 04:00 to 10:03. The anchor introduces it at 03:22. It includes event footage, colleagues’ comments, and an interview with the professor.",
+      "duration_seconds": 2055.546009,
+      "jump_seconds": 240,
+      "jump_label": "Watch anniversary report · 4:00",
+      "poster": "posters/haptelik-2021.webp",
+      "video_url": "https://github.com/beknazar/abdikamalov-website/releases/download/media-2026-12-07/haptelik-2021.mp4",
+      "title_lang": "kaa"
+    },
+    {
+      "slug": "ekshembide",
+      "title": "Екшембиде сизлер менен",
+      "subtitle": "A conversation with Bakhtiyar Abdikamalov",
+      "description": "A television conversation with Bakhtiyar Abdikamalov on Ekshembide sizler menen.",
+      "category": "interviews",
+      "type_label": "Television programme",
+      "credit": "MEGALINE — Qaraqalpaqstan",
+      "date": {
+        "value": "2020-11-16",
+        "label": "Published 16 November 2020",
+        "kind": "publication",
+        "precision": "day",
+        "evidence": "Public original: https://www.youtube.com/watch?v=6W_qm0sFMuE; published 16 November 2020."
+      },
+      "source_notes": "The file contains a 15 November 2020 creation timestamp. This does not prove the recording or broadcast date.",
+      "duration_seconds": 2278.318005,
+      "poster": "posters/ekshembide.webp",
+      "video_url": "https://github.com/beknazar/abdikamalov-website/releases/download/media-2026-12-07/ekshembide.mp4",
+      "title_lang": "kaa"
+    },
+    {
+      "slug": "award-2020",
+      "title": "Television address",
+      "subtitle": "Bakhtiyar Abdikamalov on Qaraqalpaqstan television",
+      "description": "A presenter introduces a recorded video address by Bakhtiyar Abdikamalov.",
+      "category": "talks",
+      "type_label": "Television address",
+      "credit": "Qaraqalpaqstan MTRK · MEGALINE archive",
+      "date": {
+        "value": "2020-08-31",
+        "label": "Archived 31 August 2020",
+        "kind": "archive",
+        "precision": "day",
+        "evidence": "Original Drive creation date: 31 August 2020. The internal file timestamp is 2020-08-31T14:45:59Z."
+      },
+      "source_notes": "The source filename identifies this as an award recording. The sampled footage does not name the award. The recording and broadcast dates remain unconfirmed.",
+      "duration_seconds": 468.082993,
+      "poster": "posters/award-2020.webp",
+      "video_url": "https://github.com/beknazar/abdikamalov-website/releases/download/media-2026-12-07/award-2020.mp4",
+      "title_lang": "en"
+    },
+    {
+      "slug": "interview-may-2020",
+      "title": "Remote television interview",
+      "subtitle": "A live conversation by video call",
+      "description": "Bakhtiyar Abdikamalov joins a live television conversation by video call.",
+      "category": "interviews",
+      "type_label": "Remote interview",
+      "credit": "Qaraqalpaqstan television",
+      "date": {
+        "value": "2020-05-05",
+        "label": "5 May 2020",
+        "kind": "programme",
+        "precision": "day",
+        "evidence": "Source folder: UlkenPapa_Interview [05.05.2020]. Internal file creation timestamp: 2020-05-05T10:51:47Z. The footage displays a live-broadcast label."
+      },
+      "source_notes": "The source folder identifies 5 May 2020. The original file entered the Drive archive on 6 May 2020.",
+      "duration_seconds": 517.45,
+      "poster": "posters/interview-may-2020.webp",
+      "video_url": "https://github.com/beknazar/abdikamalov-website/releases/download/media-2026-12-07/interview-may-2020.mp4",
+      "title_lang": "en"
+    },
+    {
+      "slug": "anniversary-70",
+      "title": "Miyweli daraq",
+      "subtitle": "A biographical film about Bakhtiyar Abdikamalov",
+      "description": "A film about Bakhtiyar Abdikamalov, with childhood photographs, colleagues’ interviews, family scenes, and university footage.",
+      "category": "reports",
+      "type_label": "Biographical film",
+      "credit": "Qaraqalpaqfilm · directed by Bektilew Nizamatdinov",
+      "date": {
+        "value": "2020",
+        "label": "Produced 2020",
+        "kind": "production",
+        "precision": "year",
+        "evidence": "Closing credits at 13:30–13:39 state Qaraqalpaqfilm kinostudiyasi 2020-jil."
+      },
+      "source_notes": "The opening title identifies Miyweli daraq. The closing credits identify Qaraqalpaqfilm and O‘zbekkino, with production year 2020. The film entered the 70th-anniversary archive on 22 February 2021. Exact release and broadcast dates are unconfirmed.",
+      "duration_seconds": 820.96,
+      "poster": "posters/anniversary-70.webp",
+      "video_url": "https://github.com/beknazar/abdikamalov-website/releases/download/media-2026-12-07/anniversary-70.mp4",
+      "title_lang": "kaa"
+    },
+    {
+      "slug": "uztv-2019",
+      "title": "O‘zbekiston television",
+      "subtitle": "Bakhtiyar Abdikamalov at a public meeting",
+      "description": "Bakhtiyar Abdikamalov speaks at a public meeting in a recording from O‘zbekiston television.",
+      "category": "talks",
+      "type_label": "Public appearance",
+      "credit": "O‘zbekiston television",
+      "date": {
+        "value": "2019-08",
+        "label": "August 2019",
+        "kind": "programme",
+        "precision": "month",
+        "evidence": "Source filename: ulken_papa[UZTV_082019].mp4. O‘ZBEKISTON and TAKRORIY EFIR appear on screen."
+      },
+      "source_notes": "The filename identifies August 2019. The footage carries a repeat-broadcast label. Exact event and broadcast dates are unconfirmed.",
+      "duration_seconds": 317.559002,
+      "poster": "posters/uztv-2019.webp",
+      "video_url": "https://github.com/beknazar/abdikamalov-website/releases/download/media-2026-12-07/uztv-2019.mp4",
+      "title_lang": "uz"
+    },
+    {
+      "slug": "oilaviy-1",
+      "title": "Shańaraq — part 1",
+      "subtitle": "A family programme",
+      "description": "The programme features Bakhtiyar Abdikamalov in his office, classroom scenes, and conversations at home.",
+      "category": "family",
+      "type_label": "Family programme",
+      "credit": "Personal archive",
+      "date": {
+        "value": "2017",
+        "label": "2017",
+        "kind": "programme",
+        "precision": "year",
+        "evidence": "Source folder: Oilaviy program(2017). The programme title Shańaraq appears at 00:30."
+      },
+      "source_notes": "The source folder identifies 2017. The day and month are unconfirmed.",
+      "duration_seconds": 1290.197,
+      "poster": "posters/oilaviy-1.webp",
+      "video_url": "https://github.com/beknazar/abdikamalov-website/releases/download/media-2026-12-07/oilaviy-1.mp4",
+      "title_lang": "kaa",
+      "related": {
+        "slug": "oilaviy-2",
+        "label": "Continue with part 2"
+      }
+    },
+    {
+      "slug": "oilaviy-2",
+      "title": "Shańaraq — part 2",
+      "subtitle": "The family programme continues",
+      "description": "Conversations at home continue, alongside scenes of adults and children reading together.",
+      "category": "family",
+      "type_label": "Family programme",
+      "credit": "Personal archive",
+      "date": {
+        "value": "2017",
+        "label": "2017",
+        "kind": "programme",
+        "precision": "year",
+        "evidence": "Source folder: Oilaviy program(2017). Part 2 continues the people and settings from part 1."
+      },
+      "source_notes": "The source folder identifies 2017. The day and month are unconfirmed.",
+      "duration_seconds": 303.6,
+      "poster": "posters/oilaviy-2.webp",
+      "video_url": "https://github.com/beknazar/abdikamalov-website/releases/download/media-2026-12-07/oilaviy-2.mp4",
+      "title_lang": "kaa",
+      "related": {
+        "slug": "oilaviy-1",
+        "label": "Return to part 1"
+      }
+    },
+    {
+      "slug": "intervyu1",
+      "title": "Television interview",
+      "subtitle": "Bakhtiyar Abdikamalov in the studio",
+      "description": "A studio interview with Bakhtiyar Abdikamalov on Qaraqalpaqstan television.",
+      "category": "interviews",
+      "type_label": "Television interview",
+      "credit": "Qaraqalpaqstan television",
+      "date": {
+        "value": "2015-06-25",
+        "label": "Archived 25 June 2015",
+        "kind": "archive",
+        "precision": "day",
+        "evidence": "Original Drive created date: 25 June 2015, verified in original file metadata."
+      },
+      "source_notes": "The programme title, recording date, and broadcast date are unconfirmed.",
+      "duration_seconds": 335.08,
+      "poster": "posters/intervyu1.webp",
+      "video_url": "https://github.com/beknazar/abdikamalov-website/releases/download/media-2026-12-07/intervyu1.mp4",
+      "title_lang": "en"
+    }
+  ]
+}

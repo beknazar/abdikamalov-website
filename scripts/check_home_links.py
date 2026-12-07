@@ -56,6 +56,7 @@ for h in content['lost_files']:
     if m and not re.search(r'(aria-disabled|data-missing|missing|unavailable)', m.group(0)):
         problems.append(f'LOST FILE LINKED AS LIVE: {h}')
 for h in sorted(found - expected):
+    if h == 'media/': continue
     if h.startswith(('#', 'mailto:', 'tel:', 'data:', 'https://', 'http://', 'assets/', 'classic', 'new/', 'km/')): continue
     problems.append(f'EXTRA LOCAL HREF (not in content.json): {h}')
 ext_js = re.findall(r'<script[^>]+src=["\'](https?:)?//', src_nc)

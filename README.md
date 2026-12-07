@@ -12,6 +12,7 @@ This repository hosts the personal website of Professor Bakhtiyar Abdikamalov, f
 
 ```
 ├── index.html             # Home page (2026 redesign: one file, inline CSS/JS, English chrome, search)
+├── media/index.html       # Interviews and media recordings
 ├── classic.htm            # Previous home page (original design, kept for reference)
 ├── new/index.html         # Older prototype, unused
 ├── files/                 # Academic documents (PDFs, DJVU, etc.)
@@ -43,6 +44,18 @@ This repository hosts the personal website of Professor Bakhtiyar Abdikamalov, f
 - Search (Cyrillic and Latin spellings match), PDF / DjVu / HTML filters, section rail; works without JavaScript
 - English interface by default (Karakalpak and Russian dictionaries kept in the code, switch hidden); entries stay in their original language
 - Responsive from 320px phones to wide desktops; WCAG AA contrast; keyboard accessible
+- Direct access to Interviews & media from the introduction and section navigation
+
+### Interviews & media (media/index.html)
+- A dedicated recording archive at https://abdikamalov.com/media/
+- The media archive remains accessible while visitors search or filter the document library
+- Original programme titles, dated source records, descriptions, and WebP thumbnails
+- H.264/AAC MP4 playback with fast start; videos load only when played
+- Keyboard and touch controls, seeking, volume, fullscreen, and loading retries; no download button
+- Video files live in the `media-2026-12-07` GitHub release, outside the website's Git history
+- Reviewed content lives in `scripts/media.json`; run `python3 scripts/render_media.py` after editing it
+- Dates marked **Published** refer to a public edition. **Archived** identifies a saved copy when the broadcast date is unknown.
+- The site serves static HTML. No build service or JavaScript framework is required.
 
 ### Classic Version (classic.htm)
 - The original design, kept unchanged for reference

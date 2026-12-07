@@ -11,6 +11,8 @@ Static academic website of Professor Bakhtiyar Abdikamalov, hosted on GitHub Pag
 - `files/` (≈250 PDF/DjVu/HTM documents) and `sh/` (Shakespeare sonnet pages) — the content. Never rename or move files here; links point at them from everywhere.
 - `PRODUCT.md` — product truth (who the visitors are, what must be preserved). `DESIGN.md` — the visual system of index.html and the maintenance recipe.
 - `scripts/content.json` — audited inventory of every entry and link shown on the home page; `scripts/check_home_links.py <html>` verifies a page against it.
+- `media/` — static interviews and media archive, with local CSS/JS and WebP posters. Reviewed entries and date evidence live in `scripts/media.json`; regenerate their markup with `python3 scripts/render_media.py`.
+- Media MP4s are H.264/AAC with fast-start metadata, hosted as assets of GitHub release `media-2026-12-07`. Do not commit video binaries to the website repository. Verify published asset playback and byte ranges before linking new files.
 
 ## Common commands
 
@@ -41,6 +43,8 @@ python3 scripts/download_main_files.py; python3 scripts/download_sh_files.py; py
    No ornament, flags or folk motifs: the owner wants the page neutral and global.
 4. Never remove the visitor counter image (self-hosted badge at abdikamalov-counter.vercel.app) or the Google Scholar link.
 5. Surname spelling is «Абдикамалов». Section titles in Karakalpak use Karakalpak orthography (ҳәм, -ыў), never Kazakh forms.
+6. Media dates must distinguish programme dates, public publication dates, and archive-copy dates. Never present a Drive upload date as a broadcast date. Keep source evidence in `scripts/media.json` and retain only one copy of identical footage.
+7. Media playback loads only after interaction. Preserve keyboard controls, mobile playback, error retries, and the native fallback. The interface has no download button; this is not copy protection.
 
 ## Constraints
 
