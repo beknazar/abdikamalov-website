@@ -53,7 +53,10 @@ This repository hosts the personal website of Professor Bakhtiyar Abdikamalov, f
 - H.264/AAC MP4 playback with fast start; videos load only when played
 - Keyboard and touch controls, seeking, volume, fullscreen, and loading retries; no download button
 - Video files live in the `media-2026-12-07` GitHub release, outside the website's Git history
-- Reviewed content lives in `scripts/media.json`; run `python3 scripts/render_media.py` after editing it
+- English is the default; `/media/ru/` and `/media/kaa/` provide complete Russian and Karakalpak Cyrillic pages
+- The biographical film appears first; other recordings follow by date and can be filtered by category
+- Reviewed content lives in `scripts/media.json`; translations live in `scripts/media.{en,ru,kaa}.json`
+- Run `python3 scripts/render_media.py` after editing content, translations, shared assets, or posters to refresh all three pages and asset versions
 - Dates marked **Published** refer to a public edition. **Archived** identifies a saved copy when the broadcast date is unknown.
 - The site serves static HTML. No build service or JavaScript framework is required.
 

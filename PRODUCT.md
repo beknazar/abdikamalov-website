@@ -83,3 +83,6 @@ The only place on the web where these Karakalpak-language physics textbooks, tra
 - Videos use compressed H.264/AAC MP4 files with fast-start metadata. GitHub release storage keeps large videos outside the existing Pages library and Git history.
 - Players support seeking, volume, fullscreen, and keyboard control. Only one recording plays at a time. The interface offers no download command.
 - The full weekly news programme remains available, with a direct jump to the professor's anniversary report.
+- English remains the default media page. Visible language links open complete Russian and Karakalpak Cyrillic pages, including descriptions, dates, categories, and playback controls.
+- The biographical film Miyweli daraq introduces the archive. Other recordings follow in descending displayed-date order, with separate film, interview, news/report, talk/tribute, and family filters.
+- Inactive players release their downloads while retaining the playback position. Slow loads offer a manual retry.

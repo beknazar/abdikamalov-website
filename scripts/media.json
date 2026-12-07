@@ -2,24 +2,24 @@
   "updated": "2026-12-07",
   "entries": [
     {
-      "slug": "fivecity",
-      "title": "Арнаулы репортаж",
-      "subtitle": "КМУ профессоры Бахтыяр Абдикамалов ҳаққында",
-      "description": "A special report with interviews, physics books, classroom scenes, and students at Karakalpak State University.",
-      "category": "reports",
-      "type_label": "Special report",
-      "credit": "Qaraqalpaqstan television · Fivecity 5 Qala archive",
+      "slug": "anniversary-70",
+      "title": "Miyweli daraq",
+      "subtitle": "A biographical film about Bakhtiyar Abdikamalov",
+      "description": "A film about Bakhtiyar Abdikamalov, with childhood photographs, colleagues’ interviews, family scenes, and university footage.",
+      "category": "film",
+      "type_label": "Biographical film",
+      "credit": "Qaraqalpaqfilm · directed by Bektilew Nizamatdinov",
       "date": {
-        "value": "2020-10-15",
-        "label": "Archived 15 October 2020",
-        "kind": "archive",
-        "precision": "day",
-        "evidence": "Earlier duplicate filename and Drive shortcut date: 15 October 2020. Its internal creation time is 2020-10-15T02:48:48Z."
+        "value": "2020",
+        "label": "Produced 2020",
+        "kind": "production",
+        "precision": "year",
+        "evidence": "Closing credits at 13:30–13:39 state Qaraqalpaqfilm kinostudiyasi 2020-jil."
       },
-      "source_notes": "Fivecity 5 Qala published another copy on 17 July 2021. This page uses the higher-quality copy once. The broadcast date is unconfirmed.",
-      "duration_seconds": 922.685011,
-      "poster": "posters/fivecity.webp",
-      "video_url": "https://github.com/beknazar/abdikamalov-website/releases/download/media-2026-12-07/fivecity.mp4",
+      "source_notes": "The opening title identifies Miyweli daraq. The closing credits identify Qaraqalpaqfilm and O‘zbekkino, with production year 2020. The film entered the 70th-anniversary archive on 22 February 2021. Exact release and broadcast dates are unconfirmed.",
+      "duration_seconds": 820.96,
+      "poster": "posters/anniversary-70.webp",
+      "video_url": "https://github.com/beknazar/abdikamalov-website/releases/download/media-2026-12-07/anniversary-70.mp4",
       "title_lang": "kaa",
       "featured": true
     },
@@ -152,6 +152,27 @@
       "title_lang": "kaa"
     },
     {
+      "slug": "fivecity",
+      "title": "Арнаулы репортаж",
+      "subtitle": "A profile of Professor Bakhtiyar Abdikamalov",
+      "description": "A special report with interviews, physics books, classroom scenes, and students at Karakalpak State University.",
+      "category": "reports",
+      "type_label": "Special report",
+      "credit": "Qaraqalpaqstan television · Fivecity 5 Qala archive",
+      "date": {
+        "value": "2020-10-15",
+        "label": "Archived 15 October 2020",
+        "kind": "archive",
+        "precision": "day",
+        "evidence": "Earlier duplicate filename and Drive shortcut date: 15 October 2020. Its internal creation time is 2020-10-15T02:48:48Z."
+      },
+      "source_notes": "Fivecity 5 Qala published another copy on 17 July 2021. This page uses the higher-quality copy once. The broadcast date is unconfirmed.",
+      "duration_seconds": 922.685011,
+      "poster": "posters/fivecity.webp",
+      "video_url": "https://github.com/beknazar/abdikamalov-website/releases/download/media-2026-12-07/fivecity.mp4",
+      "title_lang": "kaa"
+    },
+    {
       "slug": "award-2020",
       "title": "Television address",
       "subtitle": "Bakhtiyar Abdikamalov on Qaraqalpaqstan television",
@@ -192,27 +213,6 @@
       "poster": "posters/interview-may-2020.webp",
       "video_url": "https://github.com/beknazar/abdikamalov-website/releases/download/media-2026-12-07/interview-may-2020.mp4",
       "title_lang": "en"
-    },
-    {
-      "slug": "anniversary-70",
-      "title": "Miyweli daraq",
-      "subtitle": "A biographical film about Bakhtiyar Abdikamalov",
-      "description": "A film about Bakhtiyar Abdikamalov, with childhood photographs, colleagues’ interviews, family scenes, and university footage.",
-      "category": "reports",
-      "type_label": "Biographical film",
-      "credit": "Qaraqalpaqfilm · directed by Bektilew Nizamatdinov",
-      "date": {
-        "value": "2020",
-        "label": "Produced 2020",
-        "kind": "production",
-        "precision": "year",
-        "evidence": "Closing credits at 13:30–13:39 state Qaraqalpaqfilm kinostudiyasi 2020-jil."
-      },
-      "source_notes": "The opening title identifies Miyweli daraq. The closing credits identify Qaraqalpaqfilm and O‘zbekkino, with production year 2020. The film entered the 70th-anniversary archive on 22 February 2021. Exact release and broadcast dates are unconfirmed.",
-      "duration_seconds": 820.96,
-      "poster": "posters/anniversary-70.webp",
-      "video_url": "https://github.com/beknazar/abdikamalov-website/releases/download/media-2026-12-07/anniversary-70.mp4",
-      "title_lang": "kaa"
     },
     {
       "slug": "uztv-2019",

@@ -11,7 +11,7 @@ Static academic website of Professor Bakhtiyar Abdikamalov, hosted on GitHub Pag
 - `files/` (≈250 PDF/DjVu/HTM documents) and `sh/` (Shakespeare sonnet pages) — the content. Never rename or move files here; links point at them from everywhere.
 - `PRODUCT.md` — product truth (who the visitors are, what must be preserved). `DESIGN.md` — the visual system of index.html and the maintenance recipe.
 - `scripts/content.json` — audited inventory of every entry and link shown on the home page; `scripts/check_home_links.py <html>` verifies a page against it.
-- `media/` — static interviews and media archive, with local CSS/JS and WebP posters. Reviewed entries and date evidence live in `scripts/media.json`; regenerate their markup with `python3 scripts/render_media.py`.
+- `media/` — static interviews and media archive, with local CSS/JS and WebP posters. English is the default; `media/ru/` and `media/kaa/` provide Russian and Karakalpak Cyrillic. Reviewed entries and date evidence live in `scripts/media.json`; translations and interface labels live in `scripts/media.{en,ru,kaa}.json`. Regenerate all three pages with `python3 scripts/render_media.py`.
 - Media MP4s are H.264/AAC with fast-start metadata, hosted as assets of GitHub release `media-2026-12-07`. Do not commit video binaries to the website repository. Verify published asset playback and byte ranges before linking new files.
 
 ## Common commands
@@ -45,6 +45,7 @@ python3 scripts/download_main_files.py; python3 scripts/download_sh_files.py; py
 5. Surname spelling is «Абдикамалов». Section titles in Karakalpak use Karakalpak orthography (ҳәм, -ыў), never Kazakh forms.
 6. Media dates must distinguish programme dates, public publication dates, and archive-copy dates. Never present a Drive upload date as a broadcast date. Keep source evidence in `scripts/media.json` and retain only one copy of identical footage.
 7. Media playback loads only after interaction. Preserve keyboard controls, mobile playback, error retries, and the native fallback. The interface has no download button; this is not copy protection.
+8. Keep one featured biographical film first, then the other recordings in descending displayed-date order. Category filters must include the film, interviews, news and reports, talks and tributes, and family programmes. Keep recording IDs identical across languages so language links retain their destination.
 
 ## Constraints
 
