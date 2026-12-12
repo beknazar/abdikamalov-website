@@ -494,6 +494,8 @@ The profile now spans the header width. Library search sits in its own row below
 
 The workshop uses the existing black, off-white, red, and self-hosted Fira Sans system. A subject rail sits beside notebook topics on desktop. The rail becomes a disclosure control on phones. Each topic shows its original Karakalpak title and description, filename, file size, download link, and optional Mathematica action. Search covers all six subjects. Without JavaScript, all 105 notebook links remain available.
 
+The workshop header contains only navigation and language links. It omits the personal name and professor title. Course authors remain in the introduction and registration details.
+
 The Windows opening instructions appear within an expandable panel. The Mathematica action opens this panel until the visitor confirms setup. Download links remain available independently. The offline package contains the same page layout and local fonts.
 
 The registration certificate is a prominent part of the workshop introduction. On desktop, its preview sits beside the page heading. On phones, it appears before downloads and notebook browsing. A red rule, certificate number, date, issuer, and direct PDF button make it easy to find. A disclosure retains the original Uzbek title and both named authors without crowding the introduction. There is no separate awards category. Old certificate page URLs still redirect to this section.

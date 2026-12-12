@@ -1,3 +1,7 @@
+.masthead-inner{min-height:72px;padding-block:12px}
+.masthead-links{width:100%;flex-direction:row;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px}
+.language-switch{margin-left:0}
 .work-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"heading certificate" "actions certificate";gap:24px 36px;padding:36px 0 32px;align-items:start}
 .work-heading{grid-area:heading;min-width:0}
 .work-heading h1{font-size:clamp(44px,4.8vw,64px);line-height:1.04;text-wrap:balance}

@@ -16,7 +16,7 @@ CERT = json.loads((ROOT / 'scripts/certificates.json').read_text())['entries'][0
 TOTAL = sum(len(s['entries']) for s in DATA['subjects'])
 UI = {
     'en': {
-        'name': 'Bakhtiyar Abdikamalov', 'role': 'Professor of Physics',
+        'name': 'Bakhtiyar Abdikamalov',
         'title': 'Computer workshop', 'library': 'Library', 'media': 'Interviews & media',
         'intro': 'Wolfram Mathematica notebooks for practical study in six areas of physics.',
         'eyebrow': 'General physics · practical study',
@@ -50,7 +50,7 @@ UI = {
         'subject_titles': ['Mechanics', 'Molecular physics', 'Electricity & magnetism', 'Optics', 'Atomic physics', 'Nuclear & particle physics'],
     },
     'ru': {
-        'name': 'Бахтияр Абдикамалов', 'role': 'Профессор физики',
+        'name': 'Бахтияр Абдикамалов',
         'title': 'Компьютерный практикум', 'library': 'Библиотека', 'media': 'Интервью и медиа',
         'intro': 'Учебные блокноты Wolfram Mathematica по шести разделам физики.',
         'eyebrow': 'Общая физика · практические занятия',
@@ -151,7 +151,6 @@ def render(language, offline=False):
 <body>
 <a class="skip" href="#all">{e(t['skip'])}</a>
 <header class="masthead"><div class="wrap masthead-inner">
- <a class="identity" href="{home}"><span>{e(t['name'])}</span><small>{e(t['role'])}</small></a>
  <div class="masthead-links"><nav class="site-nav" aria-label="{e(t['navigation'])}"><a href="{home}">{e(t['library'])}</a><a href="./" aria-current="page">{e(t['title'])}</a><a href="{home}media/{'ru/' if language == 'ru' else ''}">{e(t['media'])}</a></nav><nav class="language-switch" aria-label="{e(t['language'])}">{language_links}</nav></div>
 </div></header>
 <main class="wrap" id="workshop">
