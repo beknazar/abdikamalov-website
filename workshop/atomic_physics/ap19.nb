@@ -1,0 +1,16 @@
+Notebook[{
+  Cell["Rentgen spektrlari va Mozli qonuni", "Title"],
+  Cell["O'zbek tilidagi interaktiv amaliy mashg'ulot", "Subtitle"],
+  Cell["Mavzu: jadval ma'lumotlari asosida xarakteristik spektrlarni tahlil qilish, ekranlash doimiysini aniqlash, Mozli diagrammasini qurish va K hamda L yutilish chetlarini baholash.", "Text"],
+  Cell["Ishga tushirish", "Section"],
+  Cell["Quyidagi ikkita katakni ketma-ket tanlab Shift+Enter bosing. MoseleyPracticum.wl fayli ushbu notebook bilan bir papkada bo'lishi kerak.", "Text"],
+  Cell[BoxData[RowBox[{"Get", "[", RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[{RowBox[{"NotebookDirectory", "[", "]"}], ",", "\"MoseleyPracticum.wl\""}], "}"}], "]"}], "]"}]], "Input"],
+  Cell[BoxData[RowBox[{"MoseleyPracticum", "[", "]"}]], "Input"],
+  Cell["Qisqacha yo'riqnoma", "Section"],
+  Cell["Jadval sahifasida kataklarni tahrir qiling yoki CSV yuklang. CSV ustunlari: Element, Z, KAlpha1_eV, KEdge_eV, L1Edge_eV, L2Edge_eV, L3Edge_eV. Energiya birliklari eV. Diagramma sahifasida tahlil qilinadigan kattalikni tanlang. K va L chetlari sahifasi maqsad Z uchun bahoni ko'rsatadi. Amaliy topshiriqda bashoratni mustaqil hisoblab tekshiring.", "Text"],
+  Cell["Eslatma: boshlang'ich jadvaldagi sonlar o'quv maqsadida yaxlitlangan. Aniqlik talab qilinadigan ishlarda o'zingizning manbangizdagi eksperimental qiymatlar va noaniqliklardan foydalaning.", "Text"]
+},
+WindowTitle -> "Mozli qonuni — interaktiv amaliyot",
+WindowSize -> {1440, 900},
+StyleDefinitions -> "Default.nb"
+]

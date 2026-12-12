@@ -1,0 +1,370 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell[CellGroupData[{
+Cell["Kompyuterlik praktikum \[NumberSign]4. Optikal\:0131q sistemalard\:0131\:0144 aberraciyalar\:0131", "Title"],
+Cell["Nurlard\:0131 trassirovkalaw; sferal\:0131q h\:00e1m xromatikal\:0131q aberraciyalar, astigmatizm; olard\:0131 kemeytiw us\:0131llar\:0131 (diafragmalaw, linzan\:0131 iyiw, axromatikal\:0131q linzalar)", "Subtitle"],
+Cell[CellGroupData[{
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+Cell["1. Sferal\:0131q s\:0131n\:0131w betleri arqal\:0131 nurlard\:0131 an\:0131q (vektorl\:0131q) trassirovkalaw us\:0131l\:0131n \:00fayreniw.
+2. Sferal\:0131q aberraciyan\:0131, xromatikal\:0131q aberraciyan\:0131 h\:00e1m astigmatizmdi san ja\:01f5\:0131nan modellestiriw.
+3. Aberraciyalard\:0131 kemeytiw us\:0131llar\:0131n izertlew: diafragmalaw, linza formas\:0131n ta\:0144law (iyiw), axromatikal\:0131q dublet.", "Text"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["Q\:0131sqasha teoriya", "Section"],
+Cell["S\:0131n\:0131w n\:0131zam\:0131 (Snellius n\:0131zam\:0131): n1 sin i1 = n2 sin i2. Vektorl\:0131q t\:00fari (d \[Dash] nurd\:0131\:0144 birlik vektor\:0131, N \[Dash] nur\:01f5a qarama-qars\:0131 birlik normal, \[Mu] = n1/n2):  d' = \[Mu] d + (\[Mu] cos i1 \[Minus] Sqrt[1 \[Minus] \[Mu]^2 (1 \[Minus] cos^2 i1)]) N.", "Text"],
+Cell["Paraksial jaq\:0131nlas\:0131wda sin i \[TildeTilde] i, sonda linzan\:0131\:0144 fokus aral\:0131\:01f5\:0131 nurd\:0131\:0144 biyikligine \:01f5\:00e1rezli emes. Haq\:0131yq\:0131y nurlar ush\:0131n bul or\:0131nlanbayd\:0131 \[Dash] aberraciyalar payda bolad\:0131.", "Text"],
+Cell["Sferal\:0131q aberraciya: k\:00f3sherden h biyikliginde t\:00fasken nur k\:00f3sherdi paraksial fokustan basqa noqatta kesip \:00f3tedi. Boyl\:0131q sferal\:0131q aberraciya LSA(h) = z(h) \[Minus] z_par \[TildeTilde] A h^2, k\:00f3ldene\:0144 aberraciya ~ h^3.", "Text"],
+Cell["Linza formas\:0131 faktor\:0131 q = (R2 + R1)/(R2 \[Minus] R1). Sheksizlikten kelgen d\:00e1ste ush\:0131n sferal\:0131q aberraciya e\:0144 kishi bolatu\:01f5\:0131n forma: q_opt = 2(n^2 \[Minus] 1)/(n + 2) (n = 1.52 ush\:0131n q \[TildeTilde] 0.74).", "Text"],
+Cell["Xromatikal\:0131q aberraciya: dispersiya n = n(\[Lambda]) sebepli fokus tolq\:0131n uz\:0131nl\:0131\:01f5\:0131na \:01f5\:00e1rezli. Abbe san\:0131 V = (n_d \[Minus] 1)/(n_F \[Minus] n_C). Jupqa linza ush\:0131n \[CapitalDelta]f = f(C) \[Minus] f(F) \[TildeTilde] f/V.", "Text"],
+Cell["Axromatl\:0131q sh\:00e1rti (tiyip tur\:01f5an eki jupqa linza): \[Phi]1/V1 + \[Phi]2/V2 = 0, \[Phi]1 + \[Phi]2 = \[Phi]  \[Implies]  \[Phi]1 = \[Phi] V1/(V1 \[Minus] V2), \[Phi]2 = \[Minus]\[Phi] V2/(V1 \[Minus] V2).", "Text"],
+Cell["Astigmatizm: q\:0131ya d\:00e1ste ush\:0131n meridional (tangencial, T) h\:00e1m sagittal (S) tegisliklerdegi nurlar h\:00e1r q\:0131yl\:0131 aral\:0131qta fokuslanad\:0131. \:00dashinshi t\:00e1rtipte (z_T \[Minus] z_P) = 3 (z_S \[Minus] z_P), bul jerde z_P \[Dash] Peccval beti.", "Text"],
+Cell["Diafragmalaw: aperturan\:0131 kishireytkende sferal\:0131q aberraciyal\:0131q d\:00e1q ~a^3 tez kemeyedi, biraq difrakciyal\:0131q d\:00e1q (Eyri radius\:0131 r_A = 1.22 \[Lambda] N, N = f/D) \:00falkeyedi \[Dash] optimal diafragma bar.", "Text"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["1. Sh\:0131yshalard\:0131\:0144 dispersiyas\:0131 h\:00e1m optikal\:0131q sistema", "Section"],
+Cell["Sellmeyer formulas\:0131 (\[Lambda] \[Dash] mkm). Sistema betler diziminen turad\:0131: {R, t, material}, R \[Dash] iymeklik radius\:0131 (mm, R > 0 \[Dash] oray\:0131 o\:0144da, Infinity \[Dash] tegis bet), t \[Dash] keyingi betke shekemgi qal\:0131\:0144l\:0131q, material \[Dash] betten keyingi orta.", "Text"],
+Cell["ClearAll[\"Global`*\"];
+outDir = FileNameJoin[{Quiet@Check[NotebookDirectory[], Directory[]], \"natiyjeler_p4\"}];
+If[! DirectoryQ[outDir], CreateDirectory[outDir]];
+show[g_, name_String] := (Export[FileNameJoin[{outDir, name}], g]; g);
+
+sellmeier = <|
+   \"N-BK7\" -> {{1.03961212, 0.231792344, 1.01046945}, {0.00600069867, 0.0200179144, 103.560653}},
+   \"F2\" -> {{1.34533359, 0.209073176, 0.937357162}, {0.00997743871, 0.0470450767, 111.886764}}|>;
+{lF, lD, lC} = {0.4861327, 0.5875618, 0.6562725};   (* F, d, C s\:0131z\:0131qlar\:0131, mkm *)
+
+nGlass[\"air\", _] := 1.;
+nGlass[g_String, lam_?NumericQ] := Module[{b, c, l2 = lam^2},
+   {b, c} = sellmeier[g]; Sqrt[1 + Total[b l2/(l2 - c)]]];
+abbe[g_String] := (nGlass[g, lD] - 1)/(nGlass[g, lF] - nGlass[g, lC]);
+
+(* betlerdi\:0144 t\:00f3belerini\:0144 z koordinatalar\:0131 *)
+zVertices[sys_] := Most[FoldList[Plus, 0., sys[[All, 2]]]];", "Input"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["2. Paraksial h\:00e1m an\:0131q (vektorl\:0131q) trassirovka", "Section"],
+Cell["Paraksial trassirovka (y \[Dash] nu us\:0131l\:0131): nu' = nu \[Minus] y c (n2 \[Minus] n1), y' = y + t nu'/n2. N\:00e1tiyje: effektiv fokus aral\:0131\:01f5\:0131 (EFL) h\:00e1m artq\:0131 fokus kesindisi (BFL).", "Text"],
+Cell["paraxial[sys_, lam_: lD] := Module[{y = 1., nu = 0., n1 = 1., n2, c, len = Length[sys]},
+   Do[
+    n2 = nGlass[sys[[k, 3]], lam];
+    c = If[sys[[k, 1]] === Infinity, 0., 1./sys[[k, 1]]];
+    nu = nu - y c (n2 - n1);
+    If[k < len, y = y + sys[[k, 2]] nu/n2];
+    n1 = n2, {k, len}];
+   {-n1/nu, -y n1/nu}];                 (* {EFL, BFL} *)
+focusZ[sys_, lam_: lD] := Last[zVertices[sys]] + paraxial[sys, lam][[2]];
+
+(* an\:0131q 3D trassirovka *)
+intersect[p_, d_, r_, zv_] := If[r === Infinity, (zv - p[[3]])/d[[3]],
+   Module[{c = {0., 0., zv + r}, l, b, disc},
+    l = p - c; b = d . l; disc = b^2 - (l . l - r^2);
+    If[disc < 0, Throw[$Failed], -b - Sign[r] Sqrt[disc]]]];
+normal[q_, r_, zv_] := If[r === Infinity, {0., 0., -1.}, (q - {0., 0., zv + r})/r];
+refract[d_, nn_, mu_] := Module[{ci = -nn . d, k},
+   k = 1 - mu^2 (1 - ci^2);
+   If[k < 0, Throw[$Failed], mu d + (mu ci - Sqrt[k]) nn]];   (* k<0: tol\:0131q ishki sha\:01f5\:0131l\:0131s\:0131w *)
+
+(* trace qaytarad\:0131: {noqatlar dizimi, so\:0144\:01f5\:0131 ba\:01f5\:0131t} yamasa $Failed *)
+trace[sys_, p0_, d0_, lam_: lD] := Catch[
+   Module[{p = N[p0], d = Normalize[N[d0]], pts, n1 = 1., n2, zs = zVertices[sys], s},
+    pts = {p};
+    Do[
+     s = intersect[p, d, sys[[k, 1]], zs[[k]]];
+     p = p + s d;
+     n2 = nGlass[sys[[k, 3]], lam];
+     d = refract[d, normal[p, sys[[k, 1]], zs[[k]]], n1/n2];
+     AppendTo[pts, p]; n1 = n2, {k, Length[sys]}];
+    {pts, d}]];
+
+toPlane[p_, d_, z_] := p + (z - p[[3]])/d[[3]] d;
+axisCrossing[p_, d_] := p[[3]] - p[[2]] d[[3]]/d[[2]];
+lsaOf[sys_, h_, lam_: lD] := Module[{r = trace[sys, {0, h, -20}, {0, 0, 1}, lam]},
+   If[r === $Failed, Missing[], axisCrossing[Last[r[[1]]], r[[2]]] - focusZ[sys, lam]]];", "Input"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["3. Linza konstruktorlar\:0131 h\:00e1m j\:00e1rdemshi funkciyalar", "Section"],
+Cell["singletFromQ[f_, q_, t_: 4., g_: \"N-BK7\"] := Module[{n = nGlass[g, lD], c1, c2},
+   c1 = (q + 1)/(2 f (n - 1)); c2 = (q - 1)/(2 f (n - 1));
+   {{If[Abs[c1] < 10^-12, Infinity, 1/c1], t, g},
+    {If[Abs[c2] < 10^-12, Infinity, 1/c2], 0., \"air\"}}];
+
+(* jab\:0131st\:0131r\:0131l\:01f5an axromatikal\:0131q dublet: jupqa linza te\:0144lemeleri + R3 ti
+   F h\:00e1m C fokuslar\:0131 te\:0144 bolatu\:01f5\:0131nday d\:00e1llew *)
+achromat[f_: 100., g1_: \"N-BK7\", g2_: \"F2\", t1_: 6., t2_: 2.5] :=
+  Module[{v1 = abbe[g1], v2 = abbe[g2], phi1, phi2, n1, n2, r1, r2, r3, make, chroma, lo, hi, mid, s, k},
+   phi1 = (1/f) v1/(v1 - v2); phi2 = -(1/f) v2/(v1 - v2);
+   n1 = nGlass[g1, lD]; n2 = nGlass[g2, lD];
+   r1 = 2 (n1 - 1)/phi1; r2 = -r1;
+   r3 = 1/(1/r2 - phi2/(n2 - 1));
+   make[r_] := {{r1, t1, g1}, {r2, t2, g2}, {r, 0., \"air\"}};
+   chroma[r_] := focusZ[make[r], lF] - focusZ[make[r], lC];
+   (* bisekciya us\:0131l\:0131 *)
+   {lo, hi} = {0.7 r3, 1.4 r3};
+   If[chroma[lo] chroma[hi] > 0, {lo, hi} = {0.4 r3, 2.5 r3}];
+   Do[mid = (lo + hi)/2;
+    If[chroma[lo] chroma[mid] <= 0, hi = mid, lo = mid], {80}];
+   s = make[(lo + hi)/2];
+   k = f/paraxial[s][[1]];             (* fokus aral\:0131\:01f5\:0131n f ge keltiriw *)
+   {k #[[1]], k #[[2]], #[[3]]} & /@ s];
+
+(* linzan\:0131 s\:0131z\:0131w *)
+sag[r_, y_] := If[r === Infinity, 0., r - Sign[r] Sqrt[r^2 - y^2]];
+lensGraphics[sys_, a_] := Module[{zs = zVertices[sys], ys = Subdivide[-a, a, 60], polys = {}},
+   Do[If[sys[[k, 3]] =!= \"air\",
+     AppendTo[polys, Polygon[Join[
+        {zs[[k]] + sag[sys[[k, 1]], #], #} & /@ ys,
+        {zs[[k + 1]] + sag[sys[[k + 1, 1]], #], #} & /@ Reverse[ys]]]]],
+    {k, Length[sys] - 1}];
+   {EdgeForm[Black], FaceForm[Directive[Opacity[0.5], LightBlue]], polys}];
+
+(* k\:00f3sherge parallel nurd\:0131\:0144 (z, y) s\:0131n\:0131q s\:0131z\:0131\:01f5\:0131 *)
+rayLine[sys_, h_, zEnd_, lam_: lD] := Module[{r = trace[sys, {0, h, -20}, {0, 0, 1}, lam]},
+   If[r === $Failed, {},
+    Line[Append[r[[1]], toPlane[Last[r[[1]]], r[[2]], zEnd]][[All, {3, 2}]]]]];
+
+(* kirgiziw zrachog\:0131nda\:01f5\:0131 polyar tor (diafragma linzada) *)
+pupilGrid[a_, nr_: 12] := Prepend[
+   Flatten[Table[a i/nr {Cos[2. Pi j/(6 i)], Sin[2. Pi j/(6 i)]}, {i, nr}, {j, 0, 6 i - 1}], 1],
+   {0., 0.}];
+
+(* d\:00e1q diagrammas\:0131: s\:00fawret tegisligindegi {x, y} noqatlar\:0131 (mm) *)
+spot[sys_, a_, zImg_, angDeg_: 0., lam_: lD, nr_: 12] := Module[{th = angDeg Degree, d0, res},
+   d0 = N[{0, Sin[th], Cos[th]}];
+   res = DeleteCases[trace[sys, Append[#, 0.] - 10. d0, d0, lam] & /@ pupilGrid[a, nr], $Failed];
+   toPlane[Last[#[[1]]], #[[2]], zImg][[{1, 2}]] & /@ res];
+
+rmsRadius[pts_] := Module[{m = Mean[pts]}, Sqrt[Mean[Total[(# - m)^2] & /@ pts]]];
+
+(* RMS radius\:0131 e\:0144 kishi bol\:01f5an s\:00fawret tegisligi: {z, RMS} *)
+bestFocus[sys_, a_, lam_: lD, ang_: 0.] := Module[{z0 = focusZ[sys, lam], zz, vals, k, f},
+   f[z_] := rmsRadius[spot[sys, a, z, ang, lam, 6]];
+   zz = z0 + Subdivide[-4., 4., 40];
+   Do[vals = f /@ zz; k = First@Ordering[vals, 1];
+    zz = Subdivide[zz[[Max[k - 1, 1]]], zz[[Min[k + 1, Length[zz]]]], 12], {3}];
+   vals = f /@ zz; k = First@Ordering[vals, 1];
+   {zz[[k]], vals[[k]]}];
+
+plotOpts = Sequence[Frame -> True, GridLines -> Automatic,
+   GridLinesStyle -> Directive[GrayLevel[0.85]], ImageSize -> 420];", "Input"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["Taps\:0131rma 1. Nurlard\:0131 trassirovkalaw. Sferal\:0131q aberraciya", "Section"],
+Cell["f = 100 mm, N-BK7 sh\:0131ysh\:0131s\:0131nan simmetriyal\:0131 eki t\:00e1repleme d\:00f3\:0144es linza (q = 0), t = 5 mm, maksimal jar\:0131m apertura 12.5 mm (F/4).", "Text"],
+Cell["f0 = 100.; aMax = 12.5;
+lens = singletFromQ[f0, 0., 5.];
+{efl, bfl} = paraxial[lens]; zPar = focusZ[lens];
+Print[\"Linza: R1 = \", NumberForm[lens[[1, 1]], {6, 2}], \" mm, R2 = \", NumberForm[lens[[2, 1]], {6, 2}],
+  \" mm, n_d = \", NumberForm[nGlass[\"N-BK7\", lD], {6, 5}]];
+Print[\"Paraksial: EFL = \", NumberForm[efl, {7, 3}], \" mm, BFL = \", NumberForm[bfl, {7, 3}],
+  \" mm, z_par = \", NumberForm[zPar, {7, 3}], \" mm\"];
+
+hs = Subdivide[0.5, aMax, 24];
+lsa = lsaOf[lens, #] & /@ hs;
+a3 = First@LeastSquares[Transpose[{hs^2}], lsa];      (* LSA \[TildeTilde] A h^2 *)
+Print[\"\:00dashinshi t\:00e1rtip koefficienti A = \", NumberForm[a3, {7, 5}], \" 1/mm\"];
+TableForm[Table[{hs[[i]], lsa[[i]], a3 hs[[i]]^2}, {i, 1, 25, 4}],
+ TableHeadings -> {None, {\"h, mm\", \"LSA, mm\", \"A h\.b2, mm\"}}]", "Input"],
+Cell["show[GraphicsRow[{
+   Graphics[{lensGraphics[lens, aMax + 1],
+     Table[{ColorData[\"Rainbow\"][Abs[h]/aMax], rayLine[lens, h, zPar + 8]}, {h, Subdivide[-aMax, aMax, 14]}],
+     {Red, Dashed, Line[{{zPar, -14}, {zPar, 14}}]}},
+    Frame -> True, AspectRatio -> 0.6, FrameLabel -> {\"z, mm\", \"y, mm\"},
+    PlotLabel -> \"Nurlard\:0131 trassirovkalaw\", ImageSize -> 420],
+   Graphics[{Table[{ColorData[\"Rainbow\"][Abs[h]/aMax], rayLine[lens, h, zPar + 2]}, {h, Subdivide[-aMax, aMax, 14]}],
+     {Red, Dashed, Line[{{zPar, -1}, {zPar, 1}}]}},
+    PlotRange -> {{zPar - 5, zPar + 1}, {-0.6, 0.6}}, Frame -> True, AspectRatio -> 0.6,
+    FrameLabel -> {\"z, mm\", \"y, mm\"}, PlotLabel -> \"Fokus \:00e1tirap\:0131 (q\:0131z\:0131l \[Dash] paraksial fokus)\", ImageSize -> 420],
+   ListLinePlot[{Transpose[{lsa, hs}], Transpose[{a3 hs^2, hs}]},
+    PlotStyle -> {Automatic, Dashed}, PlotMarkers -> {Automatic, None},
+    PlotLegends -> {\"an\:0131q trassirovka\", \"A h\.b2\"}, FrameLabel -> {\"LSA, mm\", \"h, mm\"},
+    PlotLabel -> \"Boyl\:0131q sferal\:0131q aberraciya\", plotOpts]}, ImageSize -> 1300], \"1_trassirovka_sferaliq.png\"]", "Input"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["Taps\:0131rma 2. Diafragmalaw arqal\:0131 sferal\:0131q aberraciyan\:0131 kemeytiw", "Section"],
+Cell["H\:00e1r q\:0131yl\:0131 aperturalarda paraksial fokusta h\:00e1m e\:0144 jaqs\:0131 fokusta d\:00e1q diagrammalar\:0131; RMS radiust\:0131\:0144 apertura\:01f5a \:01f5\:00e1rezliligi; difrakciyan\:0131 esapqa al\:0131p optimal diafragman\:0131 tab\:0131w.", "Text"],
+Cell["spotPlot[pts_, title_] := ListPlot[1000 pts, AspectRatio -> 1, PlotStyle -> PointSize[0.006],
+   Frame -> True, FrameLabel -> {\"x, mkm\", \"y, mkm\"}, PlotLabel -> Style[title, 9], ImageSize -> 260];
+
+show[Grid[Table[
+   Module[{p1 = spot[lens, a, zPar], zb, p2},
+    zb = First@bestFocus[lens, a]; p2 = spot[lens, a, zb];
+    {spotPlot[p1, StringForm[\"a = `` mm, paraksial fokus\nRMS = `` mkm\", a, NumberForm[1000 rmsRadius[p1], 3]]],
+     spotPlot[p2, StringForm[\"a = `` mm, e\:0144 jaqs\:0131 fokus \[CapitalDelta]z = `` mm\nRMS = `` mkm\", a,
+       NumberForm[zb - zPar, 3], NumberForm[1000 rmsRadius[p2], 3]]]}],
+   {a, {12.5, 8., 4., 2.}}] // Transpose], \"2a_daq_diagrammalari.png\"]", "Input"],
+Cell["aList = Subdivide[1., 12.5, 15];
+rGeom = 1000 (Last@bestFocus[lens, #] & /@ aList);       (* mkm *)
+nNum = f0/(2 aList);
+rAiry = 1.22 lD nNum;                                     (* mkm *)
+rTot = Sqrt[rGeom^2 + rAiry^2];
+kOpt = First@Ordering[rTot, 1];
+pFit = LeastSquares[Transpose[{ConstantArray[1., Length[aList]], Log[aList]}], Log[rGeom]];
+Print[\"RMS radius ~ a^\", NumberForm[pFit[[2]], 3], \"  (teoriya: a^3)\"];
+Print[\"Optimal jar\:0131m apertura \[TildeTilde] \", NumberForm[aList[[kOpt]], 3], \" mm (F/\",
+  NumberForm[nNum[[kOpt]], 3], \"), j\:0131y\:0131nd\:0131 d\:00e1q \[TildeTilde] \", NumberForm[rTot[[kOpt]], 3], \" mkm\"];
+
+show[GraphicsRow[{
+   ListLogLogPlot[Transpose[{aList, rGeom}], Joined -> True, PlotMarkers -> Automatic,
+    FrameLabel -> {\"jar\:0131m apertura a, mm\", \"RMS radius, mkm\"},
+    PlotLabel -> \"Diafragmalawd\:0131\:0144 t\:00e1siri (~a\.b3)\", plotOpts],
+   ListLinePlot[{Transpose[{nNum, rGeom}], Transpose[{nNum, rAiry}], Transpose[{nNum, rTot}]},
+    PlotStyle -> {Automatic, Automatic, Directive[Black, Thick]},
+    PlotLegends -> {\"geometriyal\:0131q aberraciya\", \"Eyri radius\:0131 1.22\[Lambda]N\", \"j\:0131y\:0131nd\:0131\"},
+    PlotRange -> {{3, 50}, {0, 60}}, FrameLabel -> {\"N = f/D\", \"d\:00e1q radius\:0131, mkm\"},
+    PlotLabel -> \"Aberraciya h\:00e1m difrakciya: optimal diafragma\",
+    Epilog -> {Red, Dotted, Line[{{nNum[[kOpt]], 0}, {nNum[[kOpt]], 60}}]}, plotOpts]},
+  ImageSize -> 950], \"2b_diafragmalaw.png\"]", "Input"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["Taps\:0131rma 3. Linza formas\:0131n ta\:0144law (iyiw)", "Section"],
+Cell["qs = Subdivide[-2., 3., 50]; aQ = 10.;
+lsaQ = lsaOf[singletFromQ[f0, #, 5.], aQ] & /@ qs;
+nd = nGlass[\"N-BK7\", lD];
+qTh = 2 (nd^2 - 1)/(nd + 2);
+Print[\"Sanl\:0131 optimum q \[TildeTilde] \", qs[[First@Ordering[Abs[lsaQ], 1]]],
+  \";  teoriya q_opt = 2(n\.b2-1)/(n+2) = \", NumberForm[qTh, 4]];
+TableForm[{{\"plosko-d\:00f3\:0144es, d\:00f3\:0144es t\:00e1repi nur\:01f5a (q = +1)\", lsaOf[singletFromQ[f0, 1., 5.], aQ]},
+  {\"eki t\:00e1repleme d\:00f3\:0144es (q = 0)\", lsaOf[singletFromQ[f0, 0., 5.], aQ]},
+  {\"plosko-d\:00f3\:0144es, tegis t\:00e1repi nur\:01f5a (q = \[Minus]1)\", lsaOf[singletFromQ[f0, -1., 5.], aQ]}},
+ TableHeadings -> {None, {\"Linza formas\:0131\", \"LSA (h = 10 mm), mm\"}}]", "Input"],
+Cell["show[GraphicsRow[{
+   ListLinePlot[Transpose[{qs, Abs[lsaQ]}], PlotMarkers -> Automatic,
+    FrameLabel -> {\"q = (R2+R1)/(R2\[Minus]R1)\", \"|LSA|, mm\"},
+    PlotLabel -> \"Linzan\:0131 iyiw: sferal\:0131q aberraciyan\:0131\:0144 minimum\:0131\",
+    Epilog -> {Red, Dashed, Line[{{qTh, 0}, {qTh, 10}}]}, plotOpts],
+   ListLinePlot[Table[Transpose[{lsaOf[singletFromQ[f0, q, 5.], #] & /@ hs, hs}], {q, {-1., 0., qTh}}],
+    PlotLegends -> {\"q = \[Minus]1\", \"q = 0\", \"q = q_opt\"}, FrameLabel -> {\"LSA, mm\", \"h, mm\"},
+    PlotLabel -> \"H\:00e1r q\:0131yl\:0131 formada\:01f5\:0131 linzalar\", plotOpts]}, ImageSize -> 950], \"3_linzani_iyiw.png\"]", "Input"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["Taps\:0131rma 4. Xromatikal\:0131q aberraciya h\:00e1m axromatikal\:0131q dublet", "Section"],
+Cell["{v1, v2} = abbe /@ {\"N-BK7\", \"F2\"};
+Print[\"Abbe sanlar\:0131: N-BK7 V = \", NumberForm[v1, 4], \";  F2 V = \", NumberForm[v2, 4]];
+ach = achromat[f0];
+Print[\"Dublet radiuslar\:0131 (mm): \", NumberForm[ach[[All, 1]], {7, 2}]];
+sing = singletFromQ[f0, qTh, 5.];
+lams = Subdivide[0.42, 0.72, 60];
+fSing = focusZ[sing, #] - focusZ[sing] & /@ lams;
+fAch = focusZ[ach, #] - focusZ[ach] & /@ lams;
+Print[\"Singlet: z'(C) \[Minus] z'(F) = \", NumberForm[focusZ[sing, lC] - focusZ[sing, lF], 4],
+  \" mm  (teoriya f/V = \", NumberForm[f0/v1, 4], \" mm)\"];
+Print[\"Axromat: z'(C) \[Minus] z'(F) = \", NumberForm[focusZ[ach, lC] - focusZ[ach, lF], 3], \" mm\"];
+Print[\"Ekilemshi spektr (420\[Dash]720 nm): \", NumberForm[Max[fAch] - Min[fAch], 3], \" mm\"];", "Input"],
+Cell["show[GraphicsRow[{
+   ListLinePlot[{Transpose[{1000 lams, fSing}], Transpose[{1000 lams, fAch}]},
+    PlotLegends -> {\"singlet (N-BK7)\", \"axromat (N-BK7 + F2)\"},
+    FrameLabel -> {\"\[Lambda], nm\", \"z'(\[Lambda]) \[Minus] z'(d), mm\"},
+    PlotLabel -> \"Fokus orn\:0131n\:0131\:0144 \[Lambda] \:01f5a \:01f5\:00e1rezliligi\",
+    GridLines -> {1000 {lF, lD, lC}, Automatic}, Frame -> True, ImageSize -> 420],
+   ListLinePlot[Transpose[{1000 lams, 1000 fAch}], PlotStyle -> Orange,
+    FrameLabel -> {\"\[Lambda], nm\", \"z'(\[Lambda]) \[Minus] z'(d), mkm\"},
+    PlotLabel -> \"Axromatt\:0131\:0144 ekilemshi spektri\", plotOpts],
+   Graphics[{Table[{ColorData[\"VisibleSpectrum\"][1000 l], rayLine[sing, h, zPar + 3, l]},
+      {l, {0.45, 0.5876, 0.66}}, {h, {-10., 10.}}]},
+    PlotRange -> {{zPar - 8, zPar + 3}, {-1.2, 1.2}}, Frame -> True, AspectRatio -> 0.8,
+    FrameLabel -> {\"z, mm\", \"y, mm\"}, PlotLabel -> \"Singlet: re\:0144li nurlard\:0131\:0144 fokuslar\:0131\",
+    ImageSize -> 360]}, ImageSize -> 1300], \"4_xromatikaliq.png\"]", "Input"],
+Cell["show[GraphicsRow[Table[
+   Module[{zb = First@bestFocus[s[[1]], 6.]},
+    ListPlot[Table[1000 spot[s[[1]], 6., zb, 0., l, 8], {l, {0.45, 0.5876, 0.66}}],
+     PlotStyle -> (Directive[PointSize[0.008], ColorData[\"VisibleSpectrum\"][#]] & /@ {450, 588, 660}),
+     AspectRatio -> 1, Frame -> True, FrameLabel -> {\"x, mkm\", \"y, mkm\"},
+     PlotLegends -> {\"450 nm\", \"588 nm\", \"660 nm\"},
+     PlotLabel -> s[[2]] <> \": polixromatik d\:00e1q (F/8)\", ImageSize -> 380]],
+   {s, {{sing, \"singlet\"}, {ach, \"axromat\"}}}]], \"4b_polixromatik_daq.png\"]", "Input"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["Taps\:0131rma 5. Astigmatizm h\:00e1m maydan iymekligi", "Section"],
+Cell["Diafragma linzada turad\:0131. Bas nur (diafragma oray\:0131 arqal\:0131 \:00f3tken nur) \:00e1tirap\:0131nda ji\:0144ishke tangencial (y ba\:01f5\:0131t\:0131nda \[PlusMinus]\[Delta]) h\:00e1m sagittal (x ba\:01f5\:0131t\:0131nda \[Delta]) d\:00e1steler trassirovkalanad\:0131; olard\:0131\:0144 kesilisiw noqatlar\:0131 T h\:00e1m S fokuslar\:0131n beredi.", "Text"],
+Cell["tsFoci[sys_, thDeg_, delta_: 0.05, lam_: lD] :=
+  Module[{d0, st, rc, r1, r2, r3, p1, d1, p2, d2, p3, d3, s, u, qT, qS},
+   d0 = N[{0, Sin[thDeg Degree], Cos[thDeg Degree]}];
+   st[px_, py_] := {px, py, 0.} - 10. d0;
+   rc = trace[sys, st[0., 0.], d0, lam];
+   r1 = trace[sys, st[0., delta], d0, lam]; r2 = trace[sys, st[0., -delta], d0, lam];
+   {p1, d1} = {Last[r1[[1]]], r1[[2]]}; {p2, d2} = {Last[r2[[1]]], r2[[2]]};
+   {s, u} = LinearSolve[{{d1[[2]], -d2[[2]]}, {d1[[3]], -d2[[3]]}},
+     {p2[[2]] - p1[[2]], p2[[3]] - p1[[3]]}];
+   qT = p1 + s d1;                                  (* tangencial fokus *)
+   r3 = trace[sys, st[delta, 0.], d0, lam];
+   {p3, d3} = {Last[r3[[1]]], r3[[2]]};
+   qS = p3 - p3[[1]]/d3[[1]] d3;                    (* sagittal fokus: x = 0 *)
+   {qT, qS, {Last[rc[[1]]], rc[[2]]}}];
+
+lensA = sing; zpA = focusZ[lensA]; efA = paraxial[lensA][[1]];
+angles = Subdivide[0., 20., 20];
+ts = tsFoci[lensA, Max[#, 0.001]] & /@ angles;
+zT = ts[[All, 1, 3]] - zpA; zS = ts[[All, 2, 3]] - zpA;
+zP = -(efA Tan[angles Degree])^2/(2 nd efA);       (* Peccval beti (jupqa linza) *)
+TableForm[Table[{angles[[i]], zT[[i]], zS[[i]], zP[[i]], (zT[[i]] - zP[[i]])/(zS[[i]] - zP[[i]])},
+  {i, 5, 21, 4}], TableHeadings -> {None, {\"\[Theta], \[Degree]\", \"z_T, mm\", \"z_S, mm\", \"z_P, mm\",
+   \"(z_T\[Minus]z_P)/(z_S\[Minus]z_P)\"}}]", "Input"],
+Cell["show[GraphicsRow[{
+   ListLinePlot[{Transpose[{zT, angles}], Transpose[{zS, angles}], Transpose[{zP, angles}],
+     Transpose[{(zT + zS)/2, angles}]},
+    PlotStyle -> {Red, Blue, Directive[Black, Dashed], Directive[Darker[Green], Dotted]},
+    PlotLegends -> {\"tangencial (T)\", \"sagittal (S)\", \"Peccval beti (P)\", \"orta\"},
+    FrameLabel -> {\"z \[Minus] z_par, mm\", \"\[Theta], \[Degree]\"},
+    PlotLabel -> \"Astigmatizm h\:00e1m maydan iymekligi\", plotOpts],
+   ListLinePlot[Transpose[{angles, zS - zT}], PlotMarkers -> Automatic,
+    FrameLabel -> {\"\[Theta], \[Degree]\", \"z_S \[Minus] z_T, mm\"},
+    PlotLabel -> \"Astigmatikal\:0131q ay\:0131rma\", plotOpts]}, ImageSize -> 950], \"5a_astigmatizm.png\"]", "Input"],
+Cell["ang = 15.; aSt = 3.;
+{qT15, qS15, {pc15, dc15}} = tsFoci[lensA, ang];
+show[GraphicsRow[Table[
+   Module[{zi = pl[[1]], pts, yc},
+    pts = spot[lensA, aSt, zi, ang, lD, 10];
+    yc = toPlane[pc15, dc15, zi][[2]];
+    ListPlot[1000 ({#[[1]], #[[2]] - yc} & /@ pts), AspectRatio -> 1,
+     PlotRange -> {{-260, 260}, {-260, 260}}, PlotStyle -> PointSize[0.006], Frame -> True,
+     FrameLabel -> {\"x, mkm\", \"y \[Minus] y_bas, mkm\"},
+     PlotLabel -> Style[\"\[Theta] = 15\[Degree]: \" <> pl[[2]], 9], ImageSize -> 300]],
+   {pl, {{qT15[[3]], \"tangencial fokus\"}, {(qT15[[3]] + qS15[[3]])/2, \"e\:0144 kishi shash\:0131raw d\:00f3\:0144gelegi\"},
+     {qS15[[3]], \"sagittal fokus\"}}}]], \"5b_astigmatizm_daqlari.png\"]", "Input"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["Interaktiv model", "Section"],
+Cell["Linzan\:0131\:0144 forma faktor\:0131n q, jar\:0131m aperturan\:0131 a h\:00e1m tolq\:0131n uz\:0131nl\:0131\:01f5\:0131n \[Lambda] \:00f3zgertip, nurlar d\:00e1stesini\:0144 fokus \:00e1tirap\:0131nda\:01f5\:0131 k\:00f3rinisin baqla\:0144.", "Text"],
+Cell["Manipulate[
+ Module[{s = singletFromQ[100., q, 5.], zp, lsaA},
+  zp = focusZ[s, lD]; lsaA = lsaOf[s, a, lam];
+  Column[{
+    Graphics[{lensGraphics[s, 13.5],
+      {ColorData[\"VisibleSpectrum\"][1000 lam],
+       Table[rayLine[s, h, zp + 6, lam], {h, Subdivide[-a, a, 12]}]},
+      {Gray, Dashed, Line[{{zp, -14}, {zp, 14}}]}},
+     PlotRange -> If[zoom, {{zp - 8, zp + 3}, {-1.5, 1.5}}, {{-22, zp + 8}, {-14, 14}}],
+     Frame -> True, AspectRatio -> 0.55,
+     FrameLabel -> {\"z, mm\", \"y, mm\"}, ImageSize -> 600],
+    Row[{\"LSA(a) = \", NumberForm[lsaA, 4], \" mm;   f(\[Lambda]) = \",
+      NumberForm[paraxial[s, lam][[1]], 5], \" mm\"}]}]],
+ {{q, 0., \"forma faktor\:0131 q\"}, -2., 3., Appearance -> \"Labeled\"},
+ {{a, 10., \"jar\:0131m apertura a, mm\"}, 1., 12.5, Appearance -> \"Labeled\"},
+ {{lam, 0.5876, \"\[Lambda], mkm\"}, 0.42, 0.72, Appearance -> \"Labeled\"},
+ {{zoom, False, \"fokus \:00e1tirap\:0131n \:00falkeytiw\"}, {False, True}},
+ SaveDefinitions -> True]", "Input"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["\:00d3z betinshe or\:0131nlaw ush\:0131n taps\:0131rmalar", "Section"],
+Cell["1. F2 flint sh\:0131ysh\:0131s\:0131nan islengen linza ush\:0131n optimal q faktor\:0131n sanl\:0131 tab\:0131\:0144 h\:00e1m q_opt = 2(n^2 \[Minus] 1)/(n + 2) formulas\:0131 menen sal\:0131st\:0131r\:0131\:0144.
+2. Linzan\:0131\:0144 qal\:0131\:0144l\:0131\:01f5\:0131n t = 2...12 mm aral\:0131\:01f5\:0131nda \:00f3zgertip, LSA \:01f5a t\:00e1sirin izertle\:0144.
+3. Axromatt\:0131 basqa jup sh\:0131ysh\:0131lar menen d\:00fazi\:0144 (Sellmeyer koefficientlerin katalogtan al\:0131\:0144), ekilemshi spektrdi sal\:0131st\:0131r\:0131\:0144.
+4. Diafragman\:0131 linzadan ald\:0131\:01f5a j\:0131l\:0131st\:0131r\:0131p (bas nurd\:0131 diafragma oray\:0131 arqal\:0131 \:00f3tkerip), astigmatizmni\:0144 \:00f3zgerisin izertle\:0144.
+5. \[Lambda] = 0.45 h\:00e1m 0.65 mkm ush\:0131n optimal diafragma san\:0131n tab\:0131\:0144.", "Text"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["Qada\:01f5alaw sorawlar\:0131", "Section"],
+Cell["1. Paraksial jaq\:0131nlas\:0131w degenimiz ne? On\:0131\:0144 qollan\:0131l\:0131w shegaras\:0131 qanday?
+2. Nege boyl\:0131q sferal\:0131q aberraciya h^2 qa, al k\:00f3ldene\:0144 aberraciya h^3 qa proporcional?
+3. Linza formas\:0131 sferal\:0131q aberraciya\:01f5a qalay t\:00e1sir etedi? Plosko-d\:00f3\:0144es linzan\:0131 qays\:0131 t\:00e1repi menen nur\:01f5a qarat\:0131w kerek?
+4. Abbe san\:0131 neni xarakterleydi? Axromatl\:0131q sh\:00e1rtin keltirip sh\:0131\:01f5ar\:0131\:0144.
+5. Ekilemshi spektr ne sebepten payda bolad\:0131?
+6. Tangencial h\:00e1m sagittal fokuslar, Peccval beti degen ne?
+7. Nege diafragman\:0131 sheksiz kishireytiw s\:00fawret sapas\:0131n jaqs\:0131lamayd\:0131?", "Text"]
+}, Open]]
+}, Open]]
+},
+WindowSize->{1100, 850},
+StyleDefinitions->"Default.nb"
+]

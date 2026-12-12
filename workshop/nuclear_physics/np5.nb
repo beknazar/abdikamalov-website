@@ -1,0 +1,131 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["Kompyuterlik praktikum \:2116 5. Rezerford t\:00e1jiriybesi", "Title"],
+
+Cell["\:00abYadro fizikas\:0131 h\:00e1m elementar b\:00f3leksheler fizikas\:0131\:00bb kurs\:0131", "Subtitle"],
+
+Cell["\:03b1-b\:00f3lekshelerdi\:0144 alt\:0131n yadrolar\:0131nda shash\:0131raw\:0131n modellestiriw; Rezerford formulas\:0131n tekseriw; yadro \:00f3lshemlerin bahalaw.", "Text"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+
+Cell["1. \:03b1-b\:00f3lekshelerdi\:0144 alt\:0131n (Au, Z = 79) yadros\:0131n\:0131\:0144 Kulon maydan\:0131nda\:01f5\:0131 qoz\:01f5al\:0131s\:0131n sanl\:0131 us\:0131lda (NDSolve) modellestiriw h\:00e1m traektoriyalard\:0131 s\:00fawretlew.", "Text"],
+
+Cell["2. Shash\:0131raw m\:00fayeshi \:03b8 menen n\:0131shanalaw parametri b aras\:0131nda\:01f5\:0131 baylan\:0131st\:0131 sanl\:0131 h\:00e1m analitik us\:0131lda sal\:0131st\:0131r\:0131w.", "Text"],
+
+Cell["3. Monte-Karlo us\:0131l\:0131nda juqa alt\:0131n folgada\:01f5\:0131 shash\:0131rawd\:0131 modellestiriw h\:00e1m Rezerford formulas\:0131n tekseriw.", "Text"],
+
+Cell["4. Geyger\:2013Marsden (1913) t\:00e1jiriybe ma\:01f5l\:0131wmatlar\:0131n talq\:0131law.", "Text"],
+
+Cell["5. Yadro zaryad\:0131 Z-ti h\:00e1m yadro radius\:0131n (r0 parametrin) bahalaw.", "Text"],
+
+Cell["Q\:0131sqasha teoriya", "Section"],
+
+Cell["\:03b1-b\:00f3lekshe (zaryad\:0131 ze, z = 2) yadro (zaryad\:0131 Ze) menen Kulon iyteriliwi n\:00e1tiyjesinde giperbola boy\:0131nsha qoz\:01f5alad\:0131.", "Text"],
+
+Cell["Ma\:0144lay soql\:0131\:01f5\:0131s\:0131wda\:01f5\:0131 e\:0144 jaq\:0131n jaq\:0131nlas\:0131w aral\:0131\:01f5\:0131:   d = z Z e\:00b2/(4\:03c0\:03b5\:2080 E),   e\:00b2/(4\:03c0\:03b5\:2080) = 1.44 MeV\:00b7fm.", "Text"],
+
+Cell["Shash\:0131raw m\:00fayeshi menen n\:0131shanalaw parametri aras\:0131nda\:01f5\:0131 baylan\:0131s:   b = (d/2)\:00b7ctg(\:03b8/2).", "Text"],
+
+Cell["Rezerford formulas\:0131:   d\:03c3/d\:03a9 = (d/4)\:00b2 / sin\:2074(\:03b8/2).", "Text"],
+
+Cell["\:03b8 m\:00fayeshine shash\:0131ra\:01f5anda e\:0144 jaq\:0131n jaq\:0131nlas\:0131w aral\:0131\:01f5\:0131:   r_min = (d/2)\:00b7[1 + 1/sin(\:03b8/2)].", "Text"],
+
+Cell["Qal\:0131\:0144l\:0131\:01f5\:0131 t, kontsentraciyas\:0131 n bol\:01f5an folgadan \:0394\:03a9 dene m\:00fayeshine shash\:0131ra\:01f5an b\:00f3leksheler san\:0131:   \:0394N = N\:2080\:00b7n\:00b7t\:00b7(d\:03c3/d\:03a9)\:00b7\:0394\:03a9.", "Text"],
+
+Cell["Eger r_min yadro k\:00fashlerini\:0144 t\:00e1sir radius\:0131nan (R_int) kishi bolsa, Rezerford formulas\:0131 buz\:0131lad\:0131. Us\:0131 arqal\:0131 yadro \:00f3lshemin bahalaw\:01f5a bolad\:0131:   R_int \:2248 r\:2080 (A_Au^(1/3) + A_\:03b1^(1/3)).", "Text"],
+
+Cell["1. Fizikal\:0131q turaql\:0131lar h\:00e1m tiykar\:01f5\:0131 funkciyalar", "Section"],
+
+Cell["ClearAll[\"Global`*\"];\nSeedRandom[2026];\n\nk0 = 1.439964;        (* e^2/(4 Pi eps0), MeV fm *)\nmAlpha = 3727.379;    (* \:03b1-b\:00f3lekshe massas\:0131, MeV/c^2 *)\nzA = 2;               (* \:03b1-b\:00f3lekshe zaryad san\:0131 *)\nzAu = 79;             (* alt\:0131nn\:0131\:0144 zaryad san\:0131 *)\naAu = 197;            (* alt\:0131nn\:0131\:0144 massa san\:0131 *)\naAlpha = 4;           (* \:03b1-b\:00f3lekshe massa san\:0131 *)\nnAvog = 6.02214076*^23;\nrhoAu = 19.32;        (* g/sm^3 *)\nmMolAu = 196.967;     (* g/mol *)\neAlpha = 5.0;         (* \:03b1-b\:00f3lekshe kinetikal\:0131q energiyas\:0131, MeV *)", "Input"],
+
+Cell["(* ma\:0144lay soql\:0131\:01f5\:0131s\:0131w aral\:0131\:01f5\:0131 d, fm *)\ndHead[en_, zz_:79] := zA zz k0/en;\n(* shash\:0131raw m\:00fayeshi \:03b8(b), radian *)\nthetaOfB[b_, en_, zz_:79] := 2 ArcTan[dHead[en, zz]/(2 b)];\n(* n\:0131shanalaw parametri b(\:03b8), fm *)\nbOfTheta[th_, en_, zz_:79] := dHead[en, zz]/2 Cot[th/2];\n(* Rezerford differencial kesimi, fm^2/sr *)\nruth[th_, en_, zz_:79] := (dHead[en, zz]/4)^2/Sin[th/2]^4;\n(* [th1, th2] aral\:0131\:01f5\:0131na shash\:0131raw kesimi (analitik integral), fm^2 *)\nsigmaBin[th1_, th2_, en_, zz_:79] := Pi dHead[en, zz]^2/4 (1/Sin[th1/2]^2 - 1/Sin[th2/2]^2);\n(* e\:0144 jaq\:0131n jaq\:0131nlas\:0131w aral\:0131\:01f5\:0131 r_min(\:03b8), fm *)\nrMin[th_, en_, zz_:79] := dHead[en, zz]/2 (1 + 1/Sin[th/2]);\n\nPrint[\"\:03b1-b\:00f3lekshe energiyas\:0131  E = \", eAlpha, \" MeV\"];\nPrint[\"Ma\:0144lay soql\:0131\:01f5\:0131s\:0131w aral\:0131\:01f5\:0131  d = \", NumberForm[dHead[eAlpha], {5, 2}], \" fm\"];\nPrint[\"\:03b1-b\:00f3lekshe tezligi  v/c = \", NumberForm[Sqrt[2 eAlpha/mAlpha], {5, 4}]];", "Input"],
+
+Cell["2. Traektoriyalard\:0131 sanl\:0131 modellestiriw", "Section"],
+
+Cell["Nyuton te\:0144lemesi: m r'' = k r/r\:00b3, k = zZe\:00b2/(4\:03c0\:03b5\:2080). Birlikler: fm, MeV, c = 1. Yadro qoz\:01f5almayd\:0131 dep esaplanad\:0131 (m_Au \:226b m_\:03b1). B\:00f3lekshe x = \:2212L noqat\:0131nan b biyiklikte ush\:0131p keledi.", "Text"],
+
+Cell["trajectory[b_?NumericQ, en_?NumericQ, L_:3000.] := Module[\n  {kk = zA zAu k0/mAlpha, v = Sqrt[2 en/mAlpha], tmax, sol, x, y, t},\n  tmax = 2.2 L/v;\n  sol = First@NDSolve[{\n      x''[t] == kk x[t]/(x[t]^2 + y[t]^2)^(3/2),\n      y''[t] == kk y[t]/(x[t]^2 + y[t]^2)^(3/2),\n      x[0] == -L, y[0] == b, x'[0] == v, y'[0] == 0},\n     {x, y}, {t, 0, tmax},\n     PrecisionGoal -> 10, AccuracyGoal -> 10, MaxSteps -> Infinity];\n  {x /. sol, y /. sol, tmax}];\n\n(* sanl\:0131 shash\:0131raw m\:00fayeshi: aq\:0131r\:01f5\:0131 tezlik ba\:01f5\:0131t\:0131 boy\:0131nsha *)\nthetaNum[b_?NumericQ, en_?NumericQ, L_:2.*^5] := Module[{fx, fy, tm},\n  {fx, fy, tm} = trajectory[b, en, L];\n  ArcTan[fx'[tm], fy'[tm]]];", "Input"],
+
+Cell["bList = {0.5, 5, 10, 20, 30, 50, 80, 120, 200};\ntabTheta = Table[\n   With[{tn = thetaNum[b, eAlpha]/Degree, tt = thetaOfB[b, eAlpha]/Degree},\n    {b, tn, tt, tn - tt}], {b, bList}];\nPrint[\"Kishi ay\:0131rma b\:00f3lekshe sheksizlikten emes, x = \:2212L noqat\:0131nan basla\:01f5an\:0131 ush\:0131n payda bolad\:0131.\"];\nTableForm[tabTheta,\n TableHeadings -> {None, {\"b, fm\", \"\:03b8 san, \:00b0\", \"\:03b8 teor, \:00b0\", \"ay\:0131rma, \:00b0\"}}]", "Input"],
+
+Cell["fan = Table[trajectory[If[b == 0., 10.^-6, b], eAlpha, 400.],\n   {b, Subdivide[-120., 120., 32]}];\n\ntrajPlot = Show[\n  Table[ParametricPlot[{fan[[i, 1]][t], fan[[i, 2]][t]}, {t, 0, fan[[i, 3]]},\n    PlotStyle -> ColorData[\"BlueGreenYellow\"][(i - 1)/32.]], {i, Length[fan]}],\n  Graphics[{EdgeForm[Black], Yellow, Disk[{0, 0}, 8],\n    Red, Dashed, Circle[{0, 0}, dHead[eAlpha]/2]}],\n  PlotRange -> {{-400, 400}, {-400, 400}}, AspectRatio -> 1, Axes -> False,\n  Frame -> True, FrameLabel -> {\"x, fm\", \"y, fm\"}, ImageSize -> 420,\n  PlotLabel -> \"\:03b1-b\:00f3lekshelerdi\:0144 traektoriyalar\:0131 (E = 5 MeV)\"];\n\nthetaBPlot = Show[\n  LogLinearPlot[thetaOfB[b, eAlpha]/Degree, {b, 0.1, 1000}, PlotStyle -> Blue],\n  ListLogLinearPlot[tabTheta[[All, {1, 2}]], PlotStyle -> {Red, PointSize[0.02]}],\n  Frame -> True, FrameLabel -> {\"N\:0131shanalaw parametri b, fm\", \"Shash\:0131raw m\:00fayeshi \:03b8, \:00b0\"},\n  PlotLabel -> \"\:03b8(b): s\:0131z\:0131q \:2014 teoriya, noqatlar \:2014 sanl\:0131 esap\",\n  PlotRange -> {0, 185}, GridLines -> Automatic, ImageSize -> 420];\n\nGraphicsRow[{trajPlot, thetaBPlot}, ImageSize -> 900]", "Input"],
+
+Cell["Interaktiv model: energiya h\:00e1m n\:0131shanalaw parametrin \:00f3zgertip, traektoriyan\:0131 baqla\:0144.", "Text"],
+
+Cell["Manipulate[\n Module[{tr = trajectory[If[b == 0., 10.^-6, b], en, 400.]},\n  ParametricPlot[{tr[[1]][t], tr[[2]][t]}, {t, 0, tr[[3]]},\n   PlotRange -> {{-400, 400}, {-400, 400}}, PlotStyle -> {Thick, Blue},\n   Frame -> True, FrameLabel -> {\"x, fm\", \"y, fm\"}, Axes -> False, ImageSize -> 400,\n   Epilog -> {EdgeForm[Black], Yellow, Disk[{0, 0}, 8], Black,\n     Text[Row[{\"\:03b8 = \", NumberForm[Abs[thetaOfB[b, en]]/Degree, {5, 1}], \"\:00b0,  r_min = \",\n        NumberForm[rMin[Abs[thetaOfB[b, en]], en], {5, 1}], \" fm\"}], {0, 360}]}]],\n {{en, 5., \"E, MeV\"}, 2., 20.},\n {{b, 30., \"b, fm\"}, -200., 200.}]", "Input"],
+
+Cell["3. Monte-Karlo: juqa alt\:0131n folgada shash\:0131raw", "Section"],
+
+Cell["Bir m\:00e1rte shash\:0131raw jaq\:0131nlas\:0131w\:0131. H\:00e1r bir \:03b1-b\:00f3leksheni\:0144 b < b_max aral\:0131qta qandayda bir yadro\:01f5a jaq\:0131nlas\:0131w itimall\:0131\:01f5\:0131 P = n t \:03c0 b_max\:00b2. Bunday b\:00f3lekshelerdi\:0144 b m\:00e1nisi d\:00f3\:0144gelek maydan\:0131nda te\:0144 b\:00f3listirilgen: b = b_max \:221a\:03be, \:03be \:2208 [0, 1].", "Text"],
+
+Cell["nAu = rhoAu nAvog/mMolAu 10^6;   (* yadrolar kontsentraciyas\:0131, 1/m^3 *)\ntFoil = 1.0*^-6;                 (* folga qal\:0131\:0144l\:0131\:01f5\:0131, m *)\nnt = nAu tFoil 10^-30;           (* 1/fm^2 *)\nthetaMin = 5. Degree;\nbMax = bOfTheta[thetaMin, eAlpha];\npSc = nt Pi bMax^2;\nn0 = 2*10^8;                     (* t\:00fasiwshi \:03b1-b\:00f3leksheler san\:0131 *)\n\nnSc = RandomVariate[BinomialDistribution[n0, pSc]];\nbMC = bMax Sqrt[RandomReal[1, nSc]];\nthMC = thetaOfB[bMC, eAlpha];\n\nPrint[\"Yadrolar kontsentraciyas\:0131 n = \", ScientificForm[nAu, 4], \" m\:207b\:00b3\"];\nPrint[\"b_max (\:03b8_min = 5\:00b0) = \", NumberForm[bMax, {6, 1}], \" fm\"];\nPrint[\"Shash\:0131raw itimall\:0131\:01f5\:0131 P(\:03b8 > 5\:00b0) = \", ScientificForm[pSc, 4]];\nPrint[\"\:03b8 > 5\:00b0 m\:00fayeshke shash\:0131ra\:01f5anlar: \", nSc];\nnBack = Total[UnitStep[thMC - Pi/2]];\nPrint[\"\:03b8 > 90\:00b0 m\:00fayeshke shash\:0131ra\:01f5anlar: \", nBack, \"   (\:00falesi \", ScientificForm[N[nBack/n0], 3], \")\"];", "Input"],
+
+Cell["edges = N[Range[10, 180, 5] Degree];\ncounts = BinCounts[thMC, {edges}];\ncenters = MovingAverage[edges, 2];\nnTheor = n0 nt sigmaBin[Most[edges], Rest[edges], eAlpha];\ndOmega = 2 Pi (Cos[Most[edges]] - Cos[Rest[edges]]);\n\nTableForm[\n Transpose[{centers/Degree, counts, Round[nTheor, 0.1],\n   Round[counts Sin[centers/2]^4/dOmega, 0.01]}],\n TableHeadings -> {None, {\"\:03b8, \:00b0\", \"N_MK\", \"N_teor\", \"N\:00b7sin\:2074(\:03b8/2)/\:0394\:03a9\"}}]", "Input"],
+
+Cell["Yadro zaryad\:0131n absolyut normirovka boy\:0131nsha an\:0131qlaw: N_i = Z\:00b2\:00b7g_i, bul jerde g_i = N\:2080 n t \:03c3_i(Z = 1). Salmaql\:0131 s\:0131z\:0131ql\:0131 approksimaciya (salmaqlar 1/N_i).", "Text"],
+
+Cell["gZ1 = n0 nt sigmaBin[Most[edges], Rest[edges], eAlpha, 1];\nfitZ = LinearModelFit[Transpose[{gZ1, counts}], {xg}, xg,\n   IncludeConstantBasis -> False, Weights -> 1/counts,\n   VarianceEstimatorFunction -> (1 &)];\nz2 = First[fitZ[\"BestFitParameters\"]];\nz2Err = First[fitZ[\"ParameterErrors\"]];\nzFit = Sqrt[z2]; zErr = z2Err/(2 zFit);\nchi2 = Total[(counts - z2 gZ1)^2/counts];\nPrint[\"Yadro zaryad\:0131:  Z = \", NumberForm[zFit, {5, 2}], \" \:00b1 \", NumberForm[zErr, {3, 2}],\n  \"    \:03c7\:00b2/\:03bd = \", NumberForm[chi2/(Length[counts] - 1), {4, 2}]];", "Input"],
+
+Cell["yMC = counts/dOmega;\nyErr = Sqrt[counts]/dOmega;\n\nmcPlot1 = Show[\n  LogPlot[n0 nt ruth[th Degree, eAlpha], {th, 8, 179}, PlotStyle -> Red],\n  ListLogPlot[Transpose[{centers/Degree, MapThread[Around, {yMC, yErr}]}],\n   PlotStyle -> Blue],\n  Frame -> True, FrameLabel -> {\"\:03b8, \:00b0\", \"\:0394N/\:0394\:03a9, sr\:207b\:00b9\"}, ImageSize -> 420,\n  PlotLabel -> \"M\:00fayeshlik b\:00f3listiriliw: s\:0131z\:0131q \:2014 Rezerford, noqatlar \:2014 MK\"];\n\nconst = n0 nt (dHead[eAlpha]/4)^2;\nmcPlot2 = Show[\n  ListPlot[Transpose[{centers/Degree,\n     MapThread[Around, {yMC Sin[centers/2]^4, yErr Sin[centers/2]^4}]}],\n   PlotStyle -> Blue, PlotRange -> {0, 2 const}],\n  Plot[const, {th, 0, 180}, PlotStyle -> Red],\n  Frame -> True, FrameLabel -> {\"\:03b8, \:00b0\", \"(\:0394N/\:0394\:03a9)\:00b7sin\:2074(\:03b8/2)\"}, ImageSize -> 420,\n  PlotLabel -> \"K\:00f3beytpe turaql\:0131 bol\:0131w\:0131 kerek\"];\n\nGraphicsRow[{mcPlot1, mcPlot2}, ImageSize -> 900]", "Input"],
+
+Cell["4. Geyger\:2013Marsden (1913) t\:00e1jiriybe ma\:01f5l\:0131wmatlar\:0131", "Section"],
+
+Cell["Alt\:0131n folga ush\:0131n scintillyaciyalar san\:0131 N(\:03b8) (sal\:0131st\:0131rmal\:0131 birliklerde). Rezerford formulas\:0131 boy\:0131nsha N\:00b7sin\:2074(\:03b8/2) turaql\:0131 bol\:0131w\:0131 kerek.", "Text"],
+
+Cell["gmTheta = {150, 135, 120, 105, 75, 60, 45, 37.5, 30, 22.5, 15};\ngmN = {33.1, 43.0, 51.9, 69.5, 211, 477, 1435, 3300, 7800, 27300, 132000};\ns4 = Sin[gmTheta Degree/2]^4;\n\nTableForm[Transpose[{gmTheta, gmN, Round[gmN s4, 0.01]}],\n TableHeadings -> {None, {\"\:03b8, \:00b0\", \"N\", \"N\:00b7sin\:2074(\:03b8/2)\"}}]", "Input"],
+
+Cell["(* ln N = ln C \:2212 n ln sin(\:03b8/2): n d\:00e1rejesin an\:0131qlaw (Puasson salmaqlar\:0131) *)\ngmFit = LinearModelFit[Transpose[{Log[Sin[gmTheta Degree/2]], Log[gmN]}], xs, xs,\n   Weights -> gmN];\ngmFit[\"ParameterTable\"]\n\nnExp = -gmFit[\"BestFitParameters\"][[2]];\nnErr = gmFit[\"ParameterErrors\"][[2]];\nPrint[\"N \:221d 1/sin\:207f(\:03b8/2) modeli:  n = \", NumberForm[nExp, {5, 3}], \" \:00b1 \",\n  NumberForm[nErr, {4, 3}], \"   (teoriya: n = 4)\"];\nPrint[\"Ortasha N\:00b7sin\:2074(\:03b8/2) = \", NumberForm[Mean[gmN s4], {4, 1}], \" \:00b1 \",\n  NumberForm[StandardDeviation[gmN s4], {3, 1}]];", "Input"],
+
+Cell["gmPlot1 = Show[\n  ListLogPlot[Transpose[{gmTheta, gmN}], PlotStyle -> Black, PlotMarkers -> {Automatic, 12}],\n  LogPlot[{Mean[gmN s4]/Sin[th Degree/2]^4,\n    Exp[gmFit[\"BestFitParameters\"][[1]]]/Sin[th Degree/2]^nExp}, {th, 12, 160},\n   PlotStyle -> {Red, {Blue, Dashed}},\n   PlotLegends -> {\"C/sin\:2074(\:03b8/2)\", \"C/sin\:207f(\:03b8/2)\"}],\n  Frame -> True, FrameLabel -> {\"\:03b8, \:00b0\", \"N (scintillyaciyalar)\"}, ImageSize -> 420,\n  PlotLabel -> \"Geyger\:2013Marsden ma\:01f5l\:0131wmatlar\:0131\"];\n\ngmPlot2 = Show[\n  ListLinePlot[Transpose[{gmTheta, gmN s4}], PlotMarkers -> Automatic,\n   PlotStyle -> Black, PlotRange -> {0, 60}],\n  Plot[Mean[gmN s4], {th, 0, 160}, PlotStyle -> {Red, Dashed}],\n  Frame -> True, FrameLabel -> {\"\:03b8, \:00b0\", \"N\:00b7sin\:2074(\:03b8/2)\"}, ImageSize -> 420,\n  PlotLabel -> \"N\:00b7sin\:2074(\:03b8/2) \:2248 const\"];\n\nGraphicsRow[{gmPlot1, gmPlot2}, ImageSize -> 900]", "Input"],
+
+Cell["5. Yadro \:00f3lshemin bahalaw", "Section"],
+
+Cell["5a. Rezerfordt\:0131\:0144 joqar\:01f5\:0131 shegaras\:0131", "Subsection"],
+
+Cell["\:03b8 = 150\:00b0 te formula or\:0131nlan\:01f5an, demek yadro radius\:0131 r_min(150\:00b0) dan kishi.", "Text"],
+
+Cell["TableForm[\n {{\"Po-210\", 5.0, Round[rMin[150 Degree, 5.0], 0.1]},\n  {\"Po-214 (RaC')\", 7.69, Round[rMin[150 Degree, 7.69], 0.1]}},\n TableHeadings -> {None, {\"Derek\", \"E, MeV\", \"R_yadro < r_min(150\:00b0), fm\"}}]", "Input"],
+
+Cell["5b. Joqar\:0131 energiyalarda Rezerford formulas\:0131nan aw\:0131tq\:0131w", "Subsection"],
+
+Cell["\:00abT\:00e1jiriybe\:00bb modeli: r_min < R_int bol\:01f5anda yadro k\:00fashleri t\:00e1sirinen sanaq Rezerford m\:00e1nisinen kishireyedi: f(r_min) = 1/(1 + exp((R_int \:2212 r_min)/a)). Jas\:0131r\:0131n parametrler: r0 = 1.41 fm, a = 0.6 fm. Studentler R_int-ti ma\:01f5l\:0131wmatlardan tabad\:0131.", "Text"],
+
+Cell["r0True = 1.41; aDiff = 0.6;                       (* jas\:0131r\:0131n \:00abt\:00e1biyat\:00bb parametrleri *)\nrIntTrue = N[r0True (aAu^(1/3) + aAlpha^(1/3))];\nnRuth = 2000;                                     (* Rezerford boy\:0131nsha k\:00fatiletu\:01f5\:0131n sanaq *)\nfermi[r_, rr_, a_] := 1/(1 + Exp[(rr - r)/a]);\n\nexperiment[thDeg_, ens_List] := Module[{rm, obs},\n  rm = rMin[thDeg Degree, ens];\n  obs = RandomVariate[PoissonDistribution[nRuth fermi[#, rIntTrue, aDiff]]] & /@ rm;\n  Transpose[{rm, N[obs/nRuth], N[Sqrt[Max[#, 1]]/nRuth] & /@ obs}]];\n\nangles = {30, 60, 90, 150};\nens = Range[10., 60., 2.];\nexpData = AssociationMap[experiment[#, ens] &, angles];\nallData = Join @@ Values[expData];", "Input"],
+
+Cell["fitR = NonlinearModelFit[allData[[All, {1, 2}]], fermi[r, rr, a], {{rr, 8.}, {a, 1.}}, r,\n   Weights -> 1/allData[[All, 3]]^2, VarianceEstimatorFunction -> (1 &)];\nfitR[\"ParameterTable\"]\n\n{rFit, aFit} = {rr, a} /. fitR[\"BestFitParameters\"];\nrErr = fitR[\"ParameterErrors\"][[1]];\nr0Fit = rFit/(aAu^(1/3) + aAlpha^(1/3));\nr0Err = rErr/(aAu^(1/3) + aAlpha^(1/3));\nrAuFit = r0Fit aAu^(1/3);\neHalf60 = zA zAu k0 (1 + 1/Sin[30 Degree])/(2 rFit);\n\nPrint[\"T\:00e1sirlesiw radius\:0131  R_int = \", NumberForm[rFit, {5, 2}], \" \:00b1 \", NumberForm[rErr, {4, 3}],\n  \" fm   (diffuzl\:0131q a = \", NumberForm[aFit, {3, 2}], \" fm)\"];\nPrint[\"\:03b8 = 60\:00b0 te aw\:0131tq\:0131w baslanatu\:01f5\:0131n energiya \:2248 \", NumberForm[eHalf60, {4, 1}], \" MeV\"];\nPrint[\"Radius parametri  r0 = \", NumberForm[r0Fit, {4, 3}], \" \:00b1 \", NumberForm[r0Err, {4, 4}], \" fm\"];\nPrint[\"Alt\:0131n yadros\:0131n\:0131\:0144 radius\:0131  R_Au = r0\:00b7A^(1/3) = \", NumberForm[rAuFit, {4, 2}], \" fm\"];\nPrint[\"Sal\:0131st\:0131r\:0131w: elektronlar shash\:0131raw\:0131nan r0 \:2248 1.2 fm,  R_Au \:2248 \",\n  NumberForm[N[1.2 aAu^(1/3)], {4, 2}], \" fm\"];\nPrint[\"Atom radius\:0131 ~ 1.4\:00b710\:2075 fm  \:2192  yadro atomnan ~ \", Round[1.44*^5/rAuFit], \" ese kishi\"];", "Input"],
+
+Cell["colors = {Blue, Orange, Darker[Green], Red};\nenPlot = ListLinePlot[\n  Table[Transpose[{ens, MapThread[Around, {expData[th][[All, 2]], expData[th][[All, 3]]}]}],\n   {th, angles}],\n  PlotMarkers -> Automatic, PlotStyle -> colors,\n  PlotLegends -> (Row[{\"\:03b8 = \", #, \"\:00b0\"}] & /@ angles),\n  Frame -> True, FrameLabel -> {\"E_\:03b1, MeV\", \"N / N_Rezerford\"}, ImageSize -> 420,\n  PlotLabel -> \"Rezerford formulas\:0131nan aw\:0131tq\:0131w\"];\n\nrPlot = Show[\n  ListPlot[\n   Table[MapThread[{#1, Around[#2, #3]} &, Transpose[expData[th]]], {th, angles}],\n   PlotStyle -> colors, PlotRange -> {{0, 25}, {-0.05, 1.15}}],\n  Plot[fermi[r, rFit, aFit], {r, 3, 25}, PlotStyle -> {Black, Thick}],\n  Graphics[{Black, Dotted, Line[{{rFit, -0.05}, {rFit, 1.15}}]}],\n  Frame -> True, FrameLabel -> {\"r_min, fm\", \"N / N_Rezerford\"}, ImageSize -> 420,\n  PlotLabel -> Row[{\"Barl\:0131q m\:00fayeshler bir iymeklikke t\:00fasedi; R_int = \",\n     NumberForm[rFit, {4, 2}], \" fm\"}]];\n\nGraphicsRow[{enPlot, rPlot}, ImageSize -> 900]", "Input"],
+
+Cell["6. \:00d3z betinshe or\:0131nlaw ush\:0131n taps\:0131rmalar", "Section"],
+
+Cell["1. eAlpha m\:00e1nisin 4, 7.69 h\:00e1m 10 MeV etip \:00f3zgerti\:0144. d, b(\:03b8) h\:00e1m traektoriyalar qalay \:00f3zgeredi? N\:00e1tiyjelerdi t\:00fasindiri\:0144.", "Text"],
+
+Cell["2. Monte-Karlo b\:00f3limin alt\:0131n orn\:0131na g\:00famis (Z = 47) h\:00e1m m\:0131s (Z = 29) ush\:0131n or\:0131nla\:0144. d\:03c3/d\:03a9 \:221d Z\:00b2 ekenin tekseri\:0144.", "Text"],
+
+Cell["3. n0 m\:00e1nisin 10 ese kemeyti\:0144. Z-ti\:0144 statistikal\:0131q q\:00e1teligi qalay \:00f3zgeredi? (K\:00fatiletu\:01f5\:0131n n\:00e1tiyje: \:221a10 ese artad\:0131.)", "Text"],
+
+Cell["4. Geyger\:2013Marsden ma\:01f5l\:0131wmatlar\:0131nda kishi m\:00fayeshlerde (15\:00b0\:201337.5\:00b0) N\:00b7sin\:2074(\:03b8/2) k\:00f3beytpesini\:0144 \:00falkenirek bol\:0131w sebeplerin talq\:0131la\:0144 (k\:00f3p m\:00e1rte shash\:0131raw, detektor \:00f3lshemi, m\:00fayesh q\:00e1teligi).", "Text"],
+
+Cell["5. 5b-b\:00f3limde \:03b8 = 60\:00b0 ush\:0131n aw\:0131tq\:0131w baslanatu\:01f5\:0131n energiyan\:0131 grafikten tab\:0131\:0144 h\:00e1m r_min formulas\:0131 arqal\:0131 R_int-ti qolda esapla\:0144.", "Text"],
+
+Cell["6. Yadron\:0131\:0144 qaytar\:0131w (otdacha) effektin esapqa al\:0131\:0144: E orn\:0131na massalar oray\:0131 sistemas\:0131nda\:01f5\:0131 energiya E_c = E\:00b7A_Au/(A_Au + A_\:03b1) qollan\:0131\:0144. N\:00e1tiyje qanshal\:0131q \:00f3zgeredi?", "Text"],
+
+Cell["7. Qada\:01f5alaw sorawlar\:0131", "Section"],
+
+Cell["1. Tomson modeli nelikten \:00falken m\:00fayeshli shash\:0131rawd\:0131 t\:00fasindire almad\:0131?", "Text"],
+
+Cell["2. Rezerford formulas\:0131 qanday boljawlar\:01f5a tiykarlan\:01f5an?", "Text"],
+
+Cell["3. N\:0131shanalaw parametri h\:00e1m effektiv kesim degenimiz ne?", "Text"],
+
+Cell["4. Nelikten \:03b8 \:2192 0 de d\:03c3/d\:03a9 sheksizlikke umt\:0131lad\:0131? Haq\:0131yqatl\:0131qta bul qalay sheklenedi (elektronlar t\:00e1repinen ekranlaw)?", "Text"],
+
+Cell["5. Rezerford formulas\:0131 klassikal\:0131q h\:00e1m kvantl\:0131q mexanikada birdey n\:00e1tiyje beredi \:2014 bu\:01f5an sebep ne?", "Text"],
+
+Cell["6. Rezerford t\:00e1jiriybesi tiykar\:0131nda yadro \:00f3lshemine qanday shegara al\:0131w\:01f5a bolad\:0131? Joqar\:0131 energiyalarda nelikten formula buz\:0131lad\:0131?", "Text"]
+},
+WindowSize->{1100, 850},
+FrontEndVersion->"13.0",
+StyleDefinitions->"Default.nb"
+]

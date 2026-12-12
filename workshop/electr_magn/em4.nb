@@ -1,0 +1,196 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+Notebook[{
+Cell["Kompyuterlik praktikum \:21164", "Title"],
+
+Cell["Elektr s\:0131y\:0131ml\:0131l\:0131\:01f5\:0131. Kondensatorlar", "Subtitle"],
+
+Cell["\:00abElektr h\:00e1m magnetizm\:00bb kurs\:0131 boy\:0131nsha kompyuterlik praktikumlar", "Subsubtitle"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+
+Cell[TextData[{"Tegis kondensatord\:0131\:0144 s\:0131y\:0131ml\:0131l\:0131\:01f5\:0131n\:0131\:0144 plastinkalar maydan\:0131na, olar aras\:0131nda\:01f5\:0131 aral\:0131qqa h\:00e1m dielektrikke baylan\:0131sl\:0131l\:0131\:01f5\:0131n kompyuterlik modellestiriw arqal\:0131 \:00fayreniw; kondensatorlard\:0131 izbe-iz h\:00e1m parallel jal\:01f5aw n\:0131zaml\:0131qlar\:0131n tekseriw; elektr maydan\:0131n\:0131\:0144 energiyas\:0131n esaplaw."}], "Text"],
+
+Cell["Teoriyal\:0131q ma\:01f5l\:0131wmatlar", "Section"],
+
+Cell[TextData[{"Kondensator dep dielektrik qatlam menen aj\:0131rat\:0131l\:01f5an eki \:00f3tkizgishten (qaplamadan) turatu\:01f5\:0131n sistema\:01f5a ayt\:0131lad\:0131. Kondensatord\:0131\:0144 elektr s\:0131y\:0131ml\:0131l\:0131\:01f5\:0131 bir qaplaman\:0131\:0144 zaryad\:0131n\:0131\:0144 qaplamalar aras\:0131nda\:01f5\:0131 kernewge qatnas\:0131na te\:0144:"}], "Text"],
+
+Cell[TextData[{"C = q / U,     [C] = 1 F (farad)"}], "DisplayFormula"],
+
+Cell[TextData[{"Tegis kondensatord\:0131\:0144 s\:0131y\:0131ml\:0131l\:0131\:01f5\:0131:"}], "Text"],
+
+Cell[TextData[{"C = \:03b5 ", Cell[BoxData[SubscriptBox["\:03b5", "0"]]], " S / d"}], "DisplayFormula"],
+
+Cell[TextData[{"bunda \:03b5 \:2013 dielektrikti\:0144 sal\:0131st\:0131rmal\:0131 dielektrik si\:0144iriwshiligi, ", Cell[BoxData[SubscriptBox["\:03b5", "0"]]], " = 8,85\:00b71", Cell[BoxData[SuperscriptBox["0", "\:201312"]]], " F/m \:2013 elektr turaql\:0131s\:0131, S \:2013 bir plastinkan\:0131\:0144 maydan\:0131, d \:2013 plastinkalar aras\:0131nda\:01f5\:0131 aral\:0131q."}], "Text"],
+
+Cell[TextData[{"Kondensatorlard\:0131 parallel jal\:01f5a\:01f5anda barl\:0131q kondensatorlarda\:01f5\:0131 kernew birdey, izbe-iz jal\:01f5a\:01f5anda \:2013 zaryad birdey:"}], "Text"],
+
+Cell[TextData[{Cell[BoxData[SubscriptBox["C", "par"]]], " = ", Cell[BoxData[SubscriptBox["C", "1"]]], " + ", Cell[BoxData[SubscriptBox["C", "2"]]], " + \:2026 + ", Cell[BoxData[SubscriptBox["C", "n"]]], ",          1/", Cell[BoxData[SubscriptBox["C", "izb"]]], " = 1/", Cell[BoxData[SubscriptBox["C", "1"]]], " + 1/", Cell[BoxData[SubscriptBox["C", "2"]]], " + \:2026 + 1/", Cell[BoxData[SubscriptBox["C", "n"]]]}], "DisplayFormula"],
+
+Cell[TextData[{"Zaryadlan\:01f5an kondensatord\:0131\:0144 energiyas\:0131 h\:00e1m elektr maydan\:0131 energiyas\:0131n\:0131\:0144 k\:00f3lemlik t\:0131\:01f5\:0131zl\:0131\:01f5\:0131:"}], "Text"],
+
+Cell[TextData[{"W = C ", Cell[BoxData[SuperscriptBox["U", "2"]]], "/2 = ", Cell[BoxData[SuperscriptBox["q", "2"]]], "/(2C) = q U/2,          w = \:03b5 ", Cell[BoxData[SubscriptBox["\:03b5", "0"]]], " ", Cell[BoxData[SuperscriptBox["E", "2"]]], "/2"}], "DisplayFormula"],
+
+Cell["Baslan\:01f5\:0131sh sazlawlar", "Section"],
+
+Cell[TextData[{"Turaql\:0131lard\:0131 h\:00e1m tegis kondensatord\:0131\:0144 s\:0131y\:0131ml\:0131l\:0131\:01f5\:0131n esaplaw funkciyas\:0131n an\:0131qlaym\:0131z (barl\:0131q shamalar SI sistemas\:0131nda)."}], "Text"],
+
+Cell["ClearAll[\"Global`*\"];\neps0 = 8.8541878128*^-12;  (* elektr turaql\:0131s\:0131, F/m *)\ncapPlate[eps_, s_, d_] := eps eps0 s/d;  (* tegis kondensatord\:0131\:0144 s\:0131y\:0131ml\:0131l\:0131\:01f5\:0131, F *)\nScan[SetOptions[#, Frame -> True, GridLines -> Automatic, ImageSize -> 500, BaseStyle -> {FontSize -> 12}] &,\n  {Plot, ListPlot, LogLogPlot, ListLogLogPlot}];", "Input"],
+
+Cell["1-taps\:0131rma. S\:0131y\:0131ml\:0131l\:0131qt\:0131\:0144 plastinkalar maydan\:0131na baylan\:0131sl\:0131l\:0131\:01f5\:0131", "Section"],
+
+Cell[TextData[{"Plastinkalar aras\:0131nda\:01f5\:0131 aral\:0131q d h\:00e1m dielektrik \:00f3zgermegende s\:0131y\:0131ml\:0131l\:0131q plastinkalar maydan\:0131na tuwr\:0131 proporcional: C ~ S. \:00dash t\:00farli aral\:0131q ush\:0131n C(S) grafiklerin quram\:0131z."}], "Text"],
+
+Cell["Plot[Evaluate[Table[capPlate[1, s, dd]*10^12, {dd, {0.5*^-3, 1.*^-3, 2.*^-3}}]], {s, 0, 0.1},\n PlotLegends -> {\"d = 0,5 mm\", \"d = 1 mm\", \"d = 2 mm\"},\n FrameLabel -> {\"Plastinka maydan\:0131 S, m\:00b2\", \"S\:0131y\:0131ml\:0131l\:0131q C, pF\"},\n PlotLabel -> \"C(S) baylan\:0131sl\:0131l\:0131\:01f5\:0131 (\:03b5 = 1)\"]", "Input"],
+
+Cell["Virtual t\:00e1jiriybe: elektr turaql\:0131s\:0131 \:03b50 d\:0131 an\:0131qlaw", "Subsection"],
+
+Cell[TextData[{"\:00ab\:00d3lshew n\:00e1tiyjelerine\:00bb 2 % tos\:0131nnan q\:00e1telik qosam\:0131z, e\:0144 kishi kvadratlar us\:0131l\:0131 menen tuwr\:0131 s\:0131z\:0131qqa approksimaciyalaym\:0131z h\:00e1m q\:0131yal\:0131q k = \:03b5 ", Cell[BoxData[SubscriptBox["\:03b5", "0"]]], "/d boy\:0131nsha ", Cell[BoxData[SubscriptBox["\:03b5", "0"]]], " d\:0131 tabam\:0131z."}], "Text"],
+
+Cell["SeedRandom[2026];\nd1 = 1.*^-3;\ndataS = Table[{s, capPlate[1, s, d1]*10^12*(1 + RandomVariate[NormalDistribution[0, 0.02]])}, {s, 0.01, 0.10, 0.01}];\nfitS = LinearModelFit[dataS, x, x];\nShow[ListPlot[dataS, PlotStyle -> {Red, PointSize[0.018]}, PlotLegends -> {\"Virtual \:00f3lshewler\"}],\n Plot[fitS[x], {x, 0, 0.1}, PlotLegends -> {\"S\:0131z\:0131ql\:0131 approksimaciya\"}],\n FrameLabel -> {\"S, m\:00b2\", \"C, pF\"}, PlotRange -> All]", "Input"],
+
+Cell["k = fitS[\"BestFitParameters\"][[2]];  (* pF/m\:00b2 *)\neps0exp = k*10^-12*d1;\nGrid[{{\"Q\:0131yal\:0131q k, pF/m\:00b2\", k},\n  {\"T\:00e1jiriybeden \:03b50, F/m\", ScientificForm[eps0exp, 5]},\n  {\"Keste m\:00e1nisi \:03b50, F/m\", ScientificForm[eps0, 5]},\n  {\"Sal\:0131st\:0131rmal\:0131 q\:00e1telik, %\", 100 Abs[eps0exp - eps0]/eps0},\n  {\"Determinaciya koefficienti R\:00b2\", fitS[\"RSquared\"]}}, Frame -> All, Alignment -> Left]", "Input"],
+
+Cell["2-taps\:0131rma. S\:0131y\:0131ml\:0131l\:0131qt\:0131\:0144 plastinkalar aras\:0131nda\:01f5\:0131 aral\:0131qqa baylan\:0131sl\:0131l\:0131\:01f5\:0131", "Section"],
+
+Cell[TextData[{"S h\:00e1m \:03b5 turaql\:0131 bol\:01f5anda s\:0131y\:0131ml\:0131l\:0131q aral\:0131qqa keri proporcional: C ~ 1/d (giperbola). \:00dash t\:00farli dielektrik ush\:0131n C(d) grafiklerin quram\:0131z (S = 100 cm\:00b2)."}], "Text"],
+
+Cell["Plot[Evaluate[Table[capPlate[e, 0.01, dmm*10^-3]*10^12, {e, {1, 2.2, 7}}]], {dmm, 0.5, 10},\n PlotLegends -> {\"\:03b5 = 1 (hawa)\", \"\:03b5 = 2,2 (parafin)\", \"\:03b5 = 7 (shiyshe)\"},\n FrameLabel -> {\"Aral\:0131q d, mm\", \"S\:0131y\:0131ml\:0131l\:0131q C, pF\"},\n PlotLabel -> \"C(d) baylan\:0131sl\:0131l\:0131\:01f5\:0131 (S = 100 cm\:00b2)\", PlotRange -> All]", "Input"],
+
+Cell[TextData[{"Logarifmlik masshtabta C ~ 1/d baylan\:0131s\:0131 q\:0131yal\:0131\:01f5\:0131 \:20131 ge te\:0144 tuwr\:0131 s\:0131z\:0131q bolad\:0131:"}], "Text"],
+
+Cell["LogLogPlot[capPlate[1, 0.01, dmm*10^-3]*10^12, {dmm, 0.5, 10},\n FrameLabel -> {\"d, mm\", \"C, pF\"}, PlotLabel -> \"Logarifmlik masshtab: q\:0131yal\:0131q = \:20131\"]", "Input"],
+
+Cell["Virtual t\:00e1jiriybe", "Subsection"],
+
+Cell["SeedRandom[7];\ndataD = Table[{dmm, capPlate[1, 0.01, dmm*10^-3]*10^12*(1 + RandomVariate[NormalDistribution[0, 0.02]])}, {dmm, 0.5, 5, 0.5}];\nfitD = NonlinearModelFit[dataD, a/x, {a}, x];\nlfit = LinearModelFit[Log[dataD], x, x];\nPrint[\"Approksimaciya: C = \", fitD[\"BestFitParameters\"], \"/d;   teoriya: a = \:03b50 S = \", eps0*0.01/10^-3*10^12, \" pF\:00b7mm\"];\nPrint[\"ln C \:2013 ln d grafigini\:0144 q\:0131yal\:0131\:01f5\:0131 = \", lfit[\"BestFitParameters\"][[2]], \"  (teoriya: \:20131)\"];\nShow[ListPlot[dataD, PlotStyle -> {Red, PointSize[0.018]}, PlotLegends -> {\"Virtual \:00f3lshewler\"}],\n Plot[fitD[x], {x, 0.4, 5.2}, PlotLegends -> {\"C = a/d\"}], FrameLabel -> {\"d, mm\", \"C, pF\"}, PlotRange -> All]", "Input"],
+
+Cell["3-taps\:0131rma. Dielektrikti\:0144 t\:00e1siri", "Section"],
+
+Cell[TextData[{"Plastinkalar aras\:0131n dielektrik penen tolt\:0131r\:01f5anda s\:0131y\:0131ml\:0131l\:0131q \:03b5 ese artad\:0131. H\:00e1r q\:0131yl\:0131 dielektrikler ush\:0131n s\:0131y\:0131ml\:0131l\:0131qt\:0131 esaplaym\:0131z (S = 100 cm\:00b2, d = 1 mm)."}], "Text"],
+
+Cell["dielectrics = {{\"Hawa\", 1.0006}, {\"Teflon\", 2.1}, {\"Parafin\", 2.2}, {\"Qa\:01f5az\", 3.0},\n   {\"Slyuda\", 6.0}, {\"Shiyshe\", 7.0}, {\"Etil spirti\", 25.0}, {\"Suw\", 81.0}};\ns0 = 0.01; d0 = 1.*^-3;\ncapsD = capPlate[#, s0, d0]*10^12 & /@ dielectrics[[All, 2]];\nGrid[Prepend[MapThread[{#1[[1]], #1[[2]], NumberForm[#2, {6, 1}]} &, {dielectrics, capsD}],\n  {\"Dielektrik\", \"\:03b5\", \"C, pF\"}], Frame -> All, Background -> {None, {1 -> LightBlue}}]", "Input"],
+
+Cell["BarChart[capsD, ChartLabels -> Placed[dielectrics[[All, 1]], Axis, Rotate[#, 45 Degree] &],\n ScalingFunctions -> \"Log\", ChartStyle -> \"Pastel\", Frame -> True, ImageSize -> 520,\n FrameLabel -> {None, \"C, pF (log masshtab)\"},\n PlotLabel -> \"H\:00e1r q\:0131yl\:0131 dielektrikler ush\:0131n s\:0131y\:0131ml\:0131l\:0131q (S = 100 cm\:00b2, d = 1 mm)\"]", "Input"],
+
+Cell["B\:00f3lekley tolt\:0131r\:0131l\:01f5an kondensatorlar", "Subsection"],
+
+Cell[TextData[{"a) Plastinkalar\:01f5a parallel qal\:0131\:0144l\:0131\:01f5\:0131 t bol\:01f5an dielektrik qatlam (eki kondensator izbe-iz):"}], "Text"],
+
+Cell[TextData[{"C = ", Cell[BoxData[SubscriptBox["\:03b5", "0"]]], " S / (d \:2013 t + t/\:03b5)"}], "DisplayFormula"],
+
+Cell[TextData[{"b) Eni b, uz\:0131nl\:0131\:01f5\:0131 L bol\:01f5an plastinkalar aras\:0131na dielektrik qaptaldan x uz\:0131nl\:0131qqa kirgizilgen (eki kondensator parallel):"}], "Text"],
+
+Cell[TextData[{"C = ", Cell[BoxData[SubscriptBox["\:03b5", "0"]]], " b [\:03b5 x + (L \:2013 x)] / d"}], "DisplayFormula"],
+
+Cell["capSlab[eps_, s_, d_, t_] := eps0 s/(d - t + t/eps);\ncapSide[eps_, b_, len_, d_, xx_] := eps0 b (eps xx + (len - xx))/d;\nc0 = capPlate[1, s0, d0];\nRow[{\n  Plot[Evaluate[Table[capSlab[e, s0, d0, r d0]/c0, {e, {2.2, 7}}]], {r, 0, 1},\n   PlotLegends -> {\"\:03b5 = 2,2\", \"\:03b5 = 7\"}, FrameLabel -> {\"t/d\", \"C/C0\"}, ImageSize -> 420,\n   PlotLabel -> \"Plastinkalar\:01f5a parallel qatlam\"],\n  Plot[Evaluate[Table[capSide[e, 0.1, 0.1, d0, r 0.1]/c0, {e, {2.2, 7}}]], {r, 0, 1},\n   PlotLegends -> {\"\:03b5 = 2,2\", \"\:03b5 = 7\"}, FrameLabel -> {\"x/L\", \"C/C0\"}, ImageSize -> 420,\n   PlotLabel -> \"Dielektrik qaptaldan kirgizilgen\"]}, Spacer[15]]", "Input"],
+
+Cell[TextData[{"Juwmaq: qaptaldan kirgizilgende C(x) s\:0131z\:0131ql\:0131 \:00f3zgeredi, al parallel qatlam ush\:0131n C(t) s\:0131z\:0131ql\:0131 emes \:2013 s\:0131y\:0131ml\:0131l\:0131q tiykar\:0131nan qatlam aral\:0131qt\:0131 tol\:0131q derlik tolt\:0131r\:01f5anda keskin artad\:0131."}], "Text"],
+
+Cell["4-taps\:0131rma. Shekli \:00f3lshemli tegis kondensatord\:0131\:0144 elektr maydan\:0131 (shet effektleri)", "Section"],
+
+Cell[TextData[{"C = \:03b5 ", Cell[BoxData[SubscriptBox["\:03b5", "0"]]], " S/d formulas\:0131 plastinkalar \:00f3lshemi aral\:0131qtan k\:00f3p \:00falken bol\:01f5anda \:01f5ana dur\:0131s. Shekli plastinkalar ush\:0131n Laplas te\:0144lemesin ", Cell[BoxData[SuperscriptBox["\:2207", "2"]]], "\:03c6 = 0 shekli elementler us\:0131l\:0131 (NDSolve) menen sheshemiz. Joqar\:01f5\:0131 plastinka \:03c6 = +1, t\:00f3mengisi \:03c6 = \:20131, s\:0131rtq\:0131 shegara \:03c6 = 0 (sh\:00e1rtli birlikler)."}], "Text"],
+
+Cell["L0 = 1; h = 0.5; w = 0.05;  (* plastinka yar\:0131m uz\:0131nl\:0131\:01f5\:0131, oray\:0131n\:0131\:0144 biyikligi, yar\:0131m qal\:0131\:0144l\:0131\:01f5\:0131 *)\nreg = RegionDifference[Rectangle[{-3, -2}, {3, 2}],\n   RegionUnion[Rectangle[{-L0, h - w}, {L0, h + w}], Rectangle[{-L0, -h - w}, {L0, -h + w}]]];\nphi = NDSolveValue[{Laplacian[u[x, y], {x, y}] == 0,\n    DirichletCondition[u[x, y] == 1, Abs[x] <= L0 + 0.001 && h - w - 0.001 <= y <= h + w + 0.001],\n    DirichletCondition[u[x, y] == -1, Abs[x] <= L0 + 0.001 && -h - w - 0.001 <= y <= -h + w + 0.001],\n    DirichletCondition[u[x, y] == 0, Abs[x] >= 2.999 || Abs[y] >= 1.999]},\n   u, Element[{x, y}, reg], Method -> {\"FiniteElement\", \"MeshOptions\" -> {\"MaxCellMeasure\" -> 0.002}}];", "Input"],
+
+Cell["outside = Function[{xx, yy}, ! (Abs[xx] <= L0 && Abs[Abs[yy] - h] <= w)];\nQuiet@Show[\n  ContourPlot[phi[x, y], {x, -3, 3}, {y, -2, 2}, Contours -> 20, ColorFunction -> \"TemperatureMap\",\n   RegionFunction -> outside, PlotLegends -> Automatic, PlotPoints -> 60],\n  StreamPlot[Evaluate[-Grad[phi[x, y], {x, y}]], {x, -3, 3}, {y, -2, 2},\n   StreamStyle -> Black, StreamPoints -> Fine, RegionFunction -> outside],\n  Graphics[{Red, Rectangle[{-L0, h - w}, {L0, h + w}], Blue, Rectangle[{-L0, -h - w}, {L0, -h + w}]}],\n  AspectRatio -> Automatic, Frame -> True, FrameLabel -> {\"x\", \"y\"}, ImageSize -> 650,\n  PlotLabel -> \"Ekvipotencial s\:0131z\:0131qlar h\:00e1m k\:00fash s\:0131z\:0131qlar\:0131\"]", "Input"],
+
+Cell[TextData[{"Orta s\:0131z\:0131q (y = 0) boylap maydan kernewliligin ideal kondensator ush\:0131n E = U/d m\:00e1nisi menen sal\:0131st\:0131ram\:0131z (U = 2, d = 2(h \:2013 w) = 0,9):"}], "Text"],
+
+Cell["ideal = 2/(2 (h - w));\nQuiet@Plot[{Derivative[0, 1][phi][xx, 0], ideal}, {xx, -3, 3},\n PlotLegends -> {\"Esaplan\:01f5an |Ey| (y = 0)\", \"Ideal kondensator U/d\"},\n PlotStyle -> {Thick, {Black, Dashed}},\n Epilog -> {Opacity[0.12], Orange, Rectangle[{-L0, 0}, {L0, 2.4}]},\n FrameLabel -> {\"x\", \"|Ey| (sh\:00e1rtli birlik)\"}, PlotLabel -> \"Orta s\:0131z\:0131q boylap maydan kernewliligi\"]", "Input"],
+
+Cell["Print[\"Orayda\:01f5\:0131 |E| = \", Derivative[0, 1][phi][0, 0], \";   ideal U/d = \", N[ideal]]", "Input"],
+
+Cell[TextData[{"Plastinkalar ortas\:0131nda maydan derlik bir tekli, al olard\:0131\:0144 shetinde maydan s\:0131rtqa \:00absh\:0131\:01f5ad\:0131\:00bb h\:00e1m bir tekliligi buz\:0131lad\:0131 \:2013 bul shet effekti."}], "Text"],
+
+Cell["5-taps\:0131rma. Kondensatorlard\:0131 izbe-iz h\:00e1m parallel jal\:01f5aw", "Section"],
+
+Cell[TextData[{"S\:0131y\:0131ml\:0131l\:0131qlar\:0131 ", Cell[BoxData[SubscriptBox["C", "1"]]], " = 2 \:03bcF, ", Cell[BoxData[SubscriptBox["C", "2"]]], " = 3 \:03bcF, ", Cell[BoxData[SubscriptBox["C", "3"]]], " = 6 \:03bcF bol\:01f5an kondensatorlar U = 12 V kernewli derekke jal\:01f5an\:01f5an. Parallel h\:00e1m izbe-iz jal\:01f5aw ush\:0131n h\:00e1r bir kondensatorda\:01f5\:0131 kernewdi, zaryadt\:0131 h\:00e1m energiyan\:0131 tabam\:0131z. Esaplawlar \:03bcF, \:03bcC, \:03bcJ birliklerinde."}], "Text"],
+
+Cell["seriesC[c_List] := 1/Total[1/c];\nparallelC[c_List] := Total[c];\ncs = {2, 3, 6};  (* \:03bcF *)\nu0 = 12;         (* V *)\ncPar = parallelC[cs]; cSer = seriesC[cs];\nqPar = cs u0; uPar = ConstantArray[u0, 3]; wPar = cs u0^2/2;\nqSer = ConstantArray[cSer u0, 3]; uSer = cSer u0/cs; wSer = (cSer u0)^2/(2 cs);\nhead = {\"\", \"C, \:03bcF\", \"U, V\", \"q, \:03bcC\", \"W, \:03bcJ\"};\nColumn[{Style[\"Parallel jal\:01f5aw\", Bold],\n  Grid[Join[{head}, Transpose[{{\"C1\", \"C2\", \"C3\"}, cs, uPar, qPar, wPar}],\n    {{\"Ul\:0131wma\", cPar, u0, Total[qPar], Total[wPar]}}], Frame -> All, Background -> {None, {1 -> LightBlue}}],\n  \"\", Style[\"Izbe-iz jal\:01f5aw\", Bold],\n  Grid[Join[{head}, Transpose[{{\"C1\", \"C2\", \"C3\"}, cs, uSer, qSer, wSer}],\n    {{\"Ul\:0131wma\", cSer, Total[uSer], cSer u0, Total[wSer]}}], Frame -> All, Background -> {None, {1 -> LightBlue}}]}]", "Input"],
+
+Cell[TextData[{"Tekseriw: kondensatorlar energiyalar\:0131n\:0131\:0144 qos\:0131nd\:0131s\:0131 ekvivalent kondensatord\:0131\:0144 energiyas\:0131na te\:0144 bol\:0131w\:0131 kerek."}], "Text"],
+
+Cell["{Total[wPar] == cPar u0^2/2, Total[wSer] == cSer u0^2/2}", "Input"],
+
+Cell[TextData[{"Aralas jal\:01f5aw: (", Cell[BoxData[SubscriptBox["C", "1"]]], " \:2225 ", Cell[BoxData[SubscriptBox["C", "2"]]], ") h\:00e1m ", Cell[BoxData[SubscriptBox["C", "3"]]], " izbe-iz:"}], "Text"],
+
+Cell["cMix = seriesC[{parallelC[cs[[{1, 2}]]], cs[[3]]}]\nN[cMix]", "Input"],
+
+Cell[TextData[{"n birdey kondensatord\:0131 (C = 1) jal\:01f5aw:"}], "Text"],
+
+Cell["ListPlot[{Table[{n, parallelC[ConstantArray[1, n]]}, {n, 1, 10}],\n  Table[{n, seriesC[ConstantArray[1, n]]}, {n, 1, 10}]},\n Joined -> True, PlotMarkers -> Automatic, ScalingFunctions -> \"Log\",\n PlotLegends -> {\"Parallel: Cekv = nC\", \"Izbe-iz: Cekv = C/n\"},\n FrameLabel -> {\"Birdey kondensatorlar san\:0131 n\", \"Cekv / C\"}, PlotLabel -> \"n birdey kondensatord\:0131 jal\:01f5aw\"]", "Input"],
+
+Cell["BarChart[{wPar, wSer}, ChartLabels -> {{\"Parallel\", \"Izbe-iz\"}, None},\n ChartLegends -> {\"C1 = 2 \:03bcF\", \"C2 = 3 \:03bcF\", \"C3 = 6 \:03bcF\"}, ChartStyle -> \"Pastel\",\n Frame -> True, FrameLabel -> {None, \"W, \:03bcJ\"}, ImageSize -> 500,\n PlotLabel -> \"Energiyan\:0131\:0144 kondensatorlar aras\:0131nda b\:00f3liniwi\"]", "Input"],
+
+Cell[TextData[{"Parallel jal\:01f5a\:01f5anda e\:0144 \:00falken s\:0131y\:0131ml\:0131l\:0131ql\:0131 kondensatorda, izbe-iz jal\:01f5a\:01f5anda e\:0144 kishi s\:0131y\:0131ml\:0131l\:0131ql\:0131 kondensatorda energiya k\:00f3p toplanad\:0131."}], "Text"],
+
+Cell["6-taps\:0131rma. Elektr maydan\:0131n\:0131\:0144 energiyas\:0131", "Section"],
+
+Cell["Plot[Evaluate[Table[c*10^-6 uu^2/2*10^3, {c, {1, 2, 5}}]], {uu, 0, 100},\n PlotLegends -> {\"C = 1 \:03bcF\", \"C = 2 \:03bcF\", \"C = 5 \:03bcF\"},\n FrameLabel -> {\"Kernew U, V\", \"Energiya W, mJ\"}, PlotLabel -> \"W = CU\:00b2/2\"]", "Input"],
+
+Cell[TextData[{"Kondensatord\:0131\:0144 energiyas\:0131 on\:0131\:0144 plastinkalar\:0131 aras\:0131nda\:01f5\:0131 maydanda toplan\:01f5an\:0131n tekseremiz: W = w\:00b7S\:00b7d (S = 100 cm\:00b2, d = 1 mm, U = 100 V)."}], "Text"],
+
+Cell["uu0 = 100; cc = capPlate[1, s0, d0]; ee = uu0/d0;\nwTotal = cc uu0^2/2; wDens = eps0 ee^2/2;\nGrid[{{\"C, pF\", cc 10^12}, {\"E, V/m\", ee}, {\"W = CU\:00b2/2, J\", wTotal},\n  {\"w = \:03b50E\:00b2/2, J/m\:00b3\", wDens}, {\"w\:00b7S\:00b7d, J\", wDens s0 d0}}, Frame -> All, Alignment -> Left]", "Input"],
+
+Cell["Plastinkalard\:0131 aj\:0131ratqanda energiyan\:0131\:0144 \:00f3zgeriwi", "Subsection"],
+
+Cell[TextData[{"1) Kondensator derekten aj\:0131rat\:0131l\:01f5an (Q = const): W = ", Cell[BoxData[SuperscriptBox["Q", "2"]]], "d/(2", Cell[BoxData[SubscriptBox["\:03b5", "0"]]], "S) \:2013 d \:01f5a s\:0131z\:0131ql\:0131 artad\:0131, s\:0131rtq\:0131 k\:00fashler jum\:0131s isleydi. 2) Kondensator derekke jal\:01f5an\:01f5an (U = const): W = ", Cell[BoxData[SubscriptBox["\:03b5", "0"]]], "S", Cell[BoxData[SuperscriptBox["U", "2"]]], "/(2d) \:2013 energiya kemeyedi, zaryad derekke qaytad\:0131."}], "Text"],
+
+Cell["q0 = capPlate[1, s0, d0] uu0;\nwQ[dd_] := q0^2 dd/(2 eps0 s0);\nwU[dd_] := eps0 s0 uu0^2/(2 dd);\nw0 = wQ[d0];\nPlot[{wQ[r d0]/w0, wU[r d0]/w0}, {r, 1, 5},\n PlotLegends -> {\"Q = const (derekten aj\:0131rat\:0131l\:01f5an)\", \"U = const (derekke jal\:01f5an\:01f5an)\"},\n FrameLabel -> {\"d/d0\", \"W/W0\"}, PlotLabel -> \"Plastinkalard\:0131 aj\:0131ratqanda energiyan\:0131\:0144 \:00f3zgeriwi\"]", "Input"],
+
+Cell["force = q0^2/(2 eps0 s0);   (* plastinkalard\:0131\:0144 tart\:0131l\:0131s k\:00fashi, N *)\nGrid[{{\"Tart\:0131l\:0131s k\:00fashi F = q\:00b2/(2\:03b50S), N\", force},\n  {\"d0 \:2192 2d0 jum\:0131s A = F\:00b7d0, J\", force d0},\n  {\"\:0394W = W(2d0) \:2013 W(d0), J\", wQ[2 d0] - wQ[d0]}}, Frame -> All, Alignment -> Left]", "Input"],
+
+Cell[TextData[{"Dielektrik (\:03b5 = 7) kirgizilgende: Q = const bolsa W/", Cell[BoxData[SubscriptBox["W", "0"]]], " = 1/\:03b5, U = const bolsa W/", Cell[BoxData[SubscriptBox["W", "0"]]], " = \:03b5."}], "Text"],
+
+Cell["eIns = 7;\nGrid[{{\"\", \"Q = const\", \"U = const\"}, {\"W/W0\", N[1/eIns], eIns}}, Frame -> All]", "Input"],
+
+Cell["7-taps\:0131rma. Interaktiv model", "Section"],
+
+Cell[TextData[{"Polzunoklard\:0131 qoz\:01f5alt\:0131p, plastinkalar maydan\:0131, aral\:0131q, dielektrik h\:00e1m kernew \:00f3zgergende s\:0131y\:0131ml\:0131l\:0131qt\:0131\:0144, zaryadt\:0131\:0144, maydan kernewliligini\:0144 h\:00e1m energiyan\:0131\:0144 qalay \:00f3zgeretu\:01f5\:0131n\:0131n baqla\:0144. K\:00fash s\:0131z\:0131qlar\:0131n\:0131\:0144 san\:0131 zaryadqa proporcional."}], "Text"],
+
+Cell["Manipulate[\n Module[{cap, q, ef, wEn, wd, nLines, a},\n  cap = capPlate[eps, s*10^-4, dmm*10^-3];\n  q = cap uu; ef = uu/(dmm*10^-3); wEn = cap uu^2/2; wd = eps eps0 ef^2/2;\n  a = Sqrt[s]/2;\n  nLines = Clip[Round[3 + q/(2*10^-9)], {3, 40}];\n  Row[{\n    Graphics[{\n      {Opacity[Rescale[eps, {1, 10}, {0.05, 0.6}]], Orange, Rectangle[{-a, -dmm/2}, {a, dmm/2}]},\n      {Red, Rectangle[{-a, dmm/2}, {a, dmm/2 + 0.4}]},\n      {Blue, Rectangle[{-a, -dmm/2 - 0.4}, {a, -dmm/2}]},\n      {Darker[Green], Arrowheads[0.02],\n       Table[Arrow[{{xx, dmm/2}, {xx, -dmm/2}}], {xx, Subdivide[-0.9 a, 0.9 a, nLines - 1]}]},\n      Text[Style[\"+\", 18, Red], {a + 0.8, dmm/2}], Text[Style[\"\:2013\", 18, Blue], {a + 0.8, -dmm/2}]},\n     PlotRange -> {{-13, 13}, {-7, 7}}, ImageSize -> 420, Frame -> True, FrameTicks -> None,\n     PlotLabel -> \"Tegis kondensator modeli\"],\n    Grid[{\n      {\"S\:0131y\:0131ml\:0131l\:0131q C\", Row[{NumberForm[cap 10^12, {6, 2}], \" pF\"}]},\n      {\"Zaryad q\", Row[{NumberForm[q 10^9, {6, 3}], \" nC\"}]},\n      {\"Maydan kernewliligi E\", Row[{ScientificForm[ef, 3], \" V/m\"}]},\n      {\"Energiya W\", Row[{ScientificForm[wEn, 3], \" J\"}]},\n      {\"Energiya t\:0131\:01f5\:0131zl\:0131\:01f5\:0131 w\", Row[{ScientificForm[wd, 3], \" J/m\:00b3\"}]}},\n     Frame -> All, Alignment -> Left, BaseStyle -> {FontSize -> 13}]}, Spacer[20]]],\n {{s, 100, \"S, cm\:00b2\"}, 10, 400, Appearance -> \"Labeled\"},\n {{dmm, 2, \"d, mm\"}, 0.5, 10, Appearance -> \"Labeled\"},\n {{eps, 1, \"\:03b5\"}, 1, 10, Appearance -> \"Labeled\"},\n {{uu, 100, \"U, V\"}, 0, 1000, Appearance -> \"Labeled\"},\n SaveDefinitions -> True]", "Input"],
+
+Cell["\:00d3zbetinshe or\:0131nlaw ush\:0131n taps\:0131rmalar", "Section"],
+
+Cell["variants = {\n   {1, 50, 0.5, 2.2, 100, {1, 2, 3}}, {2, 80, 1.0, 6.0, 200, {2, 4, 4}},\n   {3, 100, 1.5, 7.0, 150, {1, 3, 6}}, {4, 120, 2.0, 2.1, 300, {3, 6, 9}},\n   {5, 150, 0.8, 3.0, 250, {2, 5, 10}}, {6, 200, 1.2, 2.2, 400, {4, 4, 8}},\n   {7, 250, 2.5, 6.0, 500, {1, 1, 2}}, {8, 60, 0.6, 7.0, 120, {5, 10, 15}},\n   {9, 300, 3.0, 3.0, 600, {2, 3, 12}}, {10, 180, 1.8, 81.0, 50, {6, 6, 3}}};\nGrid[Prepend[variants, {\"\:2116\", \"S, cm\:00b2\", \"d, mm\", \"\:03b5\", \"U, V\", \"C1, C2, C3 (\:03bcF)\"}],\n Frame -> All, Background -> {None, {1 -> LightBlue}}]", "Input"],
+
+Cell[TextData[{"\:00d3z variant\:0131\:0144\:0131z ush\:0131n C, q, E, W h\:00e1m w shamalar\:0131n esapla\:0144."}], "ItemNumbered"],
+
+Cell[TextData[{"Plastinkalar aras\:0131nda\:01f5\:0131 aral\:0131qt\:0131 3 ese artt\:0131r\:01f5anda (Q = const h\:00e1m U = const ja\:01f5daylar\:0131nda) energiya qalay \:00f3zgeredi? Grafigin quri\:0144."}], "ItemNumbered"],
+
+Cell[TextData[{"C1, C2, C3 kondensatorlar\:0131n parallel, izbe-iz h\:00e1m aralas jal\:01f5aw ush\:0131n ekvivalent s\:0131y\:0131ml\:0131l\:0131qt\:0131, h\:00e1r bir kondensatorda\:01f5\:0131 zaryad, kernew h\:00e1m energiyan\:0131 tab\:0131\:0144."}], "ItemNumbered"],
+
+Cell[TextData[{"S\:0131y\:0131ml\:0131l\:0131q 2 ese art\:0131w\:0131 ush\:0131n qal\:0131\:0144l\:0131\:01f5\:0131 qanday dielektrik qatlamd\:0131 (t) kirgiziw kerek?"}], "ItemNumbered"],
+
+Cell[TextData[{"4-taps\:0131rmada\:01f5\:0131 programmada plastinkalar aras\:0131nda\:01f5\:0131 aral\:0131qt\:0131 \:00f3zgertip, shet effektini\:0144 d/L qatnas\:0131na baylan\:0131sl\:0131l\:0131\:01f5\:0131n izertle\:0144."}], "ItemNumbered"],
+
+Cell["Qada\:01f5alaw sorawlar\:0131", "Section"],
+
+Cell[TextData[{"Elektr s\:0131y\:0131ml\:0131l\:0131\:01f5\:0131 degen ne? On\:0131\:0144 SI birligi qanday?"}], "ItemNumbered"],
+
+Cell[TextData[{"Tegis kondensatord\:0131\:0144 s\:0131y\:0131ml\:0131l\:0131\:01f5\:0131 qanday shamalar\:01f5a baylan\:0131sl\:0131?"}], "ItemNumbered"],
+
+Cell[TextData[{"Dielektrik kirgizilgende s\:0131y\:0131ml\:0131l\:0131q ne ush\:0131n artad\:0131?"}], "ItemNumbered"],
+
+Cell[TextData[{"Kondensatorlard\:0131 izbe-iz h\:00e1m parallel jal\:01f5aw formulalar\:0131n keltirip sh\:0131\:01f5ar\:0131\:0144."}], "ItemNumbered"],
+
+Cell[TextData[{"Zaryadlan\:01f5an kondensatord\:0131\:0144 energiyas\:0131 qanday formulalar menen an\:0131qlanad\:0131?"}], "ItemNumbered"],
+
+Cell[TextData[{"Elektr maydan\:0131 energiyas\:0131n\:0131\:0144 k\:00f3lemlik t\:0131\:01f5\:0131zl\:0131\:01f5\:0131 neshege te\:0144?"}], "ItemNumbered"],
+
+Cell[TextData[{"Derekten aj\:0131rat\:0131l\:01f5an h\:00e1m derekke jal\:01f5an\:01f5an kondensatord\:0131\:0144 plastinkalar\:0131n aj\:0131ratqanda energiya qalay \:00f3zgeredi? Energiyan\:0131\:0144 saqlan\:0131w n\:0131zam\:0131 qalay or\:0131nlanad\:0131?"}], "ItemNumbered"],
+
+Cell[TextData[{"Shet effekti degen ne h\:00e1m ol qashan esapqa al\:0131nbayd\:0131?"}], "ItemNumbered"],
+
+Cell["Juwmaq", "Section"],
+
+Cell[TextData[{"Tegis kondensatord\:0131\:0144 s\:0131y\:0131ml\:0131l\:0131\:01f5\:0131 plastinkalar maydan\:0131na h\:00e1m dielektrik si\:0144iriwshilikke tuwr\:0131, plastinkalar aras\:0131nda\:01f5\:0131 aral\:0131qqa keri proporcional. Parallel jal\:01f5a\:01f5anda s\:0131y\:0131ml\:0131l\:0131qlar qos\:0131lad\:0131, izbe-iz jal\:01f5a\:01f5anda olard\:0131\:0144 keri shamalar\:0131 qos\:0131lad\:0131. Kondensatord\:0131\:0144 energiyas\:0131 on\:0131\:0144 plastinkalar\:0131 aras\:0131nda\:01f5\:0131 elektr maydan\:0131nda toplan\:01f5an h\:00e1m w = \:03b5 ", Cell[BoxData[SubscriptBox["\:03b5", "0"]]], " ", Cell[BoxData[SuperscriptBox["E", "2"]]], "/2 t\:0131\:01f5\:0131zl\:0131q penen b\:00f3listirilgen."}], "Text"]
+},
+WindowSize->{1100, 850},
+WindowMargins->{{Automatic, 0}, {Automatic, 0}},
+StyleDefinitions->"Default.nb"
+]

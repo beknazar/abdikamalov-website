@@ -87,11 +87,16 @@ The only place on the web where these Karakalpak-language physics textbooks, tra
 - The biographical film Miyweli daraq introduces the archive. Other recordings follow in descending displayed-date order, with separate film, interview, news/report, talk/tribute, and family filters.
 - Inactive players release their downloads while retaining the playback position. Slow loads offer a manual retry.
 
-## Certificates and awards (2026-12-12)
+## Computer workshop (2026-12-12)
 
-- `/certificates/` and `/certificates/ru/` show documented certificates and awards in English and Russian.
-- The initial record is software registration certificate DGU 71479. It is not an award or a course qualification.
-- Both named authors and rights holders receive credit. The original Uzbek title and PDF remain available.
-- A small WebP preview loads with the page. The full PDF loads only when a visitor opens or downloads it.
-- The home page exposes this archive beside Interviews & media. Search remains specific to the digital library.
+- `/workshop/` and `/workshop/ru/` provide English and Russian interfaces for 105 Mathematica notebooks across six physics subjects.
+- This collection contains teaching materials. Its registration document appears within the workshop, without a separate awards category.
+- Topic titles and descriptions preserve the authors’ original Karakalpak wording. Notebook contents remain unchanged from the supplied archive.
+- Visitors can choose a subject, search all topics, download individual `.nb` files, or download the complete offline ZIP.
+- The inventory corrects the source link `mechanics/m14.nb` to `mechanics/m14_Kepler.nb`. It also includes the previously unlisted `molecular_physics/mp17.nb`.
+- The offline ZIP includes both index languages, fonts, notebooks, registration document, and an optional Windows opener.
+- Direct opening in Mathematica on Windows requires extracting the entire ZIP and running `wolfram/install.cmd` once. It opens a local notebook from the extracted folder. Downloaded `.nb` files also open through installed Mathematica on Windows, macOS, and Linux.
+- Software registration certificate DGU 71479 appears at `/workshop/#certificate`. Both named authors and rights holders receive credit. The original Uzbek title, PDF, and preview remain available.
+- Old `/certificates/` URLs redirect to the workshop registration section so shared links continue to work.
+- The home page exposes Computer workshop beside Interviews & media. Both links remain available during library searches and filtering.
 - The home page separates the profile from library search, with clearer navigation and larger touch targets.

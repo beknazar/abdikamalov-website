@@ -1,0 +1,835 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     40153,        825]
+NotebookOptionsPosition[     35119,        740]
+NotebookOutlinePosition[     35518,        756]
+CellTagsIndexPosition[     35475,        753]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["\:0420\:0435\:0437\:0435\:0440\:0444\:043e\:0440\:0434 \:043c\:043e\
+\:0434\:0435\:043b\:0438: \[Alpha]-\:0431\:04e9\:043b\:0435\:043a\:0448\:0435\
+\:043b\:0435\:0440\:0434\:0438\:04a3 \:0448\:0430\:0448\:044b\:0440\:0430\
+\:045e\:044b", "Title",
+ CellChangeTimes->{{4.0045145751258144`*^9, 
+  4.0045145940508823`*^9}},ExpressionUUID->"58897c5e-80b6-1041-be0a-\
+741ab025d41c"],
+
+Cell["\<\
+\:0410\:0442\:043e\:043c \:0444\:0438\:0437\:0438\:043a\:0430\:0441\:044b \
+\:0431\:043e\:0439\:044b\:043d\:0448\:0430 \:043a\:043e\:043c\:043f\:044c\
+\:044e\:0442\:0435\:0440\:043b\:0438\:043a \:043f\:0440\:0430\:043a\:0442\
+\:0438\:043a\:0443\:043c \[CenterDot] Wolfram Mathematica\
+\>", "Subtitle",ExpressionUUID->"9716ffe7-7d60-6d4b-8a72-c29fc069bb01"],
+
+Cell[CellGroupData[{
+
+Cell["1. \:041c\:0430\:049b\:0441\:0435\:0442 \:04b3\:04d9\:043c \:045e\:0430\
+\:0437\:044b\:0439\:043f\:0430\:043b\:0430\:0440", "Section",ExpressionUUID->\
+"88d79a45-6cac-404b-85d5-93e106635e5e"],
+
+Cell["\<\
+\:0411\:0443\:043b \:043f\:0440\:0430\:043a\:0442\:0438\:043a\:0443\:043c\
+\:0434\:0430 \:0420\:0435\:0437\:0435\:0440\:0444\:043e\:0440\:0434 \:0442\
+\:04d9\:0436\:0438\:0440\:0438\:0439\:0431\:0435\:0441\:0438 (\:0413\:0435\
+\:0439\:0433\:0435\:0440 \:04b3\:04d9\:043c \:041c\:0430\:0440\:0441\:0434\
+\:0435\:043d, 1909\[Dash]1911) \:043a\:043e\:043c\:043f\:044c\:044e\:0442\
+\:0435\:0440\:0434\:0435 \:043c\:043e\:0434\:0435\:043b\:043b\:0435\:0441\
+\:0442\:0438\:0440\:0438\:043b\:0435\:0434\:0438. \:0421\:0442\:0443\:0434\
+\:0435\:043d\:0442 \:0442\:04e9\:043c\:0435\:043d\:0434\:0435\:0433\:0438\
+\:043b\:0435\:0440\:0434\:0438 \:043e\:0440\:044b\:043d\:043b\:0430\:0439\
+\:0434\:044b:\
+\>", "Text",ExpressionUUID->"3147b968-d143-8943-b6b5-b2dd01373ff8"],
+
+Cell["\<\
+\[Bullet] \[Alpha]-zarracha harakat tenglamasini yadroning Kulon maydonida \
+sonli integrallaydi (NDSolve);
+\[Bullet] sochilish burchagi \[Theta] ning nishon parametri b ga bog\
+\[OpenCurlyQuote]liqligini quradi va \:0420\:0435\:0437\:0435\:0440\:0444\
+\:043e\:0440\:0434 \:0444\:043e\:0440\:043c\:0443\:043b\:0430\:0441\:044b \
+bilan solishtiradi;
+\[Bullet] Monte-Karlo usuli bilan differensial effektiv kesim d\[Sigma]/d\
+\[CapitalOmega] ni hisoblaydi va nazariya bilan taqqoslaydi;
+\[Bullet] natijalarning aniqligi va statistik \:049b\:04d9\:0442\:0435larini \
+baholaydi.\
+\>", "Text",ExpressionUUID->"a02369ed-9ea5-5844-83e5-d261d51f20c0"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["2. \:0422\:0435\:043e\:0440\:0438\:044f\:043b\:044b\:049b \:0442\:0438\
+\:0439\:043a\:0430\:0440\:043b\:0430\:0440", "Section",ExpressionUUID->\
+"daa02698-bfe4-7745-8977-4d0afd48c2ff"],
+
+Cell["\<\
+\:041c\:0430\:0441\:0441\:0430\:0441\:044b m \:04b3\:04d9\:043c \:0437\:0430\
+\:0440\:044f\:0434\:044b 2e \:0431\:043e\:043b\:0493\:0430\:043d \[Alpha]-\
+\:0431\:04e9\:043b\:0448\:0435\:043a \:0437\:0430\:0440\:044f\:0434\:044b Ze \
+\:0431\:043e\:043b\:0493\:0430\:043d \:049b\:043e\:0437\:0493\:0430\:043b\
+\:043c\:0430\:0439\:0442\:0443\:0493\:044b\:043d \:044f\:0434\:0440\:043e \
+\:043c\:0430\:0439\:0434\:0430\:043d\:044b\:043d\:0434\:0430 \:049b\:043e\
+\:0437\:0493\:0430\:043b\:0430\:0434\:044b (\:044f\:0434\:0440\:043e \:0448\
+\:0435\:043a\:0441\:0438\:0437 \:0430\:045e\:044b\:0440 \:0434\:0435\:043f \
+\:0430\:043b\:044b\:043d\:0430\:0434\:044b, \:044f\:0434\:0440\:043e\:043d\
+\:044b\:04a3 \:043a\:0435\:0440\:0438\:0433\:0435 \:0442\:0435\:0431\:0438\
+\:043b\:0438\:045e\:0438 \:0435\:0441\:0430\:043f\:049b\:0430 \:0430\:043b\
+\:044b\:043d\:0431\:0430\:0439\:0434\:044b). \:04e8\:0437-\:0430\:0440\:0430 \
+\:0442\:04d9\:0441\:0438\:0440\:0434\:0438\:04a3 \:043f\:043e\:0442\:0435\
+\:043d\:0446\:0438\:0430\:043b \:044d\:043d\:0435\:0440\:0433\:0438\:044f\
+\:0441\:044b:
+
+        U(r) = k / r,        k = 2Ze\.b2 / (4\[Pi]\[CurlyEpsilon]\:2080) = 2Z \
+\[CenterDot] 1,44 MeV\[CenterDot]fm.\
+\>", "Text",ExpressionUUID->"7c666b9c-30f4-1546-8ce4-8e93e4ad73ef"],
+
+Cell["\<\
+\:0411\:04e9\:043b\:0448\:0435\:043a\:0442\:0438\:04a3 \:0434\:04d9\:0441\
+\:043b\:0435\:043f\:043a\:0438 \:043a\:0438\:043d\:0435\:0442\:0438\:043a\
+\:0430\:043b\:044b\:049b \:044d\:043d\:0435\:0440\:0433\:0438\:044f\:0441\
+\:044b E \:0431\:043e\:043b\:0441\:044b\:043d. \:041e\:0440\:0430\:0439\:043b\
+\:044b\:049b \:0441\:043e\:049b\:0442\:044b\:0493\:044b\:0441\:044b\:045e\
+\:0434\:0430 (b = 0) \:0431\:04e9\:043b\:0448\:0435\:043a \:0442\:043e\:049b\
+\:0442\:0430\:0439\:0442\:0443\:0493\:044b\:043d \:0435\:04a3 \:0436\:0430\
+\:049b\:044b\:043d \:0430\:0440\:0430\:043b\:044b\:049b \:043c\:04d9\:0441\
+\:0435\:043b\:0435\:043d\:0456\:04a3 \:0445\:0430\:0440\:0430\:043a\:0442\
+\:0435\:0440\:043b\:0438 \:0443\:0437\:044b\:043d\:043b\:044b\:0493\:044b \
+\:0431\:043e\:043b\:0430\:0434\:044b:
+
+        d\:2080 = k / E = 2Ze\.b2 / (4\[Pi]\[CurlyEpsilon]\:2080E).
+
+Masalan, Au yadrosi (Z = 79) va E = 5 MeV uchun d\:2080 \[TildeTilde] 45,5 \
+fm. Bu yadro radiusidan (taxminan 7 fm) ancha katta.\
+\>", "Text",ExpressionUUID->"3df9fbac-9f76-5841-aec3-23cefa580c5c"],
+
+Cell["\<\
+\:0420\:0435\:0437\:0435\:0440\:0444\:043e\:0440\:0434 \:0444\:043e\:0440\
+\:043c\:0443\:043b\:0430\:043b\:0430\:0440\:044b:
+
+\[Bullet] nishon parametri va sochilish burchagi:   b = (d\:2080/2) \
+\[CenterDot] ctg(\[Theta]/2);
+\[Bullet] differensial effektiv kesim:   d\[Sigma]/d\[CapitalOmega] = \
+(d\:2080/4)\.b2 / sin\:2074(\[Theta]/2);
+\[Bullet] eng yaqin masofa:   r_min = (d\:2080/2) \[CenterDot] [1 + \[Sqrt](1 \
++ 4b\.b2/d\:2080\.b2)].\
+\>", "Text",ExpressionUUID->"f4109729-dfe2-a549-91f1-fa2c39e49cb4"],
+
+Cell["\<\
+Sonli hisoblash uchun o\[OpenCurlyQuote]lchamsiz birliklar kiritiladi: \
+uzunlik d\:2080 da, tezlik v\:2080 = \[Sqrt](2E/m) da, vaqt d\:2080/v\:2080 \
+da o\[OpenCurlyQuote]lchanadi. Unda harakat tenglamasi parametrsiz ko\
+\[OpenCurlyQuote]rinishga keladi:
+
+        d\.b2r/dt\.b2 = (1/2) \[CenterDot] r / |r|\.b3.
+
+Boshlang\[OpenCurlyQuote]ich shart: zarracha yadrodan X\:2080 masofada, \
+tezligi x o\[OpenCurlyQuote]qi bo\[OpenCurlyQuote]ylab \
+yo\[OpenCurlyQuote]nalgan, y = b. Energiyaning saqlanishidan boshlang\
+\[OpenCurlyQuote]ich tezlik v = \[Sqrt](1 \[Minus] 1/X\:2080) ekani kelib \
+chiqadi. Kulon maydoni uzoqqa ta\[CloseCurlyQuote]sir qilgani uchun X\:2080 \
+chekli bo\[OpenCurlyQuote]lganda burchakda kichik sistematik xato paydo bo\
+\[OpenCurlyQuote]ladi, u taxminan 1/X\:2080 ga proporsional (buni quyida \
+tekshiramiz).\
+\>", "Text",ExpressionUUID->"88986ee4-a003-5e47-bb62-adfc3b993b31"],
+
+Cell["\<\
+\:041c\:043e\:043d\:0442\:0435-\:041a\:0430\:0440\:043b\:043e \:0443\:0441\
+\:044b\:043b\:044b. \:0420\:0430\:0434\:0438\:0443\:0441\:044b b_max \:0431\
+\:043e\:043b\:0493\:0430\:043d \:0434\:04e9\:04a3\:0433\:0435\:043b\:0435\
+\:043a \:0438\:0448\:0438\:043d\:0434\:0435 \:043d\:044b\:0441\:0430\:043d\
+\:0430 \:043f\:0430\:0440\:0430\:043c\:0435\:0442\:0440\:043b\:0435\:0440\
+\:0438 \:0431\:0438\:0440 \:0442\:0435\:0433\:0438\:0441 \:0431\:04e9\:043b\
+\:0438\:0441\:0442\:0438\:0440\:0438\:043b\:0433\:0435\:043d \:0442\:04af\
+\:0440\:0434\:0435 \:0442\:043e\:0441\:044b\:043d\:043d\:0430\:043d \:0442\
+\:0430\:04a3\:043b\:0430\:043d\:0430\:0434\:044b: b = b_max \[CenterDot] \
+\[Sqrt]\[Xi], bunda \[Xi] \[Element] [0, 1) tekis taqsimlangan tasodifiy son. \
+Har bir zarracha uchun \[Theta](b) aniqlanadi (bizda sonli integrallash \
+natijalaridan qurilgan interpolyatsiya orqali). So\[OpenCurlyQuote]ng \
+\[Theta] bo\[OpenCurlyQuote]yicha gistogramma tuzilib, differensial kesim \
+baholanadi:
+
+        d\[Sigma]/d\[CapitalOmega] \[TildeTilde] (\[CapitalDelta]N / N) \
+\[CenterDot] \[Pi] b_max\.b2 / \[CapitalDelta]\[CapitalOmega],        \
+\[CapitalDelta]\[CapitalOmega] = 2\[Pi] (cos \[Theta]\:2081 \[Minus] cos \
+\[Theta]\:2082).
+
+Statistik \:049b\:04d9\:0442\:0435 \[CapitalDelta]N ning Puasson xatoligiga \
+teng: \[Delta](\[CapitalDelta]N) = \[Sqrt]\[CapitalDelta]N. Eslatma: b > \
+b_max bo\[OpenCurlyQuote]lgan zarrachalar modellashtirilmagani uchun \
+gistogramma faqat \[Theta] > \[Theta](b_max) sohada to\[OpenCurlyQuote]g\
+\[OpenCurlyQuote]ri bo\[OpenCurlyQuote]ladi.\
+\>", "Text",ExpressionUUID->"859e8b38-d0b7-4247-be7d-68f5453c0008"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["3. \:0422\:0438\:0439\:043a\:0430\:0440\:0493\:044b \:0444\:0443\:043d\
+\:043a\:0446\:0438\:044f\:043b\:0430\:0440", "Section",ExpressionUUID->\
+"463fc19d-e844-ce48-8375-eb60f0096b99"],
+
+Cell["\<\
+\:04d8\:045e\:0435\:043b\:0438 \:0431\:0430\:0440\:043b\:044b\:049b \:0434\
+\:04d9\:043f\:0442\:0435\:0440\:0434\:0438 \:043e\:0440\:044b\:043d\:043b\
+\:0430\:04a3: Evaluation \[RightArrow] Evaluate Notebook. \:0422\:04e9\:043c\
+\:0435\:043d\:0434\:0435\:0433\:0438 \:0443\:044f\:0448\:044b\:049b\:0442\
+\:0430 \:0442\:0443\:0440\:0430\:049b\:043b\:044b\:043b\:0430\:0440 \:04b3\
+\:04d9\:043c \:0442\:0438\:0439\:043a\:0430\:0440\:0493\:044b \:0444\:0443\
+\:043d\:043a\:0446\:0438\:044f\:043b\:0430\:0440 \:0430\:043d\:044b\:049b\
+\:043b\:0430\:043d\:0430\:0434\:044b. \:0411\:0430\:0440\:043b\:044b\:049b \
+\:0435\:0441\:0430\:043f\:043b\:0430\:045e\:043b\:0430\:0440 \:04e9\:043b\
+\:0448\:0435\:043c\:0441\:0438\:0437 \:0431\:0438\:0440\:043b\:0438\:043a\
+\:043b\:0435\:0440\:0434\:0435 (\:0443\:0437\:044b\:043d\:043b\:044b\:049b d\
+\:2080 \:043c\:0435\:043d\:0435\:043d) \:043e\:0440\:044b\:043d\:043b\:0430\
+\:043d\:0430\:0434\:044b.\
+\>", "Text",ExpressionUUID->"ae0ebde6-5b58-7149-8a79-8f13c2c007f9"],
+
+Cell["\<\
+ClearAll[\"Global`*\"];
+
+(* e^2/(4 Pi eps0), birligi MeV*fm *)
+ke = 1.439964;
+
+(* xarakterli uzunlik d0 (fm): Zn - yadro zaryadi, en - energiya (MeV) *)
+d0[Zn_, en_] := 2 Zn ke/en;
+
+(* Rezerford formulalari (uzunlik d0 birligida) *)
+thetaR[b_] := 2 ArcCot[2 b];                 (* burchak, radian *)
+rMinNol[b_] := (1 + Sqrt[1 + 4 b^2])/2;      (* eng yaqin masofa *)
+dsigR[th_] := 1/(16 Sin[th/2]^4);            (* dsigma/dOmega, d0^2 birligida \
+*)
+
+(* \:0411\:0438\:0440 \[Alpha]-\:0431\:04e9\:043b\:0448\:0435\:043a\:0442\
+\:0438\:04a3 \:0442\:0440\:0430\:0435\:043a\:0442\:043e\:0440\:0438\:044f\
+\:0441\:044b. b - nishon parametri, X0 - boshlang'ich masofa *)
+traektoriya[b_?NumericQ, X0_: 200.] := Module[
+  {r0 = N[X0], bb = N[b], xs, ys, tt, xf, yf, tend, vx, vy},
+  {xf, yf} = NDSolveValue[
+    {xs''[tt] == xs[tt]/(2 (xs[tt]^2 + ys[tt]^2)^(3/2)),
+     ys''[tt] == ys[tt]/(2 (xs[tt]^2 + ys[tt]^2)^(3/2)),
+     xs[0] == -Sqrt[r0^2 - bb^2], ys[0] == bb,
+     xs'[0] == Sqrt[1 - 1/r0], ys'[0] == 0,
+     WhenEvent[xs[tt]^2 + ys[tt]^2 > r0^2 && tt > 1, \"StopIntegration\"]},
+    {xs, ys}, {tt, 0, 4 r0},
+    AccuracyGoal -> 10, PrecisionGoal -> 10, MaxSteps -> Infinity];
+  tend = xf[\"Domain\"][[1, 2]];
+  vx = xf'[tend]; vy = yf'[tend];
+  <|\"x\" -> xf, \"y\" -> yf, \"tend\" -> tend, \"theta\" -> Abs[ArcTan[vx, \
+vy]]|>
+];
+
+(* \:0428\:0430\:0448\:044b\:0440\:0430\:045e \:043c\:04af\:0439\:0435\:0448\
+\:0438 (radian), sonli integrallash bo'yicha *)
+burchak[b_?NumericQ, X0_: 200.] := traektoriya[b, X0][\"theta\"];
+
+(* Traektoriyani chizish; s - uzunlik masshtabi (masalan, d0 fm da) *)
+yolChizma[b_, X0_, s_, opts___] := Module[
+  {r = traektoriya[b, X0], xf, yf, te},
+  xf = r[\"x\"]; yf = r[\"y\"]; te = r[\"tend\"];
+  ParametricPlot[{s xf[t], s yf[t]}, {t, 0, te}, opts]
+];\
+\>", "Input",ExpressionUUID->"3df39a53-dee7-7343-8152-39acf2366e3f"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["4. \:0411\:0438\:0440 \[Alpha]-\:0431\:04e9\:043b\:0448\:0435\:043a\
+\:0442\:0438\:04a3 \:0442\:0440\:0430\:0435\:043a\:0442\:043e\:0440\:0438\
+\:044f\:0441\:044b", "Section",ExpressionUUID->"e649c995-ea73-4245-8f73-\
+0d286b6896a4"],
+
+Cell["\<\
+Quyidagi interaktiv oynada yadro zaryadi Z, energiya E va nishon parametri b \
+ni o\[OpenCurlyQuote]zgartirib, \[Alpha]-zarracha traektoriyasini kuzating. \
+Qora nuqta \[LongDash] yadro, kulrang uzuq chiziq \[LongDash] kelayotgan \
+zarrachaning dastlabki yo\[OpenCurlyQuote]nalishi, yashil aylana \[LongDash] \
+eng yaqin masofa r_min, ko\[OpenCurlyQuote]k nuqtali aylana \[LongDash] d\
+\:2080. Sonli natija formuladan qanchalik farq qilishini jadvaldan ko\
+\[OpenCurlyQuote]ring.\
+\>", "Text",ExpressionUUID->"9b6d7ca0-58b2-414d-8c0d-95b7e005a852"],
+
+Cell["\<\
+Manipulate[
+ Module[{dd, thN, thA, rmA, R},
+  dd = d0[Zn, en];
+  thN = burchak[bn, 300.]/Degree;
+  thA = thetaR[bn]/Degree;
+  rmA = rMinNol[bn] dd;
+  R = 6 dd;
+  Column[{
+    Show[
+     yolChizma[bn, 15., dd, PlotStyle -> {Thick, Red}, PlotPoints -> 150, \
+MaxRecursion -> 5],
+     Graphics[{
+       {Gray, Dashed, Line[{{-R, bn dd}, {0, bn dd}}]},
+       {Darker[Green], Dashed, Circle[{0, 0}, rmA]},
+       {Blue, Dotted, Circle[{0, 0}, dd]},
+       {Black, PointSize[0.025], Point[{0, 0}]}}],
+     PlotRange -> {{-R, R}, {-R, R}}, Axes -> False, Frame -> True,
+     FrameLabel -> {\"x (fm)\", \"y (fm)\"}, AspectRatio -> 1, ImageSize -> \
+420],
+    Grid[{
+      {\"d\:2080 = k/E (fm):\", NumberForm[dd, 4]},
+      {\"\:041d\:044b\:0441\:0430\:043d\:0430 \:043f\:0430\:0440\:0430\:043c\
+\:0435\:0442\:0440\:0438 b (\:0444\:043c):\", NumberForm[bn dd, 4]},
+      {\"\[Theta], \:0441\:0430\:043d\:043b\:044b \:0438\:043d\:0442\:0435\
+\:0433\:0440\:0430\:043b\:043b\:0430\:045e (\[Degree]):\", NumberForm[thN, 5]},
+      {\"\[Theta], \:0420\:0435\:0437\:0435\:0440\:0444\:043e\:0440\:0434 \
+\:0444\:043e\:0440\:043c\:0443\:043b\:0430\:0441\:044b (\[Degree]):\", \
+NumberForm[thA, 5]},
+      {\"\:0410\:0439\:044b\:0440\:043c\:0430 \[Theta]_\:0441\:0430\:043d \
+\[Minus] \[Theta]_\:0444\:043e\:0440\:043c\:0443\:043b\:0430 (\[Degree]):\", \
+ScientificForm[thN - thA, 2]},
+      {\"r_min, \:0444\:043e\:0440\:043c\:0443\:043b\:0430 \:0431\:043e\:0439\
+\:044b\:043d\:0448\:0430 (\:0444\:043c):\", NumberForm[rmA, 4]}},
+     Alignment -> Left, Spacings -> {2, 0.6}]}]],
+ {{Zn, 79, \"\:042f\:0434\:0440\:043e \:0437\:0430\:0440\:044f\:0434\:044b \
+Z\"},
+  {13 -> \"Al (13)\", 29 -> \"Cu (29)\", 47 -> \"Ag (47)\", 79 -> \"Au \
+(79)\", 82 -> \"Pb (82)\"},
+  ControlType -> SetterBar},
+ {{en, 5., \"\[Alpha]-\:0431\:04e9\:043b\:0448\:0435\:043a \:044d\:043d\:0435\
+\:0440\:0433\:0438\:044f\:0441\:044b E (\:041c\:044d\:0412)\"}, 1., 10., 0.5, \
+Appearance -> \"Labeled\"},
+ {{bn, 0.5, \"\:041d\:044b\:0441\:0430\:043d\:0430 \:043f\:0430\:0440\:0430\
+\:043c\:0435\:0442\:0440\:0438 b / d\:2080\"}, 0.02, 5., 0.02, Appearance -> \
+\"Labeled\"},
+ TrackedSymbols :> {Zn, en, bn},
+ SaveDefinitions -> True]\
+\>", "Input",ExpressionUUID->"d985c251-74a5-dd48-8d7d-760dc429df07"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["5. \:0411\:04e9\:043b\:0448\:0435\:043a\:043b\:0435\:0440 \:0448\:043e\
+\:0493\:044b\:043d\:044b\:04a3 \:0448\:0430\:0448\:044b\:0440\:0430\:045e\
+\:044b", "Section",ExpressionUUID->"f354fe6c-1236-f84a-9e4b-6e52dc9d3755"],
+
+Cell["\<\
+Bu yerda yadro tomon har xil nishon parametrli parallel zarrachalar dastasi \
+yuboriladi. \:042f\:0434\:0440\:043ega yaqin o\[OpenCurlyQuote]tgan \
+zarrachalar kuchliroq og\[OpenCurlyQuote]adi, markaziy zarracha esa orqaga \
+qaytadi. Uzunlik d\:2080 birligida berilgan.\
+\>", "Text",ExpressionUUID->"3b7fbd77-50ff-1446-9aa9-55bca5af2e1c"],
+
+Cell["\<\
+Manipulate[
+ Module[{bs, L = 10., egri},
+  bs = Subdivide[-bm, bm, 2 nr];
+  egri = Table[
+    yolChizma[b, 12., 1, PlotPoints -> 100, MaxRecursion -> 4,
+     PlotStyle -> {Thickness[0.004], ColorData[\"Rainbow\"][(b + bm)/(2 bm)]}],
+    {b, bs}];
+  Show[egri,
+   Graphics[{Black, PointSize[0.025], Point[{0, 0}]}],
+   PlotRange -> {{-L, L}, {-L, L}}, Axes -> False, Frame -> True,
+   FrameLabel -> {\"x / d\:2080\", \"y / d\:2080\"}, AspectRatio -> 1, \
+ImageSize -> 480,
+   PlotLabel -> \"\[Alpha]-zarrachalar dastasi: \" <> ToString[2 nr + 1] <> \
+\" ta nur\"]],
+ {{nr, 10, \"\:041d\:0443\:0440\:043b\:0430\:0440 \:0441\:0430\:043d\:044b (\
+\:04b3\:04d9\:0440 \:0442\:04d9\:0440\:0435\:043f\:043a\:0435)\"}, 3, 25, 1, \
+Appearance -> \"Labeled\"},
+ {{bm, 3., \"b_max / d\:2080\"}, 0.5, 4., 0.1, Appearance -> \"Labeled\"},
+ TrackedSymbols :> {nr, bm},
+ SaveDefinitions -> True]\
+\>", "Input",ExpressionUUID->"94a0f500-b88d-6042-8b9c-56580b6743e6"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["6. \:0428\:0430\:0448\:044b\:0440\:0430\:045e \:043c\:04af\:0439\:0435\
+\:0448\:0438 \[Theta] \:043d\:044b\:04a3 \:043d\:044b\:0441\:0430\:043d\:0430 \
+\:043f\:0430\:0440\:0430\:043c\:0435\:0442\:0440\:0438 b \:0493\:0430 \:0431\
+\:0430\:0439\:043b\:0430\:043d\:044b\:0441\:043b\:044b\:043b\:044b\:0493\:044b\
+", "Section",ExpressionUUID->"6b61a665-1b62-3449-a3c1-608d5acdc651"],
+
+Cell["\<\
+Endi har xil b uchun traektoriyani sonli integrallab \[Theta](b) ni topamiz \
+va natijani \:0420\:0435\:0437\:0435\:0440\:0444\:043e\:0440\:0434 \:0444\
+\:043e\:0440\:043c\:0443\:043b\:0430\:0441\:044b \[Theta] = \
+2\[CenterDot]arcctg(2b/d\:2080) bilan taqqoslaymiz. Pastki grafikda \:0441\
+\:0430\:043b\:044b\:0441\:0442\:044b\:0440\:043c\:0430\:043b\:044b \:049b\
+\:04d9\:0442\:0435 ko\[OpenCurlyQuote]rsatilgan.\
+\>", "Text",ExpressionUUID->"94d1a215-5c9f-2f4a-8eac-34c8d772a4e1"],
+
+Cell["\<\
+bTest = Exp[Subdivide[Log[0.02], Log[10.], 40]];
+thNum = burchak[#, 300.] & /@ bTest;
+
+Legended[
+ Show[
+  LogLinearPlot[thetaR[b]/Degree, {b, 0.02, 10}, PlotStyle -> {Thick, Blue}],
+  ListLogLinearPlot[Transpose[{bTest, thNum/Degree}],
+   PlotStyle -> {Red, PointSize[0.015]}],
+  Frame -> True, Axes -> False, PlotRange -> All, ImageSize -> 560,
+  FrameLabel -> {\"b / d\:2080\", \"\[Theta] (\:0433\:0440\:0430\:0434\:0443\
+\:0441)\"},
+  PlotLabel -> \"\:0428\:0430\:0448\:044b\:0440\:0430\:045e \
+\:043c\:04af\:0439\:0435\:0448\:0438ning nishon parametriga bog\
+\[OpenCurlyQuote]liqligi\"],
+ SwatchLegend[{Blue, Red}, \
+{\"\:0420\:0435\:0437\:0435\:0440\:0444\:043e\:0440\:0434 \:0444\:043e\:0440\
+\:043c\:0443\:043b\:0430\:0441\:044b\", \"\:0421\:0430\:043d\:043b\:044b \
+\:0438\:043d\:0442\:0435\:0433\:0440\:0430\:043b\:043b\:0430\:045e\"}]]
+
+ListLogLogPlot[Transpose[{bTest, Abs[thNum - thetaR[bTest]]/thetaR[bTest]}],
+ Frame -> True, Axes -> False, PlotRange -> All, ImageSize -> 560,
+ PlotStyle -> {Red, PointSize[0.015]},
+ FrameLabel -> {\"b / d\:2080\", \"\:0441\:0430\:043b\:044b\:0441\:0442\:044b\
+\:0440\:043c\:0430\:043b\:044b \:049b\:04d9\:0442\:0435\"},
+ PlotLabel -> \"Sonli natijaning nisbiy xatoligi (X\:2080 = 300 d\:2080)\"]\
+\>", "Input",ExpressionUUID->"8335a19a-74f5-7e41-90bb-a17058f2eb20"],
+
+Cell["\<\
+Dastlabki masofa X\:2080 ning ta\[CloseCurlyQuote]siri. b = d\:2080 uchun (\
+\[Theta] \[TildeTilde] 53,13\[Degree]) X\:2080 ni oshirib borib, sonli \
+natijaning formulaga yaqinlashishini kuzating.\
+\>", "Text",ExpressionUUID->"4d0f71a1-8dcf-914c-b36a-1b69e9d27b21"],
+
+Cell["\<\
+thForm = thetaR[1.]/Degree;
+satr = Table[
+   With[{th = burchak[1., x0]/Degree},
+    {x0, NumberForm[th, 7], ScientificForm[th - thForm, 3],
+     ScientificForm[Abs[th - thForm]/thForm, 3]}],
+   {x0, {10., 20., 50., 100., 200., 500., 1000.}}];
+Grid[Prepend[satr, {\"X\:2080 / d\:2080\", \"\[Theta] sonli (\[Degree])\", \"\
+\[Theta] \[Minus] \[Theta]_Rezerford (\[Degree])\", \"nisbiy xato\"}],
+ Frame -> All, Spacings -> {1.5, 0.8}, Background -> {None, {LightGray}}]\
+\>", "Input",ExpressionUUID->"4c2ef169-b09c-1c41-86c7-f12fd01c13ed"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["7. \:041c\:043e\:043d\:0442\:0435-\:041a\:0430\:0440\:043b\:043e \:0443\
+\:0441\:044b\:043b\:044b \:043c\:0435\:043d\:0435\:043d \:0434\:0438\:0444\
+\:0444\:0435\:0440\:0435\:043d\:0446\:0438\:0430\:043b\:043b\:044b\:049b \
+\:043a\:0435\:0441\:0438\:043c", "Section",ExpressionUUID->"1e53542e-4064-\
+2148-9b98-de9d73d265cb"],
+
+Cell["\<\
+Tez hisoblash uchun avval \[Theta](b) bog\[OpenCurlyQuote]lanishining zich \
+jadvali tuziladi (nishon parametrining logarifmik to\[OpenCurlyQuote]ri bo\
+\[OpenCurlyQuote]yicha, X\:2080 = 300 d\:2080) va kubik interpolyatsiya \
+quriladi. Keyin Monte-Karlo tajribasida har bir tasodifiy zarracha uchun \
+burchak shu interpolyatsiyadan olinadi. Jadval tuzilishi biroz vaqt oladi \
+(taxminan yarim minut).\
+\>", "Text",ExpressionUUID->"fc778e34-368a-4544-a9c7-e2523efa4a73"],
+
+Cell["\<\
+bMinTab = 0.01; bMaxTab = 12.; nTab = 120;
+bTab = Exp[Subdivide[Log[bMinTab], Log[bMaxTab], nTab]];
+thTab = Monitor[
+   Table[burchak[bTab[[i]], 300.], {i, Length[bTab]}],
+   ProgressIndicator[i, {1, Length[bTab]}]];
+thetaInterp = Interpolation[Transpose[{Log[bTab], thTab}], InterpolationOrder \
+-> 3];
+
+Print[\"\:0418\:043d\:0442\:0435\:0440\:043f\:043e\:043b\:044f\:0446\:0438\
+\:044f \:043a\:0435\:0441\:0442\:0435\:0441\:0438\:043d\:0438\:04a3 \:0435\
+\:04a3 \:04af\:043b\:043a\:0435\:043d \:0441\:0430\:043b\:044b\:0441\:0442\
+\:044b\:0440\:043c\:0430\:043b\:044b \:049b\:0430\:0442\:0435\:0441\:0438: \",
+  ScientificForm[Max[Abs[thTab - thetaR[bTab]]/thetaR[bTab]], 3]];\
+\>", "Input",ExpressionUUID->"5f48a912-ef6e-9b4b-bcca-f473a3ab5bbb"],
+
+Cell["\<\
+Monte-Karlo funksiyasi. n \[LongDash] zarrachalar soni, bmax \[LongDash] \
+modellashtiriladigan doira radiusi (d\:2080 da, 12 dan oshmasin), nBin \
+\[LongDash] burchak intervallari soni, thLo \[LongDash] gistogrammaning quyi \
+chegarasi (radian; \[Theta](b_max) dan kichik bo\[OpenCurlyQuote]lmasligi \
+kerak). Natijalar d\:2080\.b2/sr birligida beriladi.\
+\>", "Text",ExpressionUUID->"a4e7339c-d7a3-c448-b2dd-b7ebb552ce85"],
+
+Cell["\<\
+mcKesim[n_Integer, bmax_?NumericQ, nBin_Integer, thLo_?NumericQ] :=
+ Module[{b, th, dth, edges, cnt, dOm, sMC, eMC, sR},
+  b = bmax Sqrt[RandomReal[{0, 1}, n]];
+  th = Clip[thetaInterp[Log[Clip[b, {bMinTab, bMaxTab}]]], {0., Pi - 10.^-9}];
+  dth = (Pi - thLo)/nBin;
+  edges = thLo + dth Range[0, nBin];
+  cnt = BinCounts[th, {thLo, Pi, dth}];
+  dOm = 2 Pi (Cos[Most[edges]] - Cos[Rest[edges]]);
+  sMC = cnt/n Pi bmax^2/dOm;
+  eMC = Sqrt[cnt]/n Pi bmax^2/dOm;
+  (* nazariy kesim: interval bo'yicha aniq integrallangan \:0420\:0435\:0437\
+\:0435\:0440\:0444\:043e\:0440\:0434 \:0444\:043e\:0440\:043c\:0443\:043b\
+\:0430\:0441\:044b *)
+  sR = (Pi/4) (1/Sin[Most[edges]/2]^2 - 1/Sin[Rest[edges]/2]^2)/dOm;
+  <|\"markaz\" -> (Most[edges] + Rest[edges])/2, \"sanoq\" -> cnt,
+    \"MC\" -> sMC, \"xato\" -> eMC, \"teor\" -> sR, \"th\" -> th|>
+];\
+\>", "Input",ExpressionUUID->"b6f494f7-c6ba-bb45-bb29-06ea3d2b56dd"],
+
+Cell["\<\
+Interaktiv Monte-Karlo tajribasi. \:0411\:04e9\:043b\:0448\:0435\:043a\:043b\
+\:0435\:0440 \:0441\:0430\:043d\:044b N va b_max ni \
+o\[OpenCurlyQuote]zgartiring; \[LeftGuillemet]\:0416\:0430\:04a3\:0430 \:0442\
+\:04d9\:0436\:0438\:0440\:0438\:0439\:0431\:0435\[RightGuillemet] tugmasi \
+tasodifiy sonlar ketma-ketligini almashtiradi. Nuqtalar \[LongDash] \
+Monte-Karlo natijasi (\:049b\:04d9\:0442\:0435 chiziqlari bilan), ko\
+\[OpenCurlyQuote]k chiziq \[LongDash] \:0420\:0435\:0437\:0435\:0440\:0444\
+\:043e\:0440\:0434 \:0444\:043e\:0440\:043c\:0443\:043b\:0430\:0441\:044b d\
+\[Sigma]/d\[CapitalOmega] = (d\:2080/4)\.b2/sin\:2074(\[Theta]/2).\
+\>", "Text",ExpressionUUID->"6fd3d019-b122-e646-a8b0-d7c4de5fb94d"],
+
+Cell["\<\
+Manipulate[
+ Module[{res, thLo, mask, data},
+  SeedRandom[seed];
+  thLo = 1.05 thetaR[bm];
+  res = mcKesim[nn, bm, nb, thLo];
+  mask = UnitStep[res[\"sanoq\"] - 1];
+  data = Transpose[{
+     Pick[res[\"markaz\"]/Degree, mask, 1],
+     MapThread[Around, {Pick[res[\"MC\"], mask, 1], Pick[res[\"xato\"], mask, \
+1]}]}];
+  Column[{
+    Show[
+     LogPlot[dsigR[x Degree], {x, thLo/Degree, 180}, PlotStyle -> {Thick, \
+Blue}],
+     ListLogPlot[data, PlotStyle -> {Red, PointSize[0.015]}],
+     Frame -> True, Axes -> False, PlotRange -> All, ImageSize -> 560,
+     FrameLabel -> {\"\[Theta] (\:0433\:0440\:0430\:0434\:0443\:0441)\", \"d\
+\[Sigma]/d\[CapitalOmega]  (d\:2080\.b2/sr)\"},
+     PlotLabel -> \"Differensial kesim: \:041c\:043e\:043d\:0442\:0435-\:041a\
+\:0430\:0440\:043b\:043e \:04b3\:04d9\:043c \:0420\:0435\:0437\:0435\:0440\
+\:0444\:043e\:0440\:0434 \:0444\:043e\:0440\:043c\:0443\:043b\:0430\:0441\
+\:044b\"],
+    Grid[{
+      {\"\:0411\:04e9\:043b\:0448\:0435\:043a\:043b\:0435\:0440 \:0441\:0430\
+\:043d\:044b N:\", nn},
+      {\"\[Theta] > 90\[Degree] bo\[OpenCurlyQuote]lgan zarrachalar ulushi \
+(MC):\",
+       NumberForm[N[Count[res[\"th\"], _?(# > Pi/2 &)]/nn], 4]},
+      {\"Nazariy ulush 1/(4 b_max\.b2):\", NumberForm[1/(4 bm^2), 4]}},
+     Alignment -> Left, Spacings -> {2, 0.6}]}]],
+ {{nn, 100000, \"\:0411\:04e9\:043b\:0448\:0435\:043a\:043b\:0435\:0440 \
+\:0441\:0430\:043d\:044b N\"},
+  {1000 -> \"10\.b3\", 10000 -> \"10\:2074\", 100000 -> \"10\:2075\", 1000000 \
+-> \"10\:2076\"},
+  ControlType -> SetterBar},
+ {{bm, 5., \"b_max / d\:2080\"}, 2., 10., 0.5, Appearance -> \"Labeled\"},
+ {{nb, 10, \"\:041c\:04af\:0439\:0435\:0448 \:0438\:043d\:0442\:0435\:0440\
+\:0432\:0430\:043b\:043b\:0430\:0440\:044b\:043d\:044b\:04a3 \:0441\:0430\
+\:043d\:044b\"}, 5, 25, 1, Appearance -> \"Labeled\"},
+ {{seed, 1}, ControlType -> None},
+ Button[\"\:0416\:0430\:04a3\:0430 \:0442\:04d9\:0436\:0438\:0440\:0438\:0439\
+\:0431\:0435\", seed++],
+ TrackedSymbols :> {nn, bm, nb, seed},
+ SaveDefinitions -> True]\
+\>", "Input",ExpressionUUID->"ca2918fb-678e-0c42-9868-ca453e493d37"],
+
+Cell["\<\
+Hisoblash natijalari jadvali (N = 10\:2076, b_max = 5 d\:2080, 10 interval). \
+Oxirgi ustunda Monte-Karlo va nazariya farqi statistik \:049b\:04d9\:0442\
+\:0435 birligida berilgan: agar model to\[OpenCurlyQuote]g\[OpenCurlyQuote]ri \
+bo\[OpenCurlyQuote]lsa, qiymatlar taxminan \[Minus]2 dan 2 gacha oraliqda bo\
+\[OpenCurlyQuote]ladi, \[Chi]\.b2/\[Nu] esa 1 ga yaqin \
+bo\[OpenCurlyQuote]ladi.\
+\>", "Text",ExpressionUUID->"94a8f2ca-1cdc-9142-98fd-ff10afa5253a"],
+
+Cell["\<\
+SeedRandom[2024];
+bmx = 5.; nbin = 10;
+res = mcKesim[10^6, bmx, nbin, 1.05 thetaR[bmx]];
+satrlar = Table[
+   {NumberForm[res[\"markaz\"][[i]]/Degree, 4], res[\"sanoq\"][[i]],
+    ScientificForm[res[\"MC\"][[i]], 4], ScientificForm[res[\"xato\"][[i]], 2],
+    ScientificForm[res[\"teor\"][[i]], 4],
+    NumberForm[(res[\"MC\"][[i]] - res[\"teor\"][[i]])/res[\"xato\"][[i]], 3]},
+   {i, nbin}];
+Grid[Prepend[satrlar, {\"\[Theta]_markaz (\[Degree])\", \"\[CapitalDelta]N\", \
+\"d\[Sigma]/d\[CapitalOmega] (MC)\", \"\:049b\:04d9\:0442\:0435\", \
+\"d\[Sigma]/d\[CapitalOmega] (Rezerford)\", \"(MC \[Minus] nazariya)/\:049b\
+\:04d9\:0442\:0435\"}],
+ Frame -> All, Spacings -> {1.2, 0.8}, Background -> {None, {LightGray}}]
+
+chi2nu = Total[((res[\"MC\"] - res[\"teor\"])/res[\"xato\"])^2]/nbin;
+Print[\"\[Chi]\.b2/\[Nu] = \", NumberForm[chi2nu, 3]];\
+\>", "Input",ExpressionUUID->"0ae42067-8483-e845-b48a-094675408d03"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["8. \:0421\:0442\:0430\:0442\:0438\:0441\:0442\:0438\:043a\:0430\:043b\
+\:044b\:049b \:049b\:04d9\:0442\:0435\:043d\:0438\:04a3 \:0431\:04e9\:043b\
+\:0448\:0435\:043a\:043b\:0435\:0440 \:0441\:0430\:043d\:044b\:043d\:0430 \
+\:0431\:0430\:0439\:043b\:0430\:043d\:044b\:0441\:043b\:044b\:043b\:044b\:0493\
+\:044b", "Section",ExpressionUUID->"283d4521-c930-fd44-8d51-3a12497a6cdb"],
+
+Cell["\<\
+Monte-Karlo usulining xatoligi ~ 1/\[Sqrt]N \:043d\:044b\:0437\:0430\:043c\
+\:044b bo\[OpenCurlyQuote]yicha kamayishi kerak. Quyida N = 10\.b3 \
+\[Ellipsis] 10\:2076 uchun nazariyadan \:043e\:0440\:0442\:0430\:0448\:0430 \
+\:0441\:0430\:043b\:044b\:0441\:0442\:044b\:0440\:043c\:0430\:043b\:044b \
+\:0430\:045e\:044b\:0442\:049b\:044b\:045e (5 ta mustaqil tajriba bo\
+\[OpenCurlyQuote]yicha o\[OpenCurlyQuote]rtachalangan) va 1/\[Sqrt]N chizig\
+\[OpenCurlyQuote]i berilgan.\
+\>", "Text",ExpressionUUID->"f4dee018-0230-404c-8fc7-cbb8aee80d9e"],
+
+Cell["\<\
+SeedRandom[7];
+nList = {10^3, 10^4, 10^5, 10^6};
+chetlanish = Table[
+   Mean[Table[
+     With[{r = mcKesim[n, 5., 10, 1.05 thetaR[5.]]},
+      Mean[Abs[r[\"MC\"]/r[\"teor\"] - 1]]],
+     {5}]],
+   {n, nList}];
+c0 = chetlanish[[1]] Sqrt[nList[[1]]];
+Legended[
+ Show[
+  ListLogLogPlot[Transpose[{nList, chetlanish}], Joined -> True,
+   PlotMarkers -> Automatic, PlotStyle -> Red],
+  LogLogPlot[c0/Sqrt[n], {n, 10^3, 10^6}, PlotStyle -> {Blue, Dashed}],
+  Frame -> True, Axes -> False, PlotRange -> All, ImageSize -> 520,
+  FrameLabel -> {\"N\", \"\:043e\:0440\:0442\:0430\:0448\:0430 \:0441\:0430\
+\:043b\:044b\:0441\:0442\:044b\:0440\:043c\:0430\:043b\:044b \:0430\:045e\
+\:044b\:0442\:049b\:044b\:045e\"},
+  PlotLabel -> \
+\"\:041c\:043e\:043d\:0442\:0435-\:041a\:0430\:0440\:043b\:043e \:049b\:0430\
+\:0442\:0435\:0441\:0438\:043d\:0438\:04a3 N \:0433\:0435 \:0431\:0430\:0439\
+\:043b\:0430\:043d\:044b\:0441\:043b\:044b\:043b\:044b\:0493\:044b\"],
+ SwatchLegend[{Red, Blue}, {\"\:0415\:0441\:0430\:043f\:043b\:0430\:045e \
+\:043d\:04d9\:0442\:0438\:0439\:0436\:0435\:0441\:0438\", \"1/\[Sqrt]N \:043d\
+\:044b\:0437\:0430\:043c\:044b\"}]]\
+\>", "Input",ExpressionUUID->"e7a8ae75-7989-ed45-9bba-3fab473aaab9"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["9. \:0424\:0438\:0437\:0438\:043a\:0430\:043b\:044b\:049b \:0448\:0430\
+\:043c\:0430\:043b\:0430\:0440\:0434\:044b \:0431\:0430\:04b3\:0430\:043b\
+\:0430\:045e", "Section",ExpressionUUID->"5442f8ff-1541-cb4c-af56-\
+64e2affb8822"],
+
+Cell["\<\
+Quyidagi jadvalda turli yadrolar va energiyalar uchun d\:2080, 90\[Degree] ga \
+sochilishga mos nishon parametri b\:2089\:2080 = d\:2080/2 va markaziy to\
+\[OpenCurlyQuote]qnashuvdagi eng yaqin masofa keltirilgan. Taqqoslash uchun \
+Au yadrosining radiusi \[TildeTilde] 7 fm. Eng yaqin masofa yadro radiusidan \
+kichik bo\[OpenCurlyQuote]lganda sof Kulon sochilishi (\:0420\:0435\:0437\
+\:0435\:0440\:0444\:043e\:0440\:0434 \:0444\:043e\:0440\:043c\:0443\:043b\
+\:0430\:0441\:044b) o\[OpenCurlyQuote]rinli bo\[OpenCurlyQuote]lmay qoladi, \
+chunki yadro kuchlari ishga tushadi.\
+\>", "Text",ExpressionUUID->"c045cf2c-767b-554b-b8ae-54aeed13a182"],
+
+Cell["\<\
+yadrolar = {{\"Al\", 13}, {\"Cu\", 29}, {\"Ag\", 47}, {\"Au\", 79}, {\"Pb\", \
+82}};
+energiyalar = {2., 5., 7.7, 10.};
+satrlar2 = Flatten[
+   Table[
+    {yadrolar[[i, 1]], yadrolar[[i, 2]], en, NumberForm[d0[yadrolar[[i, 2]], \
+en], 4],
+     NumberForm[d0[yadrolar[[i, 2]], en]/2, 4]},
+    {i, Length[yadrolar]}, {en, energiyalar}], 1];
+Grid[Prepend[satrlar2, {\"\:042f\:0434\:0440\:043e\", \"Z\", \"E (MeV)\", \"d\
+\:2080 = r_min(b=0) (fm)\", \"b\:2089\:2080 = d\:2080/2 (fm)\"}],
+ Frame -> All, Spacings -> {1.2, 0.6}, Background -> {None, {LightGray}}]\
+\>", "Input",ExpressionUUID->"78427658-ef5d-8d40-adf5-fc07a01d661d"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["10. \:0492\:04d9\:0440\:0435\:0437\:0441\:0438\:0437 \:0442\:0430\:043f\
+\:0441\:044b\:0440\:043c\:0430\:043b\:0430\:0440", "Section",ExpressionUUID->\
+"c8ede622-02dc-eb46-a242-22c1384aa12a"],
+
+Cell["\<\
+1. Au yadrosi (Z = 79) va E = 5 MeV uchun b = 0,25 d\:2080; 0,5 d\:2080; d\
+\:2080; 2d\:2080 qiymatlarda \[Theta] ni toping. \[Theta] = 90\[Degree] ga \
+mos b ni FindRoot yordamida sonli aniqlang va nazariy qiymat b = d\:2080/2 \
+bilan solishtiring.
+
+2. X\:2080 ni 10 dan 1000 gacha o\[OpenCurlyQuote]zgartirib, \[Theta] \
+xatoligining X\:2080 ga bog\[OpenCurlyQuote]liqligini loglogarifmik grafikda \
+chizing. Xatolik taxminan 1/X\:2080 qonuni bo\[OpenCurlyQuote]yicha \
+kamayishini tekshiring.
+
+3. NDSolve ning AccuracyGoal va PrecisionGoal parametrlarini kamaytirib \
+(masalan, 4 gacha), natijaga ta\[CloseCurlyQuote]sirini baholang. \
+Energiyaning saqlanishi E = v\.b2/2 + 1/(2r) bo\[OpenCurlyQuote]yicha sonli \
+yechim sifatini tekshiring.
+
+4. Monte-Karlo tajribasini N = 10\.b3 \[Ellipsis] 10\:2077 va b_max = 3, 5, \
+10 d\:2080 uchun bajaring. \[Theta] > 90\[Degree] ulushini hisoblab, nazariy \
+1/(4 b_max\.b2) bilan solishtiring.
+
+5. \:041c\:04af\:0439\:0435\:0448 \:0438\:043d\:0442\:0435\:0440\:0432\:0430\
+\:043b\:043b\:0430\:0440\:044b\:043d\:044b\:04a3 \:0441\:0430\:043d\:044bni o\
+\[OpenCurlyQuote]zgartirib, \[Chi]\.b2/\[Nu] ning qanday \
+o\[OpenCurlyQuote]zgarishini kuzating. Intervallar juda ko\[OpenCurlyQuote]p \
+bo\[OpenCurlyQuote]lganda nima uchun statistik \:049b\:04d9\:0442\:0435 oshadi?
+
+6. Tomson modeli (\[LeftGuillemet]mevali non\[RightGuillemet] modeli) bo\
+\[OpenCurlyQuote]yicha atomning o\[OpenCurlyQuote]lchami R \[TildeTilde] 0,14 \
+nm bo\[OpenCurlyQuote]lganda \[Alpha]-zarrachaning bir marta sochilishdagi \
+maksimal burilish burchagini baholang (taxminan d\:2080/R) va nima uchun \
+Geyger\[Dash]Marsden tajribasidagi katta burchakli sochilish bu modelni rad \
+etishini tushuntiring.
+
+7. Sochilish potensiali U(r) = k/r ni U(r) = k/r + C/r\.b2 (kichik qo\
+\[OpenCurlyQuote]shimcha tuzatma) ko\[OpenCurlyQuote]rinishiga almashtirib, \
+\[Theta](b) bog\[OpenCurlyQuote]lanishi qanday o\[OpenCurlyQuote]zgarishini \
+traektoriya funksiyasini o\[OpenCurlyQuote]zgartirib tekshiring.\
+\>", "Text",ExpressionUUID->"98d8765e-980f-a24f-80ab-92997cbabc6d"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["11. \:049a\:0430\:0434\:0430\:0493\:0430\:043b\:0430\:045e \:0441\:043e\
+\:0440\:0430\:045e\:043b\:0430\:0440\:044b", "Section",ExpressionUUID->\
+"6d59c7c7-6e5f-384b-b316-7c4cdefaa0b0"],
+
+Cell["\<\
+1. \:0420\:0435\:0437\:0435\:0440\:0444\:043e\:0440\:0434 \:0444\:043e\:0440\
+\:043c\:0443\:043b\:0430\:0441\:044b b = \
+(d\:2080/2)\[CenterDot]ctg(\[Theta]/2) ni energiya va impuls momentining \
+saqlanish qonunlaridan keltirib chiqarish yo\[OpenCurlyQuote]lini tushuntiring.
+
+2. Differensial effektiv kesimning fizik ma\[CloseCurlyQuote]nosi nima? Nima \
+uchun \[Theta] \[RightArrow] 0 da d\[Sigma]/d\[CapitalOmega] \[RightArrow] \
+\[Infinity] bo\[OpenCurlyQuote]ladi va to\[OpenCurlyQuote]liq kesim cheksiz \
+chiqadi?
+
+3. Nima uchun Monte-Karlo hisobida kichik burchaklar sohasi cheklangan (\
+\[Theta] > \[Theta](b_max))?
+
+4. Monte-Karlo xatoligi N ga qanday bog\[OpenCurlyQuote]liq va nima uchun?
+
+5. \:042f\:0434\:0440\:043e cheksiz og\[OpenCurlyQuote]ir \
+bo\[OpenCurlyQuote]lmasa (masalan, Al), hisobga qanday tuzatish kiritish \
+kerak? (Ko\[OpenCurlyQuote]rsatma: massa markazi sistemasi va keltirilgan \
+massa.)
+
+6. Qanday energiyada \:0420\:0435\:0437\:0435\:0440\:0444\:043e\:0440\:0434 \
+\:0444\:043e\:0440\:043c\:0443\:043b\:0430\:0441\:044b buzila boshlaydi? Buni \
+r_min va yadro radiusi bilan bog\[OpenCurlyQuote]lab tushuntiring.\
+\>", "Text",ExpressionUUID->"daf39c4f-eb5e-2e48-9abe-c2a1d1fa872c"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["12. \:0416\:0443\:045e\:043c\:0430\:049b", "Section",ExpressionUUID->"62f0da05-08e6-204c-b40b-570daa002bf9"],
+
+Cell["\<\
+Praktikum davomida \[Alpha]-zarrachaning Kulon maydonidagi harakati sonli \
+integrallandi, \[Theta](b) bog\[OpenCurlyQuote]lanishi \:0420\:0435\:0437\
+\:0435\:0440\:0444\:043e\:0440\:0434 \:0444\:043e\:0440\:043c\:0443\:043b\
+\:0430\:0441\:044b bilan aniqligi 10\:207b\.b3 tartibida mos tushishi ko\
+\[OpenCurlyQuote]rsatildi, differensial kesim Monte-Karlo usuli bilan \
+hisoblanib, nazariya bilan statistik \:049b\:04d9\:0442\:0435 doirasida mos \
+kelishi tasdiqlandi. Shu bilan Rezerford modelining sonli tajribada qayta \
+tiklanishi namoyish etildi.\
+\>", "Text",ExpressionUUID->"8a92cceb-c918-d049-8640-dfb51b526e39"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{583.5, 631.5},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+FrontEndVersion->"15.0 for Microsoft Windows (64-bit) (July 2, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"6da5a446-eaad-2c48-a408-16fd971765fb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 382, 6, 217, "Title",ExpressionUUID->"58897c5e-80b6-1041-be0a-741ab025d41c"],
+Cell[961, 30, 366, 5, 83, "Subtitle",ExpressionUUID->"9716ffe7-7d60-6d4b-8a72-c29fc069bb01"],
+Cell[CellGroupData[{
+Cell[1352, 39, 197, 2, 66, "Section",ExpressionUUID->"88d79a45-6cac-404b-85d5-93e106635e5e"],
+Cell[1552, 43, 771, 11, 77, "Text",ExpressionUUID->"3147b968-d143-8943-b6b5-b2dd01373ff8"],
+Cell[2326, 56, 653, 11, 164, "Text",ExpressionUUID->"a02369ed-9ea5-5844-83e5-d261d51f20c0"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3016, 72, 190, 2, 66, "Section",ExpressionUUID->"daa02698-bfe4-7745-8977-4d0afd48c2ff"],
+Cell[3209, 76, 1280, 19, 143, "Text",ExpressionUUID->"7c666b9c-30f4-1546-8ce4-8e93e4ad73ef"],
+Cell[4492, 97, 1076, 17, 186, "Text",ExpressionUUID->"3df9fbac-9f76-5841-aec3-23cefa580c5c"],
+Cell[5571, 116, 521, 10, 70, "Text",ExpressionUUID->"f4109729-dfe2-a549-91f1-fa2c39e49cb4"],
+Cell[6095, 128, 913, 16, 70, "Text",ExpressionUUID->"88986ee4-a003-5e47-bb62-adfc3b993b31"],
+Cell[7011, 146, 1657, 26, 70, "Text",ExpressionUUID->"859e8b38-d0b7-4247-be7d-68f5453c0008"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[8705, 177, 190, 2, 70, "Section",ExpressionUUID->"463fc19d-e844-ce48-8375-eb60f0096b99"],
+Cell[8898, 181, 1017, 14, 70, "Text",ExpressionUUID->"ae0ebde6-5b58-7149-8a79-8f13c2c007f9"],
+Cell[9918, 197, 1869, 44, 70, "Input",ExpressionUUID->"3df39a53-dee7-7343-8152-39acf2366e3f"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[11824, 246, 238, 3, 70, "Section",ExpressionUUID->"e649c995-ea73-4245-8f73-0d286b6896a4"],
+Cell[12065, 251, 558, 8, 70, "Text",ExpressionUUID->"9b6d7ca0-58b2-414d-8c0d-95b7e005a852"],
+Cell[12626, 261, 2273, 48, 70, "Input",ExpressionUUID->"d985c251-74a5-dd48-8d7d-760dc429df07"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[14936, 314, 227, 2, 70, "Section",ExpressionUUID->"f354fe6c-1236-f84a-9e4b-6e52dc9d3755"],
+Cell[15166, 318, 348, 5, 70, "Text",ExpressionUUID->"3b7fbd77-50ff-1446-9aa9-55bca5af2e1c"],
+Cell[15517, 325, 959, 21, 70, "Input",ExpressionUUID->"94a0f500-b88d-6042-8b9c-56580b6743e6"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[16513, 351, 384, 4, 70, "Section",ExpressionUUID->"6b61a665-1b62-3449-a3c1-608d5acdc651"],
+Cell[16900, 357, 493, 7, 70, "Text",ExpressionUUID->"94d1a215-5c9f-2f4a-8eac-34c8d772a4e1"],
+Cell[17396, 366, 1324, 26, 70, "Input",ExpressionUUID->"8335a19a-74f5-7e41-90bb-a17058f2eb20"],
+Cell[18723, 394, 275, 4, 70, "Text",ExpressionUUID->"4d0f71a1-8dcf-914c-b36a-1b69e9d27b21"],
+Cell[19001, 400, 547, 10, 70, "Input",ExpressionUUID->"4c2ef169-b09c-1c41-86c7-f12fd01c13ed"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[19585, 415, 330, 4, 70, "Section",ExpressionUUID->"1e53542e-4064-2148-9b98-de9d73d265cb"],
+Cell[19918, 421, 480, 7, 70, "Text",ExpressionUUID->"fc778e34-368a-4544-a9c7-e2523efa4a73"],
+Cell[20401, 430, 758, 14, 70, "Input",ExpressionUUID->"5f48a912-ef6e-9b4b-bcca-f473a3ab5bbb"],
+Cell[21162, 446, 434, 6, 70, "Text",ExpressionUUID->"a4e7339c-d7a3-c448-b2dd-b7ebb552ce85"],
+Cell[21599, 454, 919, 18, 70, "Input",ExpressionUUID->"b6f494f7-c6ba-bb45-bb29-06ea3d2b56dd"],
+Cell[22521, 474, 725, 10, 70, "Text",ExpressionUUID->"6fd3d019-b122-e646-a8b0-d7c4de5fb94d"],
+Cell[23249, 486, 2105, 45, 70, "Input",ExpressionUUID->"ca2918fb-678e-0c42-9868-ca453e493d37"],
+Cell[25357, 533, 472, 7, 70, "Text",ExpressionUUID->"94a8f2ca-1cdc-9142-98fd-ff10afa5253a"],
+Cell[25832, 542, 922, 18, 70, "Input",ExpressionUUID->"0ae42067-8483-e845-b48a-094675408d03"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[26791, 565, 383, 4, 70, "Section",ExpressionUUID->"283d4521-c930-fd44-8d51-3a12497a6cdb"],
+Cell[27177, 571, 552, 8, 70, "Text",ExpressionUUID->"f4dee018-0230-404c-8fc7-cbb8aee80d9e"],
+Cell[27732, 581, 1219, 26, 70, "Input",ExpressionUUID->"e7a8ae75-7989-ed45-9bba-3fab473aaab9"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[28988, 612, 235, 3, 70, "Section",ExpressionUUID->"5442f8ff-1541-cb4c-af56-64e2affb8822"],
+Cell[29226, 617, 655, 9, 70, "Text",ExpressionUUID->"c045cf2c-767b-554b-b8ae-54aeed13a182"],
+Cell[29884, 628, 635, 13, 70, "Input",ExpressionUUID->"78427658-ef5d-8d40-adf5-fc07a01d661d"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[30556, 646, 197, 2, 70, "Section",ExpressionUUID->"c8ede622-02dc-eb46-a242-22c1384aa12a"],
+Cell[30756, 650, 2094, 37, 70, "Text",ExpressionUUID->"98d8765e-980f-a24f-80ab-92997cbabc6d"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[32887, 692, 191, 2, 70, "Section",ExpressionUUID->"6d59c7c7-6e5f-384b-b316-7c4cdefaa0b0"],
+Cell[33081, 696, 1224, 24, 70, "Text",ExpressionUUID->"daf39c4f-eb5e-2e48-9abe-c2a1d1fa872c"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[34342, 725, 114, 0, 70, "Section",ExpressionUUID->"62f0da05-08e6-204c-b40b-570daa002bf9"],
+Cell[34459, 727, 632, 9, 70, "Text",ExpressionUUID->"8a92cceb-c918-d049-8640-dfb51b526e39"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+

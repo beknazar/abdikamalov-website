@@ -1,0 +1,195 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["Kompyuterlik praktikum \:2116 17", "Title"],
+
+Cell["Arnawl\:0131 sal\:0131st\:0131rmal\:0131l\:0131q teoriyas\:0131n\:0131\:0144 elementleri", "Subtitle"],
+
+Cell["Lorenc t\:00farlendiriwleri; bir waq\:0131tl\:0131l\:0131qt\:0131\:0144 sal\:0131st\:0131rmal\:0131l\:0131\:01f5\:0131, waq\:0131tt\:0131\:0144 soz\:0131l\:0131w\:0131 h\:00e1m uz\:0131nl\:0131qt\:0131\:0144 q\:0131sqar\:0131w\:0131; tezliklerdi qos\:0131wd\:0131\:0144 relyativistlik n\:0131zam\:0131; Minkovskiydi\:0144 ke\:0144islik-waq\:0131t diagrammalar\:0131", "Subsubtitle"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+
+Cell["Arnawl\:0131 sal\:0131st\:0131rmal\:0131l\:0131q teoriyas\:0131n\:0131\:0144 (AST) tiykar\:01f5\:0131 kinematikal\:0131q effektlerin kompyuterlik modellestiriw j\:00e1rdeminde \:00fayreniw: Lorenc t\:00farlendiriwlerin qollan\:0131w, bir waq\:0131tl\:0131l\:0131qt\:0131\:0144 sal\:0131st\:0131rmal\:0131l\:0131\:01f5\:0131n, waq\:0131tt\:0131\:0144 soz\:0131l\:0131w\:0131n h\:00e1m uz\:0131nl\:0131qt\:0131\:0144 q\:0131sqar\:0131w\:0131n esaplaw, tezliklerdi qos\:0131wd\:0131\:0144 relyativistlik n\:0131zam\:0131n Galiley n\:0131zam\:0131 menen sal\:0131st\:0131r\:0131w h\:00e1m bul effektlerdi Minkovskiy diagrammalar\:0131nda geometriyal\:0131q t\:00farde k\:00f3rsetiw.", "Text"],
+
+Cell["Q\:0131sqasha teoriyal\:0131q ma\:01f5l\:0131wmatlar", "Section"],
+
+Cell["AST eki postulatqa tiykarlanad\:0131.\n1) Sal\:0131st\:0131rmal\:0131l\:0131q principi: barl\:0131q inercial esaplaw sistemalar\:0131nda fizika n\:0131zamlar\:0131 birdey t\:00farge iye.\n2) Jaqt\:0131l\:0131q tezligini\:0144 turaql\:0131l\:0131q principi: vakuumda\:01f5\:0131 jaqt\:0131l\:0131q tezligi c \:2248 2,998\:00b710\:2078 m/s barl\:0131q inercial sistemalarda birdey h\:00e1m derek penen baqlawsh\:0131n\:0131\:0144 qoz\:01f5al\:0131s\:0131na baylan\:0131sl\:0131 emes.", "Text"],
+
+Cell["K' sistemas\:0131 K sistemas\:0131na sal\:0131st\:0131r\:01f5anda x k\:00f3sheri boy\:0131nsha turaql\:0131 v tezlik penen qoz\:01f5als\:0131n, al t = t' = 0 waq\:0131t momentinde koordinata baslar\:0131 s\:00e1ykes kelsin. Onda Lorenc t\:00farlendiriwleri:\n      x' = \:03b3(x \:2212 vt),   y' = y,   z' = z,   t' = \:03b3(t \:2212 vx/c\:00b2),\nbul jerde \:03b2 = v/c, \:03b3 = 1/\:221a(1 \:2212 \:03b2\:00b2) \:2014 Lorenc faktor\:0131. Keri t\:00farlendiriwler v \:2192 \:2212v almast\:0131r\:0131w\:0131 arqal\:0131 al\:0131nad\:0131:\n      x = \:03b3(x' + vt'),   t = \:03b3(t' + vx'/c\:00b2).\nv \:226a c bol\:01f5anda olar Galiley t\:00farlendiriwlerine \:00f3tedi: x' = x \:2212 vt, t' = t.", "Text"],
+
+Cell["Lorenc t\:00farlendiriwlerini\:0144 tiykar\:01f5\:0131 n\:00e1tiyjeleri:\n\:2022 Bir waq\:0131tl\:0131l\:0131qt\:0131\:0144 sal\:0131st\:0131rmal\:0131l\:0131\:01f5\:0131: K sistemas\:0131nda bir waq\:0131tta (\:0394t = 0) bol\:01f5an, bir-birinen \:0394x qash\:0131ql\:0131qta\:01f5\:0131 eki waq\:0131ya K' sistemas\:0131nda \:0394t' = \:2212\:03b3v\:0394x/c\:00b2 waq\:0131t ay\:0131rmas\:0131 menen j\:00faz beredi.\n\:2022 Waq\:0131tt\:0131\:0144 soz\:0131l\:0131w\:0131: \:0394t = \:03b3\:0394\:03c4, bul jerde \:0394\:03c4 \:2014 menshikli waq\:0131t (saat penen birge qoz\:01f5alatu\:01f5\:0131n sistemada \:00f3lshengen waq\:0131t).\n\:2022 Uz\:0131nl\:0131qt\:0131\:0144 q\:0131sqar\:0131w\:0131: L = L\:2080/\:03b3 = L\:2080\:221a(1 \:2212 \:03b2\:00b2), bul jerde L\:2080 \:2014 menshikli uz\:0131nl\:0131q (dene t\:0131n\:0131shl\:0131qta tur\:01f5an sistemada\:01f5\:0131 uz\:0131nl\:0131\:01f5\:0131).\n\:2022 Tezliklerdi qos\:0131wd\:0131\:0144 relyativistlik n\:0131zam\:0131: u = (u' + v)/(1 + u'v/c\:00b2).\n\:2022 Interval s\:00b2 = c\:00b2\:0394t\:00b2 \:2212 \:0394x\:00b2 \:2212 \:0394y\:00b2 \:2212 \:0394z\:00b2 barl\:0131q inercial sistemalarda birdey (invariant). s\:00b2 > 0 \:2014 waq\:0131tqa uqsas, s\:00b2 < 0 \:2014 ke\:0144islikke uqsas, s\:00b2 = 0 \:2014 jaqt\:0131l\:0131qqa uqsas interval.", "Text"],
+
+Cell["Minkovskiy diagrammas\:0131 \:2014 bul (x, ct) tegisligi. H\:00e1r bir waq\:0131ya \:2014 tegisliktegi noqat, al denege s\:00e1ykes waq\:0131yalar izbe-izligi on\:0131\:0144 d\:00fanyal\:0131q s\:0131z\:0131\:01f5\:0131. Jaqt\:0131l\:0131qt\:0131\:0144 d\:00fanyal\:0131q s\:0131z\:0131qlar\:0131 \:2014 ct = \:00b1x tuwr\:0131lar\:0131 (jaqt\:0131l\:0131q konus\:0131). Qoz\:01f5al\:0131wsh\:0131 K' sistemas\:0131n\:0131\:0144 ct' k\:00f3sheri x = \:03b2ct tuwr\:0131s\:0131, al x' k\:00f3sheri ct = \:03b2x tuwr\:0131s\:0131 bolad\:0131; olar jaqt\:0131l\:0131q s\:0131z\:0131\:01f5\:0131na qaray birdey \:03b1 = arctg \:03b2 m\:00fayeshke bur\:0131l\:01f5an. K' k\:00f3sherlerindegi masshtab c\:00b2t\:00b2 \:2212 x\:00b2 = \:00b11 kalibrovkal\:0131q giperbolalar\:0131 j\:00e1rdeminde an\:0131qlanad\:0131.", "Text"],
+
+Cell["Jum\:0131st\:0131 or\:0131nlaw t\:00e1rtibi", "Section"],
+
+Cell["Programman\:0131 Mathematica 12 yamasa onnan joqar\:0131 versiyas\:0131nda iske t\:00fasiri\:0144. Kletkalard\:0131 izbe-iz or\:0131nla\:0144 (Shift+Enter) yamasa menyudan Evaluation \:2192 Evaluate Notebook buyr\:0131\:01f5\:0131n ta\:0144la\:0144. Manipulate kletkalar\:0131nda\:01f5\:0131 slayderler j\:00e1rdeminde parametrlerdi \:00f3zgertip, n\:00e1tiyjelerdi baqla\:0144. N\:00e1tiyjelerdi h\:00e1m grafiklerdi esabatqa kirgizi\:0144.", "Text"],
+
+Cell["0. D\:00e1slepki sazlawlar", "Section"],
+
+Cell["ClearAll[\"Global`*\"];\nc = 2.99792458*^8;                      (* vakuumda\:01f5\:0131 jaqt\:0131l\:0131q tezligi, m/s *)\ngamma[b_] := 1/Sqrt[1 - b^2];           (* Lorenc faktor\:0131, b = \:03b2 = v/c *)\nLM[b_] := gamma[b] {{1, -b}, {-b, 1}};  (* (ct, x) ush\:0131n Lorenc matricas\:0131 *)\nSetOptions[Plot, Frame -> True, GridLines -> Automatic, ImageSize -> 480];", "Input"],
+
+Cell["1. Lorenc faktor\:0131", "Section"],
+
+Cell["Lorenc faktor\:0131 \:03b3 relyativistlik effektlerdi\:0144 shamas\:0131n k\:00f3rsetedi. v \:226a c bol\:01f5anda \:03b3 \:2248 1 + \:03b2\:00b2/2 (klassikal\:0131q mexanika oblast\:0131), al v \:2192 c bol\:01f5anda \:03b3 \:2192 \:221e.", "Text"],
+
+Cell["Plot[gamma[bb], {bb, 0, 0.995}, PlotRange -> {0, 10}, PlotStyle -> Thick,\n FrameLabel -> {\"\:03b2 = v/c\", \"\:03b3\"}, PlotLabel -> \"Lorenc faktor\:0131n\:0131\:0144 tezlikke baylan\:0131sl\:0131l\:0131\:01f5\:0131\"]", "Input"],
+
+Cell["TableForm[\n Table[{bb, gamma[bb], 1 + bb^2/2}, {bb, {0.01, 0.1, 0.3, 0.5, 0.8, 0.9, 0.99, 0.999}}],\n TableHeadings -> {None, {\"\:03b2\", \"\:03b3 (d\:00e1l m\:00e1nisi)\", \"1 + \:03b2\:00b2/2 (jaq\:0131nlas\:0131w)\"}}]", "Input"],
+
+Cell["\:03b3 ush\:0131n \:03b2 boy\:0131nsha qatar\:01f5a jay\:0131w (kishi tezlikler ush\:0131n jaq\:0131nlas\:0131w):", "Text"],
+
+Cell["Series[gamma[bb], {bb, 0, 6}]", "Input"],
+
+Cell["1-taps\:0131rma. \:03b3 = 2, 5, 10 bolatu\:01f5\:0131n tezliklerdi tab\:0131\:0144.", "Text"],
+
+Cell["TableForm[\n Table[{g0, N[bb /. First[Solve[gamma[bb] == g0 && 0 < bb < 1, bb]]]}, {g0, {2, 5, 10}}],\n TableHeadings -> {None, {\"\:03b3\", \"\:03b2 = v/c\"}}]", "Input"],
+
+Cell["2. Lorenc t\:00farlendiriwleri", "Section"],
+
+Cell["Waq\:0131yan\:0131 {t, x} jub\:0131 menen beremiz (SI birliklerinde). Lorenc, keri Lorenc h\:00e1m Galiley t\:00farlendiriwlerini\:0144 funkciyalar\:0131n h\:00e1m interval kvadrat\:0131n an\:0131qlaym\:0131z.", "Text"],
+
+Cell["lorenc[{t_, x_}, v_] := With[{g = gamma[v/c]}, {g (t - v x/c^2), g (x - v t)}];\nlorencKeri[{t_, x_}, v_] := lorenc[{t, x}, -v];\ngaliley[{t_, x_}, v_] := {t, x - v t};\ns2[{t_, x_}] := (c t)^2 - x^2;   (* interval kvadrat\:0131 (bir \:00f3lshemli ja\:01f5day), m\:00b2 *)", "Input"],
+
+Cell["M\:0131sal. K sistemas\:0131nda waq\:0131ya t = 20 mks waq\:0131tta, x = 3 km noqatta j\:00faz bergen. K' sistemas\:0131 v = 0,6c tezlik penen qoz\:01f5alad\:0131. Waq\:0131yan\:0131\:0144 K' sistemas\:0131nda\:01f5\:0131 koordinatalar\:0131n tab\:0131\:0144 h\:00e1m Galiley t\:00farlendiriwlerini\:0144 n\:00e1tiyjesi menen sal\:0131st\:0131r\:0131\:0144.", "Text"],
+
+Cell["v1 = 0.6 c;\nwaqiya = {20.*^-6, 3000.};          (* {t, x}: t = 20 mks, x = 3000 m *)\nw1 = lorenc[waqiya, v1];\nGrid[{\n  {\"\", \"t, mks\", \"x, m\"},\n  {\"K sistemas\:0131\", 10^6 waqiya[[1]], waqiya[[2]]},\n  {\"K' (Lorenc)\", 10^6 w1[[1]], w1[[2]]},\n  {\"K' (Galiley)\", 10^6 galiley[waqiya, v1][[1]], galiley[waqiya, v1][[2]]},\n  {\"K (keri t\:00farlendiriw)\", 10^6 lorencKeri[w1, v1][[1]], lorencKeri[w1, v1][[2]]}},\n Frame -> All, Background -> {None, {LightBlue}}, Spacings -> {2, 1}]", "Input"],
+
+Cell["Intervald\:0131\:0144 invariantl\:0131\:01f5\:0131n sanl\:0131 t\:00farde tekseremiz (eki m\:00e1nis te\:0144 bol\:0131w\:0131 kerek):", "Text"],
+
+Cell["{s2[waqiya], s2[w1]}", "Input"],
+
+Cell["Endi simvoll\:0131q t\:00farde: c\:00b2t'\:00b2 \:2212 x'\:00b2 a\:0144latpas\:0131 c\:00b2t\:00b2 \:2212 x\:00b2 ge te\:0144 bol\:0131w\:0131 kerek.", "Text"],
+
+Cell["Simplify[Subtract @@ ((LM[\:03b2] . {ct, x})^2)]", "Input"],
+
+Cell["Tuwr\:0131 h\:00e1m keri t\:00farlendiriwlerdi\:0144 k\:00f3beymesi birlik matrica\:01f5a te\:0144:", "Text"],
+
+Cell["Simplify[LM[\:03b2] . LM[-\:03b2]]", "Input"],
+
+Cell["Tezlikleri \:03b2\:2081 h\:00e1m \:03b2\:2082 bol\:01f5an eki izbe-iz t\:00farlendiriw tezligi \:03b2 = (\:03b2\:2081 + \:03b2\:2082)/(1 + \:03b2\:2081\:03b2\:2082) bol\:01f5an bir t\:00farlendiriwge te\:0144 (n\:00e1tiyje nol matrica bol\:0131w\:0131 kerek):", "Text"],
+
+Cell["b1 = 0.3; b2 = 0.5;\nChop[LM[b1] . LM[b2] - LM[(b1 + b2)/(1 + b1 b2)]]", "Input"],
+
+Cell["Joqar\:0131da\:01f5\:0131 waq\:0131ya ush\:0131n Lorenc h\:00e1m Galiley t\:00farlendiriwlerini\:0144 n\:00e1tiyjelerin tezlikke baylan\:0131sl\:0131 sal\:0131st\:0131ram\:0131z. Kishi tezliklerde iymeklikler bir-biri menen s\:00e1ykes keledi.", "Text"],
+
+Cell["GraphicsRow[{\n  Plot[{lorenc[waqiya, bb c][[2]]/1000, galiley[waqiya, bb c][[2]]/1000}, {bb, 0, 0.95},\n   PlotStyle -> {Thick, Dashed}, PlotLegends -> Placed[{\"Lorenc\", \"Galiley\"}, Below],\n   FrameLabel -> {\"\:03b2 = v/c\", \"x', km\"}],\n  Plot[{10^6 lorenc[waqiya, bb c][[1]], 10^6 galiley[waqiya, bb c][[1]]}, {bb, 0, 0.95},\n   PlotStyle -> {Thick, Dashed}, PlotLegends -> Placed[{\"Lorenc\", \"Galiley\"}, Below],\n   FrameLabel -> {\"\:03b2 = v/c\", \"t', mks\"}]}, ImageSize -> 900]", "Input"],
+
+Cell["3. Bir waq\:0131tl\:0131l\:0131qt\:0131\:0144 sal\:0131st\:0131rmal\:0131l\:0131\:01f5\:0131", "Section"],
+
+Cell["K sistemas\:0131nda bir waq\:0131tta (\:0394t = 0) j\:00faz bergen, bir-birinen \:0394x qash\:0131ql\:0131qta jaylasqan eki waq\:0131ya ush\:0131n K' sistemas\:0131nda\:01f5\:0131 waq\:0131t ay\:0131rmas\:0131: \:0394t' = \:2212\:03b3v\:0394x/c\:00b2.", "Text"],
+
+Cell["dtPrim[dx_, v_] := -gamma[v/c] v dx/c^2;\n10^6 dtPrim[300., 0.5 c]     (* \:0394x = 300 m, v = 0,5c bol\:01f5anda \:0394t', mks *)", "Input"],
+
+Cell["Eynshteyn poezd\:0131. Poezd perron\:01f5a sal\:0131st\:0131r\:01f5anda v = 0,6c tezlik penen qoz\:01f5alad\:0131. Perronda\:01f5\:0131 baqlawsh\:0131 ush\:0131n shaqmaq poezdt\:0131\:0144 eki ush\:0131na bir waq\:0131tta t\:00fasedi; perron sistemas\:0131nda poezd ushlar\:0131 aras\:0131nda\:01f5\:0131 qash\:0131ql\:0131q 600 m. Poezd sistemas\:0131nda qays\:0131 ush\:0131na shaqmaq erterek t\:00fasedi h\:00e1m qansha erte?", "Text"],
+
+Cell["Lpoezd = 600.; vp = 0.6 c;\ndtp = dtPrim[Lpoezd, vp];          (* t'(ald\:0131\:0144\:01f5\:0131 ush) \:2212 t'(artq\:0131 ush) *)\nRow[{\"t'(ald\:0131) \:2212 t'(art\:0131) = \", NumberForm[10^6 dtp, 4], \" mks  \:21d2  \",\n  If[dtp < 0, \"ald\:0131\:0144\:01f5\:0131 ush\:0131na shaqmaq erterek t\:00fasedi\", \"artq\:0131 ush\:0131na shaqmaq erterek t\:00fasedi\"]}]", "Input"],
+
+Cell["Plot[Evaluate[Table[-10^6 dtPrim[dx, bb c], {dx, {300, 1000, 3000}}]], {bb, 0, 0.99},\n PlotRange -> {0, 30}, PlotStyle -> Thick,\n PlotLegends -> {\"\:0394x = 300 m\", \"\:0394x = 1 km\", \"\:0394x = 3 km\"},\n FrameLabel -> {\"\:03b2 = v/c\", \"|\:0394t'|, mks\"},\n PlotLabel -> \"K sistemas\:0131nda bir waq\:0131tta bol\:01f5an waq\:0131yalard\:0131\:0144 K' da\:01f5\:0131 waq\:0131t ay\:0131rmas\:0131\"]", "Input"],
+
+Cell["Sebeplilik. Eger eki waq\:0131ya aras\:0131nda\:01f5\:0131 interval waq\:0131tqa uqsas bolsa (c|\:0394t| > |\:0394x|), \:0394t' belgisi hesh bir sistemada \:00f3zgermeydi \:2014 sebep barl\:0131q waq\:0131tta n\:00e1tiyjeden ald\:0131n bolad\:0131. Ke\:0144islikke uqsas intervalda (c|\:0394t| < |\:0394x|) waq\:0131yalard\:0131\:0144 izbe-izligi esaplaw sistemas\:0131na baylan\:0131sl\:0131.", "Text"],
+
+Cell["dtP2[{dt_, dx_}, b_] := gamma[b] (dt - b dx/c);\nintervalTuri[{dt_, dx_}] := Which[(c dt)^2 > dx^2, \"waq\:0131tqa uqsas\",\n   (c dt)^2 < dx^2, \"ke\:0144islikke uqsas\", True, \"jaqt\:0131l\:0131qqa uqsas\"];\n{intervalTuri[{5.*^-6, 1000.}], intervalTuri[{2.*^-6, 1000.}]}", "Input"],
+
+Cell["Plot[{10^6 dtP2[{5.*^-6, 1000.}, bb], 10^6 dtP2[{2.*^-6, 1000.}, bb], 0}, {bb, -0.99, 0.99},\n PlotRange -> {-20, 60}, PlotStyle -> {Thick, Thick, Directive[Gray, Dashed]},\n PlotLegends -> {\"\:0394t = 5 mks, \:0394x = 1 km (waq\:0131tqa uqsas)\", \"\:0394t = 2 mks, \:0394x = 1 km (ke\:0144islikke uqsas)\", None},\n FrameLabel -> {\"\:03b2 = v/c\", \"\:0394t', mks\"},\n PlotLabel -> \"Waq\:0131yalar izbe-izligini\:0144 esaplaw sistemas\:0131na baylan\:0131sl\:0131l\:0131\:01f5\:0131\"]", "Input"],
+
+Cell["4. Waq\:0131tt\:0131\:0144 soz\:0131l\:0131w\:0131", "Section"],
+
+Cell["Jaqt\:0131l\:0131q saat\:0131: bir-birinen h qash\:0131ql\:0131qta tur\:01f5an eki ayna aras\:0131nda foton terbeledi. Saat penen baylan\:0131sl\:0131 K' sistemas\:0131nda period T\:2080 = 2h/c. Saat v tezlik penen qoz\:01f5alatu\:01f5\:0131n K sistemas\:0131nda foton q\:0131ya jol menen j\:00faredi, sonl\:0131qtan period T = \:03b3T\:2080 (c = h = 1 birliklerinde).", "Text"],
+
+Cell["jaqtiliqSaati[b_] := Module[{g = gamma[b], xmax},\n  xmax = Max[4 b g, 1];\n  Graphics[{\n    {GrayLevel[0.4], AbsoluteThickness[4], Line[{{-0.3, 0}, {xmax + 0.3, 0}}], Line[{{-0.3, 1}, {xmax + 0.3, 1}}]},\n    {Red, Thick, Line[Table[{k b g, Mod[k, 2]}, {k, 0, 4}]]},\n    {Blue, Dashed, Thick, Line[{{0, 0}, {0, 1}}]},\n    {Red, PointSize[0.02], Point[Table[{k b g, Mod[k, 2]}, {k, 0, 4}]]}},\n   PlotRange -> {{-0.5, xmax + 0.5}, {-0.2, 1.3}}, AspectRatio -> Automatic, ImageSize -> 600,\n   PlotLabel -> Row[{\"K' sistemas\:0131nda T\:2080 = 2h/c (k\:00f3k),   K sistemas\:0131nda T = \:03b3T\:2080 = \",\n      NumberForm[2 g, 4], \" h/c (q\:0131z\:0131l, eki period),   \:03b3 = \", NumberForm[g, 4]}]]];\nManipulate[jaqtiliqSaati[b], {{b, 0.6, \"\:03b2 = v/c\"}, 0, 0.9, Appearance -> \"Labeled\"}]", "Input"],
+
+Cell["Myuonlar m\:00e1selesi. Myuonlar atmosferan\:0131\:0144 joqar\:01f5\:0131 qatlamlar\:0131nda h = 10 km biyiklikte payda bolad\:0131 h\:00e1m v = 0,998c tezlik penen qoz\:01f5alad\:0131. Myuonn\:0131\:0144 menshikli ortasha \:00f3mir s\:00fariw waq\:0131t\:0131 \:03c4\:2080 = 2,197 mks. Klassikal\:0131q h\:00e1m relyativistlik esaplawlar boy\:0131nsha myuonn\:0131\:0144 ortasha jol\:0131n h\:00e1m Jer betine jetip keletu\:01f5\:0131n myuonlar \:00falesin tab\:0131\:0144.", "Text"],
+
+Cell["tau0 = 2.197*^-6;   (* myuonn\:0131\:0144 menshikli \:00f3mir s\:00fariw waq\:0131t\:0131, s *)\nhm = 10000.;        (* myuon payda bol\:01f5an biyiklik, m *)\nbm = 0.998; vm = bm c;\nGrid[{\n  {\"\", \"Klassikal\:0131q\", \"Relyativistlik\"},\n  {\"\:00d3mir s\:00fariw waq\:0131t\:0131, mks\", 10^6 tau0, 10^6 gamma[bm] tau0},\n  {\"Ortasha jol, m\", vm tau0, vm gamma[bm] tau0},\n  {\"Jerge jetken \:00fales N/N\:2080\", Exp[-hm/(vm tau0)], Exp[-hm/(vm gamma[bm] tau0)]}},\n Frame -> All, Background -> {None, {LightBlue}}, Spacings -> {2, 1}]", "Input"],
+
+Cell["LogPlot[{Exp[-hm/(bb c tau0)], Exp[-hm/(bb c gamma[bb] tau0)]}, {bb, 0.9, 0.9999},\n PlotStyle -> {Directive[Thick, Dashed], Thick}, Frame -> True, GridLines -> Automatic,\n PlotLegends -> {\"klassikal\:0131q esaplaw\", \"relyativistlik esaplaw\"},\n FrameLabel -> {\"\:03b2 = v/c\", \"N/N\:2080\"}, ImageSize -> 480,\n PlotLabel -> \"h = 10 km biyiklikten Jerge jetip keletu\:01f5\:0131n myuonlar \:00falesi\"]", "Input"],
+
+Cell["Egizekler paradoks\:0131. Egizeklerdi\:0144 biri v = 0,8c tezlik penen Alfa Kentavr juld\:0131z\:0131na (4,37 jaqt\:0131l\:0131q j\:0131l\:0131) bar\:0131p, qayt\:0131p keledi. Jerde h\:00e1m sayaxatsh\:0131 ush\:0131n qansha waq\:0131t \:00f3tedi?", "Text"],
+
+Cell["dist = 4.37; bt = 0.8;           (* jaqt\:0131l\:0131q j\:0131l\:0131, \:03b2 *)\ntJer = 2 dist/bt; tSay = tJer/gamma[bt];\nRow[{\"Jerde: \", NumberForm[tJer, 4], \" j\:0131l,   sayaxatsh\:0131 ush\:0131n: \", NumberForm[tSay, 4],\n  \" j\:0131l,   ay\:0131rma: \", NumberForm[tJer - tSay, 4], \" j\:0131l\"}]", "Input"],
+
+Cell["5. Uz\:0131nl\:0131qt\:0131\:0144 q\:0131sqar\:0131w\:0131", "Section"],
+
+Cell["Qoz\:01f5al\:0131wsh\:0131 dene qoz\:01f5al\:0131s ba\:01f5\:0131t\:0131nda q\:0131sqarad\:0131: L = L\:2080/\:03b3. K\:00f3sheri qoz\:01f5al\:0131sqa perpendikulyar bol\:01f5an \:00f3lshemler \:00f3zgermeydi. M\:0131sal: menshikli uz\:0131nl\:0131\:01f5\:0131 L\:2080 = 100 m bol\:01f5an kosmos kemesi.", "Text"],
+
+Cell["L0 = 100.;   (* kosmos kemesini\:0144 menshikli uz\:0131nl\:0131\:01f5\:0131, m *)\nTableForm[Table[{bb, L0/gamma[bb]}, {bb, {0.1, 0.5, 0.8, 0.9, 0.99, 0.999}}],\n TableHeadings -> {None, {\"\:03b2\", \"L, m\"}}]", "Input"],
+
+Cell["Plot[Sqrt[1 - bb^2], {bb, 0, 1}, PlotStyle -> Thick, PlotRange -> {0, 1.05},\n FrameLabel -> {\"\:03b2 = v/c\", \"L/L\:2080\"}, PlotLabel -> \"Uz\:0131nl\:0131qt\:0131\:0144 q\:0131sqar\:0131w\:0131\"]", "Input"],
+
+Cell["Manipulate[\n Graphics[{\n   {LightGray, EdgeForm[Black], Rectangle[{0, 1}, {1, 1.4}]},\n   Text[Style[\"T\:0131n\:0131shl\:0131qta: L\:2080\", 14], {0.5, 1.6}],\n   {Orange, EdgeForm[Black], Rectangle[{0, 0}, {1/gamma[b], 0.4}]},\n   {Red, Thick, Arrow[{{1/gamma[b] + 0.05, 0.2}, {1/gamma[b] + 0.3, 0.2}}]},\n   Text[Style[Row[{\"Qoz\:01f5al\:0131sta: L = \", NumberForm[1/gamma[b], 3], \" L\:2080\"}], 14], {0.5, -0.25}]},\n  PlotRange -> {{-0.1, 1.45}, {-0.5, 1.8}}, ImageSize -> 450],\n {{b, 0.6, \"\:03b2 = v/c\"}, 0, 0.99, Appearance -> \"Labeled\"}]", "Input"],
+
+Cell["Myuon sistemas\:0131nda atmosfera myuon\:01f5a qaray qoz\:01f5alad\:0131 h\:00e1m q\:0131sqarad\:0131. Myuon ush\:0131n atmosferan\:0131\:0144 qal\:0131\:0144l\:0131\:01f5\:0131:", "Text"],
+
+Cell["Row[{\"h' = h/\:03b3 = \", NumberForm[hm/gamma[bm], 4], \" m;   myuon \:03c4\:2080 waq\:0131tta \:00f3tetu\:01f5\:0131n jol: \",\n  NumberForm[vm tau0, 4], \" m\"}]", "Input"],
+
+Cell["Eki sistemada\:01f5\:0131 t\:00fasindirme bir n\:00e1tiyjege al\:0131p keledi: K da \:2014 waq\:0131tt\:0131\:0144 soz\:0131l\:0131w\:0131, myuon sistemas\:0131nda \:2014 uz\:0131nl\:0131qt\:0131\:0144 q\:0131sqar\:0131w\:0131.", "Text"],
+
+Cell["6. Tezliklerdi qos\:0131wd\:0131\:0144 relyativistlik n\:0131zam\:0131", "Section"],
+
+Cell["Eger b\:00f3lekshe K' sistemas\:0131nda x k\:00f3sheri boy\:0131nsha u' tezlik penen qoz\:01f5alsa, al K' sistemas\:0131 K \:01f5a sal\:0131st\:0131r\:01f5anda v tezlik penen qoz\:01f5alsa, onda b\:00f3lekshen\:0131\:0144 K sistemas\:0131nda\:01f5\:0131 tezligi: u = (u' + v)/(1 + u'v/c\:00b2).", "Text"],
+
+Cell["qosiw[u1_, v_] := (u1 + v)/(1 + u1 v/c^2);\nColumn[{\n  Row[{\"0,9c \:2295 0,9c = \", qosiw[0.9 c, 0.9 c]/c, \" c   (Galiley boy\:0131nsha 1,8c)\"}],\n  Row[{\"c \:2295 0,5c = \", qosiw[c, 0.5 c]/c, \" c\"}],\n  Row[{\"300 m/s \:2295 200 m/s \:2212 500 m/s = \", qosiw[300., 200.] - 500., \" m/s\"}]}]", "Input"],
+
+Cell["Plot[{0.5 + bb, (0.5 + bb)/(1 + 0.5 bb), 1}, {bb, 0, 1},\n PlotStyle -> {Directive[Thick, Dashed], Thick, Directive[Gray, Dotted]},\n PlotLegends -> {\"Galiley: u = u' + v\", \"Relyativistlik n\:0131zam\", \"u = c\"},\n FrameLabel -> {\"v/c\", \"u/c\"}, PlotLabel -> \"u' = 0,5c bol\:01f5anda\:01f5\:0131 tezliklerdi qos\:0131w\"]", "Input"],
+
+Cell["Plot3D[(a + bb)/(1 + a bb), {a, -0.99, 0.99}, {bb, -0.99, 0.99},\n AxesLabel -> {\"u'/c\", \"v/c\", \"u/c\"}, ColorFunction -> \"Rainbow\", Mesh -> 10,\n PlotLabel -> \"u/c: barl\:0131q ja\:01f5daylarda |u| < c\", ImageSize -> 450]", "Input"],
+
+Cell["Jaqt\:0131l\:0131q tezligi qos\:0131w n\:0131zam\:0131nda \:00f3zgermeydi (simvoll\:0131q tekseriw):", "Text"],
+
+Cell["Simplify[(cc + w)/(1 + cc w/cc^2)]", "Input"],
+
+Cell["Fizo t\:00e1jiriybesi. Suwda\:01f5\:0131 (n = 1,333) jaqt\:0131l\:0131q tezligi c/n. Suw v = 7,06 m/s tezlik penen a\:01f5\:0131p tursa, jaqt\:0131l\:0131q tezligi relyativistlik n\:0131zam boy\:0131nsha qansha\:01f5a \:00f3zgeredi? N\:00e1tiyjeni Frenel formulas\:0131 \:0394u \:2248 v(1 \:2212 1/n\:00b2) menen sal\:0131st\:0131r\:0131\:0144.", "Text"],
+
+Cell["n = 1.333; vw = 7.06;\n{qosiw[c/n, vw] - c/n, vw (1 - 1/n^2)}   (* m/s *)", "Input"],
+
+Cell["7. Minkovskiydi\:0144 ke\:0144islik-waq\:0131t diagrammalar\:0131", "Section"],
+
+Cell["Diagrammalarda c = 1 birlikleri qollan\:0131lad\:0131: k\:00f3sherlerde x h\:00e1m ct. Qara \:2014 K sistemas\:0131n\:0131\:0144 k\:00f3sherleri, k\:00f3k \:2014 K' sistemas\:0131n\:0131\:0144 k\:00f3sherleri, ash\:0131q k\:00f3k tor \:2014 K' sistemas\:0131n\:0131\:0144 turaql\:0131 x' h\:00e1m ct' s\:0131z\:0131qlar\:0131, q\:0131z\:01f5\:0131lt sar\:0131 punktir \:2014 jaqt\:0131l\:0131q konus\:0131, sur punktir \:2014 kalibrovkal\:0131q giperbolalar c\:00b2t\:00b2 \:2212 x\:00b2 = \:00b11.", "Text"],
+
+Cell["minkovskiy[b_, extra_: {}] := Module[{g = gamma[b], R = 3, hyp, setka},\n  hyp = Table[{Sinh[s], Cosh[s]}, {s, -3, 3, 0.02}];\n  setka = Join[\n    Table[InfiniteLine[{g k, g b k}, {b, 1}], {k, -6, 6}],    (* x' = const s\:0131z\:0131qlar\:0131 *)\n    Table[InfiniteLine[{g b k, g k}, {1, b}], {k, -6, 6}]];   (* ct' = const s\:0131z\:0131qlar\:0131 *)\n  Graphics[{\n    {RGBColor[0.75, 0.85, 1], setka},\n    {Gray, Dashed, Line[hyp], Line[hyp . {{1, 0}, {0, -1}}],\n     Line[Reverse /@ hyp], Line[(Reverse /@ hyp) . {{-1, 0}, {0, 1}}]},\n    {Orange, Thick, Dashed, Line[{{-R, -R}, {R, R}}], Line[{{-R, R}, {R, -R}}]},\n    {Black, Thick, Arrow[{{-R, 0}, {R, 0}}], Arrow[{{0, -R}, {0, R}}]},\n    {Blue, Thick, Arrow[{{-R, -R b}, {R, R b}}], Arrow[{{-R b, -R}, {R b, R}}]},\n    Text[Style[\"x\", 16], {0.93 R, -0.1 R}], Text[Style[\"ct\", 16], {0.1 R, 0.95 R}],\n    Text[Style[\"x'\", 16, Blue], {0.93 R, 0.93 R b + 0.1 R}],\n    Text[Style[\"ct'\", 16, Blue], {0.93 R b + 0.12 R, 0.93 R}],\n    extra},\n   PlotRange -> R {{-1, 1}, {-1, 1}}, Frame -> True, FrameLabel -> {\"x\", \"ct\"},\n   ImageSize -> 450, PlotLabel -> Row[{\"\:03b2 = \", b, \",   \:03b3 = \", NumberForm[g, 4]}]]];\nManipulate[minkovskiy[b], {{b, 0.5, \"\:03b2 = v/c\"}, -0.9, 0.9, 0.01, Appearance -> \"Labeled\"}]", "Input"],
+
+Cell["Waq\:0131yan\:0131\:0144 koordinatalar\:0131. Q\:0131z\:0131l noqatt\:0131 (waq\:0131yan\:0131) t\:0131shqansha menen j\:0131lj\:0131t\:0131\:0144. On\:0131\:0144 K' sistemas\:0131nda\:01f5\:0131 koordinatalar\:0131 noqattan K' k\:00f3sherlerine parallel j\:00fargizilgen q\:0131z\:0131l punktir s\:0131z\:0131qlar arqal\:0131 an\:0131qlanad\:0131 h\:00e1m Lorenc t\:00farlendiriwleri menen esaplan\:01f5an m\:00e1nislerge s\:00e1ykes keledi (giperbolalar boy\:0131nsha masshtabt\:0131 esapqa al\:0131\:0144).", "Text"],
+
+Cell["waqiyaDiagrammasi[b_, {x0_, ct0_}] := Module[{g = gamma[b], xp, ctp},\n  {ctp, xp} = LM[b] . {ct0, x0};\n  minkovskiy[b, {\n    {Red, Dashed, Line[{{x0, ct0}, {g xp, g b xp}}], Line[{{x0, ct0}, {g b ctp, g ctp}}]},\n    {Black, Dotted, Line[{{x0, ct0}, {x0, 0}}], Line[{{x0, ct0}, {0, ct0}}]},\n    {Red, PointSize[0.025], Point[{x0, ct0}]},\n    Text[Style[Row[{\"K:  x = \", NumberForm[x0, {3, 2}], \",  ct = \", NumberForm[ct0, {3, 2}]}], 12],\n     {0, -2.45}, Background -> White],\n    Text[Style[Row[{\"K':  x' = \", NumberForm[xp, {3, 2}], \",  ct' = \", NumberForm[ctp, {3, 2}]}], 12, Blue],\n     {0, -2.8}, Background -> White]}]];\nManipulate[waqiyaDiagrammasi[b, p],\n {{b, 0.5, \"\:03b2 = v/c\"}, -0.9, 0.9, 0.01, Appearance -> \"Labeled\"}, {{p, {1.5, 2.}}, Locator}]", "Input"],
+
+Cell["Bir waq\:0131tl\:0131l\:0131qt\:0131\:0144 sal\:0131st\:0131rmal\:0131l\:0131\:01f5\:0131. A h\:00e1m B waq\:0131yalar\:0131 K sistemas\:0131nda bir waq\:0131tta j\:00faz beredi (jas\:0131l s\:0131z\:0131q ct = 1 boy\:0131nda). K' sistemas\:0131nda bir waq\:0131tl\:0131 waq\:0131yalar x' k\:00f3sherine parallel s\:0131z\:0131qlarda (k\:00f3k punktir) jatad\:0131, sonl\:0131qtan K' ta A h\:00e1m B bir waq\:0131tta emes.", "Text"],
+
+Cell["birWaqitlilik[b_] := Module[{A = {-1, 1}, B = {1, 1}, tA, tB},\n  tA = (LM[b] . Reverse[A])[[1]]; tB = (LM[b] . Reverse[B])[[1]];\n  minkovskiy[b, {\n    {Darker[Green], Thick, Line[{{-3, 1}, {3, 1}}]},\n    {Blue, Dashed, InfiniteLine[A, {1, b}], InfiniteLine[B, {1, b}]},\n    {Red, PointSize[0.03], Point[{A, B}]},\n    Text[Style[\"A\", 15, Red], A + {-0.2, 0.25}], Text[Style[\"B\", 15, Red], B + {0.2, 0.25}],\n    Text[Style[Row[{\"K' ta:  ct'(A) = \", NumberForm[tA, 3], \",   ct'(B) = \", NumberForm[tB, 3]}], 12, Blue],\n     {0, -2.6}, Background -> White]}]];\nManipulate[birWaqitlilik[b], {{b, 0.5, \"\:03b2 = v/c\"}, -0.9, 0.9, 0.01, Appearance -> \"Labeled\"}]", "Input"],
+
+Cell["Waq\:0131tt\:0131\:0144 soz\:0131l\:0131w\:0131. K' sistemas\:0131n\:0131\:0144 koordinata bas\:0131nda tur\:01f5an saat ct' = 1, 2 waq\:0131tlar\:0131nda belgi beredi (k\:00f3k noqatlar, giperbolalarda jatad\:0131). K sistemas\:0131nda bul waq\:0131yalar ct = \:03b3, 2\:03b3 momentlerinde j\:00faz beredi (jas\:0131l s\:0131z\:0131q).", "Text"],
+
+Cell["sozilisDiagrammasi[b_] := Module[{g = gamma[b]},\n  minkovskiy[b, {\n    {Black, PointSize[0.02], Point[{{0, 1}, {0, 2}}]},\n    {Blue, PointSize[0.02], Point[{{g b, g}, {2 g b, 2 g}}]},\n    Text[Style[\"c\:03c4 = 1\", 12, Blue], {g b + 0.45, g}], Text[Style[\"c\:03c4 = 2\", 12, Blue], {2 g b + 0.45, 2 g}],\n    {Darker[Green], Dashed, Thick, Line[{{-3, g}, {g b, g}}]},\n    Text[Style[Row[{\"ct = \:03b3 = \", NumberForm[g, 3]}], 12, Darker[Green]], {-1.9, g + 0.15}, Background -> White]}]];\nManipulate[sozilisDiagrammasi[b], {{b, 0.5, \"\:03b2 = v/c\"}, 0, 0.8, 0.01, Appearance -> \"Labeled\"}]", "Input"],
+
+Cell["Uz\:0131nl\:0131qt\:0131\:0144 q\:0131sqar\:0131w\:0131. Menshikli uz\:0131nl\:0131\:01f5\:0131 L\:2080 = 1,5 bol\:01f5an sterjen K' sistemas\:0131nda t\:0131n\:0131shl\:0131qta tur (ushlar\:0131n\:0131\:0144 d\:00fanyal\:0131q s\:0131z\:0131qlar\:0131 \:2014 k\:00f3k). K sistemas\:0131nda uz\:0131nl\:0131q bir waq\:0131tta (ct = 0) \:00f3lshenedi: q\:0131z\:0131l kesindi L = L\:2080/\:03b3. Q\:0131z\:01f5\:0131lt kesindi \:2014 x' k\:00f3sherindegi menshikli uz\:0131nl\:0131q.", "Text"],
+
+Cell["qisqarisDiagrammasi[b_, len_: 1.5] := Module[{g = gamma[b]},\n  minkovskiy[b, {\n    {Blue, Thick, InfiniteLine[{0, 0}, {b, 1}], InfiniteLine[{g len, g b len}, {b, 1}]},\n    {Purple, AbsoluteThickness[6], Line[{{0, 0}, {g len, g b len}}]},\n    {Red, AbsoluteThickness[6], Line[{{0, 0}, {len/g, 0}}]},\n    Text[Style[Row[{\"L = L\:2080/\:03b3 = \", NumberForm[len/g, 3]}], 12, Red], {0.9, -0.35}, Background -> White],\n    Text[Style[Row[{\"L\:2080 = \", len}], 12, Purple], {-1.5, 2.6}, Background -> White]}]];\nManipulate[qisqarisDiagrammasi[b], {{b, 0.5, \"\:03b2 = v/c\"}, 0, 0.85, 0.01, Appearance -> \"Labeled\"}]", "Input"],
+
+Cell["Egizekler paradoks\:0131n\:0131\:0144 Minkovskiy diagrammas\:0131 (birlikler: j\:0131l h\:00e1m jaqt\:0131l\:0131q j\:0131l\:0131). Qara \:2014 Jerdegi egizekti\:0144, q\:0131z\:0131l \:2014 sayaxatsh\:0131n\:0131\:0144 d\:00fanyal\:0131q s\:0131z\:0131\:01f5\:0131; noqatlar h\:00e1r bir j\:0131l say\:0131n qoy\:0131l\:01f5an (h\:00e1r kimni\:0144 \:00f3z saat\:0131 boy\:0131nsha).", "Text"],
+
+Cell["egizekler[b_, d_] := Module[{g = gamma[b], T = d/b, tauS, tJ, tS},\n  tauS = 2 T/g;\n  tJ = Table[{0, k}, {k, 0, Floor[2 T]}];\n  tS = Table[If[k <= tauS/2, {b g k, g k}, {d - b (g k - T), g k}], {k, 0, Floor[tauS]}];\n  Graphics[{\n    {Orange, Dashed, Line[{{0, 0}, {d, d}}], Line[{{d, T}, {0, T + d}}]},\n    {Black, Thick, Line[{{0, 0}, {0, 2 T}}]}, {Red, Thick, Line[{{0, 0}, {d, T}, {0, 2 T}}]},\n    {Black, PointSize[0.015], Point[tJ]}, {Red, PointSize[0.015], Point[tS]}},\n   Frame -> True, FrameLabel -> {\"x, jaqt\:0131l\:0131q j\:0131l\:0131\", \"ct, j\:0131l\"}, AspectRatio -> 1.3, ImageSize -> 380,\n   PlotRange -> {{-0.5, d + 0.5}, {-0.5, 2 T + 0.5}},\n   PlotLabel -> Column[{Row[{\"Jerde \:00f3tken waq\:0131t: \", NumberForm[2 T, 4], \" j\:0131l\"}],\n      Style[Row[{\"Sayaxatsh\:0131n\:0131\:0144 waq\:0131t\:0131: \", NumberForm[tauS, 4], \" j\:0131l\"}], Red]}]]];\nManipulate[egizekler[b, 4.37], {{b, 0.8, \"\:03b2 = v/c\"}, 0.3, 0.99, 0.01, Appearance -> \"Labeled\"}]", "Input"],
+
+Cell["8. \:00d3z betinshe or\:0131nlaw ush\:0131n taps\:0131rmalar", "Section"],
+
+Cell["\:00d3z variant\:0131\:0144\:0131zd\:0131\:0144 nomerin nV \:00f3zgeriwshisine jaz\:0131\:0144 h\:00e1m kletkalard\:0131 or\:0131nla\:0144. H\:00e1r bir variant ush\:0131n:\n1) \:03b3, \:0394t = \:03b3\:0394\:03c4 h\:00e1m L = L\:2080/\:03b3 shamalar\:0131n esapla\:0144;\n2) K sistemas\:0131nda\:01f5\:0131 waq\:0131yan\:0131 (t, x) K' sistemas\:0131na t\:00farlendiri\:0144, intervald\:0131\:0144 invariantl\:0131\:01f5\:0131n tekseri\:0144 h\:00e1m interval t\:00farin an\:0131qla\:0144;\n3) waq\:0131ya menen koordinata bas\:0131 K' sistemas\:0131nda bir waq\:0131tta bol\:0131w\:0131 ush\:0131n v qanday bol\:0131w\:0131 kerekligin an\:0131qla\:0144 (eger m\:00famkin bolsa);\n4) u' h\:00e1m v tezliklerin relyativistlik n\:0131zam h\:00e1m Galiley n\:0131zam\:0131 boy\:0131nsha qos\:0131\:0144;\n5) waq\:0131yan\:0131 Minkovskiy diagrammas\:0131nda k\:00f3rseti\:0144 h\:00e1m on\:0131\:0144 K' koordinatalar\:0131n grafikten an\:0131qlap, esaplan\:01f5an m\:00e1nisler menen sal\:0131st\:0131r\:0131\:0144.", "Text"],
+
+Cell["variantlar = {\n  (* {\:03b2 = v/c, L\:2080 (m), \:0394\:03c4 (mks), {t (mks), x (km)}, u'/c} *)\n  {0.30, 50, 2.0, {4, 1.0}, 0.40}, {0.40, 60, 2.5, {5, 1.2}, 0.50},\n  {0.50, 70, 3.0, {6, 1.5}, 0.60}, {0.60, 80, 1.5, {7, 0.8}, 0.70},\n  {0.70, 90, 2.2, {8, 2.0}, 0.80}, {0.75, 100, 1.8, {3, 1.6}, 0.85},\n  {0.80, 120, 2.6, {9, 2.2}, 0.90}, {0.85, 150, 3.5, {5, 2.5}, 0.95},\n  {0.90, 200, 4.0, {6, 0.5}, 0.50}, {0.95, 250, 1.2, {4, 2.4}, 0.99}};\nTableForm[MapIndexed[Prepend[#1, First[#2]] &, variantlar],\n TableHeadings -> {None, {\"\:2116\", \"\:03b2\", \"L\:2080, m\", \"\:0394\:03c4, mks\", \"{t (mks), x (km)}\", \"u'/c\"}}]", "Input"],
+
+Cell["nV = 1;   (* <-- \:00f3z variant\:0131\:0144\:0131zd\:0131\:0144 nomeri *)\n{bV, L0v, dtau, {tv, xv}, up} = variantlar[[nV]];\nwV = {tv 10^-6, xv 10^3};          (* SI birliklerinde *)\nwVp = lorenc[wV, bV c];\nColumn[{\n  Row[{\"Variant \:2116 \", nV, \":   \:03b2 = \", bV}],\n  Row[{\"1) \:03b3 = \", NumberForm[gamma[bV], 5], \";   \:0394t = \:03b3\:0394\:03c4 = \", NumberForm[gamma[bV] dtau, 4],\n    \" mks;   L = L\:2080/\:03b3 = \", NumberForm[L0v/gamma[bV], 4], \" m\"}],\n  Row[{\"2) K': t' = \", NumberForm[10^6 wVp[[1]], 4], \" mks,  x' = \", NumberForm[wVp[[2]]/1000, 4],\n    \" km;   s\:00b2 = \", NumberForm[s2[wV], 5], \" = \", NumberForm[s2[wVp], 5], \" m\:00b2  (\", intervalTuri[wV], \")\"}],\n  Row[{\"3) Bir waq\:0131tl\:0131l\:0131q ush\:0131n: \", If[c wV[[1]] < Abs[wV[[2]]],\n     Row[{\"v = c\:00b2t/x = \", NumberForm[c wV[[1]]/wV[[2]], 4], \" c\"}],\n     \"m\:00famkin emes (interval waq\:0131tqa uqsas)\"]}],\n  Row[{\"4) u = \", NumberForm[qosiw[up c, bV c]/c, 5], \" c   (Galiley boy\:0131nsha: \", up + bV, \" c)\"}]},\n Spacings -> 1]", "Input"],
+
+Cell["5) Waq\:0131yan\:0131\:0144 Minkovskiy diagrammas\:0131 (birlikler: km; ct = c\:00b7t):", "Text"],
+
+Cell["waqiyaDiagrammasi[bV, {xv, c tv 10^-9}]", "Input"],
+
+Cell["9. Qada\:01f5alaw sorawlar\:0131", "Section"],
+
+Cell["1. Arnawl\:0131 sal\:0131st\:0131rmal\:0131l\:0131q teoriyas\:0131n\:0131\:0144 eki postulat\:0131n ayt\:0131p beri\:0144.\n2. Qanday ja\:01f5dayda Lorenc t\:00farlendiriwleri Galiley t\:00farlendiriwlerine \:00f3tedi?\n3. Nege bir sistemada bir waq\:0131tta bol\:01f5an waq\:0131yalar basqa sistemada bir waq\:0131tta bolmaw\:0131 m\:00famkin? Bul sebeplilik principine qaysh\:0131 kele me?\n4. Menshikli waq\:0131t h\:00e1m menshikli uz\:0131nl\:0131q degen ne?\n5. Myuonlar t\:00e1jiriybesin Jer sistemas\:0131nda h\:00e1m myuon sistemas\:0131nda qalay t\:00fasindiriwge bolad\:0131?\n6. Tezliklerdi qos\:0131wd\:0131\:0144 relyativistlik n\:0131zam\:0131nan jaqt\:0131l\:0131q tezligini\:0144 turaql\:0131l\:0131\:01f5\:0131 qalay kelip sh\:0131\:01f5ad\:0131?\n7. Interval degenimiz ne? Waq\:0131tqa uqsas, ke\:0144islikke uqsas h\:00e1m jaqt\:0131l\:0131qqa uqsas intervallard\:0131 t\:00fasindiri\:0144.\n8. Minkovskiy diagrammas\:0131nda K' sistemas\:0131n\:0131\:0144 k\:00f3sherleri qalay jaylasad\:0131? \:03b2 \:2192 1 bol\:01f5anda olar qalay \:00f3zgeredi?\n9. Nege K' k\:00f3sherlerindegi masshtabt\:0131 an\:0131qlaw ush\:0131n giperbolalar qollan\:0131lad\:0131?\n10. Egizekler paradoks\:0131n\:0131\:0144 sheshimi neden ibarat? Nege eki egizekti\:0144 ja\:01f5day\:0131 simmetriyal\:0131 emes?", "Text"],
+
+Cell["10. Esabatqa qoy\:0131latu\:01f5\:0131n talaplar", "Section"],
+
+Cell["Esabatta: jum\:0131st\:0131\:0144 at\:0131 h\:00e1m maqseti; q\:0131sqasha teoriya (tiykar\:01f5\:0131 formulalar); 1\:20137 b\:00f3limlerdegi esaplawlard\:0131\:0144 n\:00e1tiyjeleri h\:00e1m grafikler; \:00f3z variant\:0131\:0144\:0131z boy\:0131nsha esaplawlar h\:00e1m Minkovskiy diagrammas\:0131; juwmaqlar h\:00e1m qada\:01f5alaw sorawlar\:0131na juwaplar bol\:0131w\:0131 kerek.", "Text"]
+},
+WindowSize->{1100, 850},
+WindowMargins->{{Automatic, 0}, {Automatic, 0}},
+StyleDefinitions->"Default.nb"
+]

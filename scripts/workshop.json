@@ -1,0 +1,923 @@
+{
+  "updated": "2026-12-12",
+  "source": {
+    "archive": "computer workshop.zip",
+    "index": "computer workshop/index.html",
+    "index_sha256": "e54020f447aefa1e728dac2639466f50cbacd83af3e2390534ea81ad1176f076"
+  },
+  "title": "ULIWMA FIZIKA KURSI BOYINSHA KOMPYUTERLIK PRAKTIKUM",
+  "language": "kaa",
+  "authors": [
+    "B.A. Abdikamalov",
+    "R.M. Xojanazarova"
+  ],
+  "authors_display": "B.A. Abdikamalov, R.M. Xojanazarova",
+  "original_counts": {
+    "indexed_notebooks": 104,
+    "notebook_files": 105,
+    "by_subject": {
+      "mechanics": 17,
+      "molecular_physics": 16,
+      "electr_magn": 17,
+      "optics": 16,
+      "atomic_physics": 21,
+      "nuclear_physics": 17
+    }
+  },
+  "corrections": [
+    {
+      "file": "mechanics/m14_Kepler.nb",
+      "change": "Corrected the absent mechanics/m14.nb link using the actual archive file and matching notebook subtitle."
+    },
+    {
+      "file": "molecular_physics/mp17.nb",
+      "change": "Added the unlisted notebook using its Title and first Text cells."
+    }
+  ],
+  "subjects": [
+    {
+      "id": "mexanika",
+      "directory": "mechanics",
+      "title": "MEXANIKA",
+      "entries": [
+        {
+          "number": 1,
+          "title": "Ilgerilemeli qozǵalıs kinematikası: denelerdiń qozǵalısın videoanalizlew.",
+          "description": "Deneniń qozǵalısın (erkin túsiw, qıya tegislik boyınsha qozǵalıs) videoǵa túsiriw hám Tracker programmasında kadrma-kadr analizlew; x(t), v(t), a(t) funkciyalarınıń grafiklerin dúziw, sanlı differenciallaw.",
+          "file": "mechanics/m1.nb",
+          "size": 41736,
+          "sha256": "2a9e85e886bf23748dc9779be5e1540e55a0092635a181e6d5731138b27b312b"
+        },
+        {
+          "number": 2,
+          "title": "Gorizontqa múyesh jasap ılaqtırılǵan deneniń qozǵalısı.",
+          "description": "Hawanıń qarsılıǵın esapqa alıp hám almay traektoriyanı modellestiriw; ushıw uzaqlıǵı menen biyikliginiń dáslepki tezlik hám múyeshten ǵárezligi; sanlı sheshimdi analitikalıq sheshim menen salıstırıw.",
+          "file": "mechanics/m2.nb",
+          "size": 42296,
+          "sha256": "e529f9d7d9b84cf5ccef079a25e03fc863a4b8890782800c0c7c7b1c7e48be4e"
+        },
+        {
+          "number": 3,
+          "title": "Atvud mashinasında Nyutonnıń ekinshi nızamın tekseriw.",
+          "description": "Virtuallıq Atvud mashinası: hár qıylı massalarda júklerdiń tezleniwin ólshew, Nyutonnıń ekinshi nızamın tekseriw, erkin túsiw tezleniwin anıqlaw.",
+          "file": "mechanics/m3.nb",
+          "size": 37074,
+          "sha256": "e5e2e6bdc715fb89fb7d2a432489b540dac8727896654f3ac854bbaf560347f6"
+        },
+        {
+          "number": 4,
+          "title": "Súykelis kúshleri. Deneniń qıya tegislik boyınsha qozǵalısı.",
+          "description": "Tınıshlıq súykelisi hám sırǵanaw súykelisi koefficientlerin anıqlaw; tezleniwdiń qıyalıq múyeshine ǵárezligin izertlew; vektorlıq diagrammalar járdeminde kúshlerdi tallaw.",
+          "file": "mechanics/m4.nb",
+          "size": 27487,
+          "sha256": "401fd99482f56080b77814d23391c27327d3c9292af20827322ed7ab815bbec6"
+        },
+        {
+          "number": 5,
+          "title": "Impulstiń saqlanıw nızamı. Serpimli hám serpimli emes soqlıǵısıwlar.",
+          "description": "Arbalardıń bir ólshemli hám sharlardıń eki ólshemli soqlıǵısıwları; impuls hám energiyanıń saqlanıw nızamların tekseriw; sistemanıń massa orayınıń qozǵalısı.",
+          "file": "mechanics/m5.nb",
+          "size": 33549,
+          "sha256": "295f2b57640902889880798a3a037cd162f76064f5ffde3324b5b42caf94b816"
+        },
+        {
+          "number": 6,
+          "title": "Mexanikalıq energiyanıń saqlanıw nızamı.",
+          "description": "Potenciallıq hám kinetikalıq energiyalardıń bir-birine aylanıwı (mayatnik, profili ózgermeli relslerdegi dene); súykelis kúshleriniń jumısın esapqa alıw; energetikalıq diagrammalar.",
+          "file": "mechanics/m6.nb",
+          "size": 30489,
+          "sha256": "06f0b269fae8652a26b5a9cb0cc2be8ce3610ded874abce5a87412313bda7f83"
+        },
+        {
+          "number": 7,
+          "title": "Aylanbalı qozǵalıs dinamikası. Oberbek mayatnigi.",
+          "description": "Aylanbalı qozǵalıs dinamikasınıń tiykarǵı teńlemesin tekseriw; júkli krestovinanıń inerciya momentin júklerdiń jaylasıwına baylanıslı anıqlaw.",
+          "file": "mechanics/m7.nb",
+          "size": 22966,
+          "sha256": "5d7c61277122f65fd90752b180da44a72aad842ae383f3b3750cf894add8749d"
+        },
+        {
+          "number": 8,
+          "title": "Qattı denelerdiń inerciya momenti. Shteyner teoreması.",
+          "description": "Buralıwshı mayatnik járdeminde hár qıylı formadaǵı denelerdiń (disk, saqıyna, shar, sterjen) inerciya momentlerin anıqlaw; Shteyner teoremasın tájiriybede tekseriw.",
+          "file": "mechanics/m8.nb",
+          "size": 27722,
+          "sha256": "bac947514b2934552e9e3961a4a74a4363fab2c5c62b1a9a873351dea91b39d0"
+        },
+        {
+          "number": 9,
+          "title": "Giroskop: precessiya hám nutaciya.",
+          "description": "Simmetriyalı giroskoptıń qozǵalısın modellestiriw; precessiyanıń múyeshlik tezliginiń sırtqı kúshler momenti hám menshikli aylanıw tezligine ǵárezligi.",
+          "file": "mechanics/m9.nb",
+          "size": 28663,
+          "sha256": "777e9b61c2312c26ca02a200fbf91eea9519dfdfe1cdcfd368469b2f3f9f2f75"
+        },
+        {
+          "number": 10,
+          "title": "Garmonikalıq terbelisler. Matematikalıq hám fizikalıq mayatnikler.",
+          "description": "Periodtıń uzınlıqqa, massaǵa hám amplitudaǵa ǵárezligi; úlken amplitudalarda garmonikalıq nızamnan awıtqıwı (sızıqlı emes mayatnik); g nıń mánisin anıqlaw; fazalıq traektoriyalar.",
+          "file": "mechanics/m10.nb",
+          "size": 38352,
+          "sha256": "d507856173054a6892ade3a5bc9280fb306e34455a625d1e144168d55f9bd767"
+        },
+        {
+          "number": 11,
+          "title": "Sóniwshi hám májbúriy terbelisler. Rezonans.",
+          "description": "Pol buralıwshı mayatnigi: sóniwdiń logarifmlik dekrementin hám sapa koefficientin anıqlaw; hár qıylı sóniwde rezonans iymekliklerin dúziw; CASSY sisteması jazıp alǵan maǵlıwmatlardı qayta islew.",
+          "file": "mechanics/m11.nb",
+          "size": 43367,
+          "sha256": "fbd84eb3b468d8dfa44f607c6cea1c01caefdf22c87a7bf4eb1745992c9833ba"
+        },
+        {
+          "number": 12,
+          "title": "Terbelislerdi qosıw. Baylanısqan mayatnikler.",
+          "description": "Bir baǵıttaǵı (urılıwlar) hám óz-ara perpendikulyar (Lissaju figuraları) terbelislerdi qosıw; eki baylanısqan mayatnik sistemasındaǵı normal modalar hám energiyanıń almasıwı.",
+          "file": "mechanics/m12.nb",
+          "size": 39696,
+          "sha256": "7a2ef8deeafd5d9fe324d78755ef29ff2fddd6bea86b8b7f8fd9c7ec64aeecda"
+        },
+        {
+          "number": 13,
+          "title": "Mexanikalıq tolqınlar. Dopler effekti.",
+          "description": "Kóldeneń hám boylıq tolqınlardıń tarqalıwı; tardaǵı interferenciya hám turǵın tolqınlar; toparlıq hám fazalıq tezlikler; qozǵalıwshı derek hám qabıllaǵısh ushın Dopler effekti.",
+          "file": "mechanics/m13.nb",
+          "size": 39377,
+          "sha256": "1c45e12e6cfbbd99e0e939740ae38a35e2e4df129f5cf5f0f550ee0928bd4344"
+        },
+        {
+          "number": 14,
+          "title": "Tartılıs maydanındaǵı qozǵalıs. Kepler nızamları.",
+          "description": "Planetalar hám joldaslardıń qozǵalısın sanlı modellestiriw; Keplerdiń úsh nızamın tekseriw; birinshi hám ekinshi kosmoslıq tezlikler; eki dene máselesi.",
+          "file": "mechanics/m14_Kepler.nb",
+          "size": 35387,
+          "sha256": "307a0d0f1a669e9e02490c302dbee7e006313f8ad96037fb5768ae23ad88c01f",
+          "source_notes": "The supplied index links mechanics/m14.nb, which is absent. The archive contains mechanics/m14_Kepler.nb. Its subtitle confirms the same topic: Tartılıs maydanındaǵı qozǵalıs. Kepler nızamları."
+        },
+        {
+          "number": 15,
+          "title": "Inerciallıq emes esaplaw sistemaları. Koriolis kúshi.",
+          "description": "Aylanıwshı esaplaw sistemasındaǵı denelerdiń qozǵalısı; inerciyanıń oraydan qashıwshı kúshi hám Koriolis kúshi; Fuko mayatnigi modeli.",
+          "file": "mechanics/m15.nb",
+          "size": 24344,
+          "sha256": "6cc5e63068e9d6c62e221cc73f3a6944234227b63effacf9bd164d811a83bbb0"
+        },
+        {
+          "number": 16,
+          "title": "Gidrodinamika elementleri. Bernulli teńlemesi.",
+          "description": "Ideal suyıqlıqtıń stacionar aǵısı; úzliksizlik teńlemesi hám Bernulli teńlemesi; suyıqlıqtıń tesikten aǵıp shıǵıwı (Torrishelli formulası); laminar hám turbulent aǵıslar, Reynolds sanı.",
+          "file": "mechanics/m16.nb",
+          "size": 28121,
+          "sha256": "eb30330e10448cd8365bdb506374975b38fb27286ecef40e75a3c332a3cc05ef"
+        },
+        {
+          "number": 17,
+          "title": "Arnawlı salıstırmalıq teoriyasınıń elementleri.",
+          "description": "Lorenc túrlendiriwleri; bir waqıtlıqtıń salıstırmalıǵı, waqıttıń ásteleniwi hám uzınlıqtıń qısqarıwı; tezliklerdi qosıwdıń relyativistlik nızamı; Minkovskiydiń keńislik-waqıt diagrammaları.",
+          "file": "mechanics/m17.nb",
+          "size": 33589,
+          "sha256": "9a5697538b67a232329e8f3d0aec7f0d0ed8203265593dd46a17660d0cb35175"
+        }
+      ]
+    },
+    {
+      "id": "molekulaliq",
+      "directory": "molecular_physics",
+      "title": "MOLEKULALIQ FIZIKA HÁM TERMODINAMIKA",
+      "entries": [
+        {
+          "number": 1,
+          "title": "Ideal gazdıń molekulalıq-kinetikalıq modeli.",
+          "description": "Gazdı serpimli sharlar sisteması túrinde modellestiriw; basımnıń molekulalardıń diywalǵa soqlıǵısıwı, temperaturanıń molekulalardıń ortasha kinetikalıq energiyası menen baylanısı; Mendeleev–Klapeyron teńlemesin tekseriw.",
+          "file": "molecular_physics/mp1.nb",
+          "size": 33427,
+          "sha256": "99934026049094049217e61bb8b05cd64b5d75644f1daabc5d12a19a52e678d9"
+        },
+        {
+          "number": 2,
+          "title": "Maksvell boyınsha molekulalardıń tezlikler boyınsha bólistiriliwi.",
+          "description": "Gaz modelinde teń salmaqlı bólistiriliwdiń ornawı; eń itimal, ortasha hám ortasha kvadratlıq tezliklerdi anıqlaw; bólistiriliwdiń temperaturadan hám molekulalardıń massasınan ǵárezligi.",
+          "file": "molecular_physics/mp2.nb",
+          "size": 30286,
+          "sha256": "ed9e39320e57f25cd903c6a064d62094286fe441c4a0d3123774b47dad5b4918"
+        },
+        {
+          "number": 3,
+          "title": "Bolcman bólistiriliwi. Barometrlik formula.",
+          "description": "Sırtqı potencial maydandaǵı bólekshelerdiń tarqalıwı; atmosfera basımınıń biyiklikke ǵárezligi; «molekulalıq atmosfera» modeli boyınsha Bolcman turaqlısın bahalaw.",
+          "file": "molecular_physics/mp3.nb",
+          "size": 28272,
+          "sha256": "9b178d9cc5898508fcfb295f2495909bb2f0f93bedeb07b7be8391dc10ec67b8"
+        },
+        {
+          "number": 4,
+          "title": "Broun qozǵalısı hám tosattan júzege keletuǵın geziwler.",
+          "description": "Broun bólekshesin Monte-Karlo usılı menen modellestiriw; Eynshteyn–Smoluxovskiy nızamın (⟨x²⟩ ∝ t) tekseriw; diffuziya koefficientin hám Bolcman turaqlısın anıqlaw.",
+          "file": "molecular_physics/mp4.nb",
+          "size": 33242,
+          "sha256": "6a07b24ec957647e4ace166ac991c801043bed75b67fd4f959bf0cb35b120cd7"
+        },
+        {
+          "number": 5,
+          "title": "Ideal gazlardaǵı izoprocessler.",
+          "description": "Boyl–Mariott, Gey-Lyussak hám Sharl nızamların virtuallıq túrde tekseriw; hár qıylı koordinatalardaǵı izotermalardı, izobaralardı hám izoxoralardı dúziw; ekstrapolyaciya jolı menen temperaturanıń absolyut nolin anıqlaw.",
+          "file": "molecular_physics/mp5.nb",
+          "size": 31949,
+          "sha256": "2edda71c7cce8392be2f3f4e771356b92c3021e6cf0751c1a8c75370d981f000"
+        },
+        {
+          "number": 6,
+          "title": "Hawanıń adiabata kórsetkishin Kleman–Dezorm usılı menen anıqlaw.",
+          "description": "Virtuallıq dúzilis: gazdıń adiabatalıq keńeyiwi hám izoxoralıq qızıwı; γ = C p /C v shamasınıń mánisin esaplaw hám qátelikti bahalaw; eki atomlı gaz ushın teoriya menen salıstırıw.",
+          "file": "molecular_physics/mp6.nb",
+          "size": 34217,
+          "sha256": "7f105a25346bb334d68a0bef277084ef872d7de7eb1fb513e666e194da3d8fe6"
+        },
+        {
+          "number": 7,
+          "title": "Termodinamikanıń birinshi baslaması. Gazdıń jumısı.",
+          "description": "Izoprocesslerdegi hám adiabatalıq processtegi jumıstı, jıllılıq muǵdarın hám ishki energiyanıń ózgerisin esaplaw; p–V diagramması boyınsha jumıstı grafikalıq anıqlaw.",
+          "file": "molecular_physics/mp7.nb",
+          "size": 27566,
+          "sha256": "ccb89f39ff394fe4ea5233c1c54876ad0e572674f13674aaa83e498cfed984a8"
+        },
+        {
+          "number": 8,
+          "title": "Jıllılıq mashinalarınıń cikları. Paydalı tásir koefficienti.",
+          "description": "Karno, Otto, Dizel hám Stirling cikların modellestiriw; paydalı tásir koefficientin esaplaw hám onı Karno cikliniń paydalı tásir koefficienti menen salıstırıw; ıssı hawalı dvigateldiń p–V diagrammasın qurıw.",
+          "file": "molecular_physics/mp8.nb",
+          "size": 33848,
+          "sha256": "1dae178743a2921f22c72c2fa64707d4e12167b68adb5a0972fe4195b25d3df1"
+        },
+        {
+          "number": 9,
+          "title": "Entropiya hám termodinamikanıń ekinshi baslaması.",
+          "description": "Entropiyanıń statistikalıq mánisi (Bolcman formulası); qaytımlı emes processlerdi modellestiriw: gazdıń boslıqqa keńeyiwi, gazlardıń aralasıwı, temperaturalardıń teńlesiwi; entropiyanıń ózgerisin esaplaw.",
+          "file": "molecular_physics/mp9.nb",
+          "size": 36268,
+          "sha256": "37144eb231fe19325b601b5f1c396266fe2bc82c8027f09485f209a7d69259db"
+        },
+        {
+          "number": 10,
+          "title": "Tasıw qubılısları: diffuziya hám jıllılıq ótkizgishlik.",
+          "description": "Diffuziya hám jıllılıq ótkizgishlik teńlemelerin sanlı sheshiw (shekli ayırmalar usılı); sterjendegi temperaturanıń stacionar hám stacionar emes bólistiriliwleri; temperatura ótkizgishlik koefficientin anıqlaw.",
+          "file": "molecular_physics/mp10.nb",
+          "size": 39604,
+          "sha256": "310fdd181df6f4541d25aeb94087c44b7ac8320d86cb29c01f9bf195d73c4532"
+        },
+        {
+          "number": 11,
+          "title": "Suyıqlıqtıń jabısqaqlıǵın Stoks usılı menen anıqlaw.",
+          "description": "Jabısqaq suyıqlıqta kishi sharlardıń túsiwi boyınsha virtuallıq tájiriybe; ornaǵan tezlikti hám dinamikalıq jabısqaqlıq koefficientin anıqlaw; Stoks nızamın qollanıw shártlerin tekseriw.",
+          "file": "molecular_physics/mp11.nb",
+          "size": 32885,
+          "sha256": "2c3007b0b44415129d290229906dedc2ce5d4618972f0c429047080f25e4f4c5"
+        },
+        {
+          "number": 12,
+          "title": "Bet kerimi qubılısı.",
+          "description": "Bet kerimi koefficientin saqıynanı úzip alıw hám tamshılardıń úziliwi usılları menen anıqlaw; onıń temperaturaǵa hám qosımtalarǵa ǵárezligi; kapillyarlıq qubılıslar.",
+          "file": "molecular_physics/mp12.nb",
+          "size": 40272,
+          "sha256": "00e0f70eec3dace15dc7588aa9bf10a105baac7d58713a69d259e8c0a0fbb668"
+        },
+        {
+          "number": 13,
+          "title": "Real gazlar. Van-der-Vaals teńlemesi.",
+          "description": "Van-der-Vaals izotermaların dúziw; Maksvell qaǵıydası; zattıń kritikalıq halı hám kritikalıq parametrlerdi anıqlaw; tájiriybelerde alınǵan maǵlıwmatlar menen salıstırıw.",
+          "file": "molecular_physics/mp13.nb",
+          "size": 35448,
+          "sha256": "50d4a62d6021ed924461283a3cae331e082daaa7e6ef5d5c6eb082dce4b05935"
+        },
+        {
+          "number": 14,
+          "title": "Fazalıq ótiwler. Klapeyron–Klauzius teńlemesi.",
+          "description": "Suw hám CO₂ ushın fazalıq diagrammalar; toyınǵan puw basımınıń temperaturaǵa ǵárezligi; Klapeyron–Klauzius teńlemesi boyınsha puwǵa aylanıwdıń salıstırmalı jıllılıǵın anıqlaw.",
+          "file": "molecular_physics/mp14.nb",
+          "size": 35543,
+          "sha256": "c558f7bce1b81b994cd4e4b1737a409c8e6433c31db0d68d66a05317d8e588fe"
+        },
+        {
+          "number": 15,
+          "title": "Qattı denelerdiń jıllılıq sıyımlıǵı.",
+          "description": "Dyulong–Pti nızamı; Eynshteyn hám Debaydıń jıllılıq sıyımlıǵı modelleri; esaplanǵan C(T) iymekliklerin metallar hám dielektrikler ushın keste maǵlıwmatları menen salıstırıw.",
+          "file": "molecular_physics/mp15.nb",
+          "size": 26595,
+          "sha256": "bd71d24a9d12f7c7eda5beb120328fcc6716b5ab35e8ee9c2677b828f0b9195a"
+        },
+        {
+          "number": 16,
+          "title": "Molekulalıq dinamika usılı.",
+          "description": "Lennard-Djons potencialı menen tásirlesetuǵın bóleksheler sistemasın modellestiriw; gaz, suyıq hám qattı hallardı baqlaw; temperaturanı, basımdı hám radiallıq bólistiriliw funkciyasın esaplaw.",
+          "file": "molecular_physics/mp16.nb",
+          "size": 31342,
+          "sha256": "1d7f27305e645ace3c77adf136df695a1e86620eb22939be4eb5b1846ca78bb4"
+        },
+        {
+          "number": 17,
+          "title": "Molekulalıq dinamika usılı",
+          "description": "Lennard-Djons potencialı menen óz ara tásirlesiwshi bóleksheler sistemasın modellestiriw; gaz, suyıqlıq hám qattı dene halatların baqlaw; temperatura, basım hám radiallıq bólistiriliw funkciyasın esaplaw.",
+          "file": "molecular_physics/mp17.nb",
+          "size": 35369,
+          "sha256": "85b63554b63682be40b911c70feb8dc0b4e99779cac4a05f6a91c80f776794a4",
+          "source_notes": "This notebook exists in the archive but is absent from the supplied index. The title comes from its Title cell: 17-jumıs. Molekulalıq dinamika usılı. The description comes from the first Text cell. No notebook code was evaluated."
+        }
+      ]
+    },
+    {
+      "id": "elektr",
+      "directory": "electr_magn",
+      "title": "ELEKTR HÁM MAGNETIZM",
+      "entries": [
+        {
+          "number": 1,
+          "title": "Noqatlıq zaryadlar sistemasınıń elektrostatikalıq maydanı.",
+          "description": "Zaryadlar sistemaları (dipol, kvadrupol) ushın kúsh sızıqların hám ekvipotencial betlerdi dúziw; superpoziciya principi; kernewlilik penen potencialdıń baylanısı.",
+          "file": "electr_magn/em1.nb",
+          "size": 23950,
+          "sha256": "833b109a6ab6b6bb8f9d6d173f1ec1764b11f30c4d0aecb43735603df05d5525"
+        },
+        {
+          "number": 2,
+          "title": "Elektrostatikalıq maydanlardı modellestiriw. Laplas teńlemesi.",
+          "description": "Hár qıylı formadaǵı elektrodlar ushın Laplas teńlemesin relaksaciya usılı menen sanlı sheshiw; elektrolitlik vanna usılı menen salıstırıw.",
+          "file": "electr_magn/em2.nb",
+          "size": 24785,
+          "sha256": "43983f44083ac30d58b50deafeab8f91c17848b0f76456c8fee26b89906366c8"
+        },
+        {
+          "number": 3,
+          "title": "Kulon nızamı.",
+          "description": "Virtuallıq buralıwshı tárezi: óz-ara tásirlesiw kúshiniń zaryadlardıń shamasınan hám olar arasındaǵı qashıqlıqtan ǵárezligi; ε₀ elektr turaqlısın anıqlaw.",
+          "file": "electr_magn/em3.nb",
+          "size": 16877,
+          "sha256": "e7bde1ebcc1764dd82e03fb5846c2121d5c1fffdaaccd5c703396d004486fecc"
+        },
+        {
+          "number": 4,
+          "title": "Elektr sıyımlıǵı. Kondensatorlar.",
+          "description": "Tegis kondensatordıń sıyımlıǵınıń plastinalardıń bet maydanına, olar arasındaǵı qashıqlıqqa hám dielektrik sińirgishligine ǵárezligi; izbe-iz hám parallel jalǵawlar; elektr maydanınıń energiyası.",
+          "file": "electr_magn/em4.nb",
+          "size": 25872,
+          "sha256": "d2aa3e2cc0cbab6a7faeb4c95995e4173d7a3ce1818d942b09ee8b79cf01de61"
+        },
+        {
+          "number": 5,
+          "title": "Kondensatordıń zaryadlanıwı hám razryadlanıwı.",
+          "description": "RC shınjırındaǵı ótpeli processler; CASSY sisteması járdeminde alınǵan U(t) hám I(t) grafikleri boyınsha waqıt turaqlısın anıqlaw; eksponenciallıq ǵárezlilikti sızıqlastırıw.",
+          "file": "electr_magn/em5.nb",
+          "size": 23355,
+          "sha256": "8a7997f8f5a727ecfdc11e69998f54851b0fb86c1d90aab2a0c34977bb558f8c"
+        },
+        {
+          "number": 6,
+          "title": "Shınjır ushastkası hám tolıq shınjır ushın Om nızamı.",
+          "description": "Sızıqlı hám sızıqlı emes elementlerdiń volt-amperlik xarakteristikaları; toq dereginiń elektr qozǵawshı kúshin hám ishki qarsılıǵın anıqlaw; derektiń quwatı hám paydalı tásir koefficienti.",
+          "file": "electr_magn/em6.nb",
+          "size": 20984,
+          "sha256": "6e6e2916d8fc0062fdff622cf96a784304ebd2fa76cd560e3e92e6ccb78d55da"
+        },
+        {
+          "number": 7,
+          "title": "Tarmaqlanǵan shınjırlar. Kirxgof qaǵıydaları.",
+          "description": "Virtuallıq konstruktorda tarmaqlanǵan shınjırlardı jıynaw hám esaplaw; Kirxgof qaǵıydaların tekseriw; Uitston kópiri járdeminde qarsılıqlardı ólshew.",
+          "file": "electr_magn/em7.nb",
+          "size": 39313,
+          "sha256": "4d168718b31a36257c08adcb0e4527b429d5208e2577a611f7332618dab3d21e"
+        },
+        {
+          "number": 8,
+          "title": "Metallar menen yarım ótkizgishlerdiń qarsılıǵınıń temperaturaǵa ǵárezligi.",
+          "description": "Metallardıń qarsılıǵınıń temperaturalıq koefficientin hám yarım ótkizgishtiń qadaǵan etilgen zonasınıń keńligin anıqlaw; ótkizgishliktiń elektronlıq teoriyası menen salıstırıw.",
+          "file": "electr_magn/em8.nb",
+          "size": 22600,
+          "sha256": "df57888e1bb3e2b3495fa634929bbc67bc4777c563d77531b20d40827859c713"
+        },
+        {
+          "number": 9,
+          "title": "Toqlardıń magnit maydanı. Bio–Savar–Laplas nızamı.",
+          "description": "Tuwrı ótkizgishtiń, dóńgelek oramnıń, solenoidtıń hám Gelmgolc katushkalarınıń magnit maydanın esaplaw hám vizualizaciyalaw; tolıq toq nızamın tekseriw.",
+          "file": "electr_magn/em9.nb",
+          "size": 27631,
+          "sha256": "6c673741fabfca0a8fd42d4e29556650aeca615cd2d740f08c444d72edadb017"
+        },
+        {
+          "number": 10,
+          "title": "Zaryadlanǵan bólekshelerdiń elektr hám magnit maydanlarındaǵı qozǵalısı. Elektronnıń salıstırmalı zaryadın anıqlaw.",
+          "description": "Bir tekli maydanlardaǵı bólekshelerdiń traektoriyaların modellestiriw; mass-spektrometrdiń principi; Gelmgolc katushkalarınıń maydanında elektron dástesiniń awıtqıwı boyınsha e/m qatnasın anıqlaw.",
+          "file": "electr_magn/em10.nb",
+          "size": 29986,
+          "sha256": "c0d54d203dd982a6fd70b87a295370123544dbb7c3eb38a449fdcb6fa8f43429"
+        },
+        {
+          "number": 11,
+          "title": "Xoll effekti.",
+          "description": "Yarım ótkizgishte Xoll turaqlısın, zaryad tasıwshılardıń koncentraciyasın hám qozǵalǵıshlıǵın anıqlaw; tasıwshılardıń belgisin anıqlaw.",
+          "file": "electr_magn/em11.nb",
+          "size": 18593,
+          "sha256": "5e7ed8115786ef9fdab6a9f83e75c6ee95dcdb99c5a9f027b50994f0ece44b54"
+        },
+        {
+          "number": 12,
+          "title": "Elektromagnitlik indukciya.",
+          "description": "Faradey nızamı hám Lenc qaǵıydası; indukciyanıń elektr qozǵawshı kúshiniń magnit aǵısınıń ózgeriw tezligine ǵárezligi; generatordıń islew principi.",
+          "file": "electr_magn/em12.nb",
+          "size": 19977,
+          "sha256": "949805de448d98b61a957e97055a4be6fe037bbfa9d3b6bee7126b594459ccf0"
+        },
+        {
+          "number": 13,
+          "title": "Ózlik indukciya. RL shınjırındaǵı processler.",
+          "description": "Induktivligi bar shınjırda toqtıń ornawı hám joǵalıwın úyreniw; waqıt turaqlısı boyınsha katushkanıń induktivligin anıqlaw.",
+          "file": "electr_magn/em13.nb",
+          "size": 23391,
+          "sha256": "4a4fecf56703e4d073f030a84756c8e6c2469a68e69199ee1370ad89fcfb6469"
+        },
+        {
+          "number": 14,
+          "title": "Zattıń magnitlik qásiyetleri. Ferromagnetiktiń gisterezis ilmegi.",
+          "description": "Magnitleniw iymekligin hám gisterezis ilmegin dúziw; koercitiv kúshti, qaldıq indukciyanı hám qayta magnitleniwge ketetuǵın joǵaltıwlardı anıqlaw; domenlik dúzilistiń modeli.",
+          "file": "electr_magn/em14.nb",
+          "size": 22514,
+          "sha256": "ec76acbc9d0f8714cd8a14b08701598ff7accea384c0b3b3680200df3ea0c8f2"
+        },
+        {
+          "number": 15,
+          "title": "RLC konturındaǵı elektromagnitlik terbelisler.",
+          "description": "Erkin sóniwshi hám májbúriy terbelisler; toq hám kernewdiń rezonans iymeklikleri; konturdıń sapa koefficientin (dobrotlıǵın) anıqlaw.",
+          "file": "electr_magn/em15.nb",
+          "size": 20245,
+          "sha256": "f1296716bf28c2676c8c0aa68dc1df28a995332935f1165818feece0501c3cf7"
+        },
+        {
+          "number": 16,
+          "title": "Ózgermeli toq shınjırları. Transformator.",
+          "description": "Aktiv, induktiv hám sıyımlıq qarsılıqlar; vektorlıq diagrammalar; aktiv hám reaktiv quwatlar; transformaciya koefficienti hám transformatordıń paydalı tásir koefficienti.",
+          "file": "electr_magn/em16.nb",
+          "size": 30138,
+          "sha256": "9ed0e78059f4a8ac0048033a7c8e57b1bdb2a87eda28f998c30ac9b3d1d27064"
+        },
+        {
+          "number": 17,
+          "title": "Elektromagnitlik tolqınlar.",
+          "description": "Maksvell teńlemeleriniń sheshimlerin vizualizaciyalaw; terbeliwshi dipoldiń nurlanıwı (baǵıtlanǵanlıq diagramması); elektromagnitlik tolqınlardıń tarqalıwı, shaǵılısıwı hám turǵın tolqınlar.",
+          "file": "electr_magn/em17.nb",
+          "size": 29112,
+          "sha256": "8dfa6422ee1c2ff33376f9f2d919e64a3eed1539f95f2dfc4bd775418c759466"
+        }
+      ]
+    },
+    {
+      "id": "optika",
+      "directory": "optics",
+      "title": "OPTIKA",
+      "entries": [
+        {
+          "number": 1,
+          "title": "Jaqtılıqtıń shaǵılısıwı hám sınıwı nızamları.",
+          "description": "Shaǵılısıw hám sınıw nızamların tekseriw; sınıw kórsetkishin anıqlaw; tolıq ishki shaǵılısıw hám sheklik múyesh; jaqtılıq ótkizgishtiń islew principi.",
+          "file": "optics/opt1.nb",
+          "size": 29210,
+          "sha256": "b20c1bb5677164bd442c9659b7d84748f6968347334f15053b49f68a48c1c399"
+        },
+        {
+          "number": 2,
+          "title": "Juqa linzalar. Fokus aralıǵın anıqlaw.",
+          "description": "Jıynawshı hám shashıratıwshı linzalarda súwretlerdi qurıw; linza formulası hám Bessel usılı boyınsha fokus aralıǵın anıqlaw; linzalar sistemaları.",
+          "file": "optics/opt2.nb",
+          "size": 30214,
+          "sha256": "71fd93ae03a5012c46c21a6bfde8e35583b88a6371080ccc1355abe41035621f"
+        },
+        {
+          "number": 3,
+          "title": "Optikalıq ásbaplar.",
+          "description": "Lupada, mikroskopta hám teleskoplarda (Kepler hám Galiley teleskopları) nurlardıń jolı; úlkeytiw, kóriw maydanı hám ajırata alıw qábileti; kóz optikalıq sistema sıpatında.",
+          "file": "optics/opt3.nb",
+          "size": 28426,
+          "sha256": "cd2ea43d3812dcbe15bd6553a5df258b22f3338d5f6796feb4b50b26dd1ce8e5"
+        },
+        {
+          "number": 4,
+          "title": "Optikalıq sistemalardıń aberraciyaları.",
+          "description": "Nurlardıń jolın esaplaw (trassirovka); sferalıq hám xromatikalıq aberraciyalar, astigmatizm; olardı azaytıw jolları (diafragmalaw, axromatikalıq linzalar).",
+          "file": "optics/opt4.nb",
+          "size": 25673,
+          "sha256": "b0280474ee1e198d464569c1d5e80790bd0d7000eacfa260816f833a2bd9fd75"
+        },
+        {
+          "number": 5,
+          "title": "Jaqtılıqtıń dispersiyası. Prizma.",
+          "description": "Hár qıylı tolqın uzınlıqları ushın eń kishi awıtqıw múyeshi boyınsha shiysheniń sınıw kórsetkishin anıqlaw; n(λ) dispersiya iymekligin dúziw; Koshi formulası.",
+          "file": "optics/opt5.nb",
+          "size": 21975,
+          "sha256": "b82c1cc7c28784d7b42223bd1f724f1cb47ad805f6a3e12fe98f5e67c81dbd83"
+        },
+        {
+          "number": 6,
+          "title": "Jaqtılıqtıń interferenciyası. Yung tájiriybesi.",
+          "description": "Eki sańlaqtan hám Frenel biprizmasınan alınǵan interferenciya; jolaqlar keńliginiń tolqın uzınlıǵına hám sańlaqlar arasındaǵı qashıqlıqqa ǵárezligi; tolqın uzınlıǵın anıqlaw; keńisliklik hám waqıtlıq kogerentlik.",
+          "file": "optics/opt6.nb",
+          "size": 24923,
+          "sha256": "fc2466abd3a913e91dd70d7a7d17e00a6a5a4c326728e3c2a61b8c26c7c78a7e"
+        },
+        {
+          "number": 7,
+          "title": "Nyuton saqıynaları.",
+          "description": "Juqa hawa sınasındaǵı interferenciya; shaǵılısqan hám ótiwshi jaqtılıqta linzanıń iymeklik radiusın anıqlaw; birdey qalıńlıq hám birdey qıyalıq jolaqları.",
+          "file": "optics/opt7.nb",
+          "size": 27648,
+          "sha256": "3f7a31d2af9721c34f6bb5ba48d662cdd5684aff2d13f3ce3ee03da0734df238"
+        },
+        {
+          "number": 8,
+          "title": "Maykelson interferometri.",
+          "description": "Interferometrdiń islew principi; interferenciyalıq jolaqlardıń awısıwı boyınsha lazer nurınıń tolqın uzınlıǵın anıqlaw; hawanıń sınıw kórsetkishin ólshew.",
+          "file": "optics/opt8.nb",
+          "size": 32046,
+          "sha256": "aadc66a2e859742ea7c1bebbe183baae4d1151cae3ad8d5e135329d63a0130c8"
+        },
+        {
+          "number": 9,
+          "title": "Frenel difrakciyası.",
+          "description": "Frenel zonaları; dóńgelek tesiktegi, disktegi hám ekran shetindegi difrakciya; Kornyu spiralı; zonalıq plastinka.",
+          "file": "optics/opt9.nb",
+          "size": 26731,
+          "sha256": "c6da28b7f17556de45ca55d6c4e9442d592ae2c6de677ff2c72caf71d944b0dc"
+        },
+        {
+          "number": 10,
+          "title": "Sańlaqtaǵı hám sańlaqlar sistemasındaǵı Fraungofer difrakciyası.",
+          "description": "Bir, eki hám N sańlaqtaǵı difrakciyada intensivliktiń bólistiriliwi; sańlaqtıń keńligin anıqlaw; difrakciyalıq súwrettiń Fure túrlendiriwi menen baylanısı.",
+          "file": "optics/opt10.nb",
+          "size": 26952,
+          "sha256": "37771735b6ea10269bbd65342ff39296702eaa90ee251ffcec44fce949b84301"
+        },
+        {
+          "number": 11,
+          "title": "Difrakciyalıq pánjere.",
+          "description": "Spektrlik sızıqlardıń tolqın uzınlıqların anıqlaw; pánjereniń múyeshlik dispersiyası hám ajırata alıw qábileti; Reley kriteriyi.",
+          "file": "optics/opt11.nb",
+          "size": 30831,
+          "sha256": "91ecd81c23e306046128ada46f6317ddf04a65410b787324ed947e2cc4bb96ca"
+        },
+        {
+          "number": 12,
+          "title": "Jaqtılıqtıń polyarizaciyası. Malyus nızamı.",
+          "description": "Malyus nızamın tekseriw; shaǵılısıwdaǵı polyarizaciya, Bryuster múyeshi; s- hám p-tolqınlardıń shaǵılısıw koefficientleri ushın Frenel formulaları.",
+          "file": "optics/opt12.nb",
+          "size": 33924,
+          "sha256": "5ca8d10c65a2a9ba1f41f5e036e9286ccb8b8c19dba951c387014cdbb7d12d1c"
+        },
+        {
+          "number": 13,
+          "title": "Qos nur sındırıw hám polyarizaciya tegisliginiń aylanıwı.",
+          "description": "Ádettegi hám ádetten emes nurlar; λ/4 hám λ/2 fazalıq plastinkaları, ellipslik hám dóńgelek polyarizaciya; eritpelerdiń optikalıq aktivligi (qant polyarimetriyası).",
+          "file": "optics/opt13.nb",
+          "size": 29945,
+          "sha256": "b6747add2c20fc0425a290637bdde4ed455f30f4af88ee622b23b255fd2f9e71"
+        },
+        {
+          "number": 14,
+          "title": "Jaqtılıqtıń jutılıwı hám shashırawı.",
+          "description": "Buger–Lambert–Ber nızamı; jutılıw koefficientin hám eritpelerdiń koncentraciyasın anıqlaw; Reley shashırawı hám onıń tolqın uzınlıǵına ǵárezligi.",
+          "file": "optics/opt14.nb",
+          "size": 25047,
+          "sha256": "1d8d4aa7465389f287c9b1aa6c0e9c3c9fa54e567791a19c6cde40b0437f68ff"
+        },
+        {
+          "number": 15,
+          "title": "Jıllılıq nurlanıwı.",
+          "description": "Plank formulası; Stefan–Bolcman nızamı hám Vinniń awısıw nızamı; nurlanıw spektri boyınsha derektiń temperaturasın anıqlaw; absolyut qara dene modeli.",
+          "file": "optics/opt15.nb",
+          "size": 28877,
+          "sha256": "0d1005f95166f61785972b6b9d3cbde7f6893837fb8ebf181d07573212bdb9a1"
+        },
+        {
+          "number": 16,
+          "title": "Fure-optika hám golografiya.",
+          "description": "Súwretlerdi keńisliklik filtrlew; gologrammanı alıw hám qayta tiklew (sanlı modellestiriw); lazerdiń islew principi hám nurlanıwdıń kogerentligi.",
+          "file": "optics/opt16.nb",
+          "size": 32400,
+          "sha256": "9e546d55903b6775b718fa119953b2ee63b4c1d1a95b32e9c60b71605b614854"
+        }
+      ]
+    },
+    {
+      "id": "atom",
+      "directory": "atomic_physics",
+      "title": "ATOM FIZIKASI",
+      "entries": [
+        {
+          "number": 1,
+          "title": "Rezerford modeli. α-bóleksheleriniń atomdaǵı shashırawı.",
+          "description": "",
+          "file": "atomic_physics/ap1.nb",
+          "size": 41184,
+          "sha256": "acdac41093cfd7603a694dd87415cbd4870409e39b8f3ef4b40be90af8abca06"
+        },
+        {
+          "number": 2,
+          "title": "Vodorod tárizli atomlar ushın Bor modeli.",
+          "description": "Energiya qáddileri, orbitalardıń radiusları, spektrallıq qatarlar hám izotoplıq jıljıw.",
+          "file": "atomic_physics/ap2.nb",
+          "size": 37962,
+          "sha256": "678743ac918b3da27aadd5123e60a28f346e104ec7a4f1249b007ec365921fd8"
+        },
+        {
+          "number": 3,
+          "title": "Frank hám Gerc tájiriybesi: kompyuterlik modellestiriw.",
+          "description": "Elektronlardıń sınap (neon) atomları menen soqlıǵısıwın Monte-Karlo usılınıń járdeminde modellestiriw. Volt-amperlik xarakteristikanı qurıw hám birinshi qozıw energiyasın anıqlaw.",
+          "file": "atomic_physics/ap3.nb",
+          "size": 25861,
+          "sha256": "3a5693c20eac6bc8b1b9b42ff14ce908a852fefebfc9c71d43d5177b2bda8581"
+        },
+        {
+          "number": 4,
+          "title": "Jıllılıq nurlanıwı hám fotoeffekt.",
+          "description": "Plank formulası hám approksimaciyalaw, fotoeffekt boyınsha alınǵan maǵlıwmatlar tiykarında Plank turaqlısın anıqlaw (sızıqlı regressiya hám qáteler) hám Vinniń awısıw nızamı.",
+          "file": "atomic_physics/ap4.nb",
+          "size": 29571,
+          "sha256": "9b35c194c75172eceac10e78ee83e44ebce21b1bd170b6a29e78c12c9136508d"
+        },
+        {
+          "number": 5,
+          "title": "Bir ólshemli potenciallar ushın Shredingerdiń stacionar teńlemesin sanlıq sheshiw.",
+          "description": "",
+          "file": "atomic_physics/ap5.nb",
+          "size": 55018,
+          "sha256": "99cfafc4f36fb9583a995141884bf50c648b6520a48e75031a9a84ee9df30104"
+        },
+        {
+          "number": 6,
+          "title": "Vodorod tárizli atomnıń radiallıq Shredinger teńlemesi.",
+          "description": "Radiallıq funkciyalar hám energiyalardı sanlıq tabıw (Numerov usılı), normirovkanı tekseriw, ortasha mánisler, ⟨r⟩, ⟨1/r⟩, ⟨r²⟩ shamaların esaplaw.",
+          "file": "atomic_physics/ap6.nb",
+          "size": 70824,
+          "sha256": "3b180f14c0a321a597c55f0707aa39436ca8a54d84bd989a3c5398e73776f6f4"
+        },
+        {
+          "number": 7,
+          "title": "Atomlıq orbitallardıń vizualizaciyası.",
+          "description": "Sferalıq garmonikalar, s-, p-, d-orbitallar, radiallıq tıǵızlıq.",
+          "file": "atomic_physics/ap7.nb",
+          "size": 31004,
+          "sha256": "3f89bf70c5ccd8c9cfc7b95e32d9510230790db604b8f82ba2c8b075c7c2ed49"
+        },
+        {
+          "number": 8,
+          "title": "Orbitallıq moment hám spin: vektorlıq model.",
+          "description": "Momentlerdi qosıw, LS- hám jj-baylanısları, Klebsh–Gordan koefficientleri, vektorlıq diagrammalar hám atomlıq termlerdi anıqlaw.",
+          "file": "atomic_physics/ap8.nb",
+          "size": 28402,
+          "sha256": "01ead0440020d73a652e8734fea39a1ddf3c534ec2580989a8718e40fb4d5bc5"
+        },
+        {
+          "number": 9,
+          "title": "Variaciyalıq usıl: geliy atomı.",
+          "description": "Tiykarǵı haldıń energiyasın bahalaw.",
+          "file": "atomic_physics/ap9.nb",
+          "size": 18806,
+          "sha256": "a8b9620414d89b98e04c6c9551e9cc0e044914eede3aadfce3db9a0d927bfd9f"
+        },
+        {
+          "number": 10,
+          "title": "Tomas–Fermi modeli.",
+          "description": "Tomas–Fermi teńlemesiniń sanlı sheshimi, elektronnıń tıǵızlıǵınıń tarqalıwı hám ekranlanıw (hár qıylı Z ler ushın).",
+          "file": "atomic_physics/ap10.nb",
+          "size": 18652,
+          "sha256": "e8f172773ef5043b27662fd6a12ddf3837776fbaee7de38db312f70d1a79323a"
+        },
+        {
+          "number": 11,
+          "title": "Jeńil atomlar ushın óz-ózine sáykes keletuǵın maydan (SCF).",
+          "description": "He hám Li ushın interaktiv túrdegi Xartri–Fok ámeliy jumısı.",
+          "file": "atomic_physics/ap11.nb",
+          "size": 1611,
+          "sha256": "e60e8315f3344f6cb01c5b278ab5ea1b3a702c1290fab83d7147b59f47a4f9c8"
+        },
+        {
+          "number": 12,
+          "title": "Dáwirlik sistema hám elektronlıq konfiguraciyalar.",
+          "description": "Madelung hám Pauli qaǵıydaları, Hund termleri, Cr hám Cu ushın ionlasıw energiyası.",
+          "file": "atomic_physics/ap12.nb",
+          "size": 2873,
+          "sha256": "697eac2aead6a3c36c224dcca74551da1c1663d27792fe88d597e731df6f7b3b"
+        },
+        {
+          "number": 13,
+          "title": "Kvantlıq defektler hám ayırım metallardıń spektrleri.",
+          "description": "Na, K hám Rb atomları ushın interaktiv ámeliy jumıslar.",
+          "file": "atomic_physics/ap13.nb",
+          "size": 1475,
+          "sha256": "0188f736fcc90351b57d27535acc7d835ab503ee2d0dbbdde9fa6b92f2321afe"
+        },
+        {
+          "number": 14,
+          "title": "Vodorod atomınıń juqa qurılısı.",
+          "description": "Relyativistlik dúzetiw, spin-orbitalıq tásirlesiw.",
+          "file": "atomic_physics/ap14.nb",
+          "size": 1556,
+          "sha256": "8807cc09b04a57ad6240c4e0a44ea89d38262d52e21aaaae8cb793eec9d982bb"
+        },
+        {
+          "number": 15,
+          "title": "Zeeman effekti.",
+          "description": "",
+          "file": "atomic_physics/ap15.nb",
+          "size": 1007,
+          "sha256": "a25996c228aa09455bd02238c73a1ab7d5e2b14de8f28b31162dfff597a0259b"
+        },
+        {
+          "number": 16,
+          "title": "Vodorod atomındaǵı Shtark effekti.",
+          "description": "",
+          "file": "atomic_physics/ap16.nb",
+          "size": 19811,
+          "sha256": "06fbcb47f5ad121ad91859665174138c8fa6f66d8f06e014c3c5bcc878c336ab"
+        },
+        {
+          "number": 17,
+          "title": "Saylap alıw qaǵıydaları hám ótiwlerdiń itimallıqları.",
+          "description": "Vodorod atomı: dipollıq momentlerdiń matrica elementleri, saylap alıw qaǵıydaların tekseriw, Eynshteyn koefficientleri hám qozǵan hallardıń jasaw waqıtları.",
+          "file": "atomic_physics/ap17.nb",
+          "size": 26678,
+          "sha256": "0e6062ff37fc54cafc1a588ebe23aeae69ffc08b0b41eb7e51c29dbd5be35bf6"
+        },
+        {
+          "number": 18,
+          "title": "Atomlıq spektrlerdi qayta islew hám tallaw.",
+          "description": "Interaktiv túrdegi ámeliy shınıǵıw: NIST ASD bazası hám eksperimentallıq spektrler menen islesiw.",
+          "file": "atomic_physics/ap18.nb",
+          "size": 48734,
+          "sha256": "798ddd240d60222d6ec734ceb57921a4ec16d610ffb0b0feb9651664409d1fc3"
+        },
+        {
+          "number": 19,
+          "title": "Rentgen spektrleri hám Mozli nızamı.",
+          "description": "Tormozlıq hám xarakteristikalıq spektr, K hám L seriyaları.",
+          "file": "atomic_physics/ap19.nb",
+          "size": 1513,
+          "sha256": "ef13a07b2a21d5a7ab3448fa691e437ca41b1b385ba3c9d0b0d998373858a760"
+        },
+        {
+          "number": 20,
+          "title": "Eki qáddili atomnıń rezonanslıq maydan menen óz-ara tásirlesiwi.",
+          "description": "Rabi terbelisleri, jiyiliktiń jıljıwı hám optikalıq Blox teńlemeleriniń ápiwayı kórinisi.",
+          "file": "atomic_physics/ap20.nb",
+          "size": 3212,
+          "sha256": "9e829a1a1bc4bf5707175d47d56dd1abf62d3d5f8da28aed8daf48c91fdeedff"
+        },
+        {
+          "number": 21,
+          "title": "Lazerlik salqınlatıw hám tutqıshlar.",
+          "description": "Bir ólshemli Doplerlik salqınlatıw: súykelis kúshi, tezliklerdiń tarqalıwı hám doplerlik temperaturalıq shek.",
+          "file": "atomic_physics/ap21.nb",
+          "size": 2635,
+          "sha256": "84bc59ac6d41c602a15f056df58ba709a23e714a49e283a6d3e4d882fbb26633"
+        }
+      ]
+    },
+    {
+      "id": "yadro",
+      "directory": "nuclear_physics",
+      "title": "YADRO HÁM ELEMENTAR BÓLEKSHELER FIZIKASI",
+      "entries": [
+        {
+          "number": 1,
+          "title": "Radioaktiv ıdırawdıń statistikası.",
+          "description": "Geyger–Myuller sanaǵıshı menen impulslerdi kóp ret sanaw nátiyjelerin qayta islew; Puasson hám Gauss bólistiriliwleri; ıdırawdı Monte-Karlo usılı menen modellestiriw.",
+          "file": "nuclear_physics/np1.nb",
+          "size": 27205,
+          "sha256": "fe7358dd08ba1e42090534cfe484703a01a0a29da917f184d3fb8f662969c676"
+        },
+        {
+          "number": 2,
+          "title": "Radioaktiv ıdıraw nızamı. Yarım ıdıraw dáwiri.",
+          "description": "Qısqa jasaytuǵın izotoptıń aktivligin virtual ólshew; ıdıraw turaqlısın hám yarım ıdıraw dáwirin anıqlaw; fondı esapqa alıw.",
+          "file": "nuclear_physics/np2.nb",
+          "size": 27930,
+          "sha256": "088a283b662a122fe80181a3e4b999db406fe4305d81629652088c671b8c6909"
+        },
+        {
+          "number": 3,
+          "title": "Radioaktiv qatarlar hám radioaktiv teń salmaqlıq.",
+          "description": "Izbe-iz ıdırawlar teńlemeleri sistemasın sanlı sheshiw; ásirlik hám qozǵalmalı teń salmaqlıq; uran hám toriydiń radioaktiv qatarları.",
+          "file": "nuclear_physics/np3.nb",
+          "size": 28548,
+          "sha256": "3dd1aa79d60fee0ff94598701851ade17e85e0d4e1dce6fecf1ecc48dc6a50f5"
+        },
+        {
+          "number": 4,
+          "title": "Atom yadrolarınıń baylanıs energiyası.",
+          "description": "Veyczekkerdiń yarım empirikalıq formulası; salıstırmalı baylanıs energiyasınıń iymekligi; turaqlılıq oypatı (NuDat bazasınıń maǵlıwmatları boyınsha); sıyqırlı sanlar.",
+          "file": "nuclear_physics/np4.nb",
+          "size": 25627,
+          "sha256": "282c3aa6530827437c02f0ba4e25eb92c2714861b0a321285e0351786a83bbbb"
+        },
+        {
+          "number": 5,
+          "title": "Rezerford tájiriybesi.",
+          "description": "Alfa-bólekshelerdiń altın yadrolarında shashırawın modellestiriw; Rezerford formulasın tekseriw; yadronıń ólshemlerin bahalaw.",
+          "file": "nuclear_physics/np5.nb",
+          "size": 20639,
+          "sha256": "f92ff4b39e6c891a5e6218afc2d4b6bc8bc92b4e150d6ffd375c005e465f8d86"
+        },
+        {
+          "number": 6,
+          "title": "Alfa-bólekshelerdiń zattaǵı júriw jolı.",
+          "description": "Bregg iymekligi; júriw jolınıń energiyaǵa ǵárezligi; hawadaǵı júriw jolı boyınsha alfa-bólekshelerdiń energiyasın anıqlaw.",
+          "file": "nuclear_physics/np6.nb",
+          "size": 26808,
+          "sha256": "e99aed77523b21ea07b35ea34b915fb1c486b40fb681bdcd89169d6db1812363"
+        },
+        {
+          "number": 7,
+          "title": "Beta-nurlanıwdıń zattaǵı jutılıwı.",
+          "description": "Intensivliktiń jutıwshınıń qalıńlıǵınan ǵárezligi; massalıq jutılıw koefficientin hám beta-spektrdiń maksimallıq energiyasın anıqlaw.",
+          "file": "nuclear_physics/np7.nb",
+          "size": 24137,
+          "sha256": "f2d98c85ca365cb36c0a1900e71fe4ee1fb31e8ec50997b01dc336878abd8b48"
+        },
+        {
+          "number": 8,
+          "title": "Gamma-nurlanıwdıń zattaǵı ázzileniwi.",
+          "description": "Qorǵasın, temir hám alyuminiy ushın sızıqlı hám massalıq hálsirew koefficientlerin anıqlaw; yarım hálsirew qatlamı; tásirlesiw mexanizmleri (fotoeffekt, Kompton effekti, juplardıń payda bolıwı).",
+          "file": "nuclear_physics/np8.nb",
+          "size": 20305,
+          "sha256": "eb8ff7a052e7feba6fb644e5a0c6353dab467bf42256d2b12f2b5f680d5c50ad"
+        },
+        {
+          "number": 9,
+          "title": "Gamma-spektrometriya.",
+          "description": "Scintillyaciyalıq spektrometrdi energiya boyınsha kalibrlew; spektr boyınsha radionuklidlerdi identifikaciyalaw; energetikalıq ajırata alıw qábileti; kóp kanallı analizator (CASSY) arqalı alınǵan spektrlerdi óńdew.",
+          "file": "nuclear_physics/np9.nb",
+          "size": 37744,
+          "sha256": "9e176d3904d58732cfdee63b18ccac41be883d6523dd09f6ed59a5e59235c342"
+        },
+        {
+          "number": 10,
+          "title": "Dozimetriya hám radiaciyalıq qorǵaw.",
+          "description": "Keri kvadratlar nızamı; noqatlı derekten dozanıń quwatın esaplaw; qorǵanıw qatlamınıń qalıńlıǵın tańlaw; radiaciyalıq qáwipsizlik normaları.",
+          "file": "nuclear_physics/np10.nb",
+          "size": 22133,
+          "sha256": "6131b0eb88bd296cb457560caee6c2b59e7ff2b2a7a207f5adf76c4753dfc4a2"
+        },
+        {
+          "number": 11,
+          "title": "Yadrolıq reakciyalar.",
+          "description": "Reakciyalardıń energetikalıq shıǵıwın (Q) esaplaw; yadrolıq reakciyalardaǵı saqlanıw nızamları; bosaǵa energiyası; laboratoriyalıq sistema hám massa orayı sistemasındaǵı reakciyalar kinematikası.",
+          "file": "nuclear_physics/np11.nb",
+          "size": 20943,
+          "sha256": "b14260310af6a0840a6ef1683809f5407c3273e054f7269b0077e8549db4a290"
+        },
+        {
+          "number": 12,
+          "title": "Yadrolardıń bóliniwi. Yadrolıq reaktordıń modeli.",
+          "description": "Bóliniwdiń shınjırlı reakciyası; neytronlardıń kóbeyiw koefficienti; reaktordı basqarıwda ásteletkishtiń, jutıwshınıń hám keshigiwshi neytronlardıń ornı.",
+          "file": "nuclear_physics/np12.nb",
+          "size": 38311,
+          "sha256": "652c768eb46e50c7ced378c8be7d705697da443e3f03a45de5430efaa84fc634"
+        },
+        {
+          "number": 13,
+          "title": "Termoyadrolıq sintez.",
+          "description": "Sintez reakciyalarınıń energetikası; kulonlıq tosqınlıq hám tunnellik effekt; Louson kriteriyi; juldızlardaǵı termoyadrolıq reakciyalar (pp-cikl, CNO-cikl).",
+          "file": "nuclear_physics/np13.nb",
+          "size": 35824,
+          "sha256": "a69faac2a8405e88023fc08640f17bd1506834773f305ee14a3c302501a3e45b"
+        },
+        {
+          "number": 14,
+          "title": "Bóleksheler detektorları. Treklerdi analizlew.",
+          "description": "Gaz razryadlı, scintillyaciyalıq hám trek detektorlarınıń islew principleri; Vilson kamerasındaǵı hám kóbikli kameradaǵı trek súwretlerin analizlew; magnit maydanındaǵı trek iymekliginiń radiusı boyınsha bólekshe impulsın anıqlaw.",
+          "file": "nuclear_physics/np14.nb",
+          "size": 37818,
+          "sha256": "b0c33659543af455b21c06cf29b0f214658119da2cc7c957ea78785e81ae3a9f"
+        },
+        {
+          "number": 15,
+          "title": "Zaryadlanǵan bólekshelerdiń tezletkishleri.",
+          "description": "Ciklotronda hám sinxrotronda bólekshelerdiń qozǵalısın modellestiriw; sinxronlıq shárti; relyativistlik sheklewler; kollayderler ushın massa orayı sistemasındaǵı energiya.",
+          "file": "nuclear_physics/np15.nb",
+          "size": 22264,
+          "sha256": "45235182324086ad835744581ea64c653283a42f0ca1825c60b3d8d56019e83e"
+        },
+        {
+          "number": 16,
+          "title": "Idırawlardıń relyativistlik kinematikası. Invariant massa.",
+          "description": "Eki hám úsh bólekshege ıdırawlar; invariant massa; CERN ashıq maǵlıwmatları (CERN Open Data, CMS/ATLAS detektorları) boyınsha Z-bozonnıń (yamasa J/ψ-mezonnıń) massasın qayta tiklew.",
+          "file": "nuclear_physics/np16.nb",
+          "size": 37637,
+          "sha256": "d98964f29768abe588c4cc70e794155415d6670354527f29d1ef125347278389"
+        },
+        {
+          "number": 17,
+          "title": "Elementar bólekshelerdiń sistematikası.",
+          "description": "Bólekshelerdiń klassifikaciyası (leptonlar, mezonlar, barionlar); kvark modeli hám multipletler; Particle Data Group kesteleri boyınsha reakciyalarda saqlanıw nızamların (elektr zaryadı, barionlıq hám leptonlıq sanlar, ersilik) tekseriw.",
+          "file": "nuclear_physics/np17.nb",
+          "size": 37650,
+          "sha256": "2dd6ede4ae4fa06878f1b4cc3dd58c8091e8576bb63e0eee4bb167efe60e667f"
+        }
+      ]
+    }
+  ]
+}

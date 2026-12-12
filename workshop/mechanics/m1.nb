@@ -1,0 +1,247 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["Ilgerilemeli qoz\:01f5al\:0131s kinematikas\:0131", "Title"],
+
+Cell["Denelerdi\:0144 qoz\:01f5al\:0131s\:0131n videoanaliz q\:0131l\:0131w: Tracker + Wolfram Mathematica", "Subtitle"],
+
+Cell["Mexanika boy\:0131nsha kompyuterlik praktikum \:00b7 Laboratoriyal\:0131q jum\:0131s \:21161", "Subsubtitle"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+
+Cell["Kamera menen t\:00fasirilgen videojazban\:0131 Tracker programmas\:0131nda kadrma-kadr analizlew arqal\:0131 deneni\:0144 qoz\:01f5al\:0131s n\:0131zam\:0131n \:00fayreniw; x(t), v(t), a(t) grafiklerin d\:00faziw; sanl\:0131 differenciallaw us\:0131llar\:0131n me\:0144geriw h\:00e1m olard\:0131\:0144 d\:00e1lligin sal\:0131st\:0131r\:0131w; erkin t\:00fasiw tezleniwin g h\:00e1m q\:0131ya tegisliktegi s\:00faykelis koefficientin \:03bc an\:0131qlaw.", "Text"],
+
+Cell["Kerekli \:00faskeneler h\:00e1m programmalar", "Section"],
+
+Cell["Smartfon yamasa videokamera (60 kadr/s yamasa onnan joqar\:0131 jiyilik us\:0131n\:0131lad\:0131) h\:00e1m shtativ.", "Item"],
+
+Cell["Uz\:0131nl\:0131\:01f5\:0131 belgili masshtab s\:0131z\:01f5\:0131sh\:0131 (m\:0131sal\:0131, 1 m); ol qoz\:01f5al\:0131s tegisliginde jaylas\:0131w\:0131 kerek.", "Item"],
+
+Cell["Kishi aw\:0131r shar (erkin t\:00fasiw ush\:0131n), q\:0131ya tegislik (taxta) h\:00e1m arbasha yamasa brusok.", "Item"],
+
+Cell["Tracker programmas\:0131 (bepul: physlets.org/tracker) h\:00e1m Wolfram Mathematica (12.0 yamasa onnan ja\:0144a versiya).", "Item"],
+
+Cell["Q\:0131sqasha teoriya", "Section"],
+
+Cell["Kinematikal\:0131q shamalar", "Subsection"],
+
+Cell["Ilgerilemeli qoz\:01f5al\:0131sta deneni\:0144 barl\:0131q noqatlar\:0131 birdey qoz\:01f5alad\:0131, sonl\:0131qtan on\:0131 materiall\:0131q noqat s\:0131pat\:0131nda qaraw\:01f5a bolad\:0131. Tezlik \:2014 koordinatan\:0131\:0144 waq\:0131t boy\:0131nsha birinshi tuw\:0131nd\:0131s\:0131, tezleniw \:2014 ekinshi tuw\:0131nd\:0131s\:0131:", "Text"],
+
+Cell[BoxData[FormBox[RowBox[{"v", "=", FractionBox[RowBox[{"\:f74c", "x"}], RowBox[{"\:f74c", "t"}]], ",      ", "a", "=", FractionBox[RowBox[{"\:f74c", "v"}], RowBox[{"\:f74c", "t"}]], "=", FractionBox[RowBox[{SuperscriptBox["\:f74c", "2"], "x"}], RowBox[{"\:f74c", SuperscriptBox["t", "2"]}]]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["Videoanalizde koordinata tek diskret waq\:0131t momentlerinde belgili: t_i = t_0 + i\:00b7\:0394t, bul jerde \:0394t = 1/f, f \:2014 kadrlar jiyiligi. Sonl\:0131qtan tuw\:0131nd\:0131lar sanl\:0131 differenciallaw formulalar\:0131 menen jaq\:0131nlast\:0131r\:0131lad\:0131.", "Text"],
+
+Cell["Sanl\:0131 differenciallaw", "Subsection"],
+
+Cell["Ald\:0131\:01f5a h\:00e1m artqa ay\:0131rmalar (q\:00e1telik O(\:0394t)):", "Text"],
+
+Cell[BoxData[FormBox[RowBox[{SubscriptBox["v", "i"], "\:2248", FractionBox[RowBox[{SubscriptBox["x", RowBox[{"i", "+", "1"}]], "-", SubscriptBox["x", "i"]}], RowBox[{"\:0394", "t"}]], ",      ", SubscriptBox["v", "i"], "\:2248", FractionBox[RowBox[{SubscriptBox["x", "i"], "-", SubscriptBox["x", RowBox[{"i", "-", "1"}]]}], RowBox[{"\:0394", "t"}]]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["Orayl\:0131q ay\:0131rma (q\:00e1telik O(\:0394t\:00b2)) \:2014 Teylor qatar\:0131nda \:0394t\:00b2 t\:00e1rtibindegi a\:01f5zalar q\:0131sqarad\:0131:", "Text"],
+
+Cell[BoxData[FormBox[RowBox[{SubscriptBox["v", "i"], "\:2248", FractionBox[RowBox[{SubscriptBox["x", RowBox[{"i", "+", "1"}]], "-", SubscriptBox["x", RowBox[{"i", "-", "1"}]]}], RowBox[{"2", RowBox[{"\:0394", "t"}]}]]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["Bes noqatl\:0131 formula (q\:00e1telik O(\:0394t\:2074)):", "Text"],
+
+Cell[BoxData[FormBox[RowBox[{SubscriptBox["v", "i"], "\:2248", FractionBox[RowBox[{"-", SubscriptBox["x", RowBox[{"i", "+", "2"}]], "+", RowBox[{"8", SubscriptBox["x", RowBox[{"i", "+", "1"}]]}], "-", RowBox[{"8", SubscriptBox["x", RowBox[{"i", "-", "1"}]]}], "+", SubscriptBox["x", RowBox[{"i", "-", "2"}]]}], RowBox[{"12", RowBox[{"\:0394", "t"}]}]]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["Ekinshi tuw\:0131nd\:0131 ush\:0131n orayl\:0131q ay\:0131rma (q\:00e1telik O(\:0394t\:00b2)):", "Text"],
+
+Cell[BoxData[FormBox[RowBox[{SubscriptBox["a", "i"], "\:2248", FractionBox[RowBox[{SubscriptBox["x", RowBox[{"i", "+", "1"}]], "-", RowBox[{"2", SubscriptBox["x", "i"]}], "+", SubscriptBox["x", RowBox[{"i", "-", "1"}]]}], SuperscriptBox[RowBox[{"\:0394", "t"}], "2"]]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["J\:0131lj\:0131mal\:0131 k\:00f3pa\:01f5za us\:0131l\:0131 (Savitzky\:2013Golay): h\:00e1r bir noqat \:00e1tirap\:0131nda\:01f5\:0131 (2m + 1) noqatqa kvadratl\:0131q k\:00f3pa\:01f5za e\:0144 kishi kvadratlar us\:0131l\:0131 menen jaq\:0131nlast\:0131r\:0131lad\:0131; k\:00f3pa\:01f5zan\:0131\:0144 tuw\:0131nd\:0131lar\:0131 v_i h\:00e1m a_i bahalar\:0131n beredi. Bul us\:0131l tos\:0131narl\:0131 shawq\:0131md\:0131 tegisleydi.", "Text"],
+
+Cell["\:00d3lshew q\:00e1teligini\:0144 t\:00e1siri", "Subsection"],
+
+Cell["Kadrda noqatt\:0131 belgilewde tos\:0131narl\:0131 q\:00e1telik \:03c3 payda bolad\:0131 (\:00e1dette 1\:20133 mm). Sanl\:0131 differenciallaw bul q\:00e1telikti k\:00fasheytedi:", "Text"],
+
+Cell[BoxData[FormBox[RowBox[{SubscriptBox["\:03c3", "v"], "\:2248", FractionBox["\:03c3", RowBox[{SqrtBox["2"], RowBox[{"\:0394", "t"}]}]], ",      ", SubscriptBox["\:03c3", "a"], "\:2248", FractionBox[RowBox[{SqrtBox["6"], "\:03c3"}], SuperscriptBox[RowBox[{"\:0394", "t"}], "2"]]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["M\:0131sal\:0131, \:03c3 = 1.5 mm h\:00e1m \:0394t = 1/60 s bol\:01f5anda \:03c3_a \:2248 13 m/s\:00b2 \:2014 bul tezleniwdi\:0144 \:00f3zinen de \:00falken! Sonl\:0131qtan tezleniwdi tikkeley ekinshi ay\:0131rma menen emes, al tegislew (j\:0131lj\:0131mal\:0131 k\:00f3pa\:01f5za) yamasa barl\:0131q noqatlar boy\:0131nsha approksimaciya j\:00e1rdeminde an\:0131qlaw kerek. Q\:00e1demdi \:00falkeytiw shawq\:0131m q\:00e1teligin kemeytedi, biraq formulan\:0131\:0144 (Teylor qatar\:0131n kesiw) q\:00e1teligin artt\:0131rad\:0131 \:2014 sonl\:0131qtan optimal q\:00e1dem bar bolad\:0131.", "Text"],
+
+Cell["Erkin t\:00fasiw", "Subsection"],
+
+Cell["Hawan\:0131\:0144 qars\:0131l\:0131\:01f5\:0131n esapqa alma\:01f5anda (y k\:00f3sheri vertikal joqar\:0131\:01f5a ba\:01f5\:0131tlan\:01f5an):", "Text"],
+
+Cell[BoxData[FormBox[RowBox[{RowBox[{"y", "(", "t", ")"}], "=", SubscriptBox["y", "0"], "+", RowBox[{SubscriptBox["v", "0"], "t"}], "+", FractionBox[RowBox[{"a", SuperscriptBox["t", "2"]}], "2"], ",      ", "a", "=", RowBox[{"-", "g"}]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["Sonl\:0131qtan y(t) = c0 + c1\:00b7t + c2\:00b7t\:00b2 approksimaciyas\:0131nan g = \:22122\:00b7c2. Parametrlerdi\:0144 q\:00e1telikleri e\:0144 kishi kvadratlar us\:0131l\:0131n\:0131\:0144 kovariaciya matricas\:0131nan tab\:0131lad\:0131: cov = s\:00b2\:00b7(A\:1d40A)\:207b\:00b9, s\:00b2 = \:03a3r_i\:00b2/(n \:2212 3). Kestedegi m\:00e1nis geografiyal\:0131q ke\:0144likke \:03c6 \:01f5\:00e1rezli:", "Text"],
+
+Cell[BoxData[FormBox[RowBox[{RowBox[{"g", "(", "\:03c6", ")"}], "=", "9.780327", RowBox[{"(", "1", "+", "0.0053024", RowBox[{SuperscriptBox["sin", "2"], "\:03c6"}], "-", "0.0000058", RowBox[{SuperscriptBox["sin", "2"], RowBox[{"2", "\:03c6"}]}], ")"}], " m/s\:00b2"}], TraditionalForm]], "DisplayFormula"],
+
+Cell["N\:00f3kis ush\:0131n (\:03c6 \:2248 42.5\:00b0) g0 \:2248 9.804 m/s\:00b2.", "Text"],
+
+Cell["Q\:0131ya tegislik", "Subsection"],
+
+Cell["S\:00faykelis bar bol\:01f5anda deneni\:0144 tezleniwi h\:00e1m s\:00faykelis koefficienti:", "Text"],
+
+Cell[BoxData[FormBox[RowBox[{"a", "=", RowBox[{"g", RowBox[{"(", RowBox[{"sin", "\:03b1"}], "-", RowBox[{"\:03bc", "cos", "\:03b1"}], ")"}]}], "    \:21d2    ", "\:03bc", "=", FractionBox[RowBox[{RowBox[{"g", "sin", "\:03b1"}], "-", "a"}], RowBox[{"g", "cos", "\:03b1"}]]}], TraditionalForm]], "DisplayFormula"],
+
+Cell["M\:00fayesh \:03b1 tegislikti\:0144 biyikligi h h\:00e1m uz\:0131nl\:0131\:01f5\:0131 L arqal\:0131 (sin \:03b1 = h/L) yamasa, eger Tracker k\:00f3sherleri gorizontal ornat\:0131l\:01f5an bolsa, traektoriyan\:0131\:0144 \:00f3zinen an\:0131qlanad\:0131.", "Text"],
+
+Cell["Tracker programmas\:0131nda jum\:0131s t\:00e1rtibi", "Section"],
+
+Cell["Videon\:0131 t\:00fasiri\:0144: kamera shtativte qoz\:01f5almay tur\:0131w\:0131 h\:00e1m qoz\:01f5al\:0131s tegisligine perpendikulyar ba\:01f5\:0131tlan\:0131w\:0131 kerek. Kadrda uz\:0131nl\:0131\:01f5\:0131 belgili s\:0131z\:01f5\:0131sh bols\:0131n; jaqt\:0131l\:0131q jaqs\:0131, ekspoziciya q\:0131sqa bol\:0131w\:0131 kerek (dene \:00abjay\:0131l\:0131p\:00bb ketpewi ush\:0131n).", "ItemNumbered"],
+
+Cell["Tracker-di ash\:0131p, videon\:0131 j\:00fakle\:0144 (File \:2192 Open File). Clip Settings arqal\:0131 baslan\:01f5\:0131sh h\:00e1m aq\:0131r\:01f5\:0131 kadrlard\:0131 h\:00e1m kadrlar jiyiligin tekseri\:0144.", "ItemNumbered"],
+
+Cell["Masshtabt\:0131 ornat\:0131\:0144: Calibration Tools \:2192 Calibration Stick; s\:0131z\:01f5\:0131sht\:0131\:0144 ushlar\:0131n belgilep, on\:0131\:0144 haq\:0131yq\:0131y uz\:0131nl\:0131\:01f5\:0131n metrlerde kirgizi\:0144.", "ItemNumbered"],
+
+Cell["Koordinata k\:00f3sherlerin ornat\:0131\:0144 (Coordinate Axes): erkin t\:00fasiwde y k\:00f3sheri vertikal joqar\:0131\:01f5a; q\:0131ya tegislikte k\:00f3sherlerdi gorizontal qald\:0131r\:0131\:0144 (m\:00fayesh traektoriyadan tab\:0131lad\:0131) yamasa x k\:00f3sherin tegislik boy\:0131nsha buri\:0144.", "ItemNumbered"],
+
+Cell["Track \:2192 New \:2192 Point Mass: Shift + t\:0131shqan t\:00faymesi menen h\:00e1r kadrda deneni\:0144 orn\:0131n belgile\:0144 (yamasa Autotracker avtomat izlew qural\:0131nan paydalan\:0131\:0144).", "ItemNumbered"],
+
+Cell["Ma\:01f5l\:0131wmatlard\:0131 eksport q\:0131l\:0131\:0144: File \:2192 Export \:2192 Data File; t, x, y ba\:01f5analar\:0131n ta\:0144lap, .txt fayl\:01f5a saqla\:0144 (b\:00f3lgish \:2014 tabulyaciya).", "ItemNumbered"],
+
+Cell["Fayld\:0131 us\:0131 notebook tur\:01f5an papka\:01f5a k\:00f3shiri\:0144 h\:00e1m 2-b\:00f3limdegi fayl \:00f3zgeriwshisine on\:0131\:0144 at\:0131n jaz\:0131\:0144.", "ItemNumbered"],
+
+Cell["Eskertiw: eksport fayl\:0131n\:0131\:0144 d\:00fazilisi \:2014 \:00abmass A\:00bb sarlawhas\:0131, keyin \:00abt x y\:00bb ba\:01f5analar\:0131. Programma sanl\:0131 emes qatarlard\:0131 h\:00e1m bos kletkalard\:0131 (belgilenbegen kadrlar) avtomat t\:00farde taslap ketedi; ond\:0131q \:00fatir de qollan\:0131lad\:0131.", "Text"],
+
+Cell["1. Funkciyalar (d\:00e1slep us\:0131 b\:00f3limdi or\:0131nla\:0144)", "Section"],
+
+Cell["Bul kletkalar baslan\:01f5\:0131sh (Initialization) kletkalar retinde belgilengen: notebook-t\:0131 birinshi ret esapla\:01f5anda olar avtomat t\:00farde or\:0131nlanad\:0131. Us\:0131 funkciyalar kinematika_tracker.wl paketinde de bar \:2014 on\:0131 Get[\"kinematika_tracker.wl\"] buyr\:0131\:01f5\:0131 menen j\:00faklewge bolad\:0131.", "Text"],
+
+Cell["1.1. J\:00e1rdemshi funkciyalar h\:00e1m ma\:01f5l\:0131wmatlard\:0131 oq\:0131w", "Subsection"],
+
+Cell["(* g-n\:0131\:0144 geografiyal\:0131q ke\:0144likke \:01f5\:00e1rezliligi (Xal\:0131qaral\:0131q gravitaciyal\:0131q formula) *)\nGKenlik[phi_?NumericQ] := 9.780327 (1 + 0.0053024 Sin[phi Degree]^2 - 0.0000058 Sin[2 phi Degree]^2);\n\n(* Bir qatar b\:00f3limin san\:01f5a ayland\:0131r\:0131w: \"1.5\", \"-0.03\", \"1.2E-3\" -> san; basqa ja\:01f5dayda Missing[] *)\nsanQatar[s_String] := Module[{u = StringTrim[s]},\n  If[StringMatchQ[u, RegularExpression[\"[-+]?(\\\\d+\\\\.?\\\\d*|\\\\.\\\\d+)([eE][-+]?\\\\d+)?\"]],\n   N[ToExpression[StringReplace[u, {\"e\" -> \"*^\", \"E\" -> \"*^\"}]]],\n   Missing[]]];\n\n(* Qatard\:0131 ba\:01f5analar\:01f5a b\:00f3liw. Tabulyaciya yamasa \";\" bolsa, ond\:0131q \:00fatir noqatqa almast\:0131r\:0131lad\:0131 *)\nbolimlerge[line_String] := Which[\n  StringContainsQ[line, \"\\t\"], StringReplace[StringSplit[line, \"\\t\", All], \",\" -> \".\"],\n  StringContainsQ[line, \";\"], StringReplace[StringSplit[line, \";\", All], \",\" -> \".\"],\n  StringContainsQ[line, \",\"], StringSplit[line, \",\", All],\n  True, StringReplace[StringSplit[line], \",\" -> \".\"]];\n\n(* Tracker-den eksport q\:0131l\:0131n\:01f5an fayld\:0131 oq\:0131w. baganalar \:2014 t, x, y ba\:01f5analar\:0131n\:0131\:0144 nomerleri *)\nTrackerJuklew[fayl_String, baganalar_List : {1, 2, 3}] := Module[{lines, rows},\n  If[! FileExistsQ[fayl], Print[\"Fayl tab\:0131lmad\:0131: \", fayl]; Return[$Failed]];\n  lines = ReadList[fayl, String];\n  rows = Map[Function[line, Module[{f = bolimlerge[line]},\n       If[Max[baganalar] <= Length[f], sanQatar /@ f[[baganalar]], {Missing[]}]]], lines];\n  rows = Select[rows, VectorQ[#, NumericQ] &];\n  If[rows === {}, Print[\"Fayldan sanl\:0131 ma\:01f5l\:0131wmatlar tab\:0131lmad\:0131: \", fayl]; Return[$Failed]];\n  rows = SortBy[rows, First];\n  Print[\"Fayl oq\:0131ld\:0131: \", fayl, \" (\", Length[rows], \" noqat)\"];\n  Transpose[rows]];", "Input", InitializationCell -> True],
+
+Cell["1.2. Modellestirilgen (sintetikal\:0131q) ma\:01f5l\:0131wmatlar", "Subsection"],
+
+Cell["(* Erkin t\:00fasiw: y k\:00f3sheri joqar\:0131\:01f5a, y(t) = 1.5 - 0.2 t - g t^2/2 + shawq\:0131m *)\nSintetikErkinTusiw[fps_ : 60, uzaqliq_ : 0.5, g_ : 9.80, sigma_ : 0.0015] := Module[{t, n},\n  SeedRandom[1];\n  t = Range[0., uzaqliq, 1./fps]; n = Length[t];\n  {t,\n   0.05 + RandomVariate[NormalDistribution[0, sigma], n],\n   1.5 - 0.2 t - g t^2/2 + RandomVariate[NormalDistribution[0, sigma], n]}];\n\n(* Q\:0131ya tegislik: a = g (sin \:03b1 - \:03bc cos \:03b1); Tracker k\:00f3sherleri gorizontal/vertikal *)\nSintetikQiya[fps_ : 30, uzaqliq_ : 1.2, alfaGradus_ : 25, mu_ : 0.15, g_ : 9.80, sigma_ : 0.002] :=\n Module[{t, n, al = alfaGradus Degree, a, s},\n  SeedRandom[2];\n  t = Range[0., uzaqliq, 1./fps]; n = Length[t];\n  a = g (Sin[al] - mu Cos[al]);\n  s = 0.05 t + a t^2/2;\n  {t,\n   0.1 + s Cos[al] + RandomVariate[NormalDistribution[0, sigma], n],\n   0.8 - s Sin[al] + RandomVariate[NormalDistribution[0, sigma], n]}];\n\n(* Waq\:0131t aral\:0131\:01f5\:0131n ta\:0144law: [tBas, tSon] aral\:0131\:01f5\:0131nda\:01f5\:0131 noqatlard\:0131 qald\:0131rad\:0131 *)\nAraliqTanlaw[{t_List, x_List, y_List}, tBas_, tSon_] := Module[{sel},\n  sel = Pick[Range[Length[t]], (tBas <= # <= tSon) & /@ t];\n  {t[[sel]], x[[sel]], y[[sel]]}];", "Input", InitializationCell -> True],
+
+Cell["1.3. Q\:0131ya tegislik boy\:0131nsha koordinata", "Subsection"],
+
+Cell["(* Kovariaciya matricas\:0131n\:0131\:0144 bas menshikli vektor\:0131 e qoz\:01f5al\:0131s ba\:01f5\:0131t\:0131n beredi: s_i = (r_i - r_1).e\n   Tracker k\:00f3sherleri gorizontal bolsa, \:03b1 = arctg(|e_y|/|e_x|) \:2014 tegislikti\:0144 m\:00fayeshi *)\nQiyaKoordinata[x_List, y_List] := Module[{P, P0, e, s, alfa},\n  P = Transpose[{x, y}];\n  P0 = (# - Mean[P]) & /@ P;                        (* oraydan aw\:0131tq\:0131wlar *)\n  e = First[Eigenvectors[Transpose[P0].P0/(Length[P] - 1)]];  (* kovariaciya matricas\:0131 *)\n  s = (# - First[P]).e & /@ P;\n  If[Last[s] < First[s], s = -s];\n  alfa = ArcTan[Abs[e[[1]]], Abs[e[[2]]]]/Degree;\n  {s, alfa}];", "Input", InitializationCell -> True],
+
+Cell["1.4. Sanl\:0131 differenciallaw us\:0131llar\:0131", "Subsection"],
+
+Cell["(* H\:00e1r bir funkciya {t_i, m\:00e1nis} jupl\:0131qlar\:0131n\:0131\:0144 dizimin qaytarad\:0131 *)\n\n(* Ald\:0131\:01f5a ay\:0131rma, q\:00e1telik O(\:0394t) *)\nAldigaAyirma[t_List, x_List] :=\n  Table[{t[[i]], (x[[i + 1]] - x[[i]])/(t[[i + 1]] - t[[i]])}, {i, 1, Length[t] - 1}];\n\n(* Artqa ay\:0131rma, q\:00e1telik O(\:0394t) *)\nArtqaAyirma[t_List, x_List] :=\n  Table[{t[[i]], (x[[i]] - x[[i - 1]])/(t[[i]] - t[[i - 1]])}, {i, 2, Length[t]}];\n\n(* Orayl\:0131q ay\:0131rma, q\:00e1telik O(\:0394t^2) *)\nOrayliqAyirma[t_List, x_List] :=\n  Table[{t[[i]], (x[[i + 1]] - x[[i - 1]])/(t[[i + 1]] - t[[i - 1]])}, {i, 2, Length[t] - 1}];\n\n(* Bes noqatl\:0131 formula (te\:0144 q\:00e1dem), q\:00e1telik O(\:0394t^4) *)\nBesNoqatli[t_List, x_List] := Module[{h = (Last[t] - First[t])/(Length[t] - 1)},\n  Table[{t[[i]], (-x[[i + 2]] + 8 x[[i + 1]] - 8 x[[i - 1]] + x[[i - 2]])/(12 h)}, {i, 3, Length[t] - 2}]];\n\n(* Ekinshi tuw\:0131nd\:0131 (ekinshi ay\:0131rma), te\:0144 bolma\:01f5an q\:00e1dem ush\:0131n da dur\:0131s, q\:00e1telik O(\:0394t^2) *)\nEkinshiAyirma[t_List, x_List] :=\n  Table[Module[{h1 = t[[i]] - t[[i - 1]], h2 = t[[i + 1]] - t[[i]]},\n    {t[[i]], 2 ((x[[i + 1]] - x[[i]])/h2 - (x[[i]] - x[[i - 1]])/h1)/(h1 + h2)}], {i, 2, Length[t] - 1}];\n\n(* J\:0131lj\:0131mal\:0131 k\:00f3pa\:01f5za (Savitzky\:2013Golay): h\:00e1r noqat \:00e1tirap\:0131nda\:01f5\:0131 \:00abayna\:00bb noqatqa\n   k\:00f3pa\:01f5za e\:0144 kishi kvadratlar us\:0131l\:0131 menen jaq\:0131nlast\:0131r\:0131lad\:0131:\n   x(t) \:2248 c0 + c1 (t - t_i) + c2 (t - t_i)^2 + ...,  v_i = c1,  a_i = 2 c2.\n   Qaytarad\:0131: {t_i, v_i, a_i} \:00fashliklerini\:0144 dizimi *)\nJiljimaliKopagza[t_List, x_List, ayna0_Integer : 9, daraje0_Integer : 2] :=\n Module[{n = Length[t], ayna, daraje, m},\n  ayna = Min[If[OddQ[ayna0], ayna0, ayna0 + 1], If[OddQ[n], n, n - 1]];\n  daraje = Max[2, Min[daraje0, ayna - 1]];\n  m = Quotient[ayna, 2];\n  Table[Module[{lo, tau, A, c},\n    lo = Min[Max[i - m, 1], n - ayna + 1];\n    tau = t[[lo ;; lo + ayna - 1]] - t[[i]];\n    A = Table[If[k == 0, 1., tau0^k], {tau0, tau}, {k, 0, daraje}];\n    c = LeastSquares[A, x[[lo ;; lo + ayna - 1]]];\n    {t[[i]], c[[2]], 2 c[[3]]}], {i, n}]];", "Input", InitializationCell -> True],
+
+Cell["1.5. E\:0144 kishi kvadratlar us\:0131l\:0131 h\:00e1m q\:00e1demni\:0144 t\:00e1siri", "Subsection"],
+
+Cell["(* x(t) = c0 + c1 t + c2 t^2 approksimaciyas\:0131. Parametrlerdi\:0144 q\:00e1telikleri:\n   cov = s^2 (A^T A)^(-1),  s^2 = \:03a3 r_i^2/(n - 3) *)\nKvadratApproks[t_List, x_List] := Module[{n = Length[t], A, c, r, s2, cov},\n  A = Transpose[{ConstantArray[1., n], t, t^2}];\n  c = LeastSquares[A, x];\n  r = x - A.c;\n  s2 = r.r/(n - 3);\n  cov = s2 Inverse[Transpose[A].A];\n  <|\"c\" -> c, \"dc\" -> Sqrt[Diagonal[cov]], \"R2\" -> 1 - r.r/Total[(x - Mean[x])^2],\n    \"sigmaX\" -> Sqrt[s2], \"qaldiqlar\" -> Transpose[{t, r}]|>];\n\n(* Q\:00e1demdi k esege \:00falkeytkende ekinshi ay\:0131rman\:0131\:0144 tarqal\:0131w\:0131:\n   a_i(k) = (x_{i+k} - 2 x_i + x_{i-k})/(k \:0394t)^2,  teoriya: \:03c3_a(k) \:2248 \:221a6 \:03c3_x/(k \:0394t)^2.\n   Qaytarad\:0131: {k, <a>, \:03c3_a (t\:00e1jiriybe), \:03c3_a (teoriya)} *)\nQademTasiri[t_List, x_List, kmax_Integer : 10] :=\n Module[{n = Length[t], h = (Last[t] - First[t])/(Length[t] - 1), sx = KvadratApproks[t, x][\"sigmaX\"]},\n  Table[Module[{a},\n    a = Table[(x[[i + k]] - 2 x[[i]] + x[[i - k]])/(k h)^2, {i, k + 1, n - k}];\n    {k, Mean[a], StandardDeviation[a], Sqrt[6.] sx/(k h)^2}],\n   {k, 1, Min[kmax, Quotient[n - 3, 2]]}]];", "Input", InitializationCell -> True],
+
+Cell["1.6. Grafikler", "Subsection"],
+
+Cell["(* x(t), v(t), a(t) grafikleri: Tracker ma\:01f5l\:0131wmatlar\:0131, sanl\:0131 differenciallaw h\:00e1m approksimaciya *)\nKinematikaGrafikleri[t_List, x_List, atama_String : \"x\", ayna_Integer : 9] :=\n Module[{fit, c, tt, sg, opt, px, pv, pa},\n  fit = KvadratApproks[t, x]; c = fit[\"c\"];\n  tt = Subdivide[Min[t], Max[t], 200];\n  sg = JiljimaliKopagza[t, x, ayna, 2];\n  opt = {Frame -> True, GridLines -> Automatic, ImageSize -> 560, BaseStyle -> {FontSize -> 12}};\n  px = ListPlot[{Transpose[{t, x}], Transpose[{tt, c[[1]] + c[[2]] tt + c[[3]] tt^2}]},\n    Joined -> {False, True}, PlotStyle -> {Black, {Red, Thick}},\n    PlotLegends -> {\"Tracker ma\:01f5l\:0131wmatlar\:0131\", \"Kvadratl\:0131q approksimaciya\"},\n    FrameLabel -> {\"t, s\", atama <> \", m\"}, PlotLabel -> \"Koordinata \" <> atama <> \"(t)\", Sequence @@ opt];\n  pv = ListPlot[{AldigaAyirma[t, x], ArtqaAyirma[t, x], OrayliqAyirma[t, x], BesNoqatli[t, x],\n     sg[[All, {1, 2}]], Transpose[{tt, c[[2]] + 2 c[[3]] tt}]},\n    Joined -> {False, False, False, False, True, True},\n    PlotStyle -> {Orange, Darker[Yellow], Blue, Darker[Green], {Purple, Thick}, {Red, Dashed, Thick}},\n    PlotLegends -> {\"Ald\:0131\:01f5a ay\:0131rma\", \"Artqa ay\:0131rma\", \"Orayl\:0131q ay\:0131rma\", \"Bes noqatl\:0131 formula\",\n      \"J\:0131lj\:0131mal\:0131 k\:00f3pa\:01f5za (Savitzky\:2013Golay)\", \"Approksimaciyadan: v = c1 + 2 c2 t\"},\n    FrameLabel -> {\"t, s\", \"v, m/s\"}, PlotLabel -> \"Tezlik v(t)\", Sequence @@ opt];\n  pa = ListPlot[{EkinshiAyirma[t, x], sg[[All, {1, 3}]], {{Min[t], 2 c[[3]]}, {Max[t], 2 c[[3]]}}},\n    Joined -> {False, True, True}, PlotRange -> All,\n    PlotStyle -> {Gray, {Purple, Thick}, {Red, Dashed, Thick}},\n    PlotLegends -> {\"Ekinshi ay\:0131rma\", \"J\:0131lj\:0131mal\:0131 k\:00f3pa\:01f5za (Savitzky\:2013Golay)\",\n      \"Approksimaciyadan: a = 2 c2 = \" <> ToString[NumberForm[2 c[[3]], 4]] <> \" m/s\:00b2\"},\n    FrameLabel -> {\"t, s\", \"a, m/s\:00b2\"}, PlotLabel -> \"Tezleniw a(t)\", Sequence @@ opt];\n  Column[{px, pv, pa}, Spacings -> 2]];\n\n(* Approksimaciya qald\:0131qlar\:0131 h\:00e1m q\:00e1demni\:0144 t\:00e1siri grafikleri *)\nQatelikGrafikleri[t_List, x_List, atama_String : \"x\"] := Module[{fit, sx, qt, p1, p2},\n  fit = KvadratApproks[t, x]; sx = 1000 fit[\"sigmaX\"];\n  qt = QademTasiri[t, x, 12];\n  p1 = ListLinePlot[{#[[1]], 1000 #[[2]]} & /@ fit[\"qaldiqlar\"],\n    Mesh -> All, Frame -> True, GridLines -> Automatic, ImageSize -> 420,\n    Epilog -> {Opacity[0.15], Blue, Rectangle[{Min[t], -sx}, {Max[t], sx}]},\n    FrameLabel -> {\"t, s\", atama <> \" - \" <> atama <> \"_approks, mm\"},\n    PlotLabel -> \"Approksimaciya qald\:0131qlar\:0131 (\:03c3 = \" <> ToString[NumberForm[sx, 3]] <> \" mm)\"];\n  p2 = ListLogLogPlot[{qt[[All, {1, 3}]], qt[[All, {1, 4}]]}, Joined -> {False, True},\n    PlotStyle -> {{Red, PointSize[Medium]}, Black},\n    PlotLegends -> {\"T\:00e1jiriybe: \:03c3_a(k)\", \"Teoriya: \:221a6 \:03c3/(k \:0394t)\:00b2\"},\n    Frame -> True, GridLines -> Automatic, ImageSize -> 420,\n    FrameLabel -> {\"Q\:00e1dem k (\:0394t birliginde)\", \"\:03c3_a, m/s\:00b2\"},\n    PlotLabel -> \"Q\:00e1demni\:0144 ekinshi ay\:0131rma q\:00e1teligine t\:00e1siri\"];\n  Row[{p1, p2}, \"  \"]];", "Input", InitializationCell -> True],
+
+Cell["1.7. Fizikal\:0131q analiz h\:00e1m n\:00e1tiyjelerdi saqlaw", "Subsection"],
+
+Cell["(* Erkin t\:00fasiw tezleniwin an\:0131qlaw *)\nErkinTusiwAnalizi[t_List, y_List, g0_ : GKenlik[42.46]] :=\n Module[{fit, c, dc, a, da, gexp, eps, sg, ea, h},\n  fit = KvadratApproks[t, y]; c = fit[\"c\"]; dc = fit[\"dc\"];\n  a = 2 c[[3]]; da = 2 dc[[3]]; gexp = Abs[a]; eps = 100 Abs[gexp - g0]/g0;\n  sg = JiljimaliKopagza[t, y, 9, 2][[All, 3]];\n  ea = EkinshiAyirma[t, y][[All, 2]];\n  h = (Last[t] - First[t])/(Length[t] - 1);\n  Print[Grid[{\n     {Style[\"Shama\", Bold], Style[\"M\:00e1nis\", Bold]},\n     {\"Noqatlar san\:0131\", Length[t]},\n     {\"Waq\:0131t q\:00e1demi \:0394t, s (kadrlar jiyiligi)\", Row[{NumberForm[h, 4], \"  (\", NumberForm[1/h, 4], \" kadr/s)\"}]},\n     {\"c0, m\", Row[{NumberForm[c[[1]], 5], \" \:00b1 \", NumberForm[dc[[1]], 2]}]},\n     {\"c1, m/s\", Row[{NumberForm[c[[2]], 4], \" \:00b1 \", NumberForm[dc[[2]], 2]}]},\n     {\"c2, m/s\:00b2\", Row[{NumberForm[c[[3]], 4], \" \:00b1 \", NumberForm[dc[[3]], 2]}]},\n     {\"R\:00b2 (determinaciya koefficienti)\", NumberForm[fit[\"R2\"], 6]},\n     {\"\:03c3 (koordinatan\:0131 \:00f3lshew q\:00e1teligi), mm\", NumberForm[1000 fit[\"sigmaX\"], 3]},\n     {\"Ortasha a: ekinshi ay\:0131rma, m/s\:00b2\", Row[{NumberForm[Mean[ea], 4], \"   (\:03c3_a = \", NumberForm[StandardDeviation[ea], 3], \")\"}]},\n     {\"Ortasha a: j\:0131lj\:0131mal\:0131 k\:00f3pa\:01f5za, m/s\:00b2\", Row[{NumberForm[Mean[sg], 4], \"   (\:03c3_a = \", NumberForm[StandardDeviation[sg], 3], \")\"}]},\n     {Style[\"g (t\:00e1jiriybe) = |2 c2|, m/s\:00b2\", Bold], Style[Row[{NumberForm[gexp, 4], \" \:00b1 \", NumberForm[da, 2]}], Bold]},\n     {\"g0 (kestedegi m\:00e1nis), m/s\:00b2\", NumberForm[g0, 5]},\n     {\"Sal\:0131st\:0131rmal\:0131 q\:00e1telik \:03b5, %\", NumberForm[eps, 3]}},\n    Frame -> All, Alignment -> Left, Background -> {None, {LightBlue}}]];\n  Print[If[Abs[gexp - g0] <= 2 da,\n    \"Juwmaq: t\:00e1jiriybe n\:00e1tiyjesi 2\:03c3 d\:00e1lliginde kestedegi m\:00e1nis penen s\:00e1ykes keledi.\",\n    \"Juwmaq: ay\:0131rma 2\:03c3-dan \:00falken \:2014 sistematikal\:0131q q\:00e1telikler bar bol\:0131w\:0131 m\:00famkin (masshtab, perspektiva, hawan\:0131\:0144 qars\:0131l\:0131\:01f5\:0131).\"]];\n  <|\"a\" -> a, \"da\" -> da, \"g\" -> gexp, \"qatelik\" -> eps, \"fit\" -> fit|>];\n\n(* Q\:0131ya tegislik: tezleniw h\:00e1m s\:00faykelis koefficienti.\n   alfaGradus = Automatic bolsa, m\:00fayesh traektoriyadan al\:0131nad\:0131 *)\nQiyaAnalizi[t_List, x_List, y_List, alfaGradus_ : Automatic, g0_ : GKenlik[42.46]] :=\n Module[{s, alfaTr, al, fit, a, da, mu, dmu},\n  {s, alfaTr} = QiyaKoordinata[x, y];\n  al = If[alfaGradus === Automatic, alfaTr, alfaGradus];\n  fit = KvadratApproks[t, s];\n  a = Abs[2 fit[\"c\"][[3]]]; da = 2 fit[\"dc\"][[3]];\n  mu = (g0 Sin[al Degree] - a)/(g0 Cos[al Degree]);\n  dmu = da/(g0 Cos[al Degree]);\n  Print[Grid[{\n     {Style[\"Shama\", Bold], Style[\"M\:00e1nis\", Bold]},\n     {\"Noqatlar san\:0131\", Length[t]},\n     {\"Traektoriyan\:0131\:0144 gorizontqa m\:00fayeshi, \:00b0\", NumberForm[alfaTr, 4]},\n     {\"Esaplawda paydalan\:0131l\:01f5an \:03b1, \:00b0\", NumberForm[al, 4]},\n     {\"R\:00b2\", NumberForm[fit[\"R2\"], 6]},\n     {\"\:03c3 (koordinatan\:0131 \:00f3lshew q\:00e1teligi), mm\", NumberForm[1000 fit[\"sigmaX\"], 3]},\n     {\"S\:00faykelissiz ja\:01f5day: a0 = g sin \:03b1, m/s\:00b2\", NumberForm[g0 Sin[al Degree], 4]},\n     {Style[\"Tezleniw a = 2 c2, m/s\:00b2\", Bold], Style[Row[{NumberForm[a, 4], \" \:00b1 \", NumberForm[da, 2]}], Bold]},\n     {Style[\"S\:00faykelis koefficienti \:03bc\", Bold], Style[Row[{NumberForm[mu, 3], \" \:00b1 \", NumberForm[dmu, 2]}], Bold]}},\n    Frame -> All, Alignment -> Left, Background -> {None, {LightBlue}}]];\n  <|\"s\" -> s, \"alfa\" -> al, \"a\" -> a, \"da\" -> da, \"mu\" -> mu, \"dmu\" -> dmu, \"fit\" -> fit|>];\n\n(* Barl\:0131q esaplan\:01f5an m\:00e1nislerdi CSV kestege saqlaw *)\nNatiyjelerdiSaqlaw[fayl_String, t_List, x_List, ayna_Integer : 9] :=\n Module[{sg = JiljimaliKopagza[t, x, ayna, 2], cols, header, data},\n  (* h\:00e1r us\:0131ld\:0131\:0144 {t_i, m\:00e1nis} jupl\:0131qlar\:0131n t menen birdey uz\:0131nl\:0131qta\:01f5\:0131 ba\:01f5ana\:01f5a ayland\:0131ram\:0131z;\n     formula qollan\:0131lma\:01f5an shetki noqatlarda \:2014 bos kletka *)\n  cols = Replace[t, Append[Rule @@@ #, _ -> \"\"], {1}] & /@ {AldigaAyirma[t, x], ArtqaAyirma[t, x],\n     OrayliqAyirma[t, x], BesNoqatli[t, x], sg[[All, {1, 2}]], EkinshiAyirma[t, x], sg[[All, {1, 3}]]};\n  header = {\"t_s\", \"x_m\", \"v_aldiga\", \"v_artqa\", \"v_orayliq\", \"v_bes_noqat\", \"v_SG\", \"a_ekinshi_ayirma\", \"a_SG\"};\n  data = Transpose[Join[{t, x}, cols]];\n  Export[fayl, Prepend[data, header], \"CSV\"]];", "Input", InitializationCell -> True],
+
+Cell["1.8. (Qos\:0131msha) Videodan re\:0144li belgini\:0144 koordinatalar\:0131", "Subsection"],
+
+Cell["(* H\:00e1r kadrda berilgen re\:0144ge jaq\:0131n e\:0144 \:00falken oblastt\:0131\:0144 oray\:0131n tabad\:0131.\n   rew \:2014 belgini\:0144 re\:0144i (m\:0131sal\:0131 Red), shek \:2014 re\:0144 boy\:0131nsha shek (0...1),\n   masshtab \:2014 bir pikseldi\:0144 uz\:0131nl\:0131\:01f5\:0131, m/piksel (= L[m]/L[piksel]).\n   Mathematica s\:00fawret koordinatalar\:0131nda y joqar\:0131\:01f5a ba\:01f5\:0131tlan\:01f5an. Qaytarad\:0131 {t, x, y} *)\nVideodanKoordinatalar[fayl_String, rew_ : Red, shek_ : 0.2, masshtab_ : 1.] :=\n Module[{frames, fps, pts},\n  frames = Quiet@Check[Import[fayl, \"ImageList\"], $Failed];\n  If[! ListQ[frames], frames = Quiet@Check[VideoFrameList[Video[fayl], Information[Video[fayl], \"FrameCount\"]], $Failed]];\n  If[! ListQ[frames], Print[\"Video oq\:0131lmad\:0131: \", fayl]; Return[$Failed]];\n  fps = Quiet@Check[Import[fayl, \"FrameRate\"], $Failed];\n  If[! NumericQ[fps], fps = 30.; Print[\"Kadrlar jiyiligi an\:0131qlanbad\:0131, 30 kadr/s dep al\:0131nd\:0131.\"]];\n  pts = Table[Module[{m, cm},\n     m = Binarize[ColorNegate[ColorDistance[frames[[i]], rew]], 1 - shek];\n     cm = ComponentMeasurements[m, {\"Area\", \"Centroid\"}];\n     If[cm === {}, Nothing, {(i - 1)/fps, Sequence @@ (masshtab First[MaximalBy[cm, #[[2, 1]] &]][[2, 2]])}]],\n    {i, Length[frames]}];\n  Print[\"Kadrlar: \", Length[frames], \", jiyilik: \", fps, \" kadr/s, belgi tab\:0131l\:01f5an kadrlar: \", Length[pts]];\n  N[Transpose[pts]]];", "Input", InitializationCell -> True],
+
+Cell["1.9. Barl\:0131q jum\:0131st\:0131 bir buyr\:0131q penen or\:0131nlaw", "Subsection"],
+
+Cell["(* fayl = \"demo\" bolsa \:2014 modellestirilgen ma\:01f5l\:0131wmatlar; tur = \"erkin\" yamasa \"qiya\";\n   alfa \:2014 q\:0131ya tegislikti\:0144 m\:00fayeshi gradusta (Automatic \:2014 traektoriyadan) *)\nKinematikaJumisi[fayl_String : \"demo\", tur_String : \"erkin\", alfa_ : Automatic, papka_String : \"natiyjeler\"] :=\n Module[{d, t, x, y, q, at, res, atama},\n  d = If[fayl === \"demo\",\n    Print[\"Modellestirilgen (sintetikal\:0131q) ma\:01f5l\:0131wmatlar paydalan\:0131lad\:0131.\"];\n    If[tur === \"qiya\", SintetikQiya[], SintetikErkinTusiw[]],\n    TrackerJuklew[fayl]];\n  If[d === $Failed, Return[$Failed]];\n  {t, x, y} = d;\n  If[! DirectoryQ[papka], CreateDirectory[papka]];\n  atama = If[fayl === \"demo\", \"demo_\" <> tur, FileBaseName[fayl]];\n  If[tur === \"qiya\",\n   res = QiyaAnalizi[t, x, y, alfa]; q = res[\"s\"]; at = \"s\",\n   res = ErkinTusiwAnalizi[t, y]; q = y; at = \"y\"];\n  Export[FileNameJoin[{papka, atama <> \"_grafikler.png\"}], KinematikaGrafikleri[t, q, at]];\n  Export[FileNameJoin[{papka, atama <> \"_qatelik.png\"}], QatelikGrafikleri[t, q, at]];\n  NatiyjelerdiSaqlaw[FileNameJoin[{papka, atama <> \"_natiyjeler.csv\"}], t, q];\n  Print[\"N\:00e1tiyjeler saqland\:0131: \", FileNameJoin[{Directory[], papka}]];\n  res];", "Input", InitializationCell -> True],
+
+Cell["2. Ma\:01f5l\:0131wmatlard\:0131 j\:00faklew", "Section"],
+
+Cell["Tracker-den eksport q\:0131l\:0131n\:01f5an \:00f3z fayl\:0131\:0144\:0131zd\:0131\:0144 at\:0131n jaz\:0131\:0144. Eger fayl tab\:0131lmasa, s\:0131naw ush\:0131n modellestirilgen (sintetikal\:0131q) ma\:01f5l\:0131wmatlar paydalan\:0131lad\:0131.", "Text"],
+
+Cell["Quiet@Check[SetDirectory[NotebookDirectory[]], Null];\nfayl = \"misal_erkin_tusiw.txt\";   (* Tracker-den eksport q\:0131l\:0131n\:01f5an fayl *)\n{t, x, y} = If[FileExistsQ[fayl], TrackerJuklew[fayl],\n   Print[\"Fayl tab\:0131lmad\:0131 \:2014 modellestirilgen ma\:01f5l\:0131wmatlar paydalan\:0131lad\:0131.\"]; SintetikErkinTusiw[]];", "Input"],
+
+Cell["TableForm[Take[Transpose[{t, x, y}], UpTo[8]], TableHeadings -> {None, {\"t, s\", \"x, m\", \"y, m\"}}]\nListPlot[Transpose[{x, y}], AspectRatio -> Automatic, Frame -> True, FrameLabel -> {\"x, m\", \"y, m\"},\n PlotLabel -> \"Traektoriya\", ImageSize -> 300]", "Input"],
+
+Cell["Kerek bolsa analiz aral\:0131\:01f5\:0131n ta\:0144la\:0144 (m\:0131sal\:0131, dene qoldan sh\:0131qqan\:01f5a shekemgi h\:00e1m jerge tiygennen keyingi kadrlard\:0131 al\:0131p taslaw ush\:0131n):", "Text"],
+
+Cell["{tBas, tSon} = {Min[t], Max[t]};   (* m\:0131sal\:0131: {0.10, 0.45} *)\n{t, x, y} = AraliqTanlaw[{t, x, y}, tBas, tSon];\nPrint[\"Analizdegi noqatlar san\:0131: \", Length[t]]", "Input"],
+
+Cell["3. Sanl\:0131 differenciallaw: x(t), v(t), a(t) grafikleri", "Section"],
+
+Cell["T\:00f3mende vertikal y koordinatas\:0131 ush\:0131n barl\:0131q us\:0131llar sal\:0131st\:0131r\:0131lad\:0131. Ald\:0131\:01f5a h\:00e1m artqa ay\:0131rmalard\:0131\:0144 tezlik grafigindegi tarqal\:0131w\:0131na h\:00e1m ekinshi ay\:0131rman\:0131\:0144 tezleniw grafigindegi \:00falken shash\:0131raw\:0131na d\:0131qqat awdar\:0131\:0144.", "Text"],
+
+Cell["KinematikaGrafikleri[t, y, \"y\"]", "Input"],
+
+Cell["TableForm[Take[Transpose[{t[[3 ;; -3]], y[[3 ;; -3]], OrayliqAyirma[t, y][[2 ;; -2, 2]],\n    BesNoqatli[t, y][[All, 2]], EkinshiAyirma[t, y][[2 ;; -2, 2]]}], UpTo[10]],\n TableHeadings -> {None, {\"t, s\", \"y, m\", \"v (orayl\:0131q), m/s\", \"v (bes noqatl\:0131), m/s\", \"a (ekinshi ay\:0131rma), m/s\:00b2\"}}]", "Input"],
+
+Cell["4. Erkin t\:00fasiw tezleniwin an\:0131qlaw", "Section"],
+
+Cell["natiyje = ErkinTusiwAnalizi[t, y, GKenlik[42.46]];   (* 42.46\:00b0 \:2014 N\:00f3kisti\:0144 ke\:0144ligi *)", "Input"],
+
+Cell["QatelikGrafikleri[t, y, \"y\"]", "Input"],
+
+Cell["Approksimaciya qald\:0131qlar\:0131 nolge qarata tos\:0131narl\:0131 tarqal\:0131w\:0131 kerek. Eger olarda sistemal\:0131 \:00abdo\:01f5a\:00bb bolsa, bul hawan\:0131\:0144 qars\:0131l\:0131\:01f5\:0131n, perspektiva buz\:0131l\:0131w\:0131n yamasa masshtab q\:00e1teligin k\:00f3rsetedi.", "Text"],
+
+Cell["5. Q\:00e1demni\:0144 t\:00e1siri h\:00e1m shawq\:0131m", "Section"],
+
+Cell["qt = QademTasiri[t, y, 10];\nTableForm[qt, TableHeadings -> {None, {\"k\", \"<a>, m/s\:00b2\", \"\:03c3_a (t\:00e1jiriybe), m/s\:00b2\", \"\:03c3_a (teoriya), m/s\:00b2\"}}]", "Input"],
+
+Cell["Q\:00e1demdi k ese \:00falkeytkende ekinshi ay\:0131rman\:0131\:0144 tos\:0131narl\:0131 q\:00e1teligi shama menen k\:00b2 ese kemeyedi. Kvadratl\:0131q n\:0131zam menen qoz\:01f5al\:0131sta (a = const) formulan\:0131\:0144 \:00f3z q\:00e1teligi nolge te\:0144, sonl\:0131qtan bul jerde \:00falken q\:00e1dem tiyimli. Hawan\:0131\:0144 qars\:0131l\:0131\:01f5\:0131 bol\:01f5anda yamasa tezleniw \:00f3zgergende t\:0131m \:00falken q\:00e1dem n\:00e1tiyjeni buzad\:0131.", "Text"],
+
+Cell["6. Interaktiv izertlew", "Section"],
+
+Cell["Us\:0131ld\:0131, q\:00e1demdi (h\:00e1r k-\:0131nsh\:0131 kadrd\:0131 al\:0131w) h\:00e1m j\:0131lj\:0131mal\:0131 k\:00f3pa\:01f5zan\:0131\:0144 ayna enin \:00f3zgertip, tezlik h\:00e1m tezleniw grafiklerini\:0144 qalay \:00f3zgeretu\:01f5\:0131n\:0131n baqla\:0144.", "Text"],
+
+Cell["Manipulate[\n Module[{tt = t[[1 ;; -1 ;; k]], yy = y[[1 ;; -1 ;; k]], v, a, sg},\n  sg = JiljimaliKopagza[tt, yy, ayna, 2];\n  {v, a} = Switch[usil,\n    \"Ald\:0131\:01f5a ay\:0131rma\", {AldigaAyirma[tt, yy], EkinshiAyirma[tt, yy]},\n    \"Artqa ay\:0131rma\", {ArtqaAyirma[tt, yy], EkinshiAyirma[tt, yy]},\n    \"Orayl\:0131q ay\:0131rma\", {OrayliqAyirma[tt, yy], EkinshiAyirma[tt, yy]},\n    \"Bes noqatl\:0131 formula\", {BesNoqatli[tt, yy], EkinshiAyirma[tt, yy]},\n    _, {sg[[All, {1, 2}]], sg[[All, {1, 3}]]}];\n  GraphicsRow[{\n    ListPlot[v, Frame -> True, FrameLabel -> {\"t, s\", \"v, m/s\"}, PlotLabel -> \"Tezlik v(t)\",\n     PlotMarkers -> Automatic, GridLines -> Automatic],\n    ListPlot[a, Frame -> True, FrameLabel -> {\"t, s\", \"a, m/s\:00b2\"}, PlotRange -> All, GridLines -> Automatic,\n     PlotMarkers -> Automatic,\n     PlotLabel -> Row[{\"Tezleniw a(t):  <a> = \", NumberForm[Mean[a[[All, 2]]], 4],\n        \" m/s\:00b2,  \:03c3_a = \", NumberForm[StandardDeviation[a[[All, 2]]], 3]}]]}, ImageSize -> 850]],\n {{usil, \"Orayl\:0131q ay\:0131rma\", \"Us\:0131l\"}, {\"Ald\:0131\:01f5a ay\:0131rma\", \"Artqa ay\:0131rma\", \"Orayl\:0131q ay\:0131rma\",\n   \"Bes noqatl\:0131 formula\", \"J\:0131lj\:0131mal\:0131 k\:00f3pa\:01f5za\"}},\n {{k, 1, \"Q\:00e1dem k\"}, 1, 5, 1, Appearance -> \"Labeled\"},\n {{ayna, 9, \"Ayna eni\"}, 5, 21, 2, Appearance -> \"Labeled\"}]", "Input"],
+
+Cell["7. Q\:0131ya tegislik boy\:0131nsha qoz\:01f5al\:0131s", "Section"],
+
+Cell["fayl2 = \"misal_qiya_tegislik.txt\";   (* q\:0131ya tegislik t\:00e1jiriybesini\:0144 fayl\:0131 *)\n{t2, x2, y2} = If[FileExistsQ[fayl2], TrackerJuklew[fayl2],\n   Print[\"Fayl tab\:0131lmad\:0131 \:2014 modellestirilgen ma\:01f5l\:0131wmatlar paydalan\:0131lad\:0131.\"]; SintetikQiya[]];\n{s2, alfaTraj} = QiyaKoordinata[x2, y2];\nPrint[\"Traektoriyan\:0131\:0144 gorizontqa m\:00fayeshi: \:03b1 = \", NumberForm[alfaTraj, 4], \"\:00b0\"];\nListPlot[Transpose[{x2, y2}], AspectRatio -> Automatic, Frame -> True, FrameLabel -> {\"x, m\", \"y, m\"},\n PlotLabel -> \"Traektoriya\", ImageSize -> 350]", "Input"],
+
+Cell["KinematikaGrafikleri[t2, s2, \"s\"]", "Input"],
+
+Cell["M\:00fayeshti tegislikti\:0144 \:00f3lshengen biyikligi h h\:00e1m uz\:0131nl\:0131\:01f5\:0131 L boy\:0131nsha esapla\:0144 h\:00e1m traektoriyadan al\:0131n\:01f5an m\:00e1nis penen sal\:0131st\:0131r\:0131\:0144:", "Text"],
+
+Cell["hT = 0.42; LT = 1.00;   (* tegislikti\:0144 biyikligi h\:00e1m uz\:0131nl\:0131\:01f5\:0131, m \:2014 \:00f3z \:00f3lshewleri\:0144izdi jaz\:0131\:0144 *)\nalfaOlshew = ArcSin[hT/LT]/Degree\nnatiyje2 = QiyaAnalizi[t2, x2, y2, Automatic];   (* yamasa: QiyaAnalizi[t2, x2, y2, alfaOlshew] *)", "Input"],
+
+Cell["8. N\:00e1tiyjelerdi saqlaw", "Section"],
+
+Cell["NatiyjelerdiSaqlaw[\"natiyjeler_erkin.csv\", t, y];\nNatiyjelerdiSaqlaw[\"natiyjeler_qiya.csv\", t2, s2];\nExport[\"grafikler_erkin.png\", KinematikaGrafikleri[t, y, \"y\"]];\nExport[\"grafikler_qiya.png\", KinematikaGrafikleri[t2, s2, \"s\"]];\nPrint[\"Fayllar saqland\:0131: \", Directory[]]", "Input"],
+
+Cell["Barl\:0131q jum\:0131st\:0131 bir buyr\:0131q penen de or\:0131nlaw\:01f5a bolad\:0131: KinematikaJumisi[\"misal_erkin_tusiw.txt\", \"erkin\"] yamasa KinematikaJumisi[\"misal_qiya_tegislik.txt\", \"qiya\", 25].", "Text"],
+
+Cell["9. Qos\:0131msha: videon\:0131 Mathematica qurallar\:0131 menen analizlew", "Section"],
+
+Cell["Eger Tracker joq bolsa, re\:0144li belgi (m\:0131sal\:0131, q\:0131z\:0131l shar yamasa jab\:0131st\:0131r\:0131l\:01f5an q\:0131z\:0131l qa\:01f5az) qoy\:0131l\:01f5an deneni\:0144 videos\:0131n Mathematica-n\:0131\:0144 s\:00fawretlerdi qayta islew funkciyalar\:0131 menen analizlewge bolad\:0131. Masshtab = L[m]/L[piksel] kadrda\:01f5\:0131 s\:0131z\:01f5\:0131sh boy\:0131nsha an\:0131qlanad\:0131 (piksellerdegi uz\:0131nl\:0131qt\:0131 birinshi kadrd\:0131 ash\:0131p, \:00abGet Coordinates\:00bb qural menen \:00f3lshewge bolad\:0131). Kerek bolsa re\:0144 shegin (0.1\:20260.4) \:00f3zgerti\:0144.", "Text"],
+
+Cell["video = \"tusiw.mp4\";\nIf[FileExistsQ[video],\n {tv, xv, yv} = VideodanKoordinatalar[video, Red, 0.25, 0.002];\n Print[KinematikaGrafikleri[tv, yv, \"y\"]];\n ErkinTusiwAnalizi[tv, yv],\n Print[\"Video fayl tab\:0131lmad\:0131: \", video]]", "Input"],
+
+Cell["\:00d3z betinshe or\:0131nlaw ush\:0131n taps\:0131rmalar", "Section"],
+
+Cell["Erkin t\:00fasiwdi 30, 60 h\:00e1m 120 kadr/s jiyiliklerde t\:00fasirip, g m\:00e1nislerin h\:00e1m olard\:0131\:0144 q\:00e1teliklerin sal\:0131st\:0131r\:0131\:0144.", "ItemNumbered"],
+
+Cell["H\:00e1r q\:0131yl\:0131 massada\:01f5\:0131 h\:00e1m \:00f3lshemdegi denelerdi\:0144 (metall shar, tennis top\:0131, qa\:01f5az konus) t\:00fasiwin izertle\:0144; hawan\:0131\:0144 qars\:0131l\:0131\:01f5\:0131n\:0131\:0144 t\:00e1sirin qald\:0131qlar grafigi boy\:0131nsha bahala\:0144.", "ItemNumbered"],
+
+Cell["Q\:0131ya tegislikti\:0144 3\:20134 t\:00farli m\:00fayeshi ush\:0131n a(sin \:03b1) h\:00e1m a(cos \:03b1) \:01f5\:00e1rezliliklerin d\:00fazip, olardan g h\:00e1m \:03bc-di an\:0131qla\:0144.", "ItemNumbered"],
+
+Cell["J\:0131lj\:0131mal\:0131 k\:00f3pa\:01f5za us\:0131l\:0131nda ayna enin 5-ten 21-ge shekem \:00f3zgertip, v(t) h\:00e1m a(t) grafiklerine t\:00e1sirin t\:00e1riyiple\:0144.", "ItemNumbered"],
+
+Cell["Ma\:01f5l\:0131wmatlarda\:01f5\:0131 shawq\:0131mn\:0131\:0144 \:03c3 standart aw\:0131tq\:0131w\:0131n qald\:0131qlardan an\:0131qlap, \:03c3_v h\:00e1m \:03c3_a ush\:0131n teoriyal\:0131q bahalard\:0131 t\:00e1jiriybe menen sal\:0131st\:0131r\:0131\:0144.", "ItemNumbered"],
+
+Cell["Qada\:01f5alaw sorawlar\:0131", "Section"],
+
+Cell["Ald\:0131\:01f5a, artqa h\:00e1m orayl\:0131q ay\:0131rmalard\:0131\:0144 d\:00e1llik t\:00e1rtibi qanday? Ne ush\:0131n orayl\:0131q ay\:0131rma d\:00e1llirek?", "ItemNumbered"],
+
+Cell["Ne ush\:0131n tezleniwdi ekinshi ay\:0131rma menen esapla\:01f5anda n\:00e1tiyje tezlikke qara\:01f5anda k\:00f3birek \:00abshawq\:0131ml\:0131\:00bb bolad\:0131?", "ItemNumbered"],
+
+Cell["Kadrlar jiyiligin artt\:0131r\:0131w tezlik h\:00e1m tezleniwdi an\:0131qlaw d\:00e1lligine qalay t\:00e1sir etedi?", "ItemNumbered"],
+
+Cell["Kvadratl\:0131q approksimaciyan\:0131\:0144 tikkeley sanl\:0131 differenciallaw\:01f5a sal\:0131st\:0131r\:01f5anda art\:0131qmash\:0131l\:0131qlar\:0131 h\:00e1m kemshilikleri qanday?", "ItemNumbered"],
+
+Cell["Hawan\:0131\:0144 qars\:0131l\:0131\:01f5\:0131 erkin t\:00fasiw tezleniwin an\:0131qlaw n\:00e1tiyjesine qalay t\:00e1sir etedi? On\:0131 grafiklerde qalay baqlaw\:01f5a bolad\:0131?", "ItemNumbered"],
+
+Cell["Q\:0131ya tegislik boy\:0131nsha qoz\:01f5al\:0131s ush\:0131n \:03bc = (g sin \:03b1 \:2212 a)/(g cos \:03b1) formulas\:0131n keltirip sh\:0131\:01f5ar\:0131\:0144.", "ItemNumbered"],
+
+Cell["Videoanalizde qanday sistematikal\:0131q q\:00e1telikler payda bolad\:0131 (perspektiva, obektivti\:0144 buz\:0131w\:0131, masshtab, k\:00f3sherlerdi\:0144 q\:0131yal\:0131\:01f5\:0131)?", "ItemNumbered"],
+
+Cell["Esabat mazmun\:0131", "Section"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti h\:00e1m q\:0131sqasha teoriya.", "Item"],
+
+Cell["T\:00e1jiriybe qur\:0131lmas\:0131n\:0131\:0144 sxemas\:0131, video parametrleri (kadrlar jiyiligi, masshtab).", "Item"],
+
+Cell["Tracker-den al\:0131n\:01f5an ma\:01f5l\:0131wmatlar kestesi (bir b\:00f3limi).", "Item"],
+
+Cell["x(t), v(t), a(t) grafikleri h\:00e1m sanl\:0131 differenciallaw us\:0131llar\:0131n sal\:0131st\:0131r\:0131w.", "Item"],
+
+Cell["g h\:00e1m \:03bc m\:00e1nisleri q\:00e1telikleri menen; kestedegi m\:00e1nis penen sal\:0131st\:0131r\:0131w.", "Item"],
+
+Cell["Juwmaqlar.", "Item"]
+},
+WindowSize -> {1100, 850},
+WindowTitle -> "Kinematika: videoanaliz (Tracker)",
+StyleDefinitions -> "Default.nb"
+]

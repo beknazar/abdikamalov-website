@@ -1,0 +1,12 @@
+Notebook[{
+  Cell["Zeeman effekti — interaktiv amaliyot", "Title"],
+  Cell["Landé g-faktori, zaif maydondagi anomal Zeeman ajralishi va kuchli maydondagi Pashen–Bak chegarasini o'rganish uchun Mathematica amaliyoti.", "Text"],
+  Cell["Ishga tushirish tartibi: avval quyidagi kodni bajarib .wl faylini yuklang, so'ng praktikumni ishga tushirish katagini bajaring. Ikkala fayl bir papkada turishi kerak.", "Text"],
+  Cell[BoxData[RowBox[{"Get", "[", RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[{RowBox[{"NotebookDirectory", "[", "]"}], ",", "\"Zeeman_Praktikum_UZ.wl\""}], "}"}], "]"}], "]"}]], "Input", CellLabel -> "Yuklash:"],
+  Cell[BoxData[RowBox[{"ZeemanPraktikumUZ", "[", "]"}]], "Input", CellLabel -> "Praktikum:"],
+  Cell["Model: H/A = L·S + b(Lz + gs Sz), bu yerda b=μB B/A va ħ=1. Dastur bitta LS-termini oladi; giper nozik tuzilish hisobga olinmaydi.", "Text"]
+},
+WindowTitle -> "Zeeman effekti — interaktiv amaliyot",
+WindowSize -> {1280, 900},
+StyleDefinitions -> "Default.nb"
+]

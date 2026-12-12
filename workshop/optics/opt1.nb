@@ -1,0 +1,149 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["OPTIKA kurs\:0131 boy\:0131nsha kompyuterlik praktikum \:21161", "Title"],
+
+Cell["Jaqt\:0131l\:0131qt\:0131\:0144 sha\:01f5\:0131l\:0131s\:0131w h\:00e1m s\:0131n\:0131w n\:0131zamlar\:0131", "Subtitle"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti: 1) jaqt\:0131l\:0131qt\:0131\:0144 sha\:01f5\:0131l\:0131s\:0131w n\:0131zam\:0131n tekseriw; 2) s\:0131n\:0131w n\:0131zam\:0131n (Snell n\:0131zam\:0131n) tekseriw h\:00e1m ortal\:0131qt\:0131\:0144 s\:0131n\:0131w k\:00f3rsetkishin an\:0131qlaw; 3) Frenel formulalar\:0131 boy\:0131nsha sha\:01f5\:0131l\:0131s\:0131w koefficientin esaplaw, Bryuster m\:00fayeshin tab\:0131w; 4) tol\:0131q ishki sha\:01f5\:0131l\:0131s\:0131w qub\:0131l\:0131s\:0131n \:00fayreniw, shekli m\:00fayeshti h\:00e1m sol arqal\:0131 s\:0131n\:0131w k\:00f3rsetkishin an\:0131qlaw; 5) jaqt\:0131l\:0131q j\:00fargizgishti\:0144 (svetovodt\:0131\:0144) islew principin modellestiriw.", "Text"],
+
+Cell["0. Q\:0131sqasha teoriya", "Section"],
+
+Cell["Sha\:01f5\:0131l\:0131s\:0131w n\:0131zam\:0131: t\:00fasken nur, sha\:01f5\:0131l\:0131sqan nur h\:00e1m t\:00fasiw noqat\:0131nda eki ortal\:0131q shegaras\:0131na t\:00fasirilgen normal bir tegislikte jatad\:0131; sha\:01f5\:0131l\:0131s\:0131w m\:00fayeshi t\:00fasiw m\:00fayeshine te\:0144: \:03b2 = \:03b1.", "Text"],
+
+Cell["S\:0131n\:0131w n\:0131zam\:0131 (Snell n\:0131zam\:0131): t\:00fasken nur, s\:0131n\:01f5an nur h\:00e1m normal bir tegislikte jatad\:0131; n\:2081 sin \:03b1 = n\:2082 sin \:03b3. Sal\:0131st\:0131rmal\:0131 s\:0131n\:0131w k\:00f3rsetkishi n\:2082\:2081 = n\:2082/n\:2081 = sin \:03b1 / sin \:03b3, absolyut s\:0131n\:0131w k\:00f3rsetkishi n = c/v.", "Text"],
+
+Cell["Tol\:0131q ishki sha\:01f5\:0131l\:0131s\:0131w: jaqt\:0131l\:0131q optikal\:0131q t\:0131\:01f5\:0131z\:0131raq ortal\:0131qtan (n\:2081 > n\:2082) t\:00fasip, t\:00fasiw m\:00fayeshi shekli m\:00fayeshten \:00falken bol\:01f5anda (\:03b1 \:2265 \:03b1\:2080, sin \:03b1\:2080 = n\:2082/n\:2081) s\:0131n\:01f5an nur payda bolmayd\:0131, jaqt\:0131l\:0131q tol\:0131\:01f5\:0131 menen sha\:01f5\:0131l\:0131sad\:0131.", "Text"],
+
+Cell["Frenel formulalar\:0131: rs = (n\:2081cos \:03b1 \:2212 n\:2082cos \:03b3)/(n\:2081cos \:03b1 + n\:2082cos \:03b3), rp = (n\:2082cos \:03b1 \:2212 n\:2081cos \:03b3)/(n\:2082cos \:03b1 + n\:2081cos \:03b3), R = |r|\:00b2. Bryuster m\:00fayeshi: tg \:03b1_B = n\:2082/n\:2081.", "Text"],
+
+Cell["Svetovod: sanl\:0131 apertura NA = n\:2080 sin \:03b8_A = \:221a(n\:2081\:00b2 \:2212 n\:2082\:00b2); modal\:0131q dispersiya \:0394t = L n\:2081/c (n\:2081/n\:2082 \:2212 1).", "Text"],
+
+Cell["1. Ul\:0131wma parametrler h\:00e1m funkciyalar", "Section"],
+
+Cell["\:00d3z variant nomeri\:0144izdi (1\:201310) kirgizi\:0144 h\:00e1m bul b\:00f3limdi birinshi bol\:0131p or\:0131nla\:0144.", "Text"],
+
+Cell["ClearAll[\"Global`*\"];\nvariant = 1;\nSeedRandom[2026 + variant];\nc0 = 2.99792458*^8;\nnHawa = 1.000293;\nnSuw = 1.333;\nmateriallar = <|\"Suw\" -> 1.333, \"Etil spirti\" -> 1.361, \"Glicerin\" -> 1.473, \"Kron shiyshe (K8)\" -> 1.516, \"Flint shiyshe (TF1)\" -> 1.648, \"Sapfir\" -> 1.768, \"Almaz\" -> 2.417|>;\nvariantN = {1.333, 1.361, 1.410, 1.473, 1.490, 1.516, 1.560, 1.610, 1.648, 1.700};\nnBelgisiz = variantN[[Mod[variant - 1, 10] + 1]];\nPrint[\"Variant \:2116\", variant, \" ta\:0144land\:0131.\"]", "Input"],
+
+Cell["Fizikal\:0131q funkciyalar: Snell n\:0131zam\:0131, Frenel formulalar\:0131, shekli h\:00e1m Bryuster m\:00fayeshleri.", "Text"],
+
+Cell["snell[t_?NumericQ, n1_?NumericQ, n2_?NumericQ] := With[{s = n1 Sin[t]/n2}, If[Abs[s] <= 1, ArcSin[s], Indeterminate]];\nsnellGr[aGr_?NumericQ, n1_?NumericQ, n2_?NumericQ] := With[{r = snell[aGr Degree, n1, n2]}, If[NumericQ[r], r/Degree, Indeterminate]];\nfrenelRsRp[t_?NumericQ, n1_?NumericQ, n2_?NumericQ] := Module[{c1, s2, c2, rs, rp},\n   c1 = Cos[t]; s2 = n1 Sin[t]/n2; c2 = Sqrt[1. - s2^2 + 0. I];\n   rs = (n1 c1 - n2 c2)/(n1 c1 + n2 c2);\n   rp = (n2 c1 - n1 c2)/(n2 c1 + n1 c2);\n   {Abs[rs]^2, Abs[rp]^2}];\nRsF[t_?NumericQ, n1_?NumericQ, n2_?NumericQ] := First[frenelRsRp[t, n1, n2]];\nRpF[t_?NumericQ, n1_?NumericQ, n2_?NumericQ] := Last[frenelRsRp[t, n1, n2]];\nRnF[t_?NumericQ, n1_?NumericQ, n2_?NumericQ] := Mean[frenelRsRp[t, n1, n2]];\nshekliMuyesh[n1_, n2_] := If[n1 > n2, ArcSin[n2/n1]/Degree, Indeterminate];\nbryuster[n1_, n2_] := ArcTan[n2/n1]/Degree;", "Input"],
+
+Cell["Nurlard\:0131\:0144 j\:00farisin s\:0131z\:0131w funkciyas\:0131: sha\:01f5\:0131l\:0131sqan h\:00e1m s\:0131n\:01f5an nurlard\:0131\:0144 an\:0131ql\:0131\:01f5\:0131 Frenel koefficientlerine proporcional.", "Text"],
+
+Cell["ortaliqReni[n_] := Lighter[RGBColor[0.2, 0.45, 0.95], Clip[1 - 0.45 (n - 1), {0.35, 0.97}]];\nnurDiagramma[aGr_?NumericQ, n1_?NumericQ, n2_?NumericQ, atama_: \"\"] := Module[{t = N[aGr Degree], R, g, L = 1.1},\n   R = RnF[t, n1, n2];\n   g = snell[t, n1, n2];\n   Graphics[{\n     {ortaliqReni[n1], Rectangle[{-1.3, 0}, {1.3, 1.3}]},\n     {ortaliqReni[n2], Rectangle[{-1.3, -1.3}, {1.3, 0}]},\n     {Black, Thick, Line[{{-1.3, 0}, {1.3, 0}}]},\n     {Gray, Dashed, Line[{{0, -1.25}, {0, 1.25}}]},\n     {Red, AbsoluteThickness[2.5], Arrowheads[0.05], Arrow[{{-L Sin[t], L Cos[t]}, {0, 0}}]},\n     {Red, Opacity[Clip[R, {0.1, 1}]], AbsoluteThickness[2.5], Arrowheads[0.05], Arrow[{{0, 0}, {L Sin[t], L Cos[t]}}]},\n     If[NumericQ[g],\n      {Red, Opacity[Clip[1 - R, {0.1, 1}]], AbsoluteThickness[2.5], Arrowheads[0.05], Arrow[{{0, 0}, {L Sin[g], -L Cos[g]}}]},\n      Text[Style[\"Tol\:0131q ishki\\nsha\:01f5\:0131l\:0131s\:0131w!\", Bold, 14, Darker[Red], Background -> White], {0, -0.65}]],\n     Text[Style[Column[{Row[{\"n\:2081 = \", NumberForm[N[n1], {4, 3}]}], Row[{\"\:03b1 = \:03b2 = \", NumberForm[N[aGr], {4, 1}], \"\:00b0\"}]}], 12], {-1.25, 1.25}, {-1, 1}],\n     Text[Style[Column[{Row[{\"n\:2082 = \", NumberForm[N[n2], {4, 3}]}], If[NumericQ[g], Row[{\"\:03b3 = \", NumberForm[g/Degree, {4, 1}], \"\:00b0\"}], \"\:03b3 \:2014 joq\"]}], 12], {-1.25, -1.25}, {-1, -1}],\n     Text[Style[Column[{Row[{\"R = \", NumberForm[R, {4, 3}]}], Row[{\"T = \", NumberForm[1 - R, {4, 3}]}]}], 12], {1.25, -1.25}, {1, -1}]\n     }, PlotRange -> {{-1.3, 1.3}, {-1.3, 1.3}}, ImageSize -> 300, PlotLabel -> atama, Frame -> True, FrameTicks -> None]];\nnurDiagramma[40, 1, 1.52, \"M\:0131sal: hawa \:2192 shiyshe\"]", "Input"],
+
+Cell["2. Sha\:01f5\:0131l\:0131s\:0131w n\:0131zam\:0131n tekseriw", "Section"],
+
+Cell["Model-t\:00e1jiriybe: tegis k\:00f3zgige t\:00fasiw m\:00fayeshi \:03b1 = 10\:00b0, 20\:00b0, \:2026, 80\:00b0 bol\:01f5an nur t\:00fasedi, gonimetr menen sha\:01f5\:0131l\:0131s\:0131w m\:00fayeshi \:03b2 \:00f3lshenedi. Shkalan\:0131\:0144 b\:00f3lik bahas\:0131 0,5\:00b0, tos\:0131nnan bolatu\:01f5\:0131n q\:00e1telik \:03c3 = 0,5\:00b0.", "Text"],
+
+Cell["alfa1 = Range[10., 80., 10.];\nbeta1 = Round[alfa1 + RandomVariate[NormalDistribution[0, 0.5], Length[alfa1]], 0.5];\nTableForm[Transpose[{Range[Length[alfa1]], alfa1, beta1, beta1 - alfa1}], TableHeadings -> {None, {\"\:2116\", \"\:03b1, \:00b0\", \"\:03b2, \:00b0\", \"\:03b2 \:2212 \:03b1, \:00b0\"}}, TableAlignments -> Center]", "Input"],
+
+Cell["\:03b2 = k \:03b1 + b t\:00farindegi s\:0131z\:0131ql\:0131 approksimaciya (e\:0144 kishi kvadratlar us\:0131l\:0131). Teoriya boy\:0131nsha k = 1, b = 0.", "Text"],
+
+Cell["fit1 = LinearModelFit[Transpose[{alfa1, beta1}], x, x];\nk1 = fit1[\"BestFitParameters\"][[2]]; b1 = fit1[\"BestFitParameters\"][[1]];\ntSt1 = Quantile[StudentTDistribution[Length[alfa1] - 2], 0.975];\ndk1 = tSt1 fit1[\"ParameterErrors\"][[2]]; db1 = tSt1 fit1[\"ParameterErrors\"][[1]];\nPrint[\"k = \", NumberForm[k1, {5, 4}], \" \:00b1 \", NumberForm[dk1, {5, 4}], \"   (teoriya boy\:0131nsha k = 1)\"];\nPrint[\"b = \", NumberForm[b1, {4, 3}], \" \:00b1 \", NumberForm[db1, {4, 3}], \" \:00b0   (teoriya boy\:0131nsha b = 0)\"];\nPrint[If[Abs[k1 - 1] <= dk1 && Abs[b1] <= db1, \"Juwmaq: sha\:01f5\:0131l\:0131s\:0131w n\:0131zam\:0131 \:00f3lshew q\:00e1telikleri sheginde tast\:0131y\:0131qlanad\:0131.\", \"Juwmaq: n\:00e1tiyjelerde sistemal\:0131q aw\:0131tq\:0131w bar \:2014 \:00f3lshewlerdi tekseri\:0144.\"]]", "Input"],
+
+Cell["kozgiSurat = Graphics[{\n    {GrayLevel[0.65], Rectangle[{-1.3, -0.12}, {1.3, 0}]},\n    {Black, Thick, Line[{{-1.3, 0}, {1.3, 0}}]},\n    {Gray, Dashed, Line[{{0, 0}, {0, 1.25}}]},\n    MapIndexed[Function[{a, i}, With[{t = a Degree, col = ColorData[97][First[i]]},\n        {col, AbsoluteThickness[2], Arrowheads[0.04], Arrow[{{-1.15 Sin[t], 1.15 Cos[t]}, {0, 0}}], Arrow[{{0, 0}, {1.15 Sin[t], 1.15 Cos[t]}}], Text[Style[ToString[a] <> \"\:00b0\", 12], {-1.22 Sin[t], 1.22 Cos[t] + 0.05}]}]], {20, 45, 70}],\n    Text[\"Tegis k\:00f3zgi\", {0, -0.25}]}, PlotRange -> {{-1.3, 1.3}, {-0.35, 1.35}}, ImageSize -> 380, PlotLabel -> \"Tegis k\:00f3zgiden sha\:01f5\:0131l\:0131s\:0131w (\:03b2 = \:03b1)\"];\ngrafik1 = Show[\n   ListPlot[Transpose[{alfa1, beta1}], PlotStyle -> {Red, PointSize[0.02]}, PlotLegends -> {\"\:00d3lshew n\:00e1tiyjeleri\"}],\n   Plot[{x, fit1[x]}, {x, 0, 90}, PlotStyle -> {{Black, Dashed}, Blue}, PlotLegends -> {\"Teoriya: \:03b2 = \:03b1\", \"Approksimaciya\"}],\n   Frame -> True, FrameLabel -> {\"T\:00fasiw m\:00fayeshi \:03b1, \:00b0\", \"Sha\:01f5\:0131l\:0131s\:0131w m\:00fayeshi \:03b2, \:00b0\"}, PlotLabel -> \"Sha\:01f5\:0131l\:0131s\:0131w n\:0131zam\:0131n tekseriw\", GridLines -> Automatic, GridLinesStyle -> LightGray, PlotRange -> {{0, 90}, {0, 90}}, ImageSize -> 450];\nRow[{kozgiSurat, Spacer[20], grafik1}]", "Input"],
+
+Cell["3. S\:0131n\:0131w n\:0131zam\:0131n tekseriw h\:00e1m s\:0131n\:0131w k\:00f3rsetkishin an\:0131qlaw", "Section"],
+
+Cell["Model-t\:00e1jiriybe: jaqt\:0131l\:0131q hawadan belgisiz ortal\:0131qqa (yar\:0131m cilindr formas\:0131nda\:01f5\:0131 \:00falgige) t\:00fasedi. T\:00fasiw m\:00fayeshi \:03b1 h\:00e1m s\:0131n\:0131w m\:00fayeshi \:03b3 \:00f3lshenedi; n = n_hawa sin \:03b1 / sin \:03b3.", "Text"],
+
+Cell["alfa2 = Range[20., 80., 10.];\ngammaTeor2 = snellGr[#, nHawa, nBelgisiz] & /@ alfa2;\ngamma2 = Round[gammaTeor2 + RandomVariate[NormalDistribution[0, 0.3], Length[alfa2]], 0.5];\nnI2 = nHawa Sin[alfa2 Degree]/Sin[gamma2 Degree];\nN2 = Length[nI2];\nnOrta2 = Mean[nI2];\nsOrta2 = StandardDeviation[nI2]/Sqrt[N2];\ntSt2 = Quantile[StudentTDistribution[N2 - 1], 0.975];\ndn2 = tSt2 sOrta2;\nTableForm[Table[{i, alfa2[[i]], gamma2[[i]], NumberForm[Sin[alfa2[[i]] Degree], {5, 4}], NumberForm[Sin[gamma2[[i]] Degree], {5, 4}], NumberForm[nI2[[i]], {5, 4}], ScientificForm[(nI2[[i]] - nOrta2)^2, 3]}, {i, N2}], TableHeadings -> {None, {\"\:2116\", \"\:03b1, \:00b0\", \"\:03b3, \:00b0\", \"sin \:03b1\", \"sin \:03b3\", \"n\:1d62\", \"(n\:1d62 \:2212 n\:0304)\:00b2\"}}, TableAlignments -> Center]", "Input"],
+
+Cell["E\:0144 kishi kvadratlar us\:0131l\:0131 (EKKU): y = n x, bul jerde x = sin \:03b3, y = n_hawa sin \:03b1 (tuwr\:0131 koordinata bas\:0131nan \:00f3tedi).", "Text"],
+
+Cell["fit2 = LinearModelFit[Transpose[{Sin[gamma2 Degree], nHawa Sin[alfa2 Degree]}], x, x, IncludeConstantBasis -> False];\nnEKKU2 = First[fit2[\"BestFitParameters\"]];\ndnEKKU2 = tSt2 First[fit2[\"ParameterErrors\"]];\nPrint[\"Orta m\:00e1nis:  n = \", NumberForm[nOrta2, {5, 4}], \" \:00b1 \", NumberForm[dn2, {4, 4}], \"   (\:03b5 = \", NumberForm[100 dn2/nOrta2, {3, 2}], \" %)\"];\nPrint[\"EKKU us\:0131l\:0131:  n = \", NumberForm[nEKKU2, {5, 4}], \" \:00b1 \", NumberForm[dnEKKU2, {4, 4}], \"   (\:03b5 = \", NumberForm[100 dnEKKU2/nEKKU2, {3, 2}], \" %)\"];\nPrint[\"Styudent koefficienti t(P = 0,95; f = \", N2 - 1, \") = \", NumberForm[tSt2, {3, 2}]];\nPrint[\"Eskertiw: kishi m\:00fayeshlerde sal\:0131st\:0131rmal\:0131 q\:00e1telik \:00falken, sonl\:0131qtan EKKU us\:0131l\:0131 isenimlirek n\:00e1tiyje beredi.\"]", "Input"],
+
+Cell["g2a = Show[\n   ListPlot[Transpose[{Sin[gamma2 Degree], nHawa Sin[alfa2 Degree]}], PlotStyle -> {Red, PointSize[0.02]}],\n   Plot[nEKKU2 x, {x, 0, 1}, PlotStyle -> Blue],\n   Frame -> True, FrameLabel -> {\"sin \:03b3\", \"n_hawa \:00b7 sin \:03b1\"}, PlotLabel -> Row[{\"EKKU: n = \", NumberForm[nEKKU2, {5, 4}]}], PlotRange -> {{0, 1}, {0, 1.05}}, GridLines -> Automatic, GridLinesStyle -> LightGray, ImageSize -> 330];\ng2b = ListPlot[Transpose[{alfa2, nI2}], PlotStyle -> {Red, PointSize[0.02]}, Frame -> True,\n   Prolog -> {{Opacity[0.15], Blue, Rectangle[{15, nOrta2 - dn2}, {85, nOrta2 + dn2}]}, {Blue, Line[{{15, nOrta2}, {85, nOrta2}}]}},\n   PlotRange -> {{15, 85}, {nOrta2 - 3 dn2, nOrta2 + 3 dn2}}, FrameLabel -> {\"T\:00fasiw m\:00fayeshi \:03b1, \:00b0\", \"n\:1d62\"}, PlotLabel -> \"n\:1d62 shamas\:0131n\:0131\:0144 \:03b1 \:01f5a \:01f5\:00e1rezsizligi\", ImageSize -> 330];\ng2c = Show[\n   Plot[Evaluate[Table[snellGr[a, nHawa, materiallar[m]], {m, {\"Suw\", \"Kron shiyshe (K8)\", \"Almaz\"}}]], {a, 0, 90}, PlotLegends -> {\"Suw\", \"Kron shiyshe\", \"Almaz\"}],\n   ListPlot[Transpose[{alfa2, gamma2}], PlotStyle -> {Black, PointSize[0.018]}],\n   Frame -> True, FrameLabel -> {\"T\:00fasiw m\:00fayeshi \:03b1, \:00b0\", \"S\:0131n\:0131w m\:00fayeshi \:03b3, \:00b0\"}, PlotLabel -> \"\:03b3(\:03b1): hawa \:2192 ortal\:0131q (noqatlar \:2014 \:00f3lshew)\", PlotRange -> {{0, 90}, {0, 90}}, ImageSize -> 380];\nRow[{g2a, Spacer[10], g2b, Spacer[10], g2c}]", "Input"],
+
+Cell["Row[nurDiagramma[#, nHawa, nEKKU2, \"\:03b1 = \" <> ToString[#] <> \"\:00b0\"] & /@ {20, 45, 70}, Spacer[10]]", "Input"],
+
+Cell["4. Sha\:01f5\:0131l\:0131s\:0131w koefficienti: Frenel formulalar\:0131 h\:00e1m Bryuster m\:00fayeshi", "Section"],
+
+Cell["n3 = nEKKU2;\nPrint[\"Ortal\:0131qt\:0131\:0144 s\:0131n\:0131w k\:00f3rsetkishi (3-b\:00f3limnen): n = \", NumberForm[n3, {5, 4}]];\nPrint[\"Normal t\:00fasiwde R\:2080 = ((n \:2212 1)/(n + 1))\:00b2 = \", NumberForm[((n3 - nHawa)/(n3 + nHawa))^2, {4, 4}]];\nPrint[\"Bryuster m\:00fayeshi (hawa \:2192 ortal\:0131q): \:03b1_B = \", NumberForm[bryuster[nHawa, n3], {4, 2}], \"\:00b0\"];\nPrint[\"Bryuster m\:00fayeshi (ortal\:0131q \:2192 hawa): \:03b1_B = \", NumberForm[bryuster[n3, nHawa], {4, 2}], \"\:00b0\"];\nPrint[\"Shekli m\:00fayesh (ortal\:0131q \:2192 hawa): \:03b1\:2080 = \", NumberForm[shekliMuyesh[n3, nHawa], {4, 2}], \"\:00b0\"];\nPrint[\"Bryuster m\:00fayeshinde sha\:01f5\:0131l\:0131sqan jaqt\:0131l\:0131q tol\:0131q polyarizaciyalan\:01f5an (Rp = 0) bolad\:0131.\"]", "Input"],
+
+Cell["frenelGrafik[n1_, n2_, atama_] := Plot[{RsF[a Degree, n1, n2], RpF[a Degree, n1, n2], RnF[a Degree, n1, n2]}, {a, 0, 89.95},\n   PlotStyle -> {Automatic, Automatic, {Black, Dashed}}, PlotRange -> {0, 1.02}, Frame -> True,\n   FrameLabel -> {\"T\:00fasiw m\:00fayeshi \:03b1, \:00b0\", \"Sha\:01f5\:0131l\:0131s\:0131w koefficienti R\"}, PlotLabel -> atama,\n   GridLines -> {Select[{bryuster[n1, n2], shekliMuyesh[n1, n2]}, NumericQ], None}, GridLinesStyle -> Directive[Gray, Dotted],\n   PlotLegends -> {\"Rs (s-polyarizaciya)\", \"Rp (p-polyarizaciya)\", \"R (t\:00e1biyiy jaqt\:0131l\:0131q)\"}, ImageSize -> 450];\nRow[{frenelGrafik[nHawa, n3, \"Hawa \:2192 ortal\:0131q\"], Spacer[10], frenelGrafik[n3, nHawa, \"Ortal\:0131q \:2192 hawa\"]}]", "Input"],
+
+Cell["5. Tol\:0131q ishki sha\:01f5\:0131l\:0131s\:0131w h\:00e1m shekli m\:00fayesh", "Section"],
+
+Cell["Ay\:0131r\:0131m ortal\:0131qlar ush\:0131n shekli m\:00fayeshler (hawa h\:00e1m suw menen shegarada).", "Text"],
+
+Cell["TableForm[KeyValueMap[{#1, #2, NumberForm[shekliMuyesh[#2, nHawa], {4, 2}], If[#2 > nSuw, NumberForm[shekliMuyesh[#2, nSuw], {4, 2}], \"\:2014\"]} &, materiallar], TableHeadings -> {None, {\"Ortal\:0131q\", \"n\", \"\:03b1\:2080 (\:2192 hawa), \:00b0\", \"\:03b1\:2080 (\:2192 suw), \:00b0\"}}, TableAlignments -> Center]", "Input"],
+
+Cell["Model-t\:00e1jiriybe: jaqt\:0131l\:0131q yar\:0131m cilindr formas\:0131nda\:01f5\:0131 \:00falgini\:0144 ishinen tegis qaptal\:01f5a t\:00fasedi. Fotodatchik s\:0131n\:01f5an nurd\:0131\:0144 sal\:0131st\:0131rmal\:0131 intensivligin T(\:03b1) \:00f3lsheydi. T < 0,01 bol\:01f5an birinshi m\:00fayesh shekli m\:00fayesh \:03b1\:2080 dep al\:0131nad\:0131.", "Text"],
+
+Cell["alfa4 = Range[0., 89.8, 0.2];\nT4 = Clip[1 - (RnF[# Degree, nBelgisiz, nHawa] & /@ alfa4) + RandomVariate[NormalDistribution[0, 0.003], Length[alfa4]], {0, 1}];\na0Olsh = First[SelectFirst[Transpose[{alfa4, T4}], #[[2]] < 0.01 &]];\na0Teor = shekliMuyesh[nBelgisiz, nHawa];\nda0 = 0.2;\nnKr4 = nHawa/Sin[a0Olsh Degree];\ndnKr4 = nKr4 Cot[a0Olsh Degree] da0 Degree;\nPrint[\"\:00d3lshengen shekli m\:00fayesh: \:03b1\:2080 = \", NumberForm[a0Olsh, {4, 1}], \"\:00b0 \:00b1 \", da0, \"\:00b0\"];\nPrint[\"S\:0131n\:0131w k\:00f3rsetkishi: n = n_hawa / sin \:03b1\:2080 = \", NumberForm[nKr4, {5, 4}], \" \:00b1 \", NumberForm[dnKr4, {4, 4}]]", "Input"],
+
+Cell["Row[nurDiagramma[#, nBelgisiz, nHawa, \"\:03b1 = \" <> ToString[NumberForm[#, {4, 1}]] <> \"\:00b0\"] & /@ {a0Teor - 20, a0Teor - 3, a0Teor + 0.5, a0Teor + 15}, Spacer[5]]", "Input"],
+
+Cell["g4a = Plot[Evaluate[Table[snellGr[a, materiallar[m], nHawa], {m, {\"Suw\", \"Kron shiyshe (K8)\", \"Almaz\"}}]], {a, 0, 89.99},\n   PlotLegends -> {\"Suw \:2192 hawa\", \"Kron shiyshe \:2192 hawa\", \"Almaz \:2192 hawa\"}, PlotRange -> {{0, 90}, {0, 92}}, Frame -> True,\n   FrameLabel -> {\"T\:00fasiw m\:00fayeshi \:03b1, \:00b0\", \"S\:0131n\:0131w m\:00fayeshi \:03b3, \:00b0\"}, PlotLabel -> \"\:03b3(\:03b1): \:03b3 = 90\:00b0 bol\:01f5anda \:03b1 = \:03b1\:2080\", GridLines -> {None, {90}}, ImageSize -> 420];\ng4b = Show[\n   Plot[{1 - RnF[a Degree, nBelgisiz, nHawa], RnF[a Degree, nBelgisiz, nHawa]}, {a, 0, 89.9}, PlotStyle -> {Blue, Darker[Green]}, PlotLegends -> {\"T \:2014 teoriya\", \"R \:2014 teoriya\"}],\n   ListPlot[Transpose[{alfa4, T4}][[1 ;; -1 ;; 4]], PlotStyle -> {Red, PointSize[0.008]}],\n   Frame -> True, PlotRange -> {{0, 90}, {0, 1.03}}, FrameLabel -> {\"T\:00fasiw m\:00fayeshi \:03b1, \:00b0\", \"Sal\:0131st\:0131rmal\:0131 intensivlik\"},\n   PlotLabel -> Row[{\"\:00d3lshengen \:03b1\:2080 = \", NumberForm[a0Olsh, {4, 1}], \"\:00b0\"}], GridLines -> {{a0Olsh}, None}, GridLinesStyle -> Directive[Red, Dashed], ImageSize -> 420];\nRow[{g4a, Spacer[10], g4b}]", "Input"],
+
+Cell["6. Jaqt\:0131l\:0131q j\:00fargizgishti\:0144 (svetovodt\:0131\:0144) islew principi", "Section"],
+
+Cell["Svetovod \:00f3zek (n\:2081) h\:00e1m on\:0131 orap tur\:01f5an qab\:0131qtan (n\:2082 < n\:2081) turad\:0131. \:00d3zekke kirgen nur \:00f3zek-qab\:0131q shegaras\:0131na shekli m\:00fayeshten \:00falken m\:00fayesh penen t\:00fasse, tol\:0131q ishki sha\:01f5\:0131l\:0131s\:0131w sebepli \:00f3zekte \:00abuslan\:0131p\:00bb qalad\:0131. Kiriw m\:00fayeshini\:0144 maksimal m\:00e1nisi \:03b8_A \:2014 apertura m\:00fayeshi.", "Text"],
+
+Cell["n0 = 1.0; nOzek = 1.48; nQabiq = 1.46; dOzek = 50.*^-6; lSvet = 1000.;\nnaApertura = Sqrt[nOzek^2 - nQabiq^2];\nthetaA = ArcSin[naApertura/n0]/Degree;\ndt5 = lSvet nOzek/c0 (nOzek/nQabiq - 1);\nnShag5 = lSvet Tan[ArcSin[Sin[thetaA Degree]/nOzek]]/dOzek;\nPrint[\"K\:00f3p modal\:0131 talsh\:0131q (kvarc): n\:2081 = 1,48; n\:2082 = 1,46; d = 50 mkm.\"];\nPrint[\"Sanl\:0131 apertura NA = \:221a(n\:2081\:00b2 \:2212 n\:2082\:00b2) = \", NumberForm[naApertura, {4, 4}]];\nPrint[\"Apertura m\:00fayeshi \:03b8_A = \", NumberForm[thetaA, {4, 2}], \"\:00b0\"];\nPrint[\"Shekli m\:00fayesh \:03b1\:2080 = \", NumberForm[shekliMuyesh[nOzek, nQabiq], {4, 2}], \"\:00b0\"];\nPrint[\"Sal\:0131st\:0131rmal\:0131 ay\:0131rma \:0394 = (n\:2081 \:2212 n\:2082)/n\:2081 = \", NumberForm[(nOzek - nQabiq)/nOzek, {4, 4}]];\nPrint[\"L = 1 km ush\:0131n modal\:0131q dispersiya \:0394t = \", NumberForm[dt5 10^9, {4, 1}], \" ns\"];\nPrint[\"Maksimal bit tezligi B \:2248 1/(2\:0394t) = \", NumberForm[1/(2 dt5) 10^-6, {3, 1}], \" Mbit/s\"];\nPrint[\"\:03b8\:2080 = \:03b8_A bol\:01f5anda 1 km da\:01f5\:0131 sha\:01f5\:0131l\:0131s\:0131wlar san\:0131 N \:2248 \", ScientificForm[nShag5, 3]]", "Input"],
+
+Cell["Tegis svetovodta nurd\:0131\:0144 j\:00farisin modellestiriw. H\:00e1r bir sha\:01f5\:0131l\:0131s\:0131wda energiyan\:0131\:0144 (1 \:2212 R) b\:00f3legi qab\:0131qqa sh\:0131\:01f5ad\:0131 (punktir s\:0131z\:0131qlar).", "Text"],
+
+Cell["svetovodNurlari[th0Gr_?NumericQ, n0_?NumericQ, n1_?NumericQ, n2_?NumericQ, a_, ld_, col_] := Module[{th0 = N[th0Gr Degree], th1, phi, R, th2, x = 0., y = 0., yon = 1, P = 1., pr = {}, dx, yt},\n   th1 = ArcSin[n0 Sin[th0]/n1];\n   phi = Pi/2 - th1;\n   R = RnF[phi, n1, n2];\n   th2 = snell[phi, n1, n2];\n   AppendTo[pr, {col, AbsoluteThickness[2], Line[{{-3 Cos[th0], -3 Sin[th0]}, {0, 0}}]}];\n   While[x < ld && P > 0.02,\n    yt = yon a;\n    dx = (yt - y)/(yon Tan[th1]);\n    If[x + dx >= ld,\n     AppendTo[pr, {col, Opacity[P], AbsoluteThickness[2], Line[{{x, y}, {ld, y + yon Tan[th1] (ld - x)}}]}];\n     Break[]];\n    AppendTo[pr, {col, Opacity[P], AbsoluteThickness[2], Line[{{x, y}, {x + dx, yt}}]}];\n    x = x + dx; y = yt;\n    If[NumericQ[th2],\n     AppendTo[pr, {col, Opacity[P (1 - R)], Dashed, AbsoluteThickness[1.5], Line[{{x, y}, {x + 1.6 Sin[th2], y + yon 1.6 Cos[th2]}}]}];\n     P = P R];\n    yon = -yon];\n   pr];\nsvetovodSurat[tetalar_List, n0_, n1_, n2_, ld_: 24.] := Module[{a = 1., ranglar = {Darker[Green], Blue, Orange, Red}},\n   Graphics[{\n     {RGBColor[0.85, 0.9, 1.], Rectangle[{0, -a - 0.8}, {ld, a + 0.8}]},\n     {RGBColor[0.62, 0.78, 1.], Rectangle[{0, -a}, {ld, a}]},\n     {Gray, Line[{{0, -a - 0.8}, {0, a + 0.8}}]},\n     MapIndexed[svetovodNurlari[#1, n0, n1, n2, a, ld, ranglar[[Mod[First[#2] - 1, 4] + 1]]] &, tetalar],\n     Text[\"\:00f3zek, n\:2081\", {ld - 0.3, -0.75}, {1, 0}],\n     Text[\"qab\:0131q, n\:2082\", {ld - 0.3, a + 0.4}, {1, 0}]},\n    PlotRange -> {{-3.5, ld + 0.5}, {-a - 2.2, a + 2.2}}, ImageSize -> 850]];", "Input"],
+
+Cell["K\:00f3rgizbeli model: n\:2081 = 1,50; n\:2082 = 1,40 (s\:0131n\:0131w k\:00f3rsetkishlerini\:0144 parq\:0131 k\:00f3rgizbelilik ush\:0131n \:00falkeytilgen).", "Text"],
+
+Cell["m1 = 1.50; m2 = 1.40;\nthAdemo = ArcSin[Sqrt[m1^2 - m2^2]]/Degree;\ntetaDemo = {0.5, 0.95, 1.3, 1.8} thAdemo;\nPrint[\"\:03b8_A = \", NumberForm[thAdemo, {4, 2}], \"\:00b0,  \:03b1\:2080 = \", NumberForm[shekliMuyesh[m1, m2], {4, 2}], \"\:00b0\"];\nTableForm[Table[With[{phi = 90 - ArcSin[Sin[t Degree]/m1]/Degree}, {NumberForm[t, {4, 2}], NumberForm[phi, {4, 2}], If[phi >= shekliMuyesh[m1, m2], \"uslanad\:0131\", \"sh\:0131\:01f5\:0131p ketedi\"]}], {t, tetaDemo}], TableHeadings -> {None, {\"\:03b8\:2080, \:00b0\", \"\:03c6 (\:00f3zek-qab\:0131q), \:00b0\", \"Nurd\:0131\:0144 hal\:0131\"}}, TableAlignments -> Center]", "Input"],
+
+Cell["Legended[svetovodSurat[tetaDemo, 1.0, m1, m2], SwatchLegend[{Darker[Green], Blue, Orange, Red}, Map[Row[{\"\:03b8\:2080 = \", NumberForm[#, {4, 1}], \"\:00b0\"}] &, tetaDemo], LegendLayout -> \"Row\"]]", "Input"],
+
+Cell["g5a = Plot[Tan[ArcSin[n0 Sin[t Degree]/nOzek]]/dOzek, {t, 0, thetaA}, Frame -> True,\n   FrameLabel -> {\"Kiriw m\:00fayeshi \:03b8\:2080, \:00b0\", \"1 m da\:01f5\:0131 sha\:01f5\:0131l\:0131s\:0131wlar san\:0131\"}, PlotLabel -> \"Sha\:01f5\:0131l\:0131s\:0131wlar san\:0131 (d = 50 mkm)\", GridLines -> Automatic, GridLinesStyle -> LightGray, ImageSize -> 400];\ng5b = Plot[{Sqrt[nOzek^2 - m^2], ArcSin[Sqrt[nOzek^2 - m^2]]/Degree/60}, {m, 1.40, 1.4799}, Frame -> True,\n   FrameLabel -> {\"Qab\:0131qt\:0131\:0144 s\:0131n\:0131w k\:00f3rsetkishi n\:2082 (n\:2081 = 1,48)\", \"NA;  \:03b8_A/60\:00b0\"}, PlotLegends -> {\"NA\", \"\:03b8_A / 60\:00b0\"}, PlotStyle -> {Red, {Darker[Green], Dashed}},\n   PlotLabel -> \"Sanl\:0131 aperturan\:0131\:0144 n\:2082 ge \:01f5\:00e1rezliligi\", GridLines -> Automatic, GridLinesStyle -> LightGray, ImageSize -> 430];\nRow[{g5a, Spacer[10], g5b}]", "Input"],
+
+Cell["7. Interaktiv modeller", "Section"],
+
+Cell["Eki ortal\:0131q shegaras\:0131nda sha\:01f5\:0131l\:0131s\:0131w h\:00e1m s\:0131n\:0131w: t\:00fasiw m\:00fayeshin h\:00e1m s\:0131n\:0131w k\:00f3rsetkishlerin \:00f3zgertip, nurlard\:0131\:0144 j\:00farisin h\:00e1m R(\:03b1) grafigin baqla\:0144.", "Text"],
+
+Cell["Manipulate[\n Row[{nurDiagramma[al, n1, n2, \"Nurlard\:0131\:0144 j\:00farisi\"], Spacer[10],\n   Plot[{RsF[a Degree, n1, n2], RpF[a Degree, n1, n2], RnF[a Degree, n1, n2]}, {a, 0, 89.9}, PlotRange -> {0, 1.02},\n    PlotStyle -> {Automatic, Automatic, {Black, Dashed}}, Frame -> True, FrameLabel -> {\"\:03b1, \:00b0\", \"R\"},\n    PlotLegends -> {\"Rs\", \"Rp\", \"R\"}, ImageSize -> 380,\n    Epilog -> {Red, PointSize[0.03], Point[{al, RnF[al Degree, n1, n2]}]},\n    GridLines -> {Select[{bryuster[n1, n2], shekliMuyesh[n1, n2]}, NumericQ], None}, GridLinesStyle -> Directive[Gray, Dotted]]}],\n {{al, 30., \"T\:00fasiw m\:00fayeshi \:03b1, \:00b0\"}, 0., 89.9, Appearance -> \"Labeled\"},\n {{n1, 1.0, \"n\:2081 (1-ortal\:0131q)\"}, 1., 2.5, Appearance -> \"Labeled\"},\n {{n2, 1.52, \"n\:2082 (2-ortal\:0131q)\"}, 1., 2.5, Appearance -> \"Labeled\"},\n SaveDefinitions -> True]", "Input"],
+
+Cell["Svetovod: kiriw m\:00fayeshin, \:00f3zek h\:00e1m qab\:0131qt\:0131\:0144 s\:0131n\:0131w k\:00f3rsetkishlerin \:00f3zgertip, nurd\:0131\:0144 uslan\:0131w sh\:00e1rtin tekseri\:0144.", "Text"],
+
+Cell["Manipulate[\n Column[{\n   If[q1 > q2,\n    With[{na = Sqrt[q1^2 - q2^2], phi = 90 - ArcSin[Sin[th Degree]/q1]/Degree},\n     Row[{\"NA = \", NumberForm[na, {4, 3}], \",  \:03b8_A = \", If[na < 1, NumberForm[ArcSin[na]/Degree, {4, 1}], \"90\"], \"\:00b0,  \:03b1\:2080 = \",\n       NumberForm[shekliMuyesh[q1, q2], {4, 1}], \"\:00b0,  \:03c6 = \", NumberForm[phi, {4, 1}], \"\:00b0  \:2192  \",\n       If[phi >= shekliMuyesh[q1, q2], Style[\"nur uslanad\:0131\", Darker[Green], Bold], Style[\"nur sh\:0131\:01f5\:0131p ketedi\", Red, Bold]]}]],\n    Style[\"n\:2081 \:2264 n\:2082 \:2014 tol\:0131q ishki sha\:01f5\:0131l\:0131s\:0131w joq, svetovod islemeydi!\", Red, Bold]],\n   svetovodSurat[{th}, 1.0, q1, q2]}],\n {{th, 20., \"Kiriw m\:00fayeshi \:03b8\:2080, \:00b0\"}, 0.5, 85., Appearance -> \"Labeled\"},\n {{q1, 1.50, \"n\:2081 (\:00f3zek)\"}, 1.3, 1.8, Appearance -> \"Labeled\"},\n {{q2, 1.40, \"n\:2082 (qab\:0131q)\"}, 1.0, 1.7, Appearance -> \"Labeled\"},\n SaveDefinitions -> True]", "Input"],
+
+Cell["8. Juwmaq: n\:00e1tiyjelerdi sal\:0131st\:0131r\:0131w", "Section"],
+
+Cell["TableForm[{\n  {\"Orta m\:00e1nis (Snell n\:0131zam\:0131)\", NumberForm[nOrta2, {5, 4}], NumberForm[dn2, {4, 4}], NumberForm[100 Abs[nOrta2 - nBelgisiz]/nBelgisiz, {3, 2}]},\n  {\"EKKU (Snell n\:0131zam\:0131)\", NumberForm[nEKKU2, {5, 4}], NumberForm[dnEKKU2, {4, 4}], NumberForm[100 Abs[nEKKU2 - nBelgisiz]/nBelgisiz, {3, 2}]},\n  {\"Shekli m\:00fayesh boy\:0131nsha\", NumberForm[nKr4, {5, 4}], NumberForm[dnKr4, {4, 4}], NumberForm[100 Abs[nKr4 - nBelgisiz]/nBelgisiz, {3, 2}]},\n  {\"Kesteli (haq\:0131yq\:0131y) m\:00e1nis\", nBelgisiz, \"\:2014\", \"\:2014\"}},\n TableHeadings -> {None, {\"Us\:0131l\", \"n\", \"\:0394n (P = 0,95)\", \"Aw\:0131tq\:0131w, %\"}}, TableAlignments -> Center]", "Input"],
+
+Cell["9. \:00d3z betinshe or\:0131nlaw ush\:0131n taps\:0131rmalar", "Section"],
+
+Cell["Variant\:0131\:0144\:0131zd\:0131 ta\:0144lap (variant = N), 2\:20135 b\:00f3limlerdi or\:0131nla\:0144; s\:0131n\:0131w k\:00f3rsetkishin \:00fash us\:0131l menen an\:0131qlap, n\:00e1tiyjelerdi sal\:0131st\:0131r\:0131\:0144.", "Item"],
+
+Cell["3-b\:00f3limdegi \:00f3lshew q\:00e1teligin \:03c3 = 0,3\:00b0 tan \:03c3 = 1\:00b0 qa shekem \:00falkeytip, \:0394n qalay \:00f3zgeretu\:01f5\:0131n\:0131n izertle\:0144.", "Item"],
+
+Cell["Suw \:2192 hawa, almaz \:2192 hawa shegaralar\:0131 ush\:0131n R(\:03b1) grafiklerin d\:00fazip, Bryuster h\:00e1m shekli m\:00fayeshlerdi sal\:0131st\:0131r\:0131\:0144.", "Item"],
+
+Cell["Svetovod ush\:0131n n\:2082 ni 1,40 tan 1,47 ge shekem \:00f3zgertip, NA, \:03b8_A h\:00e1m \:0394t (L = 1 km) shamalar\:0131n\:0131\:0144 kestesin d\:00fazi\:0144.", "Item"],
+
+Cell["Almazd\:0131\:0144 \:00abj\:0131lt\:0131raw\:0131\:00bb nege k\:00fashli ekenin shekli m\:00fayesh m\:00e1nisi j\:00e1rdeminde t\:00fasindiri\:0144.", "Item"],
+
+Cell["10. Qada\:01f5alaw sorawlar\:0131", "Section"],
+
+Cell["Jaqt\:0131l\:0131qt\:0131\:0144 sha\:01f5\:0131l\:0131s\:0131w h\:00e1m s\:0131n\:0131w n\:0131zamlar\:0131n ayt\:0131\:0144.", "Item"],
+
+Cell["Absolyut h\:00e1m sal\:0131st\:0131rmal\:0131 s\:0131n\:0131w k\:00f3rsetkishlerini\:0144 fizikal\:0131q m\:00e1nisi nede?", "Item"],
+
+Cell["Tol\:0131q ishki sha\:01f5\:0131l\:0131s\:0131w qanday sh\:00e1rtlerde baqlanad\:0131?", "Item"],
+
+Cell["Shekli m\:00fayesh qalay an\:0131qlanad\:0131? On\:0131\:0144 m\:00e1nisi neden \:01f5\:00e1rezli?", "Item"],
+
+Cell["Frenel formulalar\:0131 neni a\:0144latad\:0131? Bryuster m\:00fayeshi degen ne?", "Item"],
+
+Cell["Svetovodt\:0131\:0144 d\:00fazilisi h\:00e1m islew principin t\:00fasindiri\:0144.", "Item"],
+
+Cell["Sanl\:0131 apertura h\:00e1m apertura m\:00fayeshi qalay baylan\:0131sqan?", "Item"],
+
+Cell["Modal\:0131q dispersiya degen ne h\:00e1m on\:0131 qalay kemeytiwge bolad\:0131?", "Item"],
+
+Cell["Ne ush\:0131n s\:0131n\:0131w k\:00f3rsetkishin \:00falken m\:00fayeshlerde \:00f3lshegen qolayl\:0131?", "Item"]
+},
+WindowSize->{1200, 800},
+WindowTitle->"Praktikum 1: Shag\:01f5\:0131l\:0131s\:0131w h\:00e1m s\:0131n\:0131w",
+StyleDefinitions->"Default.nb"
+]

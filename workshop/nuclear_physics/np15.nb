@@ -1,0 +1,126 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["Kompyuterlik praktikum \:2116 15. Zaryadlan\:01f5an b\:00f3lekshelerdi\:0144 tezletkishleri", "Title"],
+
+Cell["\:00abYadro fizikas\:0131 h\:00e1m elementar b\:00f3leksheler fizikas\:0131\:00bb kurs\:0131", "Subtitle"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+
+Cell["Siklotron h\:00e1m sinxrotronda zaryadlan\:01f5an b\:00f3lekshelerdi\:0144 qoz\:01f5al\:0131s\:0131n sanl\:0131 modellestiriw; sinxronl\:0131q sh\:00e1rtin \:00fayreniw; klassikal\:0131q siklotronn\:0131\:0144 relyativistlik sheklerin an\:0131qlaw; faza turaql\:0131l\:0131\:01f5\:0131 (avtofazirovka) principin izertlew; kollayderler h\:00e1m qoz\:01f5almaytu\:01f5\:0131n n\:0131shanal\:0131 t\:00e1jiriybeler ush\:0131n massalar oray\:0131 sistemas\:0131nda\:01f5\:0131 energiyan\:0131 (\:221as) esaplaw h\:00e1m sal\:0131st\:0131r\:0131w.", "Text"],
+
+Cell["Q\:0131sqasha teoriyal\:0131q ma\:01f5l\:0131wmatlar", "Section"],
+
+Cell["Magnit maydan\:0131nda zaryad\:0131 q bol\:01f5an b\:00f3lekshe Lorenc k\:00fashi t\:00e1sirinde she\:0144ber boylap qoz\:01f5alad\:0131: \:03c9 = qB/(\:03b3m), R = p/(qB), B\:03c1 = p/q (magnit qatt\:0131l\:0131\:01f5\:0131). Relyativistlik emes ja\:01f5dayda (\:03b3 \:2248 1) \:03c9 = qB/m energiya\:01f5a baylan\:0131sl\:0131 emes \:2013 klassikal\:0131q siklotronn\:0131\:0144 islew principi us\:0131\:01f5an tiykarlan\:01f5an. Sinxronl\:0131q sh\:00e1rti: \:03c9_JJ = h\:00b7\:03c9 (JJ \:2013 joqar\:0131 jiyilikli kernew, h \:2013 garmonika nomeri).", "Text"],
+
+Cell["Energiya artqanda \:03b3 artad\:0131, aylan\:0131s d\:00e1wiri T = 2\:03c0\:03b3m/(qB) uzayad\:0131 h\:00e1m b\:00f3lekshe JJ kernewinen artta qalad\:0131 (faza j\:0131l\:0131s\:0131w\:0131). Sonl\:0131qtan klassikal\:0131q siklotronda protonlard\:0131 ~10\:201320 MeV-tan art\:0131q tezletiw m\:00famkin emes. Sheshimler: sinxrociklotron (\:03c9_JJ(t) kemeyedi), izoxronl\:0131q siklotron (B(r) = \:03b3(r)\:00b7B0), sinxrotron (R = const, B(t) = p(t)/(qR), f_JJ = h\:03b2c/C).", "Text"],
+
+Cell["Massalar oray\:0131 sistemas\:0131nda\:01f5\:0131 energiya: s = (p1 + p2)\:00b2. Qoz\:01f5almaytu\:01f5\:0131n n\:0131shana: \:221as \:2248 \:221a(2 m_t c\:00b2 E) (E \:226b mc\:00b2); qarama-qars\:0131 d\:00e1steler: \:221as = 2E.", "Text"],
+
+Cell["1. Fizikal\:0131q turaql\:0131lar h\:00e1m kinematikal\:0131q funkciyalar", "Section"],
+
+Cell["ClearAll[\"Global`*\"];\nc0 = 299792458.;            (* jaqt\:0131l\:0131q tezligi, m/s *)\nqe = 1.602176634*^-19;      (* elementar zaryad, Kl *)\nmpc2 = 938.27209;           (* proton, MeV *)\nmec2 = 0.51099895;          (* elektron, MeV *)\nmdc2 = 1875.61294;          (* deytron, MeV *)\nmac2 = 3727.3794;           (* alfa-b\:00f3lekshe, MeV *)\nbolekshe = <|\"proton\" -> {mpc2, 1}, \"deytron\" -> {mdc2, 1},\n   \"alfa\" -> {mac2, 2}, \"elektron\" -> {mec2, 1}|>;\n\nmassaKg[mc2_] := mc2*10^6*qe/c0^2;          (* mc\:00b2 [MeV] -> m [kg] *)\ngammaT[t_, mc2_] := 1 + t/mc2;              (* Lorenc faktor\:0131 *)\nbetaT[t_, mc2_] := Sqrt[1 - 1/gammaT[t, mc2]^2];\npT[t_, mc2_] := Sqrt[t^2 + 2 t mc2];        (* impuls, MeV/c *)\nTp[p_, mc2_] := Sqrt[p^2 + mc2^2] - mc2;    (* kinetikal\:0131q energiya, MeV *)\nbrho[p_, z_: 1] := p*10^6/(c0 z);           (* magnit qatt\:0131l\:0131\:01f5\:0131, T\:00b7m *)\nSetOptions[ListLinePlot, Frame -> True, GridLines -> Automatic, ImageSize -> 450];\nSetOptions[Plot, Frame -> True, GridLines -> Automatic, ImageSize -> 450];", "Input"],
+
+Cell["2. Siklotron: sinxronl\:0131q sh\:00e1rti h\:00e1m maksimal energiya", "Section"],
+
+Cell["Siklotron jiyiligi f = ZeB/(2\:03c0\:03b3m). Sh\:0131\:01f5ar\:0131w radius\:0131nda impuls p = ZeBR; relyativistlik emes formula T = (ZeBR)\:00b2/(2m).", "Text"],
+
+Cell["b0 = 1.5; rMax = 0.5;      (* T, m *)\nfSiklotron[mc2_, z_, b_, t_: 0.] := z qe b/(2 Pi massaKg[mc2] gammaT[t, mc2]);\ntMaxKlass[mc2_, z_, b_, r_] := (z b r c0 10^-6)^2/(2 mc2);\ntMaxRel[mc2_, z_, b_, r_] := Tp[z b r c0 10^-6, mc2];\n\nTableForm[\n KeyValueMap[Function[{at, v},\n   {at, NumberForm[fSiklotron[v[[1]], v[[2]], b0]/10^6, {8, 3}],\n    NumberForm[tMaxKlass[v[[1]], v[[2]], b0, rMax], {8, 3}],\n    NumberForm[tMaxRel[v[[1]], v[[2]], b0, rMax], {8, 3}],\n    NumberForm[gammaT[tMaxRel[v[[1]], v[[2]], b0, rMax], v[[1]]], {8, 4}]}], bolekshe],\n TableHeadings -> {None, {\"b\:00f3lekshe\", \"f_c, MHz\", \"T_klass, MeV\", \"T_rel, MeV\", \"\:03b3(R_max)\"}}]", "Input"],
+
+Cell["Elektron ush\:0131n \:03b3 \:226b 1 \:2013 klassikal\:0131q siklotron elektronlar ush\:0131n jaramayd\:0131.", "Text"],
+
+Cell["3. Siklotronda qoz\:01f5al\:0131st\:0131 tol\:0131q modellestiriw (Boris us\:0131l\:0131)", "Section"],
+
+Cell["Model: B_z = const barl\:0131q oblastta; duantlar aras\:0131nda\:01f5\:0131 sa\:0144laqta (|x| < d/2) bir tekli elektr maydan\:0131 E_x = (V0/d)\:00b7cos(\:03c9_JJ t + \:03c60). Qoz\:01f5al\:0131s te\:0144lemesi d(\:03b3mv)/dt = q(E + v\:00d7B) Boris sxemas\:0131 boy\:0131nsha u = \:03b3v ush\:0131n sheshiledi. rel = 0 bolsa \:2013 Nyuton mexanikas\:0131 (\:03b3 = 1). N\:00e1tiyje: {t, x, y, T[MeV]} massivi.", "Text"],
+
+Cell["borisSiklotron = With[{c = c0, e = qe},\n   Compile[{{m, _Real}, {q, _Real}, {b, _Real}, {v0, _Real}, {gap, _Real},\n     {wrf, _Real}, {phi0, _Real}, {dt, _Real}, {nSteps, _Integer},\n     {rm, _Real}, {rel, _Integer}, {every, _Integer}},\n    Module[{x = 0., y = 0., ux = 0., uy = 0., t = 0., g = 1., ex = 0.,\n      umx = 0., umy = 0., upx = 0., upy = 0., tz = 0., sz = 0., ek = 0.,\n      k = 0, n = 1, out = Table[0., {Quotient[nSteps, every] + 2}, {4}]},\n     While[k < nSteps && x^2 + y^2 < rm^2,\n      k++;\n      ex = If[Abs[x] < gap/2, v0/gap Cos[wrf t + phi0], 0.];\n      umx = ux + q ex/m dt/2; umy = uy;\n      g = If[rel == 1, Sqrt[1. + (umx^2 + umy^2)/c^2], 1.];\n      tz = q b dt/(2 m g); sz = 2 tz/(1 + tz^2);\n      upx = umx + umy tz; upy = umy - umx tz;\n      ux = umx + upy sz; uy = umy - upx sz;\n      ux = ux + q ex/m dt/2;\n      g = If[rel == 1, Sqrt[1. + (ux^2 + uy^2)/c^2], 1.];\n      x = x + ux/g dt; y = y + uy/g dt; t = t + dt;\n      If[Mod[k, every] == 0,\n       ek = If[rel == 1, (g - 1.) m c^2/(e 10.^6), 0.5 m (ux^2 + uy^2)/(e 10.^6)];\n       n++; out[[n]] = {t, x, y, ek}]];\n     out[[1 ;; n]]]]];\n\nrunSiklotron[mc2_, z_, b_, v0_, gap_, frf_, nTurns_, rm_, rel_, phi0_: 0.,\n   stepsPerTurn_: 800, every_: 10] :=\n  Module[{t0 = 1/fSiklotron[mc2, z, b]},\n   borisSiklotron[massaKg[mc2], z qe, b, v0, gap, 2. Pi frf, phi0,\n    t0/stepsPerTurn, Round[nTurns stepsPerTurn], rm, rel, every]];", "Input"],
+
+Cell["v0 = 100.*^3; gap = 0.02;                 (* 100 kV, 2 sm *)\nfc0 = fSiklotron[mpc2, 1, b0];\nklass = runSiklotron[mpc2, 1, b0, v0, gap, fc0, 160, rMax, 0];\nrelya = runSiklotron[mpc2, 1, b0, v0, gap, fc0, 160, rMax, 1];\nPrint[\"f_JJ = f_c = \", fc0/10^6, \" MHz\"];\nPrint[\"Nyuton modeli: T_so\:0144 = \", klass[[-1, 4]], \" MeV\"];\nPrint[\"Relyativistlik model: T_max = \", Max[relya[[All, 4]]], \" MeV,  T_so\:0144 = \", relya[[-1, 4]], \" MeV\"];", "Input"],
+
+Cell["duantlar = {Opacity[0.08], Blue, Rectangle[{gap/2, -rMax}, {rMax + gap/2, rMax}],\n   Orange, Rectangle[{-rMax - gap/2, -rMax}, {-gap/2, rMax}]};\ntraekt[d_, sarlavha_] := Show[\n   Graphics[{duantlar, {Dashed, Black, Circle[{0, 0}, rMax]}}],\n   ListLinePlot[d[[All, {2, 3}]], PlotStyle -> Thickness[0.001]],\n   PlotRange -> {{-0.55, 0.55}, {-0.55, 0.55}}, AspectRatio -> 1, Frame -> True,\n   FrameLabel -> {\"x, m\", \"y, m\"}, PlotLabel -> sarlavha, ImageSize -> 380];\nGraphicsRow[{traekt[klass, \"Nyuton mexanikas\:0131 (\:03b3 = 1)\"],\n  traekt[relya, \"Relyativistlik mexanika\"]}, ImageSize -> 800]", "Input"],
+
+Cell["ListLinePlot[{klass[[All, {1, 4}]] /. {t_, en_} :> {t 10^6, en},\n  relya[[All, {1, 4}]] /. {t_, en_} :> {t 10^6, en}},\n FrameLabel -> {\"t, mks\", \"T, MeV\"}, PlotLegends -> {\"Nyuton modeli\", \"Relyativistlik model\"},\n PlotLabel -> \"Protonn\:0131\:0144 energiyas\:0131: f_JJ = qB/(2\:03c0m) = const\", ImageSize -> 550]", "Input"],
+
+Cell["4. Faza j\:0131l\:0131s\:0131w\:0131: sa\:0144laqt\:0131 kesip \:00f3tiw modeli", "Section"],
+
+Cell["n-shi kesip \:00f3tiwde: T_{n+1} = T_n + ZeV0\:00b7cos \:03c6_n,  \:03c6_{n+1} = \:03c6_n + \:03c0(\:03c9_JJ\:00b7\:03b3_{n+1}/\:03c9_c0 \:2212 1). Bul jerde \:03c6 \:2013 b\:00f3lekshe sa\:0144laqqa kelgen waq\:0131tta\:01f5\:0131 JJ fazas\:0131. ratio = \:03c9_JJ/\:03c9_c0.", "Text"],
+
+Cell["siklotronKartasi[mc2_, z_, v0kV_, ratio_: 1., phi0_: 0., nKesiw_: 600] :=\n  Module[{t = 0., phi = phi0, g},\n   Table[\n    t = Max[t + z v0kV/1000. Cos[phi], 0.];    (* T < 0 \:2013 b\:00f3lekshe toqtad\:0131 *)\n    g = gammaT[t, mc2];\n    phi = phi + Pi (ratio g - 1.);\n    {n, t, phi}, {n, nKesiw}]];\n\nkart = Table[siklotronKartasi[mpc2, 1, v], {v, {25, 50, 100, 200}}];\nDo[Print[\"V0 = \", v, \" kV:  T_max = \", Max[siklotronKartasi[mpc2, 1, v][[All, 2]]], \" MeV\"],\n {v, {25, 50, 100, 200}}];\nGraphicsRow[{\n  ListLinePlot[kart[[All, All, {1, 2}]], FrameLabel -> {\"kesip \:00f3tiwler san\:0131 n\", \"T, MeV\"},\n   PlotLegends -> {\"25 kV\", \"50 kV\", \"100 kV\", \"200 kV\"}, PlotLabel -> \"Proton energiyas\:0131 (\:03c9_JJ = \:03c9_c0)\"],\n  ListLinePlot[kart[[All, All, {2, 3}]] /. {a_?NumericQ, b_?NumericQ} :> {a, b/Degree},\n   FrameLabel -> {\"T, MeV\", \"\:03c6, gradus\"}, PlotRange -> {-10, 200},\n   GridLines -> {None, {90}}, PlotLabel -> \"JJ fazas\:0131n\:0131\:0144 j\:0131l\:0131s\:0131w\:0131\"]}, ImageSize -> 950]", "Input"],
+
+Cell["Klassikal\:0131q siklotronn\:0131\:0144 relyativistlik shegi: T_max \:2248 0.78\:00b7\:221a(mc\:00b2\:00b7ZeV0) (0.78 \:2013 Frenel integral\:0131n\:0131\:0144 maksimum\:0131).", "Text"],
+
+Cell["vs = Range[10, 400, 10];\ntmaxData = Table[\n   Transpose[{vs, Table[Max[siklotronKartasi[bolekshe[at][[1]], bolekshe[at][[2]], v, 1., 0., 3000][[All, 2]]], {v, vs}]}],\n   {at, {\"proton\", \"deytron\", \"alfa\"}}];\nShow[ListLinePlot[tmaxData, PlotMarkers -> Automatic, PlotLegends -> {\"proton\", \"deytron\", \"alfa\"},\n  FrameLabel -> {\"V0, kV\", \"T_max, MeV\"}, PlotLabel -> \"Klassikal\:0131q siklotronn\:0131\:0144 relyativistlik shegi\", ImageSize -> 550],\n Plot[0.78 Sqrt[mpc2 v/1000.], {v, 10, 400}, PlotStyle -> {Black, Dashed}]]", "Input"],
+
+Cell["Print[\"Elektron (V0 = 100 kV): T_max = \", Max[siklotronKartasi[mec2, 1, 100, 1., 0., 50][[All, 2]]], \" MeV\"];\n(* Izoxronl\:0131q siklotron: B(r) = \:03b3\:00b7B0 -> faza j\:0131l\:0131spayd\:0131 *)\ntIzo = 2000*0.1;\nPrint[\"Izoxronl\:0131q siklotron: 2000 kesip \:00f3tiwden keyin T = \", tIzo, \" MeV, kerekli B(r)/B0 = \:03b3 = \", gammaT[tIzo, mpc2]];", "Input"],
+
+Cell["5. Sinxrociklotron (fazotron): faza turaql\:0131l\:0131\:01f5\:0131", "Section"],
+
+Cell["JJ jiyiligi sinxronl\:0131q b\:00f3lekshege s\:00e1ykes kemeyedi: \:03c9_JJ,n = \:03c9_c0/\:03b3_s,n,  T_s,n+1 = T_s,n + eV0\:00b7cos \:03c6_s. Basqa b\:00f3lekshe ush\:0131n: \:03c6_{n+1} = \:03c6_n + \:03c0(\:03b3_n/\:03b3_s,n \:2212 1). Turaql\:0131 faza aral\:0131\:01f5\:0131: 0 < \:03c6_s < \:03c0/2.", "Text"],
+
+Cell["sinxrociklotron[mc2_, z_, v0kV_, phis_, phiBas_List, tBas_: 0.5, nKesiw_: 12000] :=\n  Module[{phi = N[phiBas], t = ConstantArray[tBas, Length[phiBas]], ts = tBas,\n    de = z v0kV/1000., res},\n   res = Table[\n     t = Map[Max[#, 0.] &, t + de Cos[phi]];\n     ts = ts + de Cos[phis];\n     phi = phi + Pi (gammaT[t, mc2]/gammaT[ts, mc2] - 1.);\n     {phi, t, ts}, {nKesiw}];\n   {res[[All, 1]], res[[All, 2]], res[[All, 3]]}];\n\nphis = 30 Degree;\nphiBas = {-45, -25, 0, 15, 30, 50, 70, 85} Degree;\n{pp, tt, tss} = sinxrociklotron[mpc2, 1, 20, phis, phiBas];\nsel = Range[1, 12000, 10];\nGraphicsRow[{\n  ListLinePlot[Table[Transpose[{sel, pp[[sel, i]]/Degree}], {i, Length[phiBas]}],\n   PlotRange -> {-120, 200}, GridLines -> {None, {30}}, FrameLabel -> {\"n\", \"\:03c6, gradus\"},\n   PlotLabel -> \"Faza terbelisleri\", PlotLegends -> Map[Row[{\"\:03c60 = \", #/Degree, \"\:00b0\"}] &, phiBas]],\n  ListLinePlot[Append[Table[Transpose[{sel, tt[[sel, i]]}], {i, Length[phiBas]}],\n    Transpose[{sel, tss[[sel]]}]], FrameLabel -> {\"n\", \"T, MeV\"}, PlotLabel -> \"Energiya\"],\n  ListLinePlot[Table[Transpose[{pp[[sel, i]]/Degree, tt[[sel, i]] - tss[[sel]]}], {i, Length[phiBas]}],\n   PlotRange -> {{-120, 200}, {-3, 3}}, FrameLabel -> {\"\:03c6, gradus\", \"T \:2212 T_s, MeV\"},\n   PlotLabel -> \"Fazal\:0131q tegislik\"]}, ImageSize -> 1200]", "Input"],
+
+Cell["TableForm[Table[{phiBas[[i]]/Degree, tt[[-1, i]],\n   If[tt[[-1, i]] > 0.9 tss[[-1]], \"tezletiledi\", \"jo\:01f5alad\:0131\"]}, {i, Length[phiBas]}],\n TableHeadings -> {None, {\"\:03c60, gradus\", \"T_so\:0144, MeV\", \"n\:00e1tiyje\"}}]\nPrint[\"Sinxronl\:0131q b\:00f3lekshe: T_s = \", tss[[-1]], \" MeV; f_JJ: \", fSiklotron[mpc2, 1, b0, 0.5]/10^6,\n  \" -> \", fSiklotron[mpc2, 1, b0, tss[[-1]]]/10^6, \" MHz\"];", "Input"],
+
+Cell["6. Sinxrotron: B(t), f_JJ(t), sinxrotronl\:0131q nurlan\:0131w", "Section"],
+
+Cell["Orbita radius\:0131 turaql\:0131: B(t) = p(t)/(q\:03c1), f_JJ = h\:03b2c/C. Bir aylan\:0131sta kerekli energiya \:00f3simi: eV\:00b7sin \:03c6_s = e\:03c1C\:00b7dB/dt.", "Text"],
+
+Cell["sinxrotron[at_, cc_, rho_, h_, t1_, t2_, tRamp_, mc2_: mpc2, z_: 1] :=\n  Module[{bb1, bb2, bt, pt, beta, frf, dbdt},\n   bb1 = brho[pT[t1, mc2], z]/rho; bb2 = brho[pT[t2, mc2], z]/rho;\n   bt[t_] := bb1 + (bb2 - bb1) t/tRamp;\n   pt[t_] := bt[t] rho c0 z 10^-6;\n   beta[t_] := pt[t]/Sqrt[pt[t]^2 + mc2^2];\n   frf[t_] := h beta[t] c0/cc;\n   dbdt = (bb2 - bb1)/tRamp;\n   Print[at, \": B \", bb1, \" -> \", bb2, \" T;  f_JJ \", frf[0]/10^6, \" -> \", frf[tRamp]/10^6,\n    \" MHz;  V\:00b7sin\:03c6_s = \", rho cc dbdt/1000., \" kV\"];\n   Table[{t, bt[t], Tp[pt[t], mc2], frf[t]}, {t, 0., tRamp, tRamp/400}]];\n\nkishi = sinxrotron[\"Kishi sinxrotron (C = 157 m)\", 157.08, 8.239, 1, 50., 1400., 0.5];\nulken = sinxrotron[\"\:00dalken sinxrotron (C = 6.9 km)\", 6911.5, 741.3, 4620, Tp[26000., mpc2], Tp[450000., mpc2], 4.0];\nGraphicsRow[{\n  ListLinePlot[{kishi[[All, {1, 2}]], ulken[[All, {1, 2}]] /. {t_, b_} :> {t/8, b}},\n   FrameLabel -> {\"t, s\", \"B, T\"}, PlotLegends -> {\"kishi\", \"\:00falken (waq\:0131t/8)\"}, PlotLabel -> \"Magnit maydan\:0131\"],\n  ListLinePlot[kishi[[All, {3, 4}]] /. {en_, f_} :> {en/1000, f/10^6},\n   FrameLabel -> {\"T, GeV\", \"f_JJ, MHz\"}, PlotLabel -> \"Kishi sinxrotron: f_JJ = \:03b2c/C\"],\n  ListLinePlot[ulken[[All, {3, 4}]] /. {en_, f_} :> {en/1000, (f - ulken[[-1, 4]])/ulken[[-1, 4]] 10^3},\n   FrameLabel -> {\"T, GeV\", \"\:0394f/f, 10^-3\"}, PlotLabel -> \"\:00dalken sinxrotron: \:03b2 \:2248 1\"]}, ImageSize -> 1200]", "Input"],
+
+Cell["Sinxrotronl\:0131q nurlan\:0131w: U0 = C\:03b3\:00b7E\:2074/\:03c1, C\:03b3 = 8.846\:00b710\:207b\:2075 m/GeV\:00b3 (elektron); proton ush\:0131n (m_e/m_p)\:2074 ese kishi.", "Text"],
+
+Cell["cGamma = 8.846*^-5;\nuE[en_, rho_] := cGamma en^4/rho;\nuP[en_, rho_] := cGamma (mec2/mpc2)^4 en^4/rho;\nPrint[\"LEP (e, 104.5 GeV): U0 = \", uE[104.5, 3026.], \" GeV/aylan\:0131s\"];\nPrint[\"LHC (p, 7 TeV): U0 = \", uP[7000., 2804.] 10^6, \" keV/aylan\:0131s\"];\nShow[LogLogPlot[{uE[en, 3026.], uP[en, 2804.]}, {en, 1, 10^4},\n  PlotLegends -> {\"elektron, \:03c1 = 3026 m (LEP)\", \"proton, \:03c1 = 2804 m (LHC)\"},\n  Frame -> True, FrameLabel -> {\"E, GeV\", \"U0, GeV/aylan\:0131s\"}, ImageSize -> 550,\n  PlotLabel -> \"Bir aylan\:0131sta sinxrotronl\:0131q nurlan\:0131w\:01f5a jo\:01f5alt\:0131latu\:01f5\:0131n energiya\"],\n ListLogLogPlot[{{104.5, uE[104.5, 3026.]}, {7000, uP[7000., 2804.]}}, PlotStyle -> {Red, PointSize[0.015]}]]", "Input"],
+
+Cell["7. Sinxrotronl\:0131q (boylama) terbelisler, separatrisa", "Section"],
+
+Cell["\:0394E_{n+1} = \:0394E_n + eV(sin \:03c6_n \:2212 sin \:03c6_s),  \:03c6_{n+1} = \:03c6_n + 2\:03c0h\:03b7\:00b7\:0394E_{n+1}/(\:03b2\:00b2E_s),  \:03b7 = 1/\:03b3_t\:00b2 \:2212 1/\:03b3\:00b2. Gamiltonian: H = K\:0394E\:00b2/2 + eV(cos \:03c6 + \:03c6\:00b7sin \:03c6_s); separatrisa turaqs\:0131z noqat \:03c6_u = \:03c0 \:2212 \:03c6_s arqal\:0131 \:00f3tedi.", "Text"],
+
+Cell["ts0 = 1000.; h0 = 8; vv = 0.1; gt = 6.;     (* MeV, -, MV, - *)\nphs = 30 Degree;\nes = ts0 + mpc2; gs = gammaT[ts0, mpc2]; bs2 = 1 - 1/gs^2;\neta = 1/gt^2 - 1/gs^2;\nkk = 2 Pi h0 eta/(bs2 es);\nqs = Sqrt[-kk vv Cos[phs]]/(2 Pi);\nPrint[\"\:03b7 = \", eta, \",  Q_s = \", qs, \",  terbelis d\:00e1wiri \:2248 \", Round[1/qs], \" aylan\:0131s\"];\n\norbit[phiStart_] := NestList[\n   Function[st, Module[{de = st[[2]] + vv (Sin[st[[1]]] - Sin[phs])}, {st[[1]] + kk de, de}]],\n   {phiStart, 0.}, 3000];\norbits = Table[orbit[N[p Degree]], {p, -20, 140, 160/14}];\nhh[phi_, de_] := kk de^2/2 + vv (Cos[phi] + phi Sin[phs]);\nphu = Pi - phs;\nshow7 = Show[\n  ListPlot[Map[{#[[1]]/Degree, #[[2]]} &, orbits, {2}], PlotStyle -> PointSize[0.002]],\n  ContourPlot[hh[x Degree, y] == hh[phu, 0.], {x, -90, 200}, {y, -15, 15},\n   ContourStyle -> {Black, Thick}, PlotPoints -> 60],\n  Graphics[{Red, PointSize[0.02], Point[{phs/Degree, 0}], Black, Point[{phu/Degree, 0}]}],\n  PlotRange -> {{-90, 200}, {-15, 15}}, Frame -> True, AspectRatio -> 0.6,\n  FrameLabel -> {\"\:03c6, gradus\", \"\:0394E, MeV\"}, ImageSize -> 600,\n  PlotLabel -> \"Sinxrotronl\:0131q terbelisler h\:00e1m separatrisa (\:03c6_s = 30\:00b0)\"]", "Input"],
+
+Cell["8. Massalar oray\:0131 sistemas\:0131nda\:01f5\:0131 energiya: kollayder h\:00e1m qoz\:01f5almaytu\:01f5\:0131n n\:0131shana", "Section"],
+
+Cell["s = m1\:00b2 + m2\:00b2 + 2(E1E2 \:2212 p1p2\:00b7cos \:03b8) (c = 1, GeV). \:03b8 = \:03c0 \:2013 qarama-qars\:0131 d\:00e1steler; qoz\:01f5almaytu\:01f5\:0131n n\:0131shana: s = m1\:00b2 + m2\:00b2 + 2E1m2.", "Text"],
+
+Cell["mp = mpc2/1000.; me = mec2/1000.;     (* GeV *)\nsqrtS[e1_, m1_, e2_, m2_, th_: Pi] := Sqrt[m1^2 + m2^2 +\n    2 (e1 e2 - Sqrt[Max[e1^2 - m1^2, 0]] Sqrt[Max[e2^2 - m2^2, 0]] Cos[th])];\nsqrtSNishana[e1_, m1_, m2_] := Sqrt[m1^2 + m2^2 + 2 e1 m2];\neEkv[rs_, m1_, m2_] := (rs^2 - m1^2 - m2^2)/(2 m2);\n\nLogLogPlot[{sqrtS[en, mp, en, mp], sqrtSNishana[en, mp, mp]}, {en, 1, 2*^4},\n Frame -> True, FrameLabel -> {\"d\:00e1ste energiyas\:0131 E, GeV\", \"\:221as, GeV\"},\n PlotLegends -> {\"kollayder p + p (\:221as = 2E)\", \"qoz\:01f5almaytu\:01f5\:0131n n\:0131shana p + p\"},\n PlotLabel -> \"Massalar oray\:0131 sistemas\:0131nda\:01f5\:0131 energiya\", ImageSize -> 550]", "Input"],
+
+Cell["tezletkishler = {{\"LHC (pp)\", 6800, mp, 6800, mp}, {\"Tevatron (pp\:0304)\", 980, mp, 980, mp},\n   {\"LEP-2 (e\:207ae\:207b)\", 104.5, me, 104.5, me}, {\"HERA (ep)\", 27.5, me, 920, mp},\n   {\"RHIC (pp)\", 255, mp, 255, mp}, {\"SuperKEKB\", 7.0, me, 4.0, me}};\nTableForm[Map[Function[r, Module[{rs = sqrtS[r[[2]], r[[3]], r[[4]], r[[5]]]},\n    {r[[1]], NumberForm[rs, {8, 1}], ScientificForm[eEkv[rs, r[[3]], r[[5]]], 4]}]], tezletkishler],\n TableHeadings -> {None, {\"tezletkish\", \"\:221as, GeV\", \"E_ekv (n\:0131shana), GeV\"}}]", "Input"],
+
+Cell["(* Bosa\:01f5a energiyalar\:0131 *)\nmth = 4 mp;                         (* p + p -> p + p + p + p\:0304 *)\neth = (mth^2 - 2 mp^2)/(2 mp);\nPrint[\"p + p \:2192 p + p + p + p\:0304: n\:0131shanada T_bos = \", eth - mp, \" GeV;  kollayderde h\:00e1r d\:00e1ste ush\:0131n T_bos = \", mth/2 - mp, \" GeV\"];\nmZ = 91.1876;\nPrint[\"e\:207ae\:207b \:2192 Z\:2070: kollayderde E = \", mZ/2, \" GeV;  n\:0131shanada E = \", ScientificForm[eEkv[mZ, me, me], 3], \" GeV\"];\n(* Kesilisiw m\:00fayeshini\:0144 t\:00e1siri *)\nTableForm[Table[{a, NumberForm[sqrtS[6800, mp, 6800, mp, Pi - a 10^-3], {10, 4}]}, {a, {0, 0.285, 10, 100}}],\n TableHeadings -> {None, {\"kesilisiw m\:00fayeshi, mrad\", \"LHC \:221as, GeV\"}}]", "Input"],
+
+Cell["9. \:00d3z betinshe or\:0131nlaw ush\:0131n taps\:0131rmalar", "Section"],
+
+Cell["1. B = 1.2 T, R = 0.8 m siklotronda deytron h\:00e1m \:03b1-b\:00f3leksheler ush\:0131n siklotron jiyiligin h\:00e1m maksimal energiyan\:0131 (klassikal\:0131q h\:00e1m relyativistlik formulalar boy\:0131nsha) esapla\:0144.", "Text"],
+
+Cell["2. 3-b\:00f3limdegi modelde f_JJ ni f_c0 dan 0.5% kishi etip al\:0131\:0144. Relyativistlik modelde T_max qalay \:00f3zgeredi? Nege?", "Text"],
+
+Cell["3. V0 = 50, 100, 200 kV ush\:0131n T_max \:221d \:221aV0 n\:0131zaml\:0131l\:0131\:01f5\:0131n tekseri\:0144.", "Text"],
+
+Cell["4. Siklotron modelin elektronlar ush\:0131n iske t\:00fasiri\:0144 h\:00e1m n\:00e1tiyjeni t\:00fasindiri\:0144.", "Text"],
+
+Cell["5. Sinxrociklotronda \:03c6_s = 0\:00b0, 30\:00b0, 60\:00b0, 80\:00b0 ush\:0131n fazal\:0131q terbelislerdi h\:00e1m tut\:0131p qal\:0131natu\:01f5\:0131n fazalar aral\:0131\:01f5\:0131n izertle\:0144.", "Text"],
+
+Cell["6. \:03c1 = 2804 m, C = 26.66 km sinxrotronda protonlard\:0131 450 GeV-tan 7 TeV-qa shekem 20 minutta tezletiw ush\:0131n B(t) h\:00e1m kerekli V\:00b7sin\:03c6_s ti tab\:0131\:0144.", "Text"],
+
+Cell["7. HERA ush\:0131n \:221as ti h\:00e1m ekvivalent qoz\:01f5almaytu\:01f5\:0131n n\:0131shanal\:0131 t\:00e1jiriybedegi elektron energiyas\:0131n esapla\:0144.", "Text"],
+
+Cell["8. 7-b\:00f3limde \:03c6_s = 0\:00b0, 60\:00b0 al\:0131p, separatrisa ishindegi oblastt\:0131\:0144 \:00f3lshemlerini\:0144 \:00f3zgeriwin sal\:0131st\:0131r\:0131\:0144.", "Text"],
+
+Cell["Qada\:01f5alaw sorawlar\:0131", "Section"],
+
+Cell["1. Siklotronn\:0131\:0144 islew principi nege tiykarlan\:01f5an? Sinxronl\:0131q sh\:00e1rti qanday?", "Text"],
+
+Cell["2. Ne ush\:0131n klassikal\:0131q siklotronda b\:00f3lekshelerdi sheksiz tezletiw m\:00famkin emes?", "Text"],
+
+Cell["3. Sinxrociklotron, izoxronl\:0131q siklotron h\:00e1m sinxrotronn\:0131\:0144 ay\:0131rmash\:0131l\:0131\:01f5\:0131 nede?", "Text"],
+
+Cell["4. Faza turaql\:0131l\:0131\:01f5\:0131 (avtofazirovka) principin t\:00fasindiri\:0144.", "Text"],
+
+Cell["5. Sinxrotronl\:0131q nurlan\:0131w ne ush\:0131n elektron tezletkishlerini\:0144 energiyas\:0131n sheklep turad\:0131? U0 \:221d E\:2074/(m\:2074\:03c1) baylan\:0131s\:0131n t\:00fasindiri\:0144.", "Text"],
+
+Cell["6. Ne ush\:0131n joqar\:0131 energiyalar fizikas\:0131nda kollayderler qoz\:01f5almaytu\:01f5\:0131n n\:0131shanal\:0131 tezletkishlerden effektivli?", "Text"],
+
+Cell["7. Magnit qatt\:0131l\:0131\:01f5\:0131 B\:03c1 degen ne? On\:0131 impuls arqal\:0131 qalay a\:0144latad\:0131?", "Text"]
+},
+WindowSize->{1200, 800},
+StyleDefinitions->"Default.nb"
+]

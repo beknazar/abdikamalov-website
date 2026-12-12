@@ -1,0 +1,208 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+Notebook[{
+
+Cell["Kompyuterlik praktikum \:2116 14", "Title"],
+
+Cell["Tart\:0131l\:0131s maydan\:0131nda\:01f5\:0131 qoz\:01f5al\:0131s. Kepler n\:0131zamlar\:0131", "Subtitle"],
+
+Cell["Mexanika boy\:0131nsha kompyuterlik praktikum \:2022 Wolfram Mathematica", "Subsubtitle"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+
+Cell["Nyutonn\:0131\:0144 b\:00fatkil \:00e1lemlik tart\:0131l\:0131s n\:0131zam\:0131 tiykar\:0131nda planetalar h\:00e1m joldaslard\:0131\:0144 qoz\:01f5al\:0131s\:0131n sanl\:0131 modellestiriw; Keplerdi\:0144 \:00fash n\:0131zam\:0131n sanl\:0131 t\:00e1jiriybe j\:00e1rdeminde tekseriw; birinshi h\:00e1m ekinshi kosmosl\:0131q tezliklerdi\:0144 fizikal\:0131q m\:00e1nisin \:00fayreniw; eki dene m\:00e1selesin bir dene m\:00e1selesine keltiriw us\:0131l\:0131n me\:0144geriw; sanl\:0131 integrallaw us\:0131llar\:0131n\:0131\:0144 saqlan\:0131w n\:0131zamlar\:0131n qanshelli an\:0131q or\:0131nlaw\:0131n sal\:0131st\:0131r\:0131w.", "Text"],
+
+Cell["Q\:0131sqasha teoriya", "Section"],
+
+Cell["B\:00fatkil \:00e1lemlik tart\:0131l\:0131s n\:0131zam\:0131:  F = G m\:2081 m\:2082 / r\:00b2.  Massas\:0131 M bol\:01f5an qoz\:01f5almaytu\:01f5\:0131n oray \:00e1tirap\:0131nda qoz\:01f5alatu\:01f5\:0131n deneni\:0144 qoz\:01f5al\:0131s te\:0144lemesi:", "Text"],
+
+Cell["d\:00b2r/dt\:00b2 = \:2212 G M r / r\:00b3", "DisplayFormula"],
+
+Cell["Keplerdi\:0144 n\:0131zamlar\:0131:", "Text"],
+
+Cell["H\:00e1r bir planeta ellips boy\:0131nsha qoz\:01f5alad\:0131, Quyash ellipsti\:0144 fokuslar\:0131n\:0131\:0144 birinde jaylasad\:0131:  r(\:03b8) = p / (1 + e cos \:03b8),  p = a(1 \:2212 e\:00b2).", "ItemNumbered"],
+
+Cell["Planetan\:0131\:0144 radius-vektor\:0131 te\:0144 waq\:0131t aral\:0131qlar\:0131nda te\:0144 maydanlar s\:0131zad\:0131: dS/dt = L/(2m) = const (impuls momentini\:0144 saqlan\:0131w n\:0131zam\:0131).", "ItemNumbered"],
+
+Cell["Aylan\:0131w d\:00e1wirlerini\:0144 kvadratlar\:0131 orbitalard\:0131\:0144 \:00falken yar\:0131m k\:00f3sherlerini\:0144 kublar\:0131na proporcional:  T\:00b2/a\:00b3 = 4\:03c0\:00b2/(GM).", "ItemNumbered"],
+
+Cell["Kosmosl\:0131q tezlikler:  v\:2081 = \:221a(GM/R) \:2014 birinshi (she\:0144berlik), v\:2082 = \:221a(2GM/R) = \:221a2\:00b7v\:2081 \:2014 ekinshi (parabolal\:0131q). Orbitan\:0131\:0144 t\:00fari birlik massa\:01f5a tuwra keletu\:01f5\:0131n tol\:0131q energiyan\:0131\:0144 belgisi menen an\:0131qlanad\:0131:  E = v\:00b2/2 \:2212 GM/r;  E < 0 \:2014 ellips (dara ja\:01f5dayda she\:0144ber),  E = 0 \:2014 parabola,  E > 0 \:2014 giperbola.", "Text"],
+
+Cell["Eki dene m\:00e1selesi:  r = r\:2082 \:2212 r\:2081,  keltirilgen massa \:03bc = m\:2081m\:2082/(m\:2081 + m\:2082).  Sal\:0131st\:0131rmal\:0131 qoz\:01f5al\:0131s te\:0144lemesi  \:03bc d\:00b2r/dt\:00b2 = \:2212G m\:2081m\:2082 r/r\:00b3  massas\:0131 (m\:2081 + m\:2082) bol\:01f5an qoz\:01f5almaytu\:01f5\:0131n oray \:00e1tirap\:0131nda\:01f5\:0131 bir dene qoz\:01f5al\:0131s\:0131na ekvivalent; massalar oray\:0131 te\:0144 \:00f3lshewli tuwr\:0131 s\:0131z\:0131ql\:0131 qoz\:01f5alad\:0131 (yamasa t\:0131n\:0131shl\:0131qta bolad\:0131).", "Text"],
+
+Cell["Birlikler: aral\:0131q \:2014 astronomiyal\:0131q birlik (AB), waq\:0131t \:2014 j\:0131l, massa \:2014 Quyash massas\:0131. Bul sistemada  G\:00b7M\:2609 = 4\:03c0\:00b2 AB\:00b3/j\:0131l\:00b2  h\:00e1m Jer ush\:0131n T = 1 j\:0131l, a = 1 AB.", "Text"],
+
+Cell["0. Baslan\:01f5\:0131sh sazlawlar", "Section"],
+
+Cell["Kodlar izbe-iz or\:0131nlan\:0131w\:0131 kerek: h\:00e1r bir kod uyash\:0131\:01f5\:0131na Shift+Enter bas\:0131\:0144 yamasa menyudan Evaluation \:2192 Evaluate Notebook ta\:0144la\:0144. Wolfram Mathematica 12.0 h\:00e1m onnan joqar\:0131 versiyalar ush\:0131n arnal\:01f5an.", "Text"],
+
+Cell["ClearAll[\"Global`*\"];\nGM = 4. Pi^2;   (* G\:00b7M_Quyash, AB\:00b3/j\:0131l\:00b2 *)\n(* Orayl\:0131q maydanda\:01f5\:0131 qoz\:01f5al\:0131s te\:0144lemelerin sheshiwshi funkciya.\n   Baslan\:01f5\:0131sh waq\:0131tta dene (x0, 0) noqat\:0131nda, tezligi (0, vy0). *)\norbita[x0_, vy0_, tmax_, gm_: GM] := First@NDSolve[{\n     x''[t] == -gm x[t]/(x[t]^2 + y[t]^2)^(3/2),\n     y''[t] == -gm y[t]/(x[t]^2 + y[t]^2)^(3/2),\n     x[0] == x0, y[0] == 0, x'[0] == 0, y'[0] == vy0},\n    {x, y}, {t, 0, tmax},\n    PrecisionGoal -> 10, AccuracyGoal -> 10, MaxSteps -> Infinity];\n(* Birlik massa\:01f5a tuwra keletu\:01f5\:0131n tol\:0131q energiya *)\nenergiya[r_, v_, gm_: GM] := v^2/2 - gm/r;\n(* Baslan\:01f5\:0131sh sh\:00e1rtler boy\:0131nsha orbitan\:0131\:0144 teoriyal\:0131q parametrleri *)\nparametrler[x0_, vy0_, gm_: GM] := Module[{en, L, a, e},\n   en = energiya[x0, vy0, gm]; L = x0 vy0;\n   a = -gm/(2 en); e = Sqrt[Max[0, 1 + 2 en L^2/gm^2]];\n   <|\"a\" -> a, \"e\" -> e, \"p\" -> L^2/gm, \"T\" -> 2 Pi Sqrt[a^3/gm],\n     \"E\" -> en, \"L\" -> L|>];", "Input"],
+
+Cell["1. Planeta orbitas\:0131n sanl\:0131 modellestiriw", "Section"],
+
+Cell["Qoz\:01f5al\:0131s te\:0144lemesin dekart koordinatalar\:0131nda jazam\:0131z:  x'' = \:2212GM x/(x\:00b2 + y\:00b2)^{3/2},  y'' = \:2212GM y/(x\:00b2 + y\:00b2)^{3/2}.  Baslan\:01f5\:0131sh waq\:0131tta planeta perigeliyde (x\:2080, 0) noqat\:0131nda jaylasqan, tezligi y k\:00f3sherine parallel h\:00e1m she\:0144berlik tezlikten 1.2 ese \:00falken.", "Text"],
+
+Cell["x0 = 1.;                  (* perigeliy aral\:0131\:01f5\:0131, AB *)\nvc = Sqrt[GM/x0];         (* she\:0144berlik tezlik, AB/j\:0131l (= 2\:03c0) *)\nvy0 = 1.2 vc;             (* baslan\:01f5\:0131sh tezlik *)\npar = parametrler[x0, vy0];\n{a1, e1, p1, T1, E1, L1} = par /@ {\"a\", \"e\", \"p\", \"T\", \"E\", \"L\"};\nPrint[\"E = \", E1, \" AB\:00b2/j\:0131l\:00b2  (E < 0 \:2192 ellips);   a = \", a1,\n  \" AB,   e = \", e1, \",   T = \", T1, \" j\:0131l\"];\nsol = orbita[x0, vy0, 3 T1];\n{xs, ys} = {x, y} /. sol;", "Input"],
+
+Cell["ParametricPlot[{xs[t], ys[t]}, {t, 0, 3 T1},\n PlotStyle -> Thick, PlotPoints -> 300, AspectRatio -> Automatic, PlotRange -> All,\n Epilog -> {Orange, Disk[{0, 0}, 0.07], Blue, Disk[{x0, 0}, 0.04]},\n Frame -> True, FrameLabel -> {\"x, AB\", \"y, AB\"}, GridLines -> Automatic,\n PlotLabel -> \"Planeta orbitas\:0131 (3 aylan\:0131w)\", ImageSize -> 500]", "Input"],
+
+Cell["H\:00e1r q\:0131yl\:0131 baslan\:01f5\:0131sh tezliklerde orbitalar qalay \:00f3zgeretu\:01f5\:0131n\:0131n k\:00f3reyik:", "Text"],
+
+Cell["ks = {0.7, 0.85, 1.0, 1.1, 1.2, 1.3};\nTmax = parametrler[x0, Max[ks] vc][\"T\"];\nsols = Table[orbita[x0, k vc, Tmax], {k, ks}];\nParametricPlot[Evaluate[Table[{x[t], y[t]} /. s, {s, sols}]], {t, 0, Tmax},\n PlotPoints -> 300, AspectRatio -> Automatic, PlotRange -> All, Frame -> True,\n FrameLabel -> {\"x, AB\", \"y, AB\"}, Epilog -> {Orange, Disk[{0, 0}, 0.08]},\n PlotLegends -> Table[Row[{\"v\:2080 = \", k, \" v_c,  e = \",\n     Round[parametrler[x0, k vc][\"e\"], 0.01]}], {k, ks}],\n PlotLabel -> \"Baslan\:01f5\:0131sh tezlikke baylan\:0131sl\:0131 orbitalar\", ImageSize -> 550]", "Input"],
+
+Cell["Planeta qoz\:01f5al\:0131s\:0131n\:0131\:0144 animaciyas\:0131 (q\:0131z\:0131l strelka \:2014 tezlik vektor\:0131). Perigeliyde planeta tez, afeliyde \:00e1ste qoz\:01f5alad\:0131:", "Text"],
+
+Cell["Manipulate[\n Graphics[{\n   {LightGray, Line[Table[{xs[s], ys[s]}, {s, 0, T1, T1/300}]]},\n   {Orange, Disk[{0, 0}, 0.1]},\n   {Gray, Dashed, Line[{{0, 0}, {xs[tt], ys[tt]}}]},\n   {Blue, Disk[{xs[tt], ys[tt]}, 0.06]},\n   {Red, Arrowheads[0.03],\n    Arrow[{{xs[tt], ys[tt]}, {xs[tt], ys[tt]} + 0.08 {xs'[tt], ys'[tt]}}]}},\n  PlotRange -> {{-2.9, 1.8}, {-1.9, 1.9}}, Frame -> True, ImageSize -> 450,\n  PlotLabel -> Row[{\"t = \", NumberForm[tt, {4, 3}], \" j\:0131l,   |v| = \",\n     NumberForm[Norm[{xs'[tt], ys'[tt]}], {4, 2}], \" AB/j\:0131l\"}]],\n {{tt, 0, \"t, j\:0131l\"}, 0, T1, Appearance -> \"Labeled\"}, SaveDefinitions -> True]", "Input"],
+
+Cell["2. Keplerdi\:0144 birinshi n\:0131zam\:0131: orbita \:2014 ellips", "Section"],
+
+Cell["Sanl\:0131 esaplan\:01f5an orbitan\:0131\:0144 ellips ekenin \:00fash us\:0131l menen tekseremiz: (a) r_min h\:00e1m r_max boy\:0131nsha a h\:00e1m e ni an\:0131qlap, teoriyal\:0131q m\:00e1nisler menen sal\:0131st\:0131r\:0131w; (b) traektoriyan\:0131\:0144 h\:00e1r bir noqat\:0131nan eki fokusqa shekemgi aral\:0131qlard\:0131\:0144 qos\:0131nd\:0131s\:0131 turaql\:0131 ekenin tekseriw: |r \:2212 F\:2081| + |r \:2212 F\:2082| = 2a; (c) sanl\:0131 noqatlard\:0131 r(\:03b8) = p/(1 + e cos \:03b8) teoriyal\:0131q iymeklik penen sal\:0131st\:0131r\:0131w.", "Text"],
+
+Cell["(a) Orbita parametrleri", "Subsection"],
+
+Cell["rlist = Table[Norm[{xs[t], ys[t]}], {t, 0, T1, T1/5000}];\n{rmin, rmax} = {Min[rlist], Max[rlist]};\naN = (rmin + rmax)/2; eN = (rmax - rmin)/(rmax + rmin);\nGrid[{{\"\", \"Sanl\:0131\", \"Teoriyal\:0131q\", \"Sal\:0131st\:0131rmal\:0131 q\:00e1telik\"},\n  {\"a, AB\", NumberForm[aN, 10], NumberForm[a1, 10], ScientificForm[Abs[aN - a1]/a1, 3]},\n  {\"e\", NumberForm[eN, 10], NumberForm[e1, 10], ScientificForm[Abs[eN - e1]/e1, 3]}},\n Frame -> All, Background -> {None, {LightBlue, None}}]", "Input"],
+
+Cell["(b) Fokuslar\:01f5a shekemgi aral\:0131qlar qos\:0131nd\:0131s\:0131", "Subsection"],
+
+Cell["f2 = {-2 aN eN, 0};    (* ekinshi fokus; birinshi fokus F\:2081 = {0, 0} \:2014 Quyash *)\notk[t_] := (Norm[{xs[t], ys[t]}] + Norm[{xs[t], ys[t]} - f2] - 2 aN)/(2 aN);\nPrint[\"max|r\:2081 + r\:2082 \:2212 2a|/2a = \",\n  ScientificForm[Max[Abs[Table[otk[t], {t, 0, T1, T1/2000}]]], 3]];\nPlot[otk[t], {t, 0, T1}, PlotRange -> All, Frame -> True, GridLines -> Automatic,\n FrameLabel -> {\"t, j\:0131l\", \"(r\:2081 + r\:2082 \:2212 2a)/2a\"},\n PlotLabel -> \"Fokuslar\:01f5a shekemgi aral\:0131qlar qos\:0131nd\:0131s\:0131n\:0131\:0144 turaql\:0131l\:0131\:01f5\:0131\", ImageSize -> 500]", "Input"],
+
+Cell["(c) Teoriyal\:0131q ellips penen sal\:0131st\:0131r\:0131w", "Subsection"],
+
+Cell["devR = Max@Table[With[{xx = xs[t], yy = ys[t]},\n     With[{r = Sqrt[xx^2 + yy^2]}, Abs[r - p1/(1 + e1 xx/r)]/r]], {t, 0, T1, T1/2000}];\nPrint[\"r(\:03b8) teoriyal\:0131q iymeklikten maksimal sal\:0131st\:0131rmal\:0131 aw\:0131tq\:0131w: \", ScientificForm[devR, 3]];\nShow[\n PolarPlot[p1/(1 + e1 Cos[th]), {th, 0, 2 Pi}, PlotStyle -> {Red, Thick}],\n ListPlot[Table[{xs[t], ys[t]}, {t, 0, T1, T1/40}], PlotStyle -> {Blue, PointSize[0.015]}],\n Graphics[{Orange, Disk[{0, 0}, 0.07], Black, PointSize[0.02], Point[f2], Point[{-aN eN, 0}],\n   Text[Style[\"F\:2082\", 14], f2 + {0, 0.18}], Text[Style[\"oray\", 12], {-aN eN, 0.18}],\n   Text[Style[\"F\:2081 (Quyash)\", 12], {0.1, 0.22}]}],\n PlotRange -> All, AspectRatio -> Automatic, Frame -> True, FrameLabel -> {\"x, AB\", \"y, AB\"},\n PlotLabel -> \"Keplerdi\:0144 1-n\:0131zam\:0131: sanl\:0131 noqatlar (k\:00f3k) h\:00e1m teoriyal\:0131q ellips (q\:0131z\:0131l)\",\n ImageSize -> 500]", "Input"],
+
+Cell["3. Keplerdi\:0144 ekinshi n\:0131zam\:0131: te\:0144 waq\:0131tta te\:0144 maydanlar", "Section"],
+
+Cell["Radius-vektord\:0131\:0144 waq\:0131t birligi ishinde s\:0131zatu\:01f5\:0131n maydan\:0131 \:2014 sektorl\:0131q tezlik:  dS/dt = (x y' \:2212 y x')/2 = L/2.  Bul shama turaql\:0131 bol\:0131w\:0131 kerek, al tezlik moduli |v| orbita boy\:0131nsha \:00f3zgeredi.", "Text"],
+
+Cell["sektor[t_] := (xs[t] ys'[t] - ys[t] xs'[t])/2;     (* dS/dt *)\nsv = Table[sektor[t], {t, 0, 2 T1, T1/1000}];\nPrint[\"dS/dt: ortasha = \", NumberForm[Mean[sv], 10], \",   L/2 = \", NumberForm[L1/2, 10],\n  \",   (max \:2212 min)/ortasha = \", ScientificForm[(Max[sv] - Min[sv])/Mean[sv], 3]];\nPlot[{sektor[t], Norm[{xs'[t], ys'[t]}]/2}, {t, 0, 2 T1}, PlotRange -> {0, 4.5},\n PlotStyle -> {{Blue, Thick}, {Red, Dashed}}, Frame -> True, GridLines -> Automatic,\n FrameLabel -> {\"t, j\:0131l\", \"dS/dt, AB\:00b2/j\:0131l\"},\n PlotLegends -> {\"dS/dt (sektorl\:0131q tezlik)\", \"|v|/2 (sal\:0131st\:0131r\:0131w ush\:0131n)\"},\n PlotLabel -> \"Sektorl\:0131q tezlik turaql\:0131, al tezlik moduli \:00f3zgeredi\", ImageSize -> 550]", "Input"],
+
+Cell["D\:00e1wirdi n = 12 te\:0144 waq\:0131t aral\:0131\:01f5\:0131na b\:00f3lip, h\:00e1r bir aral\:0131qta radius-vektor s\:0131z\:01f5an maydand\:0131 esaplaym\:0131z h\:00e1m ellips maydan\:0131n\:0131\:0144 n-den birine (\:03c0ab/n) te\:0144ligin tekseremiz:", "Text"],
+
+Cell["n = 12; dt = T1/n;\nareas = Table[NIntegrate[sektor[t], {t, k dt, (k + 1) dt}, PrecisionGoal -> 10], {k, 0, n - 1}];\nb1 = a1 Sqrt[1 - e1^2];\nPrint[\"Maydanlar: \", NumberForm[areas, 8]];\nPrint[\"Teoriya: \:03c0ab/n = \", NumberForm[Pi a1 b1/n, 8],\n  \";   sal\:0131st\:0131rmal\:0131 tarqal\:0131w = \", ScientificForm[(Max[areas] - Min[areas])/Mean[areas], 3]];\nGraphics[{\n  Table[{ColorData[97][k + 1], Opacity[0.7], EdgeForm[Gray],\n    Polygon[Join[{{0, 0}}, Table[{xs[t], ys[t]}, {t, k dt, (k + 1) dt, dt/40}]]]}, {k, 0, n - 1}],\n  Orange, Disk[{0, 0}, 0.07]},\n Frame -> True, FrameLabel -> {\"x, AB\", \"y, AB\"}, ImageSize -> 500,\n PlotLabel -> \"Te\:0144 waq\:0131t aral\:0131qlar\:0131nda (T/12) s\:0131z\:0131l\:01f5an maydanlar\"]", "Input"],
+
+Cell["BarChart[areas, ChartLabels -> Range[n], ChartStyle -> 97, PlotRange -> {0, 1.3 Max[areas]},\n GridLines -> {None, {Pi a1 b1/n}}, Frame -> True, FrameLabel -> {\"aral\:0131q nomeri\", \"S, AB\:00b2\"},\n PlotLabel -> \"H\:00e1r bir aral\:0131qta\:01f5\:0131 maydanlar (gorizontal s\:0131z\:0131q \:2014 \:03c0ab/n)\", ImageSize -> 500]", "Input"],
+
+Cell["4. Keplerdi\:0144 \:00fashinshi n\:0131zam\:0131: T\:00b2 ~ a\:00b3", "Section"],
+
+Cell["D\:00e1wirdi sanl\:0131 t\:00farde an\:0131qlaw ush\:0131n WhenEvent qollanam\:0131z: perigeliyden sh\:0131qqan planeta afeliyde y = 0 s\:0131z\:0131\:01f5\:0131n kesip \:00f3tedi, bul waq\:0131t T/2 ge te\:0144. \:00dalken yar\:0131m k\:00f3sherleri h\:00e1r q\:0131yl\:0131, ekscentrisitetleri tos\:0131nnan al\:0131n\:01f5an orbitalar ush\:0131n T\:00b2/a\:00b3 qatnas\:0131n esaplaym\:0131z.", "Text"],
+
+Cell["dawir[rp_, vp_, gm_: GM] := First[Flatten[Reap[\n      NDSolve[{x''[t] == -gm x[t]/(x[t]^2 + y[t]^2)^(3/2),\n        y''[t] == -gm y[t]/(x[t]^2 + y[t]^2)^(3/2),\n        x[0] == rp, y[0] == 0, x'[0] == 0, y'[0] == vp,\n        WhenEvent[y[t] == 0, If[x[t] < 0, Sow[2 t]; \"StopIntegration\"]]},\n       {x, y}, {t, 0, 10^4}, PrecisionGoal -> 10, AccuracyGoal -> 10,\n       MaxSteps -> Infinity]][[2]]]];\nSeedRandom[14];\naList = {0.4, 0.7, 1., 1.5, 2.5, 4., 6., 10., 20., 30.};\neList = RandomReal[{0, 0.8}, Length[aList]];\nres = Table[Module[{a = aList[[i]], e = eList[[i]], rp, vp, tp},\n    rp = a (1 - e);                          (* perigeliy aral\:0131\:01f5\:0131 *)\n    vp = Sqrt[GM (1 + e)/(a (1 - e))];       (* perigeliydegi tezlik *)\n    tp = dawir[rp, vp];\n    {a, e, tp, tp^2/a^3}], {i, Length[aList]}];\nGrid[Prepend[Map[NumberForm[#, 8] &, res, {2}], {\"a, AB\", \"e\", \"T, j\:0131l\", \"T\:00b2/a\:00b3\"}],\n Frame -> All, Background -> {None, {LightBlue, None}}]", "Input"],
+
+Cell["lm = LinearModelFit[Log[res[[All, {1, 3}]]], u, u];\nPrint[\"log T = c + n\:00b7log a :   n = \", NumberForm[lm[\"BestFitParameters\"][[2]], 8],\n  \"  (teoriya 1.5),   c = \", ScientificForm[lm[\"BestFitParameters\"][[1]], 3], \"  (teoriya 0)\"];\nPrint[\"Juwmaq: d\:00e1wir tek \:00falken yar\:0131m k\:00f3sherge baylan\:0131sl\:0131, ekscentrisitetke baylan\:0131sl\:0131 emes.\"];", "Input"],
+
+Cell["Quyash sistemas\:0131n\:0131\:0144 planetalar\:0131 ush\:0131n haq\:0131yq\:0131y ma\:01f5l\:0131wmatlar:", "Text"],
+
+Cell["planetalar = {{\"Merkuriy\", 0.387, 0.241}, {\"Venera\", 0.723, 0.615}, {\"Jer\", 1.000, 1.000},\n   {\"Mars\", 1.524, 1.881}, {\"Yupiter\", 5.203, 11.862}, {\"Saturn\", 9.537, 29.457},\n   {\"Uran\", 19.19, 84.01}, {\"Neptun\", 30.07, 164.8}};\nGrid[Prepend[{#1, #2, #3, NumberForm[#3^2/#2^3, 4]} & @@@ planetalar,\n  {\"Planeta\", \"a, AB\", \"T, j\:0131l\", \"T\:00b2/a\:00b3\"}], Frame -> All, Background -> {None, {LightBlue, None}}]", "Input"],
+
+Cell["Show[\n LogLogPlot[s^(3/2), {s, 0.25, 40}, PlotStyle -> Black],\n ListLogLogPlot[res[[All, {1, 3}]], PlotStyle -> {Blue, PointSize[0.02]}],\n ListLogLogPlot[Callout[{#2, #3}, #1] & @@@ planetalar, PlotStyle -> {Red, PointSize[0.015]}],\n Frame -> True, GridLines -> Automatic, FrameLabel -> {\"a, AB\", \"T, j\:0131l\"}, ImageSize -> 550,\n PlotLabel -> \"Keplerdi\:0144 3-n\:0131zam\:0131: s\:0131z\:0131q \:2014 T = a^(3/2), k\:00f3k \:2014 modellestiriw, q\:0131z\:0131l \:2014 planetalar\"]", "Input"],
+
+Cell["5. Kosmosl\:0131q tezlikler. Jasalma joldaslar", "Section"],
+
+Cell["5.1. Planetalar ush\:0131n birinshi h\:00e1m ekinshi kosmosl\:0131q tezlikler", "Subsection"],
+
+Cell["Gc = 6.674*^-11;   (* tart\:0131l\:0131s turaql\:0131s\:0131, N\:00b7m\:00b2/kg\:00b2 *)\ndeneler = {{\"Merkuriy\", 3.301*^23, 2.440*^6}, {\"Venera\", 4.867*^24, 6.052*^6},\n   {\"Jer\", 5.972*^24, 6.371*^6}, {\"Ay\", 7.342*^22, 1.737*^6}, {\"Mars\", 6.417*^23, 3.390*^6},\n   {\"Yupiter\", 1.898*^27, 6.991*^7}, {\"Quyash\", 1.989*^30, 6.957*^8}};\nGrid[Prepend[{#1, ScientificForm[#2, 4], Round[#3/1000],\n     NumberForm[Sqrt[Gc #2/#3]/1000, {5, 2}], NumberForm[Sqrt[2 Gc #2/#3]/1000, {5, 2}]} & @@@ deneler,\n  {\"Dene\", \"M, kg\", \"R, km\", \"v\:2081, km/s\", \"v\:2082, km/s\"}],\n Frame -> All, Background -> {None, {LightBlue, None}}]", "Input"],
+
+Cell["5.2. Jer joldaslar\:0131: geostacionar orbita h\:00e1m XKS", "Subsection"],
+
+Cell["Geostacionar joldast\:0131\:0144 aylan\:0131w d\:00e1wiri juld\:0131zl\:0131q sutka\:01f5a te\:0144 (T = 86164 s). Keplerdi\:0144 3-n\:0131zam\:0131nan  r = (GM T\:00b2/4\:03c0\:00b2)^{1/3}.", "Text"],
+
+Cell["MJ = 5.972*^24; RJ = 6.371*^6;\nv1J = Sqrt[Gc MJ/RJ]; v2J = Sqrt[2] v1J;\nTsut = 86164.1;                              (* juld\:0131zl\:0131q sutka, s *)\nrGeo = (Gc MJ Tsut^2/(4 Pi^2))^(1/3);\nrX = RJ + 420*^3;                            (* XKS orbitas\:0131, h = 420 km *)\nColumn[{\n  Row[{\"Jer:  v\:2081 = \", NumberForm[v1J/1000, {5, 3}], \" km/s,   v\:2082 = \",\n    NumberForm[v2J/1000, {5, 3}], \" km/s\"}],\n  Row[{\"Geostacionar orbita:  r = \", Round[rGeo/1000], \" km,   h = \",\n    Round[(rGeo - RJ)/1000], \" km,   v = \", NumberForm[2 Pi rGeo/Tsut/1000, {4, 3}], \" km/s\"}],\n  Row[{\"XKS (h = 420 km):  v = \", NumberForm[Sqrt[Gc MJ/rX]/1000, {4, 3}], \" km/s,   T = \",\n    NumberForm[2 Pi Sqrt[rX^3/(Gc MJ)]/60, {4, 1}], \" minut\"}]}]", "Input"],
+
+Cell["5.3. \:00abNyuton tob\:0131\:00bb: baslan\:01f5\:0131sh tezlik h\:00e1m orbita t\:00fari", "Subsection"],
+
+Cell["\:00d3lshemsiz birlikler: aral\:0131q birligi \:2014 Jer radius\:0131 R, tezlik birligi \:2014 v\:2081, waq\:0131t birligi \:2014 R/v\:2081 \:2248 805 s; bul birliklerde GM = 1. Dene Jer betinen h = 0.2R biyiklikten (Nyuton taw\:0131nan) gorizont boy\:0131nsha at\:0131lad\:0131. v_loc = \:221a(1/r\:2080) \:2014 us\:0131 biyikliktegi she\:0144berlik tezlik.", "Text"],
+
+Cell["r0 = 1.2; vloc = Sqrt[1/r0];\nushiw[k_, tmax_] := First@NDSolve[{\n     x''[t] == -x[t]/(x[t]^2 + y[t]^2)^(3/2),\n     y''[t] == -y[t]/(x[t]^2 + y[t]^2)^(3/2),\n     x[0] == 0, y[0] == r0, x'[0] == k vloc, y'[0] == 0,\n     WhenEvent[x[t]^2 + y[t]^2 == 1, \"StopIntegration\"]},    (* Jerge tiygende toqtaw *)\n    {x, y}, {t, 0, tmax}, PrecisionGoal -> 10, AccuracyGoal -> 10, MaxSteps -> Infinity];\ntraektoriya[k_, tmax_, style_] := Module[{s, tend},\n   s = ushiw[k, tmax];\n   tend = (x /. s)[\"Domain\"][[1, 2]];\n   ParametricPlot[Evaluate[{x[t], y[t]} /. s], {t, 0, tend}, PlotStyle -> style, PlotPoints -> 200]];\nturi[k_] := With[{en = (k vloc)^2/2 - 1/r0},\n   Which[Abs[k - 1] < 10^-12, \"she\:0144ber\", en < -10^-9, \"ellips\",\n    Abs[en] <= 10^-9, \"parabola\", True, \"giperbola\"]];\nkList = {0.6, 0.8, 1.0, 1.2, Sqrt[2.], 1.6};\ncols = {Red, Orange, Darker[Green], Blue, Magenta, Purple};\nGrid[Prepend[Table[{NumberForm[k, 4], NumberForm[(k vloc)^2/2 - 1/r0, 4], turi[k]}, {k, kList}],\n  {\"v/v_loc\", \"E (\:00f3lshemsiz)\", \"orbita t\:00fari\"}], Frame -> All, Background -> {None, {LightBlue, None}}]", "Input"],
+
+Cell["Legended[\n Show[Graphics[{LightBlue, EdgeForm[Blue], Disk[{0, 0}, 1], Brown, Rectangle[{-0.06, 0.98}, {0.06, r0}]}],\n  Table[traektoriya[kList[[i]], 30, {cols[[i]], Thick}], {i, Length[kList]}],\n  PlotRange -> {{-4.5, 5.5}, {-4.2, 2.2}}, Frame -> True, AspectRatio -> Automatic,\n  FrameLabel -> {\"x / R\", \"y / R\"}, ImageSize -> 550,\n  PlotLabel -> \"Nyuton tob\:0131: baslan\:01f5\:0131sh tezlikke baylan\:0131sl\:0131 traektoriyalar\"],\n LineLegend[cols, Table[Row[{\"v = \", NumberForm[k, 4], \" v_loc  (\", turi[k], \")\"}], {k, kList}]]]", "Input"],
+
+Cell["Interaktiv model: baslan\:01f5\:0131sh tezlikti \:00f3zgertip, orbita t\:00farini\:0144 qalay \:00f3zgeretu\:01f5\:0131n\:0131n baqla\:0144.", "Text"],
+
+Cell["Manipulate[\n Show[Graphics[{LightBlue, EdgeForm[Blue], Disk[{0, 0}, 1]}],\n  traektoriya[k, 40, {Red, Thick}],\n  PlotRange -> {{-6, 6}, {-9, 3}}, Frame -> True, AspectRatio -> Automatic, ImageSize -> 450,\n  PlotLabel -> Row[{\"E = \", NumberForm[(k vloc)^2/2 - 1/r0, {3, 3}], \"   \:2192   \", turi[k]}]],\n {{k, 1., \"v / v_loc\"}, 0.5, 1.8, 0.01, Appearance -> \"Labeled\"}, SaveDefinitions -> True]", "Input"],
+
+Cell["6. Eki dene m\:00e1selesi", "Section"],
+
+Cell["G = 1 birliklerinde massalar\:0131 m\:2081 = 1 h\:00e1m m\:2082 = 0.3 bol\:01f5an eki deneni\:0144 qoz\:01f5al\:0131s\:0131n modellestiremiz. Baslan\:01f5\:0131sh sh\:00e1rtler massalar oray\:0131 koordinata bas\:0131nda h\:00e1m t\:0131n\:0131shl\:0131qta bolatu\:01f5\:0131nday etip saylan\:01f5an:  r\:2081 = \:2212(m\:2082/M) r,  r\:2082 = (m\:2081/M) r,  v\:2081 = \:2212(m\:2082/M) v,  v\:2082 = (m\:2081/M) v.", "Text"],
+
+Cell["m1 = 1.; m2 = 0.3; Mt = m1 + m2; mu = m1 m2/Mt;      (* G = 1 *)\nrel0 = {1., 0.}; vrel0 = {0., 1.1 Sqrt[Mt/1.]};    (* sal\:0131st\:0131rmal\:0131 r h\:00e1m v *)\n{r10, r20} = {-m2/Mt rel0, m1/Mt rel0};\n{v10, v20} = {-m2/Mt vrel0, m1/Mt vrel0};\npar2 = parametrler[rel0[[1]], vrel0[[2]], Mt];\nT2 = par2[\"T\"];\nPrint[\"Keltirilgen massa \:03bc = \", mu, \";   sal\:0131st\:0131rmal\:0131 orbita: a = \", par2[\"a\"],\n  \",  e = \", par2[\"e\"], \",  T = 2\:03c0\:221a(a\:00b3/G(m\:2081+m\:2082)) = \", T2];\nsol2 = With[{d3 = ((x2[t] - x1[t])^2 + (y2[t] - y1[t])^2)^(3/2)},\n   First@NDSolve[{\n      x1''[t] == m2 (x2[t] - x1[t])/d3, y1''[t] == m2 (y2[t] - y1[t])/d3,\n      x2''[t] == m1 (x1[t] - x2[t])/d3, y2''[t] == m1 (y1[t] - y2[t])/d3,\n      x1[0] == r10[[1]], y1[0] == r10[[2]], x2[0] == r20[[1]], y2[0] == r20[[2]],\n      x1'[0] == v10[[1]], y1'[0] == v10[[2]], x2'[0] == v20[[1]], y2'[0] == v20[[2]]},\n     {x1, y1, x2, y2}, {t, 0, 3 T2},\n     PrecisionGoal -> 10, AccuracyGoal -> 10, MaxSteps -> Infinity]];\n{X1, Y1, X2, Y2} = {x1, y1, x2, y2} /. sol2;\ntNum = t /. FindRoot[Y2[t] - Y1[t] == 0, {t, T2}];\nPrint[\"Sanl\:0131 d\:00e1wir T = \", tNum, \";   T\:00b2\:00b7G(m\:2081+m\:2082)/(4\:03c0\:00b2a\:00b3) = \", tNum^2 Mt/(4 Pi^2 par2[\"a\"]^3)];", "Input"],
+
+Cell["ParametricPlot[{{X1[t], Y1[t]}, {X2[t], Y2[t]}}, {t, 0, T2},\n PlotStyle -> {{Red, Thick}, {Blue, Thick}}, PlotLegends -> {\"1-dene (m\:2081 = 1)\", \"2-dene (m\:2082 = 0.3)\"},\n Epilog -> {Black, PointSize[0.02], Point[{0, 0}], Dotted, Line[{{X1[0], Y1[0]}, {X2[0], Y2[0]}}]},\n AspectRatio -> Automatic, Frame -> True, FrameLabel -> {\"x\", \"y\"},\n PlotLabel -> \"Massalar oray\:0131 sistemas\:0131nda\:01f5\:0131 orbitalar\", ImageSize -> 450]", "Input"],
+
+Cell["Sal\:0131st\:0131rmal\:0131 qoz\:01f5al\:0131s r = r\:2082 \:2212 r\:2081 di massas\:0131 (m\:2081 + m\:2082) bol\:01f5an qoz\:01f5almaytu\:01f5\:0131n oray \:00e1tirap\:0131nda\:01f5\:0131 bir dene m\:00e1selesini\:0144 sheshimi menen sal\:0131st\:0131ram\:0131z:", "Text"],
+
+Cell["solRel = orbita[rel0[[1]], vrel0[[2]], 3 T2, Mt];\nfarq = Max@Table[Norm[{X2[t] - X1[t], Y2[t] - Y1[t]} - ({x[t], y[t]} /. solRel)], {t, 0, 3 T2, 0.01}];\nPrint[\"Eki dene h\:00e1m bir dene sheshimleri aras\:0131nda\:01f5\:0131 maksimal ay\:0131rma: \", ScientificForm[farq, 3]];\nShow[ParametricPlot[{X2[t] - X1[t], Y2[t] - Y1[t]}, {t, 0, T2},\n  PlotStyle -> {Blue, Thickness[0.012], Opacity[0.5]}],\n ParametricPlot[Evaluate[{x[t], y[t]} /. solRel], {t, 0, T2}, PlotStyle -> {Red, Dashed}],\n Epilog -> {Black, PointSize[0.02], Point[{0, 0}]}, AspectRatio -> Automatic, Frame -> True,\n PlotRange -> All, ImageSize -> 450,\n PlotLabel -> \"r\:2082 \:2212 r\:2081 (k\:00f3k) h\:00e1m bir dene m\:00e1selesi (q\:0131z\:0131l punktir)\"]", "Input"],
+
+Cell["Saqlan\:0131w n\:0131zamlar\:0131n tekseriw", "Subsection"],
+
+Cell["Ekin[t_] := m1 (X1'[t]^2 + Y1'[t]^2)/2 + m2 (X2'[t]^2 + Y2'[t]^2)/2;\nEpot[t_] := -m1 m2/Sqrt[(X2[t] - X1[t])^2 + (Y2[t] - Y1[t])^2];\nEtol[t_] := Ekin[t] + Epot[t];\nLz[t_] := m1 (X1[t] Y1'[t] - Y1[t] X1'[t]) + m2 (X2[t] Y2'[t] - Y2[t] X2'[t]);\nPtol[t_] := {m1 X1'[t] + m2 X2'[t], m1 Y1'[t] + m2 Y2'[t]};\nRcm[t_] := {m1 X1[t] + m2 X2[t], m1 Y1[t] + m2 Y2[t]}/Mt;\ntg = Range[0, 3 T2, 0.01];\nGrid[{{\"Shama\", \"Maksimal \:00f3zgeris\"},\n  {\"|\:0394E/E\:2080|\", ScientificForm[Max[Abs[Etol /@ tg/Etol[0] - 1]], 3]},\n  {\"|\:0394L/L\:2080|\", ScientificForm[Max[Abs[Lz /@ tg/Lz[0] - 1]], 3]},\n  {\"|P| (tol\:0131q impuls)\", ScientificForm[Max[Norm /@ (Ptol /@ tg)], 3]},\n  {\"|R_cm| (massalar oray\:0131)\", ScientificForm[Max[Norm /@ (Rcm /@ tg)], 3]}},\n Frame -> All, Background -> {None, {LightBlue, None}}]", "Input"],
+
+Cell["Column[{\n  Plot[{Ekin[t], Epot[t], Etol[t]}, {t, 0, 3 T2}, Frame -> True, ImageSize -> 500,\n   PlotStyle -> {Automatic, Automatic, {Black, Thick}},\n   PlotLegends -> {\"kinetikal\:0131q\", \"potencial\", \"tol\:0131q\"}, PlotLabel -> \"Energiya\"],\n  Plot[{Etol[t]/Etol[0] - 1, Lz[t]/Lz[0] - 1}, {t, 0, 3 T2}, PlotRange -> All, Frame -> True,\n   ImageSize -> 500, PlotLegends -> {\"\:0394E/E\:2080\", \"\:0394L/L\:2080\"},\n   PlotLabel -> \"Energiya h\:00e1m impuls momentini\:0144 sal\:0131st\:0131rmal\:0131 \:00f3zgerisi\"]}]", "Input"],
+
+Cell["Massalar qatnas\:0131n\:0131\:0144 t\:00e1siri", "Subsection"],
+
+Cell["ekiDene[ma_, mb_] := Module[{M = ma + mb, vr, tp, s},\n   vr = 1.1 Sqrt[M];\n   tp = parametrler[1., vr, M][\"T\"];\n   s = With[{d3 = ((x2[t] - x1[t])^2 + (y2[t] - y1[t])^2)^(3/2)}, First@NDSolve[{\n        x1''[t] == mb (x2[t] - x1[t])/d3, y1''[t] == mb (y2[t] - y1[t])/d3,\n        x2''[t] == ma (x1[t] - x2[t])/d3, y2''[t] == ma (y1[t] - y2[t])/d3,\n        x1[0] == -mb/M, y1[0] == 0, x2[0] == ma/M, y2[0] == 0,\n        x1'[0] == 0, y1'[0] == -mb/M vr, x2'[0] == 0, y2'[0] == ma/M vr},\n       {x1, y1, x2, y2}, {t, 0, tp}, PrecisionGoal -> 10, AccuracyGoal -> 10]];\n   ParametricPlot[Evaluate[{{x1[t], y1[t]}, {x2[t], y2[t]}} /. s], {t, 0, tp},\n    PlotStyle -> {{Red, Thick}, {Blue, Thick}}, AspectRatio -> Automatic, Frame -> True,\n    Epilog -> {Black, PointSize[0.03], Point[{0, 0}]},\n    PlotLabel -> Row[{\"m\:2082/m\:2081 = \", mb/ma}], ImageSize -> 260]];\nGraphicsRow[{ekiDene[1., 0.01], ekiDene[1., 0.3], ekiDene[1., 1.]}, ImageSize -> 800]", "Input"],
+
+Cell["Manipulate[\n Graphics[{\n   {Pink, Line[Table[{X1[s], Y1[s]}, {s, 0, T2, T2/200}]]},\n   {LightBlue, Line[Table[{X2[s], Y2[s]}, {s, 0, T2, T2/200}]]},\n   {Gray, Dashed, Line[{{X1[tt], Y1[tt]}, {X2[tt], Y2[tt]}}]},\n   {Red, Disk[{X1[tt], Y1[tt]}, 0.07]}, {Blue, Disk[{X2[tt], Y2[tt]}, 0.045]},\n   {Black, PointSize[0.02], Point[Rcm[tt]]}},\n  PlotRange -> 1.3, Frame -> True, ImageSize -> 420,\n  PlotLabel -> \"Eki dene h\:00e1m olard\:0131\:0144 massalar oray\:0131 (qara noqat)\"],\n {{tt, 0, \"t\"}, 0, 3 T2, Appearance -> \"Labeled\"}, SaveDefinitions -> True]", "Input"],
+
+Cell["7. Sanl\:0131 us\:0131llard\:0131 sal\:0131st\:0131r\:0131w", "Section"],
+
+Cell["Qoz\:01f5al\:0131s te\:0144lemelerin q\:00e1demi h bol\:01f5an \:00e1piway\:0131 us\:0131llar menen integrallaym\:0131z: Eyler, Eyler\:2013Kromer (simplektikal\:0131q), Verle (tezlik formas\:0131nda\:01f5\:0131, simplektikal\:0131q) h\:00e1m Runge\:2013Kutta 4-t\:00e1rtipli (RK4) us\:0131l\:0131. Tol\:0131q energiya h\:00e1m impuls momentini\:0144 qanshelli saqlanatu\:01f5\:0131n\:0131n sal\:0131st\:0131ram\:0131z.", "Text"],
+
+Cell["acc[r_] := -GM r/Norm[r]^3;\nqademEyler[{r_, v_}, h_] := {r + h v, v + h acc[r]};\nqademEylerKromer[{r_, v_}, h_] := With[{vn = v + h acc[r]}, {r + h vn, vn}];\nqademVerle[{r_, v_}, h_] := Module[{vh = v + h/2 acc[r], rn},\n   rn = r + h vh; {rn, vh + h/2 acc[rn]}];\nqademRK4[{r_, v_}, h_] := Module[{k1r, k1v, k2r, k2v, k3r, k3v, k4r, k4v},\n   k1r = v; k1v = acc[r];\n   k2r = v + h/2 k1v; k2v = acc[r + h/2 k1r];\n   k3r = v + h/2 k2v; k3v = acc[r + h/2 k2r];\n   k4r = v + h k3v; k4v = acc[r + h k3r];\n   {r + h/6 (k1r + 2 k2r + 2 k3r + k4r), v + h/6 (k1v + 2 k2v + 2 k3v + k4v)}];\nenerg[{r_, v_}] := v.v/2 - GM/Norm[r];\nimpMom[{r_, v_}] := r[[1]] v[[2]] - r[[2]] v[[1]];\nusillar = {\"Eyler\" -> qademEyler, \"Eyler\:2013Kromer\" -> qademEylerKromer,\n   \"Verle\" -> qademVerle, \"RK4\" -> qademRK4};\nstate0 = {{x0, 0.}, {0., vy0}};\nE0 = energ[state0]; L0 = impMom[state0];\nh = 0.002; nst = Round[5 T1/h];             (* 5 aylan\:0131w *)\ntrajs = Association[Table[With[{st = us[[2]]},\n     us[[1]] -> NestList[st[#, h] &, state0, nst]], {us, usillar}]];\nGrid[Prepend[Table[With[{tr = trajs[k]},\n    {k, ScientificForm[Max[Abs[(energ /@ tr)/E0 - 1]], 3],\n     ScientificForm[Max[Abs[(impMom /@ tr)/L0 - 1]], 3], NumberForm[Norm[Last[tr][[1]]], 6]}],\n   {k, Keys[trajs]}], {\"Us\:0131l\", \"max|\:0394E/E\:2080|\", \"max|\:0394L/L\:2080|\", \"aq\:0131r\:01f5\:0131 r, AB\"}],\n Frame -> All, Background -> {None, {LightBlue, None}}]", "Input"],
+
+Cell["GraphicsGrid[Partition[Table[ListLinePlot[trajs[k][[All, 1]], AspectRatio -> Automatic,\n     PlotRange -> {{-4, 2}, {-3, 3}}, PlotLabel -> k, Frame -> True,\n     Epilog -> {Orange, Disk[{0, 0}, 0.1]}], {k, Keys[trajs]}], 2], ImageSize -> 600]", "Input"],
+
+Cell["ListLogPlot[Table[Transpose[{h Range[nst], Abs[(energ /@ Rest[trajs[k]])/E0 - 1] + 10^-17}],\n  {k, Keys[trajs]}], Joined -> True, PlotLegends -> Keys[trajs], Frame -> True,\n FrameLabel -> {\"t, j\:0131l\", \"|\:0394E/E\:2080|\"}, PlotRange -> All, ImageSize -> 550,\n PlotLabel -> \"Tol\:0131q energiyan\:0131\:0144 sal\:0131st\:0131rmal\:0131 q\:00e1teligi\"]", "Input"],
+
+Cell["Us\:0131ld\:0131\:0144 t\:00e1rtibin bahalaw: bir aylan\:0131w dawam\:0131nda\:01f5\:0131 maksimal energiya q\:00e1teligi \:0394E ~ h^k.", "Text"],
+
+Cell["hs = {0.008, 0.004, 0.002, 0.001};\nerrs = Table[With[{st = us[[2]]},\n    Table[Max[Abs[(energ /@ NestList[st[#, hh] &, state0, Round[T1/hh]])/E0 - 1]], {hh, hs}]],\n   {us, usillar}];\norders = Table[LinearModelFit[Transpose[{Log[hs], Log[errs[[i]]]}], u, u][\"BestFitParameters\"][[2]],\n   {i, Length[usillar]}];\nGrid[Join[{Prepend[Keys[usillar], \"h\"]},\n   Transpose[Prepend[Map[ScientificForm[#, 3] &, errs, {2}], hs]],\n   {Prepend[NumberForm[#, 3] & /@ orders, \"t\:00e1rtip k\"]}],\n Frame -> All, Background -> {None, {LightBlue, None, None, None, None, LightYellow}}]", "Input"],
+
+Cell["Juwmaq", "Section"],
+
+Cell["Sanl\:0131 modellestiriw Keplerdi\:0144 \:00fash n\:0131zam\:0131n joqar\:0131 an\:0131ql\:0131qta tast\:0131y\:0131qlayd\:0131: orbita \:2014 fokus\:0131nda Quyash jaylasqan ellips; sektorl\:0131q tezlik turaql\:0131 (impuls momentini\:0144 saqlan\:0131w\:0131); T\:00b2/a\:00b3 qatnas\:0131 barl\:0131q orbitalar ush\:0131n birdey h\:00e1m ekscentrisitetke baylan\:0131sl\:0131 emes. Orbita t\:00fari tol\:0131q energiyan\:0131\:0144 belgisi menen an\:0131qlanad\:0131; v\:2081 h\:00e1m v\:2082 tezlikler she\:0144berlik h\:00e1m parabolal\:0131q orbitalar\:01f5a s\:00e1ykes keledi. Eki dene m\:00e1selesi keltirilgen massa j\:00e1rdeminde bir dene m\:00e1selesine keltiriledi. Uzaq waq\:0131tl\:0131 modellestiriwde simplektikal\:0131q us\:0131llar (Verle) energiyan\:0131 jaqs\:0131 saqlayd\:0131, al Eyler us\:0131l\:0131 orbitan\:0131\:0144 \:00abtarqal\:0131w\:0131na\:00bb al\:0131p keledi.", "Text"],
+
+Cell["\:00d3z betinshe or\:0131nlaw ush\:0131n taps\:0131rmalar", "Section"],
+
+Cell["v\:2080 = (0.5 \:2026 1.4)\:00b7v_c aral\:0131\:01f5\:0131nda baslan\:01f5\:0131sh tezlikti\:0144 10 m\:00e1nisi ush\:0131n orbitalard\:0131 esapla\:0144. e(v\:2080) \:01f5\:00e1rezliligin d\:00fazip, e = |(v\:2080/v_c)\:00b2 \:2212 1| formulas\:0131 menen sal\:0131st\:0131r\:0131\:0144.", "ItemNumbered"],
+
+Cell["Merkuriy (a = 0.387 AB, e = 0.206) h\:00e1m Galley kometas\:0131 (a = 17.8 AB, e = 0.967) orbitalar\:0131n modellestiri\:0144. Perigeliy h\:00e1m afeliydegi tezliklerdi tab\:0131\:0144, v_p/v_a = r_a/r_p qatnas\:0131n tekseri\:0144.", "ItemNumbered"],
+
+Cell["Ekinshi n\:0131zam tek orayl\:0131q k\:00fashler ush\:0131n or\:0131nlanad\:0131. Tezleniwge orayl\:0131q emes qos\:0131msha (m\:0131sal\:0131, qars\:0131l\:0131q k\:00fashi \:2212\:03b3v) qos\:0131p, dS/dt n\:0131\:0144 \:00f3zgerisin baqla\:0144.", "ItemNumbered"],
+
+Cell["Ay h\:00e1m Mars ush\:0131n v\:2081, v\:2082 ni esapla\:0144; \:00abNyuton tob\:0131\:00bb modelin olar ush\:0131n \:00f3lshemli birliklerde (m, s) qaytala\:0144.", "ItemNumbered"],
+
+Cell["Jer\:2013Ay sistemas\:0131 ush\:0131n (m_Ay/m_Jer = 0.0123, aral\:0131q 384 400 km) massalar oray\:0131n\:0131\:0144 (baricentrdi\:0144) orn\:0131n tab\:0131\:0144; eki deneni\:0144 orbitas\:0131n modellestiri\:0144 h\:00e1m aylan\:0131w d\:00e1wirin an\:0131qla\:0144.", "ItemNumbered"],
+
+Cell["Tart\:0131l\:0131s k\:00fashi F ~ 1/r^{2+\:03b4} (\:03b4 = 0.05) bol\:01f5anda orbitan\:0131 esapla\:0144. Perigeliydi\:0144 bur\:0131l\:0131w\:0131n (precessiyas\:0131n) baqla\:0144. Ne ush\:0131n bul ja\:01f5dayda 1-n\:0131zam buz\:0131lad\:0131, al 2-n\:0131zam saqlanad\:0131?", "ItemNumbered"],
+
+Cell["Gomann \:00f3tiw orbitas\:0131 boy\:0131nsha Jerden Marsqa ush\:0131w waqt\:0131n h\:00e1m kerekli tezlik \:00f3zgerislerin (\:0394v\:2081, \:0394v\:2082) esapla\:0144.", "ItemNumbered"],
+
+Cell["7-b\:00f3limde h q\:00e1demin \:00f3zgertip, h\:00e1r bir us\:0131l ush\:0131n energiya q\:00e1teligini\:0144 h qa baylan\:0131sl\:0131l\:0131\:01f5\:0131n d\:00fazi\:0144; us\:0131llard\:0131\:0144 t\:00e1rtibin an\:0131qla\:0144.", "ItemNumbered"],
+
+Cell["Qada\:01f5alaw sorawlar\:0131", "Section"],
+
+Cell["Keplerdi\:0144 \:00fash n\:0131zam\:0131n ayt\:0131p beri\:0144. Olar qays\:0131 saqlan\:0131w n\:0131zamlar\:0131nan kelip sh\:0131\:01f5ad\:0131?", "ItemNumbered"],
+
+Cell["Ne ush\:0131n ekinshi n\:0131zam q\:00e1legen orayl\:0131q k\:00fash ush\:0131n or\:0131nlanad\:0131?", "ItemNumbered"],
+
+Cell["\:00dashinshi n\:0131zamda\:01f5\:0131 T\:00b2/a\:00b3 turaql\:0131s\:0131 neden \:01f5\:00e1rezli? Eki dene m\:00e1selesinde ol qalay \:00f3zgeredi?", "ItemNumbered"],
+
+Cell["Birinshi h\:00e1m ekinshi kosmosl\:0131q tezlikler qalay an\:0131qlanad\:0131? Jer ush\:0131n olard\:0131\:0144 m\:00e1nisleri qanday?", "ItemNumbered"],
+
+Cell["Orbita t\:00fari (ellips, parabola, giperbola) tol\:0131q energiyan\:0131\:0144 belgisi menen qalay baylan\:0131sqan?", "ItemNumbered"],
+
+Cell["Keltirilgen massa degenimiz ne? Eki dene m\:00e1selesi qalay bir dene m\:00e1selesine keltiriledi?", "ItemNumbered"],
+
+Cell["Ne ush\:0131n Eyler us\:0131l\:0131nda energiya \:00f3sip barad\:0131, al Verle us\:0131l\:0131nda ol shekli aral\:0131qta terbeledi?", "ItemNumbered"],
+
+Cell["Geostacionar joldas orbitas\:0131n\:0131\:0144 radius\:0131 qalay esaplanad\:0131?", "ItemNumbered"]
+
+},
+WindowSize->{1000, 800},
+WindowTitle->"Praktikum 14. Kepler n\:0131zamlar\:0131",
+StyleDefinitions->"Default.nb"
+]

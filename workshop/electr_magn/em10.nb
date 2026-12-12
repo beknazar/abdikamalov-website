@@ -1,0 +1,169 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["Kompyuterlik praktikum \:2116 10", "Title"],
+
+Cell["Zaryadlan\:01f5an b\:00f3lekshelerdi\:0144 elektr h\:00e1m magnit maydanlar\:0131nda\:01f5\:0131 qoz\:01f5al\:0131s\:0131. Elektronn\:0131\:0144 sal\:0131st\:0131rmal\:0131 zaryad\:0131n an\:0131qlaw", "Subtitle"],
+
+Cell["\:00abElektr h\:00e1m magnetizm\:00bb kurs\:0131 boy\:0131nsha", "Subsubtitle"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+
+Cell["zaryadlan\:01f5an b\:00f3lekshelerdi\:0144 bir tekli elektr, magnit h\:00e1m kesilisken elektr-magnit maydanlar\:0131nda\:01f5\:0131 traektoriyalar\:0131n sanl\:0131 modellestiriw h\:00e1m analitikal\:0131q sheshimler menen sal\:0131st\:0131r\:0131w;", "Item"],
+
+Cell["massa-spektrometrdi\:0144 islew principin \:00fayreniw, izotoplard\:0131 aj\:0131rat\:0131wd\:0131 modellestiriw;", "Item"],
+
+Cell["Gelmgolc katushkalar\:0131n\:0131\:0144 magnit maydan\:0131n\:0131\:0144 bir tekliligin izertlew;", "Item"],
+
+Cell["elektron d\:00e1stesini\:0144 Gelmgolc katushkalar\:0131 maydan\:0131nda aw\:0131s\:0131w\:0131 boy\:0131nsha elektronn\:0131\:0144 sal\:0131st\:0131rmal\:0131 zaryad\:0131n e/m an\:0131qlaw (virtual t\:00e1jiriybe n\:00e1tiyjelerin qayta islew).", "Item"],
+
+Cell["Q\:0131sqasha teoriya", "Section"],
+
+Cell["Zaryad\:0131 q, massas\:0131 m bol\:01f5an b\:00f3lekshege elektr maydan\:0131 E h\:00e1m magnit maydan\:0131 B t\:00e1repinen Lorenc k\:00fashi t\:00e1sir etedi:  F = q (E + v \:00d7 B).  Qoz\:01f5al\:0131s te\:0144lemesi:  m dv/dt = q (E + v \:00d7 B). Te\:0144leme tek q/m qatnas\:0131na baylan\:0131sl\:0131 \:2014 bul shama b\:00f3lekshedi\:0144 sal\:0131st\:0131rmal\:0131 zaryad\:0131 dep atalad\:0131.", "Text"],
+
+Cell["1. Bir tekli elektr maydan\:0131 (E \:22a5 v0). B\:00f3lekshe parabola boy\:0131nsha qoz\:01f5alad\:0131: y = qE x\:00b2/(2 m v0\:00b2). Eger b\:00f3lekshe ald\:0131n U_a kernewi menen tezletilgen bolsa (m v0\:00b2/2 = qU_a), onda y = E x\:00b2/(4 U_a) \:2014 aw\:0131s\:0131w q/m ge baylan\:0131sl\:0131 emes!", "Text"],
+
+Cell["2. Bir tekli magnit maydan\:0131. Magnit k\:00fashi jum\:0131s islemeydi, tezlik modul\:0131 turaql\:0131. v \:22a5 B bolsa b\:00f3lekshe she\:0144ber boy\:0131nsha qoz\:01f5alad\:0131:  r = m v/(|q| B),  T = 2\:03c0m/(|q| B),  \:03c9 = |q| B/m (ciklotronl\:0131q jiyilik). Tezlik B \:01f5a \:03b1 m\:00fayeshi menen ba\:01f5\:0131tlan\:01f5anda traektoriya \:2014 vint s\:0131z\:0131\:01f5\:0131 (spiral):  r = m v sin \:03b1/(|q| B),  ad\:0131m\:0131 h = v cos \:03b1 \:00b7 T.", "Text"],
+
+Cell["3. Kesilisken maydanlar (E \:22a5 B). B\:00f3lekshe dreyf tezligi v_d = E \:00d7 B / B\:00b2 (|v_d| = E/B) menen j\:0131lj\:0131ytu\:01f5\:0131n she\:0144ber boy\:0131nsha qoz\:01f5alad\:0131 (cikloida, troxoida). Tezligi v = E/B bol\:01f5an b\:00f3leksheler aw\:0131spayd\:0131 \:2014 bul tezlik filtrini\:0144 (Vin filtrini\:0144) islew principi.", "Text"],
+
+Cell["4. Massa-spektrometr (Beynbrij sxemas\:0131). Tezlik filtrinen \:00f3tken ionlar (v = E\:2081/B\:2081) B\:2082 maydan\:0131nda yar\:0131m she\:0144ber s\:0131z\:0131p, detektor\:01f5a x = 2r aral\:0131qta t\:00fasedi:  m/q = r B\:2081 B\:2082 / E\:2081. Massalar\:0131 h\:00e1r q\:0131yl\:0131 izotoplar h\:00e1r q\:0131yl\:0131 noqatlar\:01f5a t\:00fasedi:  \:0394x = 2 v \:0394m/(q B\:2082).", "Text"],
+
+Cell["5. Gelmgolc katushkalar\:0131 \:2014 radius\:0131 R, orawlar san\:0131 N bol\:01f5an, bir-birinen R aral\:0131qta jaylasqan eki birdey koaksial katushka. Orayl\:0131q oblastta maydan derlik bir tekli:  B\:2080 = (4/5)^(3/2) \:03bc\:2080 N I / R.", "Text"],
+
+Cell["6. e/m ti an\:0131qlaw. Elektron U kernewi menen tezletiledi: eU = m v\:00b2/2. B maydan\:0131nda elektron radius\:0131 r = m v/(eB) bol\:01f5an she\:0144ber s\:0131zad\:0131. Bunnan  e/m = 2U/(B\:00b2 r\:00b2).", "Text"],
+
+Cell["0. Fizikal\:0131q turaql\:0131lar h\:00e1m ul\:0131wma funkciyalar", "Section"],
+
+Cell["ClearAll[\"Global`*\"];\nqe   = 1.602176634*^-19;    (* elementar zaryad, Kl *)\nme   = 9.1093837015*^-31;   (* elektron massas\:0131, kg *)\nmp   = 1.67262192369*^-27;  (* proton massas\:0131, kg *)\nmu0  = 1.25663706212*^-6;   (* magnit turaql\:0131s\:0131, Gn/m *)\namu  = 1.66053906660*^-27;  (* atom massa birligi, kg *)\ncJaq = 2.99792458*^8;       (* jaqt\:0131l\:0131q tezligi, m/s *)\nemRef = qe/me;              (* e/m etalon m\:00e1nisi, Kl/kg *)\nPrint[\"e/m (etalon) = \", ScientificForm[emRef, 6], \" Kl/kg\"];", "Input"],
+
+Cell["Lorenc k\:00fashi t\:00e1sirindegi qoz\:01f5al\:0131s te\:0144lemesin sanl\:0131 sheshiwshi ul\:0131wma funkciya. Kiriwshi parametrler: k = q/m (belgisi menen), E h\:00e1m B maydan vektorlar\:0131, baslan\:01f5\:0131sh or\:0131n r0 h\:00e1m tezlik v0, integrallaw waqt\:0131 tmax. N\:00e1tiyje \:2014 {x(t), y(t), z(t)} interpolyaciyal\:0131q funkciyalar dizimi.", "Text"],
+
+Cell["lorenc[k_, ef_List, bf_List, r0_List, v0_List, tmax_] :=\n  Module[{x, y, z, t, r, eqs, sol},\n    r = {x[t], y[t], z[t]};\n    eqs = Join[\n      MapThread[Equal, {D[r, {t, 2}], k (ef + Cross[D[r, t], bf])}],\n      MapThread[Equal, {r /. t -> 0, r0}],\n      MapThread[Equal, {D[r, t] /. t -> 0, v0}]];\n    sol = First@NDSolve[eqs, {x, y, z}, {t, 0, tmax},\n       Method -> \"ExplicitRungeKutta\", PrecisionGoal -> 10,\n       AccuracyGoal -> 14, MaxSteps -> 10^6];\n    {x, y, z} /. sol];", "Input"],
+
+Cell["1. Bir tekli elektr maydan\:0131nda\:01f5\:0131 qoz\:01f5al\:0131s", "Section"],
+
+Cell["Elektron U_a kernewi menen tezletilip, uz\:0131nl\:0131\:01f5\:0131 L, aral\:0131\:01f5\:0131 d bol\:01f5an tegis kondensator\:01f5a ush\:0131p kiredi; plastinalar\:01f5a U_p aw\:0131st\:0131r\:0131wsh\:0131 kernew berilgen. Kondensatordan Dekr aral\:0131qta ekran jaylasqan. Sanl\:0131 sheshimdi analitikal\:0131q formula menen sal\:0131st\:0131ram\:0131z.", "Text"],
+
+Cell["Ua = 1000.;  (* tezletiwshi kernew, V *)\nL = 0.05;    (* plastinalar uz\:0131nl\:0131\:01f5\:0131, m *)\nd = 0.02;    (* plastinalar aras\:0131nda\:01f5\:0131 aral\:0131q, m *)\nDekr = 0.20; (* kondensatordan ekran\:01f5a shekemgi aral\:0131q, m *)\nv0 = Sqrt[2 emRef Ua];\nPrint[\"Elektronn\:0131\:0144 baslan\:01f5\:0131sh tezligi v0 = \", ScientificForm[v0, 5],\n  \" m/s (\", NumberForm[100 v0/cJaq, 3], \"% c)\"];\nyAnalit[x_, up_] := up x^2/(4 d Ua);\ntab1 = Table[\n   Module[{fx, fy, fz, tm = L/v0},\n    {fx, fy, fz} = lorenc[-emRef, {0, -up/d, 0}, {0, 0, 0}, {0, 0, 0}, {v0, 0, 0}, tm];\n    {up, 1000 yAnalit[L, up], 1000 fy[tm],\n     1000 (yAnalit[L, up] + up L Dekr/(2 d Ua))}],\n   {up, {50., 100., 150.}}];\nTableForm[tab1, TableHeadings -> {None,\n   {\"U_p, V\", \"y_L analit., mm\", \"y_L sanl\:0131, mm\", \"Y ekranda, mm\"}}]", "Input"],
+
+Cell["Tekseriw: proton (massas\:0131 1836 ese \:00falken) sol U_a menen tezletilse, on\:0131\:0144 aw\:0131s\:0131w\:0131 modul\:0131 boy\:0131nsha elektronn\:0131\:0144 aw\:0131s\:0131w\:0131na te\:0144 bolad\:0131 \:2014 elektr maydan\:0131nda\:01f5\:0131 aw\:0131s\:0131w q/m ge baylan\:0131sl\:0131 emes.", "Text"],
+
+Cell["Module[{fx, fy, fz, vp = Sqrt[2 (qe/mp) Ua]},\n  {fx, fy, fz} = lorenc[qe/mp, {0, -100./d, 0}, {0, 0, 0}, {0, 0, 0}, {vp, 0, 0}, L/vp];\n  Print[\"Proton:   y_L = \", NumberForm[1000 fy[L/vp], 6], \" mm\"];\n  Print[\"Elektron: y_L = \", NumberForm[1000 yAnalit[L, 100.], 6], \" mm\"]]", "Input"],
+
+Cell["Manipulate[\n Module[{yL, tg, f},\n  yL = up L^2/(4 d ua); tg = up L/(2 d ua);\n  f[x_] := If[x <= L, up x^2/(4 d ua), yL + tg (x - L)];\n  Plot[100 f[xs/100], {xs, 0, 100 (L + Dekr)},\n   PlotRange -> {{-1, 27}, {-2, 10}}, AspectRatio -> 0.45, Frame -> True,\n   FrameLabel -> {\"x, sm\", \"y, sm\"}, PlotStyle -> Thick,\n   Epilog -> {Gray, Thickness[0.012],\n     Line[{{0, 100 d/2}, {100 L, 100 d/2}}], Line[{{0, -100 d/2}, {100 L, -100 d/2}}],\n     Black, Thickness[0.008], Line[{{100 (L + Dekr), -2}, {100 (L + Dekr), 10}}],\n     Text[Style[\"ekran\", 11], {23.5, -1.3}],\n     Text[Style[\"Y = \" <> ToString[NumberForm[1000 (yL + tg Dekr), {5, 2}]] <> \" mm\", 13], {12, 9}]},\n   PlotLabel -> If[yL > d/2, Style[\"Elektron plastina\:01f5a ur\:0131lad\:0131!\", Red, 14],\n     \"Elektronn\:0131\:0144 kondensatorda\:01f5\:0131 traektoriyas\:0131\"]]],\n {{ua, 1000, \"U_a, V\"}, 300, 3000, 10, Appearance -> \"Labeled\"},\n {{up, 100, \"U_p, V\"}, 0, 200, 1, Appearance -> \"Labeled\"}]", "Input"],
+
+Cell["2. Bir tekli magnit maydan\:0131nda\:01f5\:0131 qoz\:01f5al\:0131s: she\:0144ber h\:00e1m spiral", "Section"],
+
+Cell["B = 1.0*^-3;          (* magnit indukciyas\:0131, Tl (z k\:00f3sheri boy\:0131nsha) *)\nU = 200.;             (* tezletiwshi kernew, V *)\nalfa = 70. Degree;    (* tezlik penen B aras\:0131nda\:01f5\:0131 m\:00fayesh *)\nv = Sqrt[2 emRef U]; w = emRef B; T = 2 Pi/w;\nrAn = v Sin[alfa]/w; hAn = v Cos[alfa] T;\n{hx, hy, hz} = lorenc[-emRef, {0, 0, 0}, {0, 0, B}, {0, 0, 0},\n   {v Sin[alfa], 0, v Cos[alfa]}, 3 T];\npts = Table[hx[t], {t, 0, T, T/2000}];\nrSan = (Max[pts] - Min[pts])/2; hSan = hz[T] - hz[0];\nPrint[\"v = \", ScientificForm[v, 5], \" m/s,  \:03c9 = \", ScientificForm[w, 5], \" rad/s\"];\nGrid[{{\"Shama\", \"Analitika\", \"Sanl\:0131\"},\n   {\"Radius r, sm\", 100 rAn, 100 rSan},\n   {\"Ad\:0131m h, sm\", 100 hAn, 100 hSan},\n   {\"D\:00e1wir T, ns\", 10^9 T, \"\:2014\"}}, Frame -> All, Alignment -> Left]", "Input"],
+
+Cell["vMod = Table[Norm[{hx'[t], hy'[t], hz'[t]}], {t, 0, 3 T, T/500}];\nPrint[\"Tezlik modul\:0131n\:0131\:0144 sal\:0131st\:0131rmal\:0131 \:00f3zgerisi: \",\n  ScientificForm[(Max[vMod] - Min[vMod])/v, 3], \" (magnit k\:00fashi jum\:0131s islemeydi)\"];\nParametricPlot3D[100 {hx[t], hy[t], hz[t]}, {t, 0, 3 T},\n PlotPoints -> 300, BoxRatios -> {1, 1, 1.6}, PlotStyle -> Thick,\n AxesLabel -> {\"x, sm\", \"y, sm\", \"z, sm\"},\n PlotLabel -> \"Elektronn\:0131\:0144 vint s\:0131z\:0131\:01f5\:0131 (U = 200 V, B = 1 mTl, \:03b1 = 70\:00b0)\"]", "Input"],
+
+Cell["v \:22a5 B ja\:01f5day\:0131: h\:00e1r q\:0131yl\:0131 tezletiwshi kernewlerde radius \:00f3zgeredi, al aylan\:0131w d\:00e1wiri \:00f3zgermeydi.", "Text"],
+
+Cell["perTab = Table[\n   Module[{fx, fy, fz, vi = Sqrt[2 emRef ui]},\n    {fx, fy, fz} = lorenc[-emRef, {0, 0, 0}, {0, 0, B}, {0, 0, 0}, {vi, 0, 0}, 1.2 T];\n    {ui, 100 vi/w, 10^9 (t /. FindRoot[fx[t] == 0, {t, 0.97 T, 1.03 T}]), fx, fy}],\n   {ui, {50., 100., 200., 400.}}];\nPrint[TableForm[perTab[[All, 1 ;; 3]],\n   TableHeadings -> {None, {\"U, V\", \"r, sm\", \"T (sanl\:0131), ns\"}}]];\nParametricPlot[Evaluate[Table[100 {p[[4]][t], p[[5]][t]}, {p, perTab}]], {t, 0, T},\n PlotLegends -> (\"U = \" <> ToString[Round[#]] <> \" V\" & /@ perTab[[All, 1]]),\n Frame -> True, FrameLabel -> {\"x, sm\", \"y, sm\"}, AspectRatio -> Automatic,\n PlotLabel -> \"v \:22a5 B: she\:0144berler (T tezlikke baylan\:0131sl\:0131 emes)\"]", "Input"],
+
+Cell["Manipulate[\n Module[{vv = Sqrt[2 emRef u2], ww = emRef b2*10^-3, r, vz, tt},\n  r = vv Sin[a Degree]/ww; vz = vv Cos[a Degree]; tt = 2 Pi/ww;\n  ParametricPlot3D[100 {r Sin[ww s], r (1 - Cos[ww s]), vz s}, {s, 0, 3 tt},\n   PlotPoints -> 200, PlotStyle -> Thick, BoxRatios -> {1, 1, 1.6},\n   AxesLabel -> {\"x, sm\", \"y, sm\", \"z, sm\"},\n   PlotLabel -> Row[{\"r = \", NumberForm[100 r, 3], \" sm,  h = \", NumberForm[100 vz tt, 3],\n      \" sm,  T = \", NumberForm[10^9 tt, 4], \" ns\"}]]],\n {{u2, 200, \"U, V\"}, 50, 400, 5, Appearance -> \"Labeled\"},\n {{b2, 1., \"B, mTl\"}, 0.5, 3, 0.05, Appearance -> \"Labeled\"},\n {{a, 70, \"\:03b1, grad\"}, 1, 90, 1, Appearance -> \"Labeled\"}]", "Input"],
+
+Cell["3. Kesilisken elektr h\:00e1m magnit maydanlar\:0131nda\:01f5\:0131 qoz\:01f5al\:0131s. Tezlik filtri", "Section"],
+
+Cell["E maydan\:0131 y k\:00f3sheri boy\:0131nsha, B maydan\:0131 z k\:00f3sheri boy\:0131nsha ba\:01f5\:0131tlan\:01f5an. Elektronn\:0131\:0144 baslan\:01f5\:0131sh tezligi x boy\:0131nsha, v0 = c\:00b7v_d (c = 0; 0.5; 1; 1.5; 2; 3).", "Text"],
+
+Cell["E0 = 2000.;     (* V/m *)\nB0 = 1.0*^-3;   (* Tl *)\nvd = E0/B0; w3 = emRef B0; T3 = 2 Pi/w3;\nPrint[\"Dreyf tezligi v_d = E/B = \", ScientificForm[vd, 4], \" m/s,  T = \",\n  NumberForm[10^9 T3, 5], \" ns\"];\ncList = {0., 0.5, 1., 1.5, 2., 3.};\ncrossed = Table[\n   Module[{fx, fy, fz},\n    {fx, fy, fz} = lorenc[-emRef, {0, E0, 0}, {0, 0, B0}, {0, 0, 0}, {c vd, 0, 0}, 3 T3];\n    {c, fx, fy}], {c, cList}];\nPrint[TableForm[{#[[1]], #[[2]][3 T3]/(3 T3 vd)} & /@ crossed,\n   TableHeadings -> {None, {\"v0/v_d\", \"<vx>/v_d (sanl\:0131)\"}}]];\nParametricPlot[Evaluate[100 {#[[2]][t], #[[3]][t]} & /@ crossed], {t, 0, 3 T3},\n PlotPoints -> 300, PlotRange -> All, AspectRatio -> Automatic, Frame -> True,\n FrameLabel -> {\"x, sm\", \"y, sm\"},\n PlotLegends -> (\"v0 = \" <> ToString[#] <> \" v_d\" & /@ {0, 0.5, 1, 1.5, 2, 3}),\n PlotLabel -> \"Elektronn\:0131\:0144 kesilisken maydanlarda\:01f5\:0131 traektoriyalar\:0131\", ImageSize -> 650]", "Input"],
+
+Cell["Manipulate[\n Module[{fx, fy, fz, bb = bm 10^-3, tt},\n  tt = 2 Pi/(emRef bb);\n  {fx, fy, fz} = lorenc[-emRef, {0, em, 0}, {0, 0, bb}, {0, 0, 0}, {v0m 10^6, 0, 0}, 3 tt];\n  ParametricPlot[100 {fx[s], fy[s]}, {s, 0, 3 tt}, PlotPoints -> 200,\n   PlotRange -> All, AspectRatio -> Automatic, Frame -> True, PlotStyle -> Thick,\n   FrameLabel -> {\"x, sm\", \"y, sm\"},\n   PlotLabel -> Row[{\"v_d = E/B = \", ScientificForm[em/bb, 3], \" m/s\"}]]],\n {{em, 2000, \"E, V/m\"}, 0, 5000, 50, Appearance -> \"Labeled\"},\n {{bm, 1., \"B, mTl\"}, 0.2, 3, 0.05, Appearance -> \"Labeled\"},\n {{v0m, 0, \"v0, 10^6 m/s\"}, 0, 8, 0.1, Appearance -> \"Labeled\"},\n ContinuousAction -> False]", "Input"],
+
+Cell["4. Massa-spektrometrdi\:0144 principi", "Section"],
+
+Cell["4.1. Tezlik filtri", "Subsection"],
+
+Cell["E1 = 4.0*^4; B1 = 0.40;   (* tezlik filtri: V/m, Tl *)\nB2s = 0.50;               (* analizator maydan\:0131, Tl *)\nvIon = E1/B1;\nLs = 0.10; gap = 0.01;    (* filtr uz\:0131nl\:0131\:01f5\:0131 h\:00e1m plastinalar aral\:0131\:01f5\:0131, m *)\nmNe = 19.99244 amu;\ntSel = Ls/(0.9 vIon);\nselTraj = Table[\n   Module[{fx, fy, fz},\n    {fx, fy, fz} = lorenc[qe/mNe, {0, E1, 0}, {0, 0, B1}, {0, 0, 0}, {c vIon, 0, 0}, tSel];\n    {100 fx[t], 1000 fy[t]}], {c, {0.90, 0.95, 1.00, 1.05, 1.10}}];\nPrint[\"Filtrden \:00f3tetu\:01f5\:0131n tezlik v = E1/B1 = \", ScientificForm[vIon, 4], \" m/s\"];\nParametricPlot[Evaluate[selTraj], {t, 0, tSel},\n RegionFunction -> Function[{xx, yy, tt}, xx <= 100 Ls && Abs[yy] <= 1000 gap/2],\n PlotRange -> {{-0.5, 10.5}, {-5.5, 5.5}}, AspectRatio -> 0.5, Frame -> True,\n FrameLabel -> {\"x, sm\", \"y, mm\"},\n PlotLegends -> (\"v = \" <> ToString[#] <> \"\:00b7E1/B1\" & /@ {0.90, 0.95, 1.00, 1.05, 1.10}),\n Epilog -> {Gray, Thickness[0.012], Line[{{0, 5}, {10, 5}}], Line[{{0, -5}, {10, -5}}],\n   Black, Line[{{10, 0.4}, {10, 5}}], Line[{{10, -0.4}, {10, -5}}]},\n PlotLabel -> \"Tezlik filtri (20Ne+ ionlar\:0131)\"]", "Input"],
+
+Cell["4.2. Magnit analizator\:0131", "Subsection"],
+
+Cell["ionlar = {{\"\:00b2\:2070Ne\:207a\", 19.99244, 1}, {\"\:00b2\:00b9Ne\:207a\", 20.99385, 1},\n   {\"\:00b2\:00b2Ne\:207a\", 21.99139, 1}, {\"\:00b2\:00b2Ne\:00b2\:207a\", 21.99139, 2}};\nspektr = Table[\n   Module[{m = ion[[2]] amu, q = ion[[3]] qe, r, fx, fy, fz},\n    r = m vIon/(q B2s);\n    {fx, fy, fz} = lorenc[q/m, {0, 0, 0}, {0, 0, B2s}, {0, 0, 0}, {0, vIon, 0}, Pi m/(q B2s)];\n    {ion[[1]], ion[[2]], 100 r, 200 r, 100 fx[Pi m/(q B2s)]}], {ion, ionlar}];\nPrint[TableForm[spektr, TableHeadings -> {None,\n    {\"Ion\", \"m, m.a.b.\", \"r, sm\", \"x = 2r, sm\", \"x (sanl\:0131), sm\"}}]];\nPrint[\"\:00b2\:2070Ne\:207a \:2013 \:00b2\:00b2Ne\:207a aral\:0131\:01f5\:0131: \:0394x = \", NumberForm[10 (spektr[[3, 4]] - spektr[[1, 4]]), 4], \" mm\"];\nParametricPlot[Evaluate[Table[{s[[3]] (1 - Cos[th]), s[[3]] Sin[th]}, {s, spektr}]], {th, 0, Pi},\n PlotLegends -> spektr[[All, 1]], AspectRatio -> Automatic, Frame -> True,\n FrameLabel -> {\"x, sm\", \"y, sm\"}, PlotRange -> {{-0.5, 10}, {-1.2, 5}},\n Epilog -> {Black, Thickness[0.01], Line[{{-0.5, 0}, {10, 0}}],\n   Text[\"detektor (foto plastinka)\", {3, -0.7}]},\n PlotLabel -> \"Analizator: B2 = 0.5 Tl, v = 1\:00b710^5 m/s\"]", "Input"],
+
+Cell["Belgisiz iond\:0131 an\:0131qlaw: bir zaryadl\:0131 ion detektorda x = 11.610 sm noqatqa t\:00fasti.", "Text"],
+
+Cell["xOl = 0.11610;\nmTab = qe B2s xOl/(2 vIon)/amu;\nPrint[\"m = \", NumberForm[mTab, {6, 3}], \" m.a.b.\"];\nPrint[\"Kandidatlar: N2+ (28.006), CO+ (27.995), C2H4+ (28.031). Kerekli aj\:0131rat\:0131w q\:00e1bileti m/\:0394m \:2248 \",\n  Round[28.0/(28.006 - 27.995)]];", "Input"],
+
+Cell["Manipulate[\n Module[{vv = e1/b1, rr},\n  rr = Table[100 ion[[2]] amu vv/(ion[[3]] qe b2), {ion, ionlar}];\n  ParametricPlot[Evaluate[Table[{r (1 - Cos[th]), r Sin[th]}, {r, rr}]], {th, 0, Pi},\n   PlotLegends -> ionlar[[All, 1]], AspectRatio -> Automatic, Frame -> True,\n   FrameLabel -> {\"x, sm\", \"y, sm\"}, PlotRange -> {{-0.5, 25}, {-1, 12.5}},\n   Epilog -> {Black, Thickness[0.008], Line[{{-0.5, 0}, {25, 0}}]},\n   PlotLabel -> Row[{\"v = \", ScientificForm[vv, 3], \" m/s;  \:0394x(20\:201322) = \",\n      NumberForm[20 (rr[[3]] - rr[[1]]), 3], \" mm\"}]]],\n {{e1, 4.*^4, \"E1, V/m\"}, 1.*^4, 1.*^5, 1000, Appearance -> \"Labeled\"},\n {{b1, 0.4, \"B1, Tl\"}, 0.1, 1, 0.01, Appearance -> \"Labeled\"},\n {{b2, 0.5, \"B2, Tl\"}, 0.1, 1, 0.01, Appearance -> \"Labeled\"}]", "Input"],
+
+Cell["5. Gelmgolc katushkalar\:0131n\:0131\:0144 magnit maydan\:0131", "Section"],
+
+Cell["D\:00f3\:0144gelek oramn\:0131\:0144 \:0131qt\:0131yarl\:0131 noqatta\:01f5\:0131 maydan\:0131 (Bio\:2013Savar\:2013Laplas n\:0131zam\:0131) tol\:0131q elliptik integrallar K(m), E(m) arqal\:0131 esaplanad\:0131. Eki koaksial katushkan\:0131\:0144 maydanlar\:0131 qos\:0131lad\:0131.", "Text"],
+
+Cell["rK = 0.15;  (* katushka radius\:0131, m *)\nnK = 130;   (* h\:00e1r bir katushkada\:01f5\:0131 orawlar san\:0131 *)\nkH = (4/5)^(3/2) mu0 nK/rK;  (* B0 = kH I *)\nhalqa[rho_, z_, a_, ni_] := Module[{r = Max[Abs[rho], 10.^-12], al2, be2, be, m, ek, ee, c},\n   al2 = a^2 + r^2 + z^2 - 2 a r; be2 = a^2 + r^2 + z^2 + 2 a r; be = Sqrt[be2];\n   m = 1 - al2/be2; ek = EllipticK[m]; ee = EllipticE[m]; c = mu0 ni/Pi;\n   {c z/(2 al2 be r) ((a^2 + r^2 + z^2) ee - al2 ek),\n    c/(2 al2 be) ((a^2 - r^2 - z^2) ee + al2 ek)}];\njup[rho_, z_, a_, ni_, dd_] := halqa[rho, z - dd/2, a, ni] + halqa[rho, z + dd/2, a, ni];\nb0 = kH*1.0;   (* I = 1 A *)\nPrint[\"kH = B0/I = \", NumberForm[1000 kH, 6], \" mTl/A\"];\nPrint[\"Orayda\:01f5\:0131 maydan: formula \", NumberForm[1000 b0, 6], \" mTl;  Bio\:2013Savar\:2013Laplas \",\n  NumberForm[1000 jup[0., 0., rK, nK, rK][[2]], 6], \" mTl\"];", "Input"],
+
+Cell["bzAx[z_?NumericQ, dd_] := jup[0., z, rK, nK, dd][[2]];\nbz1[z_?NumericQ] := halqa[0., z, rK, nK][[2]];\nPlot[{bzAx[zr rK, 0.5 rK]/b0, bzAx[zr rK, rK]/b0, bzAx[zr rK, 1.5 rK]/b0, 2 bz1[zr rK]/b0},\n {zr, -1.5, 1.5}, Frame -> True, FrameLabel -> {\"z / R\", \"Bz / B0\"},\n PlotStyle -> {Automatic, Thick, Automatic, Directive[Black, Dashed]},\n PlotLegends -> {\"d = 0.5R\", \"d = R (Gelmgolc)\", \"d = 1.5R\", \"bir katushka (\:00d72)\"},\n PlotLabel -> \"K\:00f3sher boy\:0131nsha maydan\"]", "Input"],
+
+Cell["devH[zz_?NumericQ, rr_?NumericQ] := 100 (Norm[jup[rr, zz, rK, nK, rK]] - b0)/b0;\nContourPlot[devH[zr rK, rr rK], {zr, -0.8, 0.8}, {rr, 0, 0.8},\n Contours -> {-2, -1, -0.5, -0.1, 0.1, 0.5, 1, 2}, ContourLabels -> True,\n ColorFunction -> (ColorData[\"TemperatureMap\"][Rescale[#, {-5, 5}]] &),\n ColorFunctionScaling -> False, PlotPoints -> 40, AspectRatio -> Automatic,\n FrameLabel -> {\"z / R\", \"\:03c1 / R\"},\n PlotLegends -> BarLegend[{ColorData[\"TemperatureMap\"][Rescale[#, {-5, 5}]] &, {-5, 5}}],\n PlotLabel -> \"(|B| \:2212 B0)/B0, %  \:2014 maydann\:0131\:0144 bir tekliligi\", ImageSize -> 600]", "Input"],
+
+Cell["zs = Range[-1.5, 1.5, 0.001] rK;\nishki = Select[zs, Abs[bzAx[#, rK] - b0]/b0 < 0.01 &];\nPrint[\"K\:00f3sher boy\:0131nsha |\:0394B|/B0 < 1% oblast\:0131: z \:2208 [\", NumberForm[Min[ishki]/rK, 3], \"R; \",\n  NumberForm[Max[ishki]/rK, 3], \"R]\"];", "Input"],
+
+Cell["6. Virtual t\:00e1jiriybe: elektronn\:0131\:0144 sal\:0131st\:0131rmal\:0131 zaryad\:0131n an\:0131qlaw", "Section"],
+
+Cell["\:00d3lshew n\:00e1tiyjeleri (Python programmas\:0131nda\:01f5\:0131 menen birdey): U \:2014 tezletiwshi kernew (V), I \:2014 katushkalarda\:01f5\:0131 tok (A), D \:2014 elektron d\:00e1stesi she\:0144berini\:0144 diametri (sm), \:00f3lshew q\:00e1teligi \:00b11 mm. Gelmgolc katushkalar\:0131: R = 15 sm, N = 130.", "Text"],
+
+Cell["uOl = {150., 200., 250., 300.};\niOl = {1.50, 1.75, 2.00, 2.25, 2.50};\ndOl = {{7.1, 6.1, 5.3, 4.6, 4.2},\n       {8.1, 7.0, 6.2, 5.4, 4.9},\n       {9.2, 7.8, 6.8, 6.0, 5.5},\n       {10.0, 8.5, 7.5, 6.5, 5.9}};\ndata = Flatten[Table[\n    With[{u = uOl[[i]], cur = iOl[[j]], dd = dOl[[i, j]]},\n     With[{b = kH cur, r = dd/200}, {u, cur, dd, 1000 b, 2 u/(b^2 r^2)}]],\n    {i, 4}, {j, 5}], 1];\nTableForm[{#1, #2, #3, NumberForm[#4, {5, 4}], NumberForm[#5/10^11, {5, 4}]} & @@@ data,\n TableHeadings -> {Range[Length[data]],\n   {\"U, V\", \"I, A\", \"D, sm\", \"B, mTl\", \"e/m, 10^11 Kl/kg\"}}]", "Input"],
+
+Cell["6.1. Statistikal\:0131q qayta islew", "Subsection"],
+
+Cell["emVals = data[[All, 5]]; n = Length[emVals];\nemMean = Mean[emVals]; sd = StandardDeviation[emVals]; sMean = sd/Sqrt[n];\nt95 = Quantile[StudentTDistribution[n - 1], 0.975];\nPrint[\"Ortasha m\:00e1nis: <e/m> = \", ScientificForm[emMean, 5], \" Kl/kg\"];\nPrint[\"Standart aw\:0131s\:0131w s = \", ScientificForm[sd, 4], \";  ortashan\:0131\:0144 q\:00e1teligi = \",\n  ScientificForm[sMean, 4]];\nPrint[\"Isenim interval\:0131 (P = 0.95, t = \", NumberForm[t95, 4], \"):  e/m = (\",\n  NumberForm[emMean/10^11, {4, 3}], \" \:00b1 \", NumberForm[t95 sMean/10^11, {4, 3}], \")\:00b710^11 Kl/kg\"];\nPrint[\"Etalon m\:00e1nis: \", ScientificForm[emRef, 5], \" Kl/kg;  aw\:0131s\:0131w \",\n  NumberForm[100 Abs[emMean - emRef]/emRef, 3], \"%\"];", "Input"],
+
+Cell["6.2. E\:0144 kishi kvadratlar us\:0131l\:0131: (B r)\:00b2 = (m/e)\:00b72U", "Subsection"],
+
+Cell["xy = {2 #1, (kH #2 #3/200)^2} & @@@ data;\nfit = LinearModelFit[xy, xx, xx, IncludeConstantBasis -> False];\nslope = fit[\"BestFitParameters\"][[1]]; slopeErr = fit[\"ParameterErrors\"][[1]];\nemFit = 1/slope; emFitErr = slopeErr/slope^2;\nPrint[\"k = m/e = \", ScientificForm[slope, 5], \" kg/Kl  \:21d2  e/m = (\",\n  NumberForm[emFit/10^11, {4, 3}], \" \:00b1 \", NumberForm[t95 emFitErr/10^11, {4, 3}], \")\:00b710^11 Kl/kg\"];\nPrint[\"Elektron massas\:0131 (e belgili bolsa): m = e/(e/m) = \", ScientificForm[qe/emFit, 5], \" kg\"];\nvMax = Sqrt[2 emFit Max[uOl]];\nPrint[\"E\:0144 \:00falken tezlik v = \", ScientificForm[vMax, 4], \" m/s = \", NumberForm[100 vMax/cJaq, 3],\n  \"% c \:2014 relyativistlik d\:00fazetiw \:2248 \", NumberForm[75 (vMax/cJaq)^2, 2], \"%\"];\nShow[ListPlot[{#1, 10^10 #2} & @@@ xy, PlotStyle -> PointSize[0.015]],\n Plot[10^10 slope xx, {xx, 0, 650}, PlotStyle -> Red],\n Frame -> True, FrameLabel -> {\"2U, V\", \"(B r)\:00b2, 10^-10 Tl\:00b2\:00b7m\:00b2\"},\n PlotRange -> {{0, 650}, {0, 37}},\n PlotLabel -> Row[{\"e/m = \", NumberForm[emFit/10^11, {4, 3}], \"\:00b710^11 Kl/kg\"}]]", "Input"],
+
+Cell["Show[\n ListPlot[Table[Transpose[{1/iOl, dOl[[i]]/2}], {i, 4}],\n  PlotLegends -> (\"U = \" <> ToString[Round[#]] <> \" V\" & /@ uOl), PlotStyle -> PointSize[0.015]],\n Plot[Evaluate[Table[100 Sqrt[2 u/emFit]/kH ii, {u, uOl}]], {ii, 0.37, 0.72}],\n Frame -> True, FrameLabel -> {\"1 / I, 1/A\", \"r, sm\"},\n PlotLabel -> \"r = \:221a(2U/(e/m)) / (kH I)\"]", "Input"],
+
+Cell["6.3. e/m qur\:0131lmas\:0131n\:0131\:0144 modeli (trubka k\:00f3rinisi)", "Subsection"],
+
+Cell["trubka[u_, toklar_List, em_] := Graphics[{\n    {RGBColor[0.93, 0.95, 0.98], Disk[{0, 5}, 7.5]},\n    {RGBColor[0.27, 0.51, 0.71], Thickness[0.006], Circle[{0, 5}, 7.5]},\n    Table[{Black, Line[{{-0.4, dd}, {0.4, dd}}], Text[Style[dd, 9], {0.9, dd}]}, {dd, 2, 12, 2}],\n    {Black, Thickness[0.02], Line[{{-1.2, 0}, {0, 0}}]}, Text[\"pushka\", {-1.3, -0.9}],\n    MapIndexed[\n     With[{r = 100 Sqrt[2 u/em]/(kH #1)}, {ColorData[97][First[#2]], Thick, Circle[{0, r}, r]}] &,\n     toklar]},\n   Frame -> True, FrameLabel -> {\"x, sm\", \"y, sm\"},\n   PlotRange -> {{-8.5, 8.5}, {-3, 13}}, ImageSize -> 400];\ntrubka[250., iOl, emFit]", "Input"],
+
+Cell["Manipulate[\n Module[{r = Sqrt[2 u/emRef]/(kH cur)},\n  Show[trubka[u, {cur}, emRef],\n   PlotLabel -> Row[{\"B = \", NumberForm[1000 kH cur, 4], \" mTl,  D = \",\n      NumberForm[200 r, 3], \" sm,  v = \", ScientificForm[Sqrt[2 emRef u], 3], \" m/s\"}]]],\n {{u, 250, \"U, V\"}, 100, 350, 5, Appearance -> \"Labeled\"},\n {{cur, 2.0, \"I, A\"}, 0.8, 3.0, 0.05, Appearance -> \"Labeled\"}]", "Input"],
+
+Cell["7. \:00d3z betinshe or\:0131nlaw ush\:0131n taps\:0131rmalar", "Section"],
+
+Cell["\:00d3z variant\:0131\:0144\:0131z ush\:0131n Gelmgolc katushkalar\:0131n\:0131\:0144 maydan\:0131n B\:2080 h\:00e1m elektron she\:0144berini\:0144 radius\:0131n analitikal\:0131q esapla\:0144; n\:00e1tiyjeni Lorenc te\:0144lemesin sanl\:0131 integrallaw arqal\:0131 tekseri\:0144.", "Item"],
+
+Cell["Berilgen U de she\:0144ber diametri 10 sm den aspaw\:0131 ush\:0131n tok k\:00fashini\:0144 minimal m\:00e1nisin tab\:0131\:0144.", "Item"],
+
+Cell["Variant\:0131\:0144\:0131zda\:01f5\:0131 izotoplar jub\:0131 ush\:0131n (bir zaryadl\:0131 ionlar, E\:2081 = 4\:00b710\:2074 V/m, B\:2081 = 0.4 Tl, B\:2082 = 0.5 Tl) detektorda\:01f5\:0131 s\:0131z\:0131qlar aras\:0131nda\:01f5\:0131 aral\:0131qt\:0131 esapla\:0144; \:0394x \:2265 1 mm bol\:0131w\:0131 ush\:0131n B\:2082 ni\:0144 maksimal m\:00e1nisi qanday?", "Item"],
+
+Cell["Kesilisken maydanlarda baslan\:01f5\:0131sh tezlik 0, v_d, 2v_d, \:2212v_d bol\:01f5anda traektoriyalard\:0131 sal\:0131\:0144 h\:00e1m t\:00farin an\:0131qla\:0144.", "Item"],
+
+Cell["Gelmgolc katushkalar\:0131 ush\:0131n maydann\:0131\:0144 1% ten kem \:00f3zgeretu\:01f5\:0131n oblast\:0131n\:0131\:0144 \:00f3lshemlerin an\:0131qla\:0144; d = 0.8R h\:00e1m d = 1.2R ja\:01f5daylar\:0131 menen sal\:0131st\:0131r\:0131\:0144.", "Item"],
+
+Cell["T\:00e1jiriybe kestesindegi h\:00e1r bir U ush\:0131n e/m ti b\:00f3lek esapla\:0144 h\:00e1m ul\:0131wma n\:00e1tiyje menen sal\:0131st\:0131r\:0131\:0144.", "Item"],
+
+Cell["Jerdi\:0144 magnit maydan\:0131n\:0131\:0144 qura\:01f5\:0131sh\:0131 (\:2248 20 mkTl) B\:2080 \:01f5a qos\:0131lsa (yamasa al\:0131nsa), e/m n\:00e1tiyjesi neshe procentke \:00f3zgeredi?", "Item"],
+
+Cell["(* Variantlar: {U (V), I (A), N, R (sm), izotop1, massa1, izotop2, massa2} *)\nvariantlar = {\n   {160, 1.6, 130, 15.0, \"\:2076Li\", 6.01512, \"\:2077Li\", 7.01600},\n   {180, 1.8, 130, 15.0, \"\:00b9\:2070B\", 10.01294, \"\:00b9\:00b9B\", 11.00931},\n   {200, 2.0, 154, 20.0, \"\:00b9\:00b2C\", 12.00000, \"\:00b9\:00b3C\", 13.00335},\n   {220, 1.7, 154, 20.0, \"\:00b9\:2074N\", 14.00307, \"\:00b9\:2075N\", 15.00011},\n   {240, 2.2, 124, 14.7, \"\:00b9\:2076O\", 15.99491, \"\:00b9\:2078O\", 17.99916},\n   {260, 1.9, 124, 14.7, \"\:00b2\:2074Mg\", 23.98504, \"\:00b2\:2076Mg\", 25.98259},\n   {280, 2.4, 130, 15.0, \"\:00b3\:2075Cl\", 34.96885, \"\:00b3\:2077Cl\", 36.96590},\n   {300, 2.1, 130, 15.0, \"\:00b3\:2079K\", 38.96371, \"\:2074\:00b9K\", 40.96183},\n   {320, 2.5, 154, 20.0, \"\:2076\:00b3Cu\", 62.92960, \"\:2076\:2075Cu\", 64.92779},\n   {340, 2.3, 154, 20.0, \"\:2077\:2079Br\", 78.91834, \"\:2078\:00b9Br\", 80.91629}};\nTableForm[variantlar, TableHeadings -> {Range[10],\n   {\"U, V\", \"I, A\", \"N\", \"R, sm\", \"izotop 1\", \"m1\", \"izotop 2\", \"m2\"}}]", "Input"],
+
+Cell["variantEsaplaw[nv_Integer] := Module[\n   {u, cur, nn, rr, a1, m1, a2, m2, bb, vv, r, tt, fx, fy, fz, lst, rs, iMin, vi, dx, b2max},\n   {u, cur, nn, rr, a1, m1, a2, m2} = variantlar[[nv]]; rr = rr/100.;\n   bb = (4/5)^(3/2) mu0 nn cur/rr; vv = Sqrt[2 emRef u];\n   r = vv/(emRef bb); tt = 2 Pi/(emRef bb);\n   {fx, fy, fz} = lorenc[-emRef, {0, 0, 0}, {0, 0, bb}, {0, 0, 0}, {vv, 0, 0}, tt];\n   lst = Table[fy[s], {s, 0, tt, tt/2000}]; rs = (Max[lst] - Min[lst])/2;\n   iMin = 2 vv/(emRef 0.10)/((4/5)^(3/2) mu0 nn/rr);\n   vi = 4.*^4/0.4; dx = 2 vi (m2 - m1) amu/(qe 0.5); b2max = 2 vi (m2 - m1) amu/(qe 10^-3);\n   Print[nv, \"-variant: B0 = \", NumberForm[1000 bb, 5], \" mTl,  r (analit.) = \",\n    NumberForm[100 r, 5], \" sm,  r (sanl\:0131) = \", NumberForm[100 rs, 5], \" sm\"];\n   Print[\"   D \:2264 10 sm ush\:0131n I_min = \", NumberForm[iMin, 4], \" A;  \", a1, \"\:207a/\", a2, \"\:207a: \:0394x = \",\n    NumberForm[1000 dx, 4], \" mm;  \:0394x \:2265 1 mm ush\:0131n B2 \:2264 \", NumberForm[b2max, 4], \" Tl\"]];\nvariantEsaplaw[3]", "Input"],
+
+Cell["8. Qada\:01f5alaw sorawlar\:0131", "Section"],
+
+Cell["Ne ush\:0131n magnit maydan\:0131 zaryadlan\:01f5an b\:00f3lekshe \:00fastinen jum\:0131s islemeydi?", "ItemNumbered"],
+
+Cell["B\:00f3lekshe sol kernew menen tezletilgen bolsa, ne ush\:0131n elektr maydan\:0131nda\:01f5\:0131 aw\:0131s\:0131w boy\:0131nsha e/m ti an\:0131qlaw m\:00famkin emes?", "ItemNumbered"],
+
+Cell["Ne ush\:0131n ciklotronl\:0131q aylan\:0131w d\:00e1wiri b\:00f3lekshe tezligine baylan\:0131sl\:0131 emes? Bul qa\:01f5\:0131yda qanday ja\:01f5dayda buz\:0131lad\:0131?", "ItemNumbered"],
+
+Cell["Kesilisken maydanlarda dreyf tezligi ne ush\:0131n b\:00f3lekshe zaryad\:0131n\:0131\:0144 belgisine h\:00e1m massas\:0131na baylan\:0131sl\:0131 emes?", "ItemNumbered"],
+
+Cell["Massa-spektrometrde tezlik filtri ne ush\:0131n kerek?", "ItemNumbered"],
+
+Cell["Ne ush\:0131n Gelmgolc katushkalar\:0131 aras\:0131nda\:01f5\:0131 aral\:0131q R ge te\:0144 etip al\:0131nad\:0131?", "ItemNumbered"],
+
+Cell["e/m ti an\:0131qlawda\:01f5\:0131 tiykar\:01f5\:0131 q\:00e1telik d\:00e1rekleri qanday?", "ItemNumbered"],
+
+Cell["U = 300 V bol\:01f5anda elektron tezligi qanday? Relyativistlik d\:00fazetiwdi esapqa al\:0131w kerek pe?", "ItemNumbered"],
+
+Cell["e h\:00e1m e/m belgili bolsa, elektron massas\:0131n esapla\:0144.", "ItemNumbered"]
+},
+WindowSize->{1100, 850},
+WindowTitle->"Kompyuterlik praktikum 10",
+StyleDefinitions->"Default.nb"
+]

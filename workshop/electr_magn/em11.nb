@@ -1,0 +1,148 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["11-kompyuterlik praktikum", "Title"],
+
+Cell["XOLL EFFEKTI", "Subtitle"],
+
+Cell["Yar\:0131m \:00f3tkizgishti\:0144 Xoll turaql\:0131s\:0131n, zaryad tas\:0131wsh\:0131lard\:0131\:0144 konsentraciyas\:0131n h\:00e1m qoz\:01f5al\:0131wsha\:0144l\:0131\:01f5\:0131n an\:0131qlaw; zaryad tas\:0131wsh\:0131lard\:0131\:0144 belgisin an\:0131qlaw", "Subsubtitle"],
+
+Cell["\:00abElektr h\:00e1m magnetizm\:00bb kurs\:0131 boy\:0131nsha kompyuterlik praktikum", "Text"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+
+Cell["Xoll effektini\:0144 fizikal\:0131q t\:00e1biyat\:0131n \:00fayreniw.", "ItemNumbered"],
+
+Cell["Xoll kernewini\:0144 magnit induksiyas\:0131na h\:00e1m toq k\:00fashine baylan\:0131sl\:0131l\:0131\:01f5\:0131n (virtual) \:00f3lshew.", "ItemNumbered"],
+
+Cell["Xoll turaql\:0131s\:0131 R_H, zaryad tas\:0131wsh\:0131lard\:0131\:0144 konsentraciyas\:0131 n h\:00e1m qoz\:01f5al\:0131wsha\:0144l\:0131\:01f5\:0131 \:03bc ni an\:0131qlaw.", "ItemNumbered"],
+
+Cell["Xoll kernewini\:0144 belgisi boy\:0131nsha tiykar\:01f5\:0131 zaryad tas\:0131wsh\:0131lard\:0131\:0144 belgisin (n- yamasa p-tip) an\:0131qlaw.", "ItemNumbered"],
+
+Cell["Virtual qur\:0131lmalar: yar\:0131m \:00f3tkizgish \:00falgi (l \:00d7 b \:00d7 d = 20 \:00d7 10 \:00d7 1 mm), elektromagnit (0\:20260.5 Tl), toq deregi (0\:202630 mA), millivoltmetr, teslametr.", "Text"],
+
+Cell["Q\:0131sqasha teoriya", "Section"],
+
+Cell["Eger toq \:00f3tip tur\:01f5an yar\:0131m \:00f3tkizgish plastinka toqqa perpendikulyar magnit maydan\:0131na jaylast\:0131r\:0131lsa, plastinkan\:0131\:0144 toq h\:00e1m maydan\:01f5a perpendikulyar qaptallar\:0131 aras\:0131nda potenciallar ay\:0131rmas\:0131 payda bolad\:0131. Bul qub\:0131l\:0131s 1879-j\:0131l\:0131 E. Xoll t\:00e1repinen ash\:0131l\:01f5an h\:00e1m Xoll effekti dep atalad\:0131.", "Text"],
+
+Cell["Tezligi v bol\:01f5an q zaryadqa magnit maydan\:0131nda Lorenc k\:00fashi t\:00e1sir etedi:", "Text"],
+
+Cell["F_L = q [v \:00d7 B]", "DisplayFormula"],
+
+Cell["Bul k\:00fash t\:00e1sirinde zaryad tas\:0131wsh\:0131lar plastinkan\:0131\:0144 bir qaptal\:0131na aw\:0131sad\:0131, n\:00e1tiyjede k\:00f3ldene\:0144 elektr maydan\:0131 E_H payda bolad\:0131. Te\:0144 salmaql\:0131q hal\:0131nda q E_H = q v B. Toq t\:0131\:01f5\:0131zl\:0131\:01f5\:0131 j = q n v bol\:01f5anl\:0131qtan E_H = R_H j B, bul jerde R_H = 1/(q n) \:2014 Xoll turaql\:0131s\:0131. Plastinkan\:0131\:0144 eni b, qal\:0131\:0144l\:0131\:01f5\:0131 d bolsa (I = j b d, U_H = E_H b):", "Text"],
+
+Cell["U_H = R_H \:00b7 I \:00b7 B / d                (1)", "DisplayFormula"],
+
+Cell["Elektronlar ush\:0131n (q = \:2212e) R_H < 0, tesikler ush\:0131n (q = +e) R_H > 0. Demek, Xoll kernewini\:0144 belgisi boy\:0131nsha tiykar\:01f5\:0131 zaryad tas\:0131wsh\:0131lard\:0131\:0144 t\:00farin an\:0131qlaw\:01f5a bolad\:0131. Konsentraciya h\:00e1m qoz\:01f5al\:0131wsha\:0144l\:0131q:", "Text"],
+
+Cell["n = 1/(e |R_H|),        \:03bc = |R_H| \:00b7 \:03c3                (2), (3)", "DisplayFormula"],
+
+Cell["Sal\:0131st\:0131rmal\:0131 \:00f3tkizgishlik \:03c3 = e n \:03bc ni an\:0131qlaw ush\:0131n B = 0 de \:00falgi boy\:0131nsha U_l kernewi \:00f3lshenedi:", "Text"],
+
+Cell["\:03c3 = I l / (U_l b d)                (4)", "DisplayFormula"],
+
+Cell["Xoll kontaktlar\:0131 qata\:0144 bir ekvipotencial betlikte jatpa\:01f5anl\:0131qtan, B = 0 de de olar aras\:0131nda parazit kernew U_0 bolad\:0131. On\:0131 joq etiw ush\:0131n magnit maydan\:0131n\:0131\:0144 ba\:01f5\:0131t\:0131n \:00f3zgertip \:00f3lsheydi:", "Text"],
+
+Cell["U_H = [U(+B) \:2212 U(\:2212B)] / 2                (5)", "DisplayFormula"],
+
+Cell["Eskertiw: d\:00e1lirek teoriyada R_H = r/(q n), bul jerde r \:2014 Xoll faktor\:0131 (akustikal\:0131q terbelislerde shash\:0131rawda r = 3\:03c0/8 \:2248 1.18). Bul jum\:0131sta r = 1 dep al\:0131nad\:0131.", "Text"],
+
+Cell["\:00d3lshew sxemas\:0131", "Section"],
+
+Cell["Toq I \:2014 x k\:00f3sheri boy\:0131nsha, magnit maydan\:0131 B \:2014 z k\:00f3sheri boy\:0131nsha. Xoll kontaktlar\:0131: A (y = \:2212b/2) h\:00e1m C (y = +b/2); U_H = \:03c6_A \:2212 \:03c6_C. Lorenc k\:00fashi elektronlard\:0131 da, tesiklerdi de A qaptal\:0131na aw\:0131st\:0131rad\:0131, biraq tesikler bolsa A qaptal\:0131 o\:0144 (U_H > 0), elektronlar bolsa teris (U_H < 0) zaryadlanad\:0131.", "Text"],
+
+Cell["scheme[typ_, sb_: 1] := Module[{s = -Sign[sb], qc = If[typ > 0, Red, Blue], oc = If[typ > 0, Blue, Red]},\n  Graphics3D[{\n    {Opacity[0.3], LightBlue, EdgeForm[Gray], Cuboid[{-10, -5, -1}, {10, 5, 1}]},\n    {Red, Arrowheads[0.04], Arrow[Tube[{{-17, 0, 0}, {-10.2, 0, 0}}, 0.25]], Arrow[Tube[{{10.2, 0, 0}, {17, 0, 0}}, 0.25]]},\n    If[sb != 0, {Darker[Green], Arrowheads[0.03], Table[Arrow[Tube[{{xx, yy, -6 Sign[sb]}, {xx, yy, 6 Sign[sb]}}, 0.12]], {xx, {-6, 0, 6}}, {yy, {-3, 3}}]}, {}],\n    If[sb != 0, {qc, Table[Sphere[{xx, 4.4 s, 0}, 0.45], {xx, -8, 8, 2}], oc, Table[Sphere[{xx, -4.4 s, 0}, 0.45], {xx, -8, 8, 2}]}, {}],\n    If[sb != 0, {Orange, Arrowheads[0.05], Arrow[Tube[{{0, 0, 1.6}, {0, 3.5 s, 1.6}}, 0.2]]}, {}],\n    Text[Style[\"I\", 18, Bold, Red], {-15, 0, 1.8}],\n    Text[Style[\"B\", 18, Bold, Darker[Green]], {6, 3, 7.5}],\n    Text[Style[\"A\", 16, Bold], {0, -6.5, 0}],\n    Text[Style[\"C\", 16, Bold], {0, 6.5, 0}],\n    If[sb != 0, Text[Style[Subscript[\"F\", \"L\"], 16, Orange], {0, 4.2 s, 2.8}], {}]\n    }, Boxed -> False, ImageSize -> 420, ViewPoint -> {1.3, -2.4, 1.6}, Lighting -> \"Neutral\"]];\nPrint[Manipulate[scheme[t, sb],\n  {{t, -1, \"Tas\:0131wsh\:0131lar\"}, {-1 -> \"elektronlar (n-tip)\", 1 -> \"tesikler (p-tip)\"}},\n  {{sb, 1, \"B ba\:01f5\:0131t\:0131\"}, {1 -> \"+z\", -1 -> \"\:2212z\"}}, SaveDefinitions -> True]];", "Input"],
+
+Cell["Sferalar: q\:0131z\:0131l \:2014 o\:0144 zaryad, k\:00f3k \:2014 teris zaryad; q\:0131z\:01f5\:0131lt sar\:0131 strelka \:2014 Lorenc k\:00fashi.", "Text"],
+
+Cell["Turaql\:0131lar h\:00e1m materiallar", "Section"],
+
+Cell["ClearAll[e0, materials, l, b, d];\ne0 = 1.602176634*^-19;   (* elementar zaryad, Kl *)\n(* type: -1 - elektronlar (n-tip), +1 - tesikler (p-tip); n, m^-3; mu, m^2/(V s) *)\nmaterials = <|\n   \"n-Ge\" -> <|\"name\" -> \"n-tipli germaniy\", \"type\" -> -1, \"n\" -> 1.0*^21, \"mu\" -> 0.39|>,\n   \"p-Ge\" -> <|\"name\" -> \"p-tipli germaniy\", \"type\" -> 1, \"n\" -> 1.5*^21, \"mu\" -> 0.19|>,\n   \"n-Si\" -> <|\"name\" -> \"n-tipli kremniy\", \"type\" -> -1, \"n\" -> 5.0*^20, \"mu\" -> 0.14|>,\n   \"p-Si\" -> <|\"name\" -> \"p-tipli kremniy\", \"type\" -> 1, \"n\" -> 8.0*^20, \"mu\" -> 0.045|>,\n   \"n-InSb\" -> <|\"name\" -> \"n-tipli indiy antimonidi\", \"type\" -> -1, \"n\" -> 2.0*^22, \"mu\" -> 7.0|>\n   |>;\n{l, b, d} = {20.*^-3, 10.*^-3, 1.0*^-3};   (* \:00falgini\:0144 uz\:0131nl\:0131\:01f5\:0131, eni, qal\:0131\:0144l\:0131\:01f5\:0131, m *)", "Input"],
+
+Cell["Variant h\:00e1m virtual \:00f3lshew qur\:0131lmas\:0131 (model)", "Section"],
+
+Cell["Oq\:0131t\:0131wsh\:0131 bergen variant nomerin jaz\:0131\:0144. \:00dalgini\:0144 material\:0131 h\:00e1m haq\:0131yq\:0131y parametrleri jas\:0131r\:0131n \:2014 olard\:0131 \:00f3lshewler arqal\:0131 an\:0131qlaw kerek.", "Text"],
+
+Cell["variant = 1;   (* <-- variant nomeri *)\nSeedRandom[variant];\nmatKey = Keys[materials][[Mod[variant - 1, Length[materials]] + 1]];\nmat = materials[matKey];\nnTrue = mat[\"n\"] RandomReal[{0.85, 1.15}];\nmuTrue = mat[\"mu\"] RandomReal[{0.85, 1.15}];\nRHtrue = mat[\"type\"]/(e0 nTrue);        (* Xoll turaql\:0131s\:0131, m^3/Kl *)\nrho = 1/(e0 nTrue muTrue);              (* sal\:0131st\:0131rmal\:0131 qars\:0131l\:0131q, Om m *)\ndelta = RandomReal[{0.1, 0.3}] 10^-3;   (* Xoll kontaktlar\:0131n\:0131\:0144 aw\:0131s\:0131w\:0131, m *)\nuTerm = RandomReal[{-50, 50}] 10^-6;    (* termo-EQK, V *)\nPrint[\"Variant \", variant, \": \:00falgi \:2014 belgisiz yar\:0131m \:00f3tkizgish plastinka, l \:00d7 b \:00d7 d = 20 \:00d7 10 \:00d7 1 mm\"];", "Input"],
+
+Cell["noise[u_] := RandomVariate[NormalDistribution[0, 2.*^-5 + 0.003 Abs[u]]];\n(* A h\:00e1m C Xoll kontaktlar\:0131 aras\:0131nda\:01f5\:0131 kernew, V *)\nuAC[cur_, bb_] := Module[{u0 = RHtrue cur bb/d + rho cur delta/(b d) + uTerm}, u0 + noise[u0]];\n(* B = 0 bol\:01f5anda \:00falgi boy\:0131nsha (boyl\:0131q) kernew, V *)\nuLong[cur_] := Module[{u0 = rho l cur/(b d)}, u0 + noise[u0]];\nfmt[x_, n_: 4] := NumberForm[N[x], n];\nmV = 1000;\nhead[lst_] := Style[#, Bold] & /@ lst;\ntbl[rows_] := Grid[rows, Frame -> All, Background -> {None, {1 -> LightBlue}}, Spacings -> {2, 0.8}];", "Input"],
+
+Cell["1-t\:00e1jiriybe. U_H = f(B) baylan\:0131sl\:0131l\:0131\:01f5\:0131 (I = const)", "Section"],
+
+Cell["Toq I = 10 mA. Magnit induksiyas\:0131 0.05 ten 0.40 Tl ge shekem \:00f3zgeredi; h\:00e1r bir noqatta magnit maydan\:0131n\:0131\:0144 eki ba\:01f5\:0131t\:0131nda \:00f3lshenedi.", "Text"],
+
+Cell["cur0 = 10.*^-3;                     (* turaql\:0131 toq, A *)\nbList = Range[0.05, 0.40, 0.05];    (* magnit induksiyas\:0131, Tl *)\nexp1 = Table[Module[{up = uAC[cur0, bb], um = uAC[cur0, -bb]}, {bb, up, um, (up - um)/2}], {bb, bList}];\nPrint[tbl[Prepend[{fmt[#1, 3], fmt[mV #2], fmt[mV #3], fmt[mV #4]} & @@@ exp1,\n    head[{\"B, Tl\", \"U(+B), mV\", \"U(\:2212B), mV\", \"U_H, mV\"}]]]];\nPrint[\"Parazit kernew U_0 = [U(+B) + U(\:2212B)]/2 \:2248 \", fmt[mV Mean[(exp1[[All, 2]] + exp1[[All, 3]])/2]], \" mV\"];", "Input"],
+
+Cell["fit1 = LinearModelFit[exp1[[All, {1, 4}]], x, x];\n{a1, k1} = fit1[\"BestFitParameters\"];\n{da1, dk1} = fit1[\"ParameterErrors\"];\nRH1 = k1 d/cur0;  dRH1 = dk1 d/cur0;\nPrint[Show[\n   ListPlot[Transpose[{bList, mV exp1[[All, 4]]}], PlotStyle -> Directive[Red, PointSize[0.018]]],\n   Plot[mV fit1[x], {x, 0, 0.42}, PlotStyle -> Blue],\n   PlotRange -> All, Frame -> True, GridLines -> Automatic, ImageSize -> 450,\n   FrameLabel -> {\"B, Tl\", \"U_H, mV\"}, PlotLabel -> \"1-t\:00e1jiriybe: U_H = f(B), I = 10 mA\"]];\nPrint[\"Q\:0131yal\:0131q k_B = \:0394U_H/\:0394B = \", fmt[k1], \" \:00b1 \", fmt[dk1, 2], \" V/Tl\"];\nPrint[\"R_H(1) = k_B\:00b7d/I = \", fmt[RH1], \" \:00b1 \", fmt[dRH1, 2], \" m\:00b3/Kl\"];", "Input"],
+
+Cell["2-t\:00e1jiriybe. U_H = f(I) baylan\:0131sl\:0131l\:0131\:01f5\:0131 (B = const)", "Section"],
+
+Cell["Magnit induksiyas\:0131 B = 0.30 Tl. Toq 2 den 20 mA ge shekem \:00f3zgeredi.", "Text"],
+
+Cell["b0 = 0.30;\ncurList = Range[2., 20., 2.] 10^-3;   (* toq, A *)\nexp2 = Table[Module[{up = uAC[c, b0], um = uAC[c, -b0]}, {c, up, um, (up - um)/2}], {c, curList}];\nPrint[tbl[Prepend[{fmt[1000 #1, 3], fmt[mV #2], fmt[mV #3], fmt[mV #4]} & @@@ exp2,\n    head[{\"I, mA\", \"U(+B), mV\", \"U(\:2212B), mV\", \"U_H, mV\"}]]]];\nfit2 = LinearModelFit[exp2[[All, {1, 4}]], x, x];\n{a2, k2} = fit2[\"BestFitParameters\"];\n{da2, dk2} = fit2[\"ParameterErrors\"];\nRH2 = k2 d/b0;  dRH2 = dk2 d/b0;\nPrint[Show[\n   ListPlot[Transpose[{1000 curList, mV exp2[[All, 4]]}], PlotStyle -> Directive[Red, PointSize[0.018]]],\n   Plot[mV fit2[x/1000], {x, 0, 21}, PlotStyle -> Blue],\n   PlotRange -> All, Frame -> True, GridLines -> Automatic, ImageSize -> 450,\n   FrameLabel -> {\"I, mA\", \"U_H, mV\"}, PlotLabel -> \"2-t\:00e1jiriybe: U_H = f(I), B = 0.30 Tl\"]];\nPrint[\"Q\:0131yal\:0131q k_I = \:0394U_H/\:0394I = \", fmt[k2], \" \:00b1 \", fmt[dk2, 2], \" V/A\"];\nPrint[\"R_H(2) = k_I\:00b7d/B = \", fmt[RH2], \" \:00b1 \", fmt[dRH2, 2], \" m\:00b3/Kl\"];", "Input"],
+
+Cell["3-t\:00e1jiriybe. Sal\:0131st\:0131rmal\:0131 \:00f3tkizgishlikti an\:0131qlaw (B = 0)", "Section"],
+
+Cell["exp3 = Table[{c, uLong[c]}, {c, curList}];\nPrint[tbl[Prepend[{fmt[1000 #1, 3], fmt[mV #2]} & @@@ exp3, head[{\"I, mA\", \"U_l, mV\"}]]]];\nfit3 = LinearModelFit[exp3, x, x];\n{a3, k3} = fit3[\"BestFitParameters\"];\n{da3, dk3} = fit3[\"ParameterErrors\"];\nsigma = l/(b d k3);  dsigma = sigma dk3/k3;\nPrint[Show[\n   ListPlot[Transpose[{1000 curList, mV exp3[[All, 2]]}], PlotStyle -> Directive[Darker[Green], PointSize[0.018]]],\n   Plot[mV fit3[x/1000], {x, 0, 21}, PlotStyle -> Blue],\n   PlotRange -> All, Frame -> True, GridLines -> Automatic, ImageSize -> 450,\n   FrameLabel -> {\"I, mA\", \"U_l, mV\"}, PlotLabel -> \"3-t\:00e1jiriybe: U_l = f(I), B = 0\"]];\nPrint[\"\:00dalgini\:0144 qars\:0131l\:0131\:01f5\:0131 R = \:0394U_l/\:0394I = \", fmt[k3], \" \:00b1 \", fmt[dk3, 2], \" Om\"];\nPrint[\"\:03c3 = l/(R\:00b7b\:00b7d) = \", fmt[sigma], \" \:00b1 \", fmt[dsigma, 2], \" (Om\:00b7m)\:207b\:00b9\"];", "Input"],
+
+Cell["N\:00e1tiyjeler", "Section"],
+
+Cell["RH = (RH1 + RH2)/2;  dRH = Sqrt[dRH1^2 + dRH2^2]/2;\nconc = 1/(e0 Abs[RH]);  dconc = conc dRH/Abs[RH];\nmob = Abs[RH] sigma;  dmob = mob Sqrt[(dRH/RH)^2 + (dsigma/sigma)^2];\ncarrier = If[RH > 0, \"tesikler (p-tipli yar\:0131m \:00f3tkizgish)\", \"elektronlar (n-tipli yar\:0131m \:00f3tkizgish)\"];\nPrint[Grid[{\n    head[{\"Shama\", \"M\:00e1nisi\", \"Birligi\"}],\n    {\"Xoll turaql\:0131s\:0131 R_H\", Row[{fmt[RH], \" \:00b1 \", fmt[dRH, 2]}], \"m\:00b3/Kl\"},\n    {\"Konsentraciya n\", Row[{fmt[conc], \" \:00b1 \", fmt[dconc, 2]}], \"m\:207b\:00b3\"},\n    {\"Sal\:0131st\:0131rmal\:0131 \:00f3tkizgishlik \:03c3\", Row[{fmt[sigma], \" \:00b1 \", fmt[dsigma, 2]}], \"(Om\:00b7m)\:207b\:00b9\"},\n    {\"Qoz\:01f5al\:0131wsha\:0144l\:0131q \:03bc\", Row[{fmt[mob], \" \:00b1 \", fmt[dmob, 2]}], \"m\:00b2/(V\:00b7s)\"},\n    {\"Tiykar\:01f5\:0131 zaryad tas\:0131wsh\:0131lar\", carrier, \"\"}},\n   Frame -> All, Alignment -> Left, Background -> {None, {1 -> LightBlue}}, Spacings -> {2, 0.8}]];", "Input"],
+
+Cell["Modeldegi haq\:0131yq\:0131y m\:00e1nisler menen sal\:0131st\:0131r\:0131w (esaplawlar tamamlan\:01f5annan keyin or\:0131nla\:0144):", "Text"],
+
+Cell["relErr[v_, t_] := fmt[100 Abs[(v - t)/t], 3];\nPrint[tbl[{head[{\"Shama\", \"\:00d3lshengen\", \"Haq\:0131yq\:0131y (model)\", \"Sal\:0131st\:0131rmal\:0131 q\:00e1telik, %\"}],\n    {\"R_H, m\:00b3/Kl\", fmt[RH], fmt[RHtrue], relErr[RH, RHtrue]},\n    {\"n, m\:207b\:00b3\", fmt[conc], fmt[nTrue], relErr[conc, nTrue]},\n    {\"\:03bc, m\:00b2/(V\:00b7s)\", fmt[mob], fmt[muTrue], relErr[mob, muTrue]}}]];\nPrint[\"\:00dalgi material\:0131: \", mat[\"name\"]];", "Input"],
+
+Cell["Virtual stend", "Section"],
+
+Cell["Materiald\:0131, toq k\:00fashin h\:00e1m magnit induksiyas\:0131n \:00f3zgertip, Xoll kernewini\:0144 shamas\:0131 h\:00e1m belgisi qalay \:00f3zgeretu\:01f5\:0131n\:0131n baqla\:0144.", "Text"],
+
+Cell["Print[Manipulate[\n   Module[{m = materials[mk], rh, uh, vd},\n    rh = m[\"type\"]/(e0 m[\"n\"]);\n    uh = rh (cc 10^-3) bb/d;\n    vd = (cc 10^-3)/(e0 m[\"n\"] b d);\n    Column[{\n      scheme[m[\"type\"], bb],\n      Style[Row[{m[\"name\"], \":   U_H = \:03c6_A \:2212 \:03c6_C = \", fmt[mV uh], \" mV\"}], 16, Bold, If[uh >= 0, Darker[Red], Blue]],\n      Row[{\"R_H = \", fmt[rh, 3], \" m\:00b3/Kl,   dreyf tezligi v = \", fmt[vd, 3], \" m/s\"}]\n      }, Alignment -> Center]],\n   {{mk, \"n-Ge\", \"Material\"}, {\"n-Ge\", \"p-Ge\", \"n-Si\", \"p-Si\", \"n-InSb\"}},\n   {{cc, 10, \"I, mA\"}, 0, 30, 0.5, Appearance -> \"Labeled\"},\n   {{bb, 0.3, \"B, Tl\"}, -0.5, 0.5, 0.01, Appearance -> \"Labeled\"},\n   SaveDefinitions -> True]];", "Input"],
+
+Cell["Qos\:0131msha: aralas \:00f3tkizgishlik", "Section"],
+
+Cell["Eger yar\:0131m \:00f3tkizgishte elektronlar da (n, \:03bc_n), tesikler de (p, \:03bc_p) bolsa, Xoll turaql\:0131s\:0131:", "Text"],
+
+Cell["R_H = (p \:03bc_p\:00b2 \:2212 n \:03bc_n\:00b2) / (e (p \:03bc_p + n \:03bc_n)\:00b2)", "DisplayFormula"],
+
+Cell["p/n = b\:00b2 (b = \:03bc_n/\:03bc_p) bol\:01f5anda R_H = 0 h\:00e1m belgisin \:00f3zgertedi.", "Text"],
+
+Cell["rhMix[nn_, pp_, mun_, mup_] := (pp mup^2 - nn mun^2)/(e0 (pp mup + nn mun)^2);\nPrint[Manipulate[\n   LogLinearPlot[rhMix[1.*^21, r 1.*^21, ratio 0.1, 0.1], {r, 0.01, 1000},\n    PlotRange -> All, Frame -> True, ImageSize -> 450, PlotStyle -> Thick,\n    GridLines -> {{ratio^2}, {0}}, FrameLabel -> {\"p/n\", \"R_H, m\:00b3/Kl\"},\n    PlotLabel -> Row[{\"b = \:03bc_n/\:03bc_p = \", ratio, \";   R_H = 0, qashan p/n = b\:00b2 = \", fmt[ratio^2, 3]}]],\n   {{ratio, 2, \"b = \:03bc_n/\:03bc_p\"}, 0.5, 10, 0.1, Appearance -> \"Labeled\"},\n   SaveDefinitions -> True]];", "Input"],
+
+Cell["\:00d3zbetinshe or\:0131nlaw ush\:0131n taps\:0131rmalar", "Section"],
+
+Cell["Basqa variant ush\:0131n esaplawlard\:0131 qaytala\:0144 h\:00e1m n\:00e1tiyjelerdi sal\:0131st\:0131r\:0131\:0144.", "ItemNumbered"],
+
+Cell["\:00d3lshew noqatlar\:0131n\:0131\:0144 san\:0131n \:00f3zgertip, q\:00e1teliklerge t\:00e1sirin izertle\:0144.", "ItemNumbered"],
+
+Cell["R_H tek bir noqat boy\:0131nsha R_H = U(+B)\:00b7d/(I\:00b7B) formulas\:0131 menen esaplansa, q\:00e1telik qanday bolad\:0131? Ne ush\:0131n?", "ItemNumbered"],
+
+Cell["Virtual stendte n-Ge h\:00e1m n-InSb ush\:0131n birdey I h\:00e1m B da U_H t\:0131 sal\:0131st\:0131r\:0131\:0144; n\:00e1tiyjeni t\:00fasindiri\:0144.", "ItemNumbered"],
+
+Cell["Aralas \:00f3tkizgishlikte R_H = 0 bol\:0131w sh\:00e1rtin (p/n = b\:00b2) keltirip sh\:0131\:01f5ar\:0131\:0144.", "ItemNumbered"],
+
+Cell["3-taps\:0131rma ush\:0131n kod:", "Text"],
+
+Cell["RHone = exp1[[All, 2]] d/(cur0 exp1[[All, 1]]);   (* tek U(+B) boy\:0131nsha *)\nPrint[tbl[Prepend[Transpose[{fmt[#, 3] & /@ bList, fmt /@ RHone, fmt[100 Abs[(# - RHtrue)/RHtrue], 3] & /@ RHone}],\n    head[{\"B, Tl\", \"R_H (tek U(+B)), m\:00b3/Kl\", \"Q\:00e1telik, %\"}]]]];", "Input"],
+
+Cell["Qada\:01f5alaw sorawlar\:0131", "Section"],
+
+Cell["Xoll effektini\:0144 m\:00e1nisi nede? Ol qanday k\:00fash t\:00e1sirinde payda bolad\:0131?", "ItemNumbered"],
+
+Cell["Xoll turaql\:0131s\:0131 neden \:01f5\:00e1rezli? Ne ush\:0131n metallarda Xoll effekti yar\:0131m \:00f3tkizgishlerge qara\:01f5anda \:00e1dewir kishi?", "ItemNumbered"],
+
+Cell["Xoll kernewini\:0144 belgisi boy\:0131nsha zaryad tas\:0131wsh\:0131lard\:0131\:0144 t\:00farin qalay an\:0131qlaw m\:00famkin?", "ItemNumbered"],
+
+Cell["Kontaktlard\:0131\:0144 simmetriyal\:0131 jaylaspaw\:0131nan payda bolatu\:01f5\:0131n U_0 kernewi qalay joq etiledi?", "ItemNumbered"],
+
+Cell["Qoz\:01f5al\:0131wsha\:0144l\:0131q degen ne h\:00e1m on\:0131\:0144 birligi qanday?", "ItemNumbered"],
+
+Cell["Ne ush\:0131n Xoll datchikleri ush\:0131n qoz\:01f5al\:0131wsha\:0144l\:0131\:01f5\:0131 joqar\:0131 yar\:0131m \:00f3tkizgishler (InSb, InAs) qollan\:0131lad\:0131?", "ItemNumbered"],
+
+Cell["Aralas \:00f3tkizgishlikte Xoll turaql\:0131s\:0131n\:0131\:0144 belgisi qashan \:00f3zgeredi?", "ItemNumbered"],
+
+Cell["Xoll effekti ilim h\:00e1m texnikada qay jerlerde qollan\:0131lad\:0131?", "ItemNumbered"]
+},
+WindowSize->{1000, 800},
+StyleDefinitions->"Default.nb"
+]

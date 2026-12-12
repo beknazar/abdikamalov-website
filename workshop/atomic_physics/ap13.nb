@@ -1,0 +1,11 @@
+Notebook[{
+  Cell["Kvant defektlari va ishqoriy metallar spektrlari", "Title"],
+  Cell["Na, K va Rb atomlari uchun interaktiv amaliy mashg‘ulot", "Subtitle"],
+  Cell["Ushbu daftar .wl faylidagi hisoblashlar va interaktiv interfeysni ishga tushiradi. .nb va .wl fayllarini bitta papkada saqlang.", "Text"],
+  Cell["Ishga tushirish", "Section"],
+  Cell["Quyidagi katakni belgilang va Shift+Enter tugmalarini bosing. Interaktiv amaliy mashg‘ulot natija sifatida ochiladi.", "Text"],
+  Cell[BoxData[RowBox[{"Get", "[", RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[{RowBox[{"NotebookDirectory", "[", "]"}], ",", "\"alkali_quantum_defects.wl\""}], "}"}], "]"}], "]"}]], "Input", InitializationCell -> True],
+  Cell["NIST ma’lumotlari manbalari", "Section"],
+  Cell[TextData[{"Na I: ", Hyperlink["NIST energy levels", "https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable5_a.htm"], "  |  K I: ", Hyperlink["NIST energy levels", "https://physics.nist.gov/PhysRefData/Handbook/Tables/potassiumtable5_a.htm"], "  |  Rb I: ", Hyperlink["NIST energy levels", "https://physics.nist.gov/PhysRefData/Handbook/Tables/rubidiumtable5_a.htm"]}], "Text"],
+  Cell["Model yuqori n qiymatlar uchun kvant defektini doimiy deb oladi. Yuqori aniqlik talab qilinadigan spektroskopik tahlilda qo‘shimcha Ritz tuzatmalari va darajalarning nozik tuzilishi e’tiborga olinadi.", "Text"]
+}, WindowTitle -> "Alkali atomlar: kvant defekti va spektr", StyleDefinitions -> "Default.nb"]

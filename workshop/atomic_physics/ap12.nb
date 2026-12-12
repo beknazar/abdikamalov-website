@@ -1,0 +1,27 @@
+Notebook[{
+  Cell["Interaktiv praktikum: davriy sistema va elektron konfiguratsiyalar", "Title"],
+  Cell["Madelung va Pauli qoidalari | Hund termlari | Cr va Cu istisnolari | ionlanish energiyasi", "Subtitle"],
+  Cell["Maqsad", "Section"],
+  Cell["Ushbu amaliy mashg'ulot atom raqami Z bo'yicha asosiy holat elektron konfiguratsiyasini tuzadi, orbital diagrammalarini ko'rsatadi, bitta l^n qobiq uchun Hund qoidalariga muvofiq term belgisini aniqlaydi va birinchi ionlanish energiyasining Z ga bog'liqligini chizadi.", "Text"],
+  Cell["Fayllarni ishga tushirish", "Section"],
+  Cell["Avval quyidagi yuklash katagini Shift+Enter bilan bajaring. So'ng interaktiv amaliyotni ochish katagini bajaring. .wl va .nb fayllari bitta papkada turishi kerak.", "Text"],
+  Cell[BoxData[RowBox[{"Get", "[", RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[{RowBox[{"NotebookDirectory", "[", "]"}], ",", "\"praktikum_periodik.wl\""}], "}"}], "]"}], "]"}]], "Input", InitializationCell -> True],
+  Cell[BoxData[RowBox[{"PraktikumPeriodik", "[", "]"}]], "Input"],
+  Cell["Mashq topshiriqlari", "Section"],
+  Cell["1. Konfiguratsiya bo'limida Z ni 1 dan 118 gacha o'zgartiring. Qavatlar bo'yicha elektronlar sonining davriy takrorlanishini kuzating.", "Item"],
+  Cell["2. Orbital diagrammasida elektronlar avval alohida orbitallarga joylashib, so'ng juftlashishini Pauli va Hund qoidalari bilan izohlang.", "Item"],
+  Cell["3. Hund bo'limida p^3, d^5, d^6 va d^8 konfiguratsiyalari uchun term belgilarini aniqlang. To'ldirilgan yoki yarim to'lgan qobiqlarda S, L va J qanday o'zgarishini solishtiring.", "Item"],
+  Cell["4. Cr va Cu uchun faqat Madelung taxmini bilan kuzatiladigan asosiy holat konfiguratsiyalarini taqqoslang. 4s va 3d qobiqlari energiyalarining yaqinligini hisobga oling.", "Item"],
+  Cell["5. Birinchi ionlanish energiyasining Z bo'yicha grafigida davr va guruh tendensiyalarini, shuningdek mahalliy og'ishlarni izohlang.", "Item"],
+  Cell["Tezkor misollar", "Section"],
+  Cell[BoxData[RowBox[{"PraktikumKonfiguratsiya", "[", "24", "]"}]], "Input"],
+  Cell[BoxData[RowBox[{"PraktikumKonfiguratsiya", "[", RowBox[{"29", ",", "\"To'liq\""}], "]"}]], "Input"],
+  Cell[BoxData[RowBox[{"PraktikumTerm", "[", RowBox[{"2", ",", "5"}], "]"}]], "Input"],
+  Cell[BoxData[RowBox[{"PraktikumIonlanishGrafik", "[", "54", "]"}]], "Input"],
+  Cell["Modelning chegarasi", "Section"],
+  Cell["Madelung tartibi bu amaliyotda umumiy Aufbau taxmini sifatida ishlatiladi; kodda Cr va Cu istisnolari alohida kiritilgan, boshqa ma'lum konfiguratsion istisnolar qamrab olinmagan. Term belgisi bitta ekvivalent l^n qobiq uchun LS bog'lanishi yaqinlashuvida hisoblanadi. Ionlanish grafigi Wolfram ElementData bazasida mavjud qiymatlardan tuziladi.", "Text"]
+},
+WindowTitle -> "Davriy sistema va elektron konfiguratsiyalar - praktikum",
+WindowSize -> {1200, 900},
+StyleDefinitions -> "Default.nb"
+]

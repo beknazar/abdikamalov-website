@@ -1,0 +1,244 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+Notebook[{
+Cell["Kompyuterlik praktikum: Mexanika", "Title"],
+
+Cell["11-laboratoriya jum\:0131s\:0131. S\:00f3niwshi h\:00e1m m\:00e1jb\:00fariy terbelisler. Rezonans", "Subtitle"],
+
+Cell["Pol buralmal\:0131 mayatnigi: s\:00f3niwdi\:0144 logarifmlik dekrementin h\:00e1m sapl\:0131l\:0131\:01f5\:0131n an\:0131qlaw; h\:00e1r t\:00farli s\:00f3niwde rezonans iymekliklerin d\:00faziw; CASSY sistemas\:0131 jaz\:01f5an ma\:01f5l\:0131wmatlard\:0131 qayta islew", "Subsubtitle"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+
+Cell["1) Pol buralmal\:0131 mayatnigini\:0144 erkin s\:00f3niwshi terbelislerin modellestiriw h\:00e1m olar boy\:0131nsha s\:00f3niwdi\:0144 logarifmlik dekrementin \:039b, s\:00f3niw koefficientin \:03b4 h\:00e1m sapl\:0131l\:0131qt\:0131 (dobrotnost) Q an\:0131qlaw.\n2) M\:00e1jb\:00fariy terbelislerdi \:00fayreniw; tormoz to\:01f5\:0131n\:0131\:0144 h\:00e1r t\:00farli m\:00e1nislerinde amplitudal\:0131q h\:00e1m fazal\:0131q rezonans iymekliklerin d\:00faziw.\n3) CASSY sistemas\:0131 j\:00e1rdeminde jaz\:0131l\:01f5an t\:00e1jiriybe ma\:01f5l\:0131wmatlar\:0131n qayta islew h\:00e1m Q-d\:0131 eki us\:0131l menen (s\:00f3niw h\:00e1m rezonans boy\:0131nsha) an\:0131qlaw n\:00e1tiyjelerin sal\:0131st\:0131r\:0131w.", "Text"],
+
+Cell["Q\:0131sqasha teoriya", "Section"],
+
+Cell["Pol mayatnigi spiral prujina\:01f5a bekitilgen m\:0131s d\:00f3\:0144gelekten ibarat. D\:00f3\:0144gelek \:03c6 m\:00fayeshke bur\:0131l\:01f5anda prujina qaytar\:0131wsh\:0131 moment M = \:2212D\:00b7\:03c6 payda etedi. M\:0131s d\:00f3\:0144gelek elektromagnit polyuslar\:0131 aras\:0131nan \:00f3tkende onda quy\:0131n toklar (Fuko toklari) payda bolad\:0131; olar m\:00fayeshlik tezlikke proporcional tormozlawsh\:0131 moment M_t = \:2212b\:00b7d\:03c6/dt beredi. Elektromagnit oraw\:0131nda\:01f5\:0131 tok I artqan say\:0131n tormozlaw k\:00fasheyedi. Qozd\:0131r\:0131wsh\:0131 (motor h\:00e1m eksentrik) prujinan\:0131\:0144 s\:0131rtq\:0131 ush\:0131n \:03c6_E(t) = \:03c6_E0\:00b7cos \:03a9t n\:0131zam\:0131 boy\:0131nsha terbeltedi.", "Text"],
+
+Cell["H\:00e1reket te\:0144lemesi:   J\:00b7\:03c6'' + b\:00b7\:03c6' + D\:00b7\:03c6 = D\:00b7\:03c6_E0\:00b7cos \:03a9t,   yamasa   \:03c6'' + 2\:03b4\:00b7\:03c6' + \:03c90\:00b2\:00b7\:03c6 = h\:00b7cos \:03a9t,\nbunda \:03c90\:00b2 = D/J \:2014 menshikli jiyilikti\:0144 kvadrat\:0131, \:03b4 = b/(2J) \:2014 s\:00f3niw koefficienti, h = \:03c90\:00b2\:00b7\:03c6_E0.", "Text"],
+
+Cell["Erkin s\:00f3niwshi terbelisler (h = 0):   \:03c6(t) = A0\:00b7e^(\:2212\:03b4t)\:00b7cos(\:03c9t + \:03b1),   \:03c9 = \:221a(\:03c90\:00b2 \:2212 \:03b4\:00b2),   T = 2\:03c0/\:03c9.\nLogarifmlik dekrement \:2014 qo\:0144s\:0131las eki maksimum amplitudalar\:0131 qatnas\:0131n\:0131\:0144 logarifmi:   \:039b = ln(A_n/A_(n+1)) = \:03b4\:00b7T.\nSapl\:0131l\:0131q (dobrotnost):   Q = \:03c90/(2\:03b4) \:2248 \:03c0/\:039b   (\:03b4 \:226a \:03c90 bol\:01f5anda).\nQ \:2014 sistemada saqlan\:01f5an energiyan\:0131\:0144 bir d\:00e1wirde jo\:01f5al\:01f5an energiya\:01f5a qatnas\:0131n\:0131\:0144 2\:03c0 ese \:00falkeytilgen m\:00e1nisi. Amplituda e ese kemeyiwi ush\:0131n ketken waq\:0131t \:03c4 = 1/\:03b4, us\:0131 waq\:0131tta N_e = 1/\:039b terbelis bolad\:0131.", "Text"],
+
+Cell["M\:00e1jb\:00fariy terbelislerdi\:0144 orn\:0131ql\:0131 rejimi:   \:03c6(t) = A(\:03a9)\:00b7cos(\:03a9t \:2212 \:03c8),\nA(\:03a9) = h/\:221a((\:03c90\:00b2 \:2212 \:03a9\:00b2)\:00b2 + 4\:03b4\:00b2\:03a9\:00b2),   tg \:03c8 = 2\:03b4\:03a9/(\:03c90\:00b2 \:2212 \:03a9\:00b2).\nAmplitudal\:0131q rezonans \:03a9_rez = \:221a(\:03c90\:00b2 \:2212 2\:03b4\:00b2) jiyiliginde baqlanad\:0131, al \:03a9 = \:03c90 bol\:01f5anda \:03c8 = 90\:00b0. Rezonans iymekligini\:0144 A_max/\:221a2 (yar\:0131m quwat) de\:0144geyindegi eni \:0394\:03c9 \:2248 2\:03b4, sonl\:0131qtan Q \:2248 \:03c90/\:0394\:03c9; sonday-aq A_max/A(0) \:2248 Q.", "Text"],
+
+Cell["Pol mayatniginde s\:00f3niw koefficienti tormoz to\:01f5\:0131na shama menen \:03b4(I) = \:03b40 + k\:00b7I\:00b2 n\:0131zam\:0131 boy\:0131nsha baylan\:0131sl\:0131 (quy\:0131n toklard\:0131\:0144 tormozlawsh\:0131 momenti magnit maydan\:0131n\:0131\:0144 kvadrat\:0131na proporcional).", "Text"],
+
+Cell["Jum\:0131st\:0131 or\:0131nlaw t\:00e1rtibi", "Section"],
+
+Cell["1) Bul fayl jaylasqan papkada cassy_data papkas\:0131 bol\:0131w\:0131 kerek \:2014 onda CASSY-den eksportlan\:01f5an fayllar saqlanad\:0131. Eger fayllar bolmasa, 6-b\:00f3limde \:00falgi (sintetikal\:0131q) fayllar avtomat t\:00farde jarat\:0131lad\:0131.\n2) Uyash\:0131qlard\:0131 izbe-iz or\:0131nla\:0144: Shift+Enter yamasa Evaluation \:2192 Evaluate Notebook.\n3) Barl\:0131q grafikler natiyjeler papkas\:0131na PNG t\:00farinde de saqlanad\:0131 (esabat ush\:0131n).\n4) \:00d3z \:00f3lshewleri\:0144izdi qayta islew ush\:0131n fayllard\:0131 us\:0131 atlar menen saqla\:0144:\n   \:2022 cassy_soniw_I<tok, mA>mA.txt \:2014 erkin s\:00f3niw (m\:0131sal\:0131, cassy_soniw_I300mA.txt), ba\:01f5analar: t, \:03c6;\n   \:2022 cassy_rezonans.txt \:2014 ba\:01f5analar: I / A, f_E / Hz, \:03c6_max / rad;\n   \:2022 cassy_majburiy_I<tok, mA>mA.txt \:2014 ba\:01f5analar: t, \:03c6_A1 (mayatnik), \:03c6_B1 (qozd\:0131r\:0131wsh\:0131).", "Text"],
+
+Cell["0. Baslan\:01f5\:0131sh sazlawlar", "Section"],
+
+Cell[BoxData[{"ClearAll[\"Global`*\"];",
+  "\n",
+  "papka = Quiet@Check[\n    If[StringQ[$InputFileName] && $InputFileName =!= \"\", DirectoryName[$InputFileName], NotebookDirectory[]],\n    $HomeDirectory];",
+  "\n",
+  "If[! StringQ[papka], papka = $HomeDirectory];",
+  "\n",
+  "SetDirectory[papka];",
+  "\n",
+  "dataPapka = FileNameJoin[{papka, \"cassy_data\"}];",
+  "\n",
+  "natPapka = FileNameJoin[{papka, \"natiyjeler\"}];",
+  "\n",
+  "If[! DirectoryQ[natPapka], CreateDirectory[natPapka]];",
+  "\n",
+  "Scan[SetOptions[#, Frame -> True, GridLines -> Automatic, ImageSize -> 520,\n     BaseStyle -> {FontSize -> 12}] &, {Plot, ListPlot, ListLinePlot, ListLogPlot, LogPlot}];",
+  "\n",
+  "(* grafikti k\:00f3rsetiw h\:00e1m natiyjeler papkas\:0131na PNG t\:00farinde saqlaw *)\nkorset[g_, at_String] := (Quiet@Export[FileNameJoin[{natPapka, at <> \".png\"}], g, ImageResolution -> 120]; Print[g]);",
+  "\n",
+  "(* keste: sanlar 4 m\:00e1nili cifr menen k\:00f3rsetiledi *)\nkeste[bas_List, qatarlar_List] := Grid[\n   Prepend[Map[If[NumericQ[#] && ! IntegerQ[#], NumberForm[N[#], 4], #] &, qatarlar, {2}],\n    Style[#, Bold] & /@ bas], Frame -> All, Alignment -> Center, Spacings -> {1.2, 0.6}];",
+  "\n",
+  "Print[\"Jum\:0131s papkas\:0131: \", papka];"}], "Input"],
+
+Cell["1. Mayatnik parametrleri h\:00e1m teoriyal\:0131q formulalar", "Section"],
+
+Cell["Model parametrleri Pol mayatnigini\:0144 \:00e1dettegi m\:00e1nislerine s\:00e1ykes saylan\:01f5an. \:00d3z qur\:0131lma\:0144\:0131zd\:0131\:0144 parametrlerin (T0, \:03b40, k, \:03c6E0) us\:0131 jerde \:00f3zgertiwi\:0144izge bolad\:0131.", "Text"],
+
+Cell[BoxData[{"T0 = 1.90;                  (* s\:00f3niwsiz terbelis d\:00e1wiri, s *)",
+  "\n",
+  "\:03c90 = 2 \:03c0/T0;                (* menshikli jiyilik, 1/s *)",
+  "\n",
+  "\:03b40 = 0.030;                 (* tormoz to\:01f5\:0131 bolma\:01f5anda\:01f5\:0131 s\:00f3niw koefficienti, 1/s *)",
+  "\n",
+  "kT = 1.40;                  (* \:03b4(I) = \:03b40 + kT I^2 formulas\:0131nda\:01f5\:0131 koefficient, 1/(s A^2) *)",
+  "\n",
+  "\:03c6E0 = 0.05;                 (* qozd\:0131r\:0131wsh\:0131n\:0131\:0144 (eksentrikti\:0144) amplitudas\:0131, rad *)",
+  "\n",
+  "h = \:03c90^2 \:03c6E0;               (* te\:0144lemedegi h = \:03c90^2 \:03c6E0 *)",
+  "\n",
+  "tokler = {0.2, 0.4, 0.6};   (* tormoz to\:01f5\:0131n\:0131\:0144 m\:00e1nisleri, A *)",
+  "\n",
+  "\:03b4I[i_] := \:03b40 + kT i^2;",
+  "\n",
+  "\:03c9d[d_, w0_: \:03c90] := Sqrt[w0^2 - d^2];",
+  "\n",
+  "\:039bteor[d_, w0_: \:03c90] := 2 \:03c0 d/\:03c9d[d, w0];",
+  "\n",
+  "Qteor[d_, w0_: \:03c90] := w0/(2 d);",
+  "\n",
+  "amp[\:03a9_, d_, w0_: \:03c90, hh_: h] := hh/Sqrt[(w0^2 - \:03a9^2)^2 + 4 d^2 \:03a9^2];",
+  "\n",
+  "faza[\:03a9_, d_, w0_: \:03c90] := ArcTan[w0^2 - \:03a9^2, 2 d \:03a9];      (* 0 ... \:03c0 *)",
+  "\n",
+  "\:03a9rez[d_, w0_: \:03c90] := Sqrt[w0^2 - 2 d^2];",
+  "\n",
+  "Print[keste[{\"I, A\", \"\:03b4, 1/s\", \"\:03c4 = 1/\:03b4, s\", \"\:039b = \:03b4T\", \"Q = \:03c90/2\:03b4\", \"\:03a9rez, 1/s\"},\n   Table[With[{d = \:03b4I[i]}, {i, d, 1/d, \:039bteor[d], Qteor[d], \:03a9rez[d]}], {i, tokler}]]];"}], "Input"],
+
+Cell["2. Erkin s\:00f3niwshi terbelisler: modellestiriw", "Section"],
+
+Cell["H\:00e1reket te\:0144lemesi \:03c6'' + 2\:03b4\:03c6' + \:03c90\:00b2\:03c6 = 0 baslan\:01f5\:0131sh sh\:00e1rtler \:03c6(0) = \:03c60, \:03c6'(0) = 0 (mayatnik aw\:0131st\:0131r\:0131l\:0131p, qoy\:0131p jiberiledi) menen sanl\:0131 t\:00farde sheshiledi.", "Text"],
+
+Cell[BoxData[{"\:03c6bas = 0.6;   (* baslan\:01f5\:0131sh aw\:0131s\:0131w, rad *)",
+  "\n",
+  "erkin[d_?NumericQ, tmax_: 40] := NDSolveValue[{y''[t] + 2 d y'[t] + \:03c90^2 y[t] == 0, y[0] == \:03c6bas, y'[0] == 0},\n   y, {t, 0, tmax}, PrecisionGoal -> 10, AccuracyGoal -> 10, MaxSteps -> 10^6];",
+  "\n",
+  "sol = AssociationMap[erkin[\:03b4I[#]] &, tokler];",
+  "\n",
+  "korset[Plot[Evaluate[sol[#][t] & /@ tokler], {t, 0, 40}, PlotRange -> All, PlotPoints -> 400,\n   PlotLegends -> (StringTemplate[\"I = `` A\"] /@ tokler), FrameLabel -> {\"t, s\", \"\:03c6, rad\"},\n   PlotLabel -> \"Erkin s\:00f3niwshi terbelisler (model)\"], \"01_erkin_terbelisler\"];"}], "Input"],
+
+Cell[BoxData["With[{d = \:03b4I[0.2], s = sol[0.2]},\n  korset[Plot[{s[t], \:03c6bas Exp[-d t], -\:03c6bas Exp[-d t]}, {t, 0, 40}, PlotRange -> All, PlotPoints -> 400,\n    PlotStyle -> {Automatic, Directive[Dashed, Red], Directive[Dashed, Red]}, FrameLabel -> {\"t, s\", \"\:03c6, rad\"},\n    PlotLabel -> \"I = 0.2 A: \:03c6(t) h\:00e1m oraw iymekligi \:00b1\:03c60\:00b7exp(-\:03b4t)\"], \"02_oraw_iymekligi\"]];"], "Input"],
+
+Cell["3. Logarifmlik dekrement h\:00e1m sapl\:0131l\:0131qt\:0131 an\:0131qlaw", "Section"],
+
+Cell["Maksimumlard\:0131 tab\:0131w algoritmi (t\:00e1jiriybe ma\:01f5l\:0131wmatlar\:0131 ush\:0131n da paydalan\:0131lad\:0131):\n1) \:00abj\:0131l\:0131s\:0131wsh\:0131 maksimum\:00bb filtri (MaxFilter, eni \:2248 0,7\:00b7T) j\:00e1rdeminde lokal maksimumlar kandidatlar\:0131 tab\:0131lad\:0131;\n2) bir-birine jaq\:0131n kandidatlar (plato, kvantlaw n\:00e1tiyjesinde) biriklestiriledi;\n3) h\:00e1r bir maksimum \:00e1tirap\:0131nda (\:00b10,08\:00b7T) parabola jaq\:0131nlast\:0131r\:0131l\:0131p, maksimumn\:0131\:0144 waqt\:0131 t_n h\:00e1m m\:00e1nisi A_n an\:0131qlast\:0131r\:0131lad\:0131 \:2014 bul shawq\:0131m\:01f5a orn\:0131ql\:0131.\nKeyin \:039b_n = ln(A_n/A_(n+1)) esaplanad\:0131, al \:039b h\:00e1m \:03b4 m\:00e1nisleri ln A_n = f(n) h\:00e1m ln A_n = f(t_n) s\:0131z\:0131ql\:0131 regressiyalar\:0131n\:0131\:0144 q\:0131yal\:0131qlar\:0131nan tab\:0131lad\:0131.", "Text"],
+
+Cell[BoxData[{"maksimumlar[data_?MatrixQ, Tb_?NumericQ, bosaga_: Automatic] := Module[\n   {tt = N@data[[All, 1]], yy = N@data[[All, 2]], n, dt, w, m, thr, mf, kand, ind},\n   n = Length[yy]; dt = Mean[Differences[tt]];\n   w = Max[2, Round[0.35 Tb/dt]];       (* filtr radius\:0131 *)\n   m = Max[2, Round[0.08 Tb/dt]];       (* parabola ush\:0131n noqatlar *)\n   thr = If[bosaga === Automatic, 0.03 Max[yy], bosaga];\n   mf = MaxFilter[yy, w];\n   kand = Select[Range[w + 1, n - w], yy[[#]] == mf[[#]] && yy[[#]] > thr &];\n   If[kand === {}, Return[{}]];\n   ind = Round[Mean[#]] & /@ Split[kand, #2 - #1 <= w &];\n   Map[Function[k, Module[{seg, x, c, tm},\n       seg = Range[Max[1, k - m], Min[n, k + m]];\n       x = tt[[seg]] - tt[[k]];\n       c = LeastSquares[Transpose[{ConstantArray[1., Length[x]], x, x^2}], yy[[seg]]];\n       If[c[[3]] < 0 && Abs[c[[2]]/(2 c[[3]])] <= m dt,\n        tm = -c[[2]]/(2 c[[3]]); {tt[[k]] + tm, c[[1]] + c[[2]] tm + c[[3]] tm^2},\n        {tt[[k]], yy[[k]]}]]], ind]];",
+  "\n",
+  "dekrementAnaliz[pk_List] := Module[{tn, A, N0, \:039bn, lmN, lmT, \:039b, d\:039b, d, dd, Td, w0, n, x},\n   {tn, A} = Transpose[pk]; N0 = Length[A];\n   If[N0 < 3, Print[\"Maksimumlar san\:0131 jetkiliksiz (keminde 3 kerek).\"]; Return[$Failed]];\n   \:039bn = Log[Most[A]/Rest[A]];\n   lmN = LinearModelFit[Transpose[{Range[0, N0 - 1], Log[A]}], n, n];\n   lmT = LinearModelFit[Transpose[{tn, Log[A]}], x, x];\n   \:039b = -lmN[\"BestFitParameters\"][[2]]; d\:039b = lmN[\"ParameterErrors\"][[2]];\n   d = -lmT[\"BestFitParameters\"][[2]]; dd = lmT[\"ParameterErrors\"][[2]];\n   Td = Mean[Differences[tn]]; w0 = Sqrt[(2 \:03c0/Td)^2 + d^2];\n   <|\"tn\" -> tn, \"An\" -> A, \"\:039bn\" -> \:039bn, \"\:039b\" -> \:039b, \"d\:039b\" -> d\:039b, \"\:03b4\" -> d, \"d\:03b4\" -> dd, \"T\" -> Td,\n    \"\:03c90\" -> w0, \"Q_\:039b\" -> \:03c0/\:039b, \"dQ_\:039b\" -> \:03c0 d\:039b/\:039b^2, \"Q_\:03b4\" -> w0/(2 d), \"dQ_\:03b4\" -> w0 dd/(2 d^2),\n    \"lmT\" -> lmT|>];"}], "Input"],
+
+Cell[BoxData[{"modelNat = Table[Module[{d = \:03b4I[i], data, pk},\n     data = Table[{t, sol[i][t]}, {t, 0., 40., 0.02}];      (* CASSY s\:0131yaql\:0131: \:0394t = 20 ms *)\n     pk = maksimumlar[data, 2 \:03c0/\:03c9d[d]];\n     Join[dekrementAnaliz[pk], <|\"I\" -> i, \"\:03b4teor\" -> d|>]], {i, tokler}];",
+  "\n",
+  "Print[keste[{\"I, A\", \"maks. san\:0131\", \"\:03b4 teor, 1/s\", \"\:03b4 (maks.), 1/s\", \"\:039b teor\", \"\:039b (maks.)\", \"Q teor\", \"Q = \:03c0/\:039b\", \"Q = \:03c90/2\:03b4\"},\n   {#[\"I\"], Length[#[\"An\"]], #[\"\:03b4teor\"], #[\"\:03b4\"], \:039bteor[#[\"\:03b4teor\"]], #[\"\:039b\"], Qteor[#[\"\:03b4teor\"]], #[\"Q_\:039b\"], #[\"Q_\:03b4\"]} & /@ modelNat]];"}], "Input"],
+
+Cell[BoxData[{"With[{r = First[modelNat]},\n  Print[Style[\"I = 0.2 A ush\:0131n maksimumlar kestesi\", Bold]];\n  Print[keste[{\"n\", \"t_n, s\", \"A_n, rad\", \"\:039b_n = ln(A_n/A_(n+1))\"},\n     Transpose[{Range[Length[r[\"An\"]]], r[\"tn\"], r[\"An\"], Append[r[\"\:039bn\"], \"-\"]}]]];\n  Print[\"<\:039b_n> = \", Mean[r[\"\:039bn\"]], \";   ln A_n = f(n) q\:0131yal\:0131\:01f5\:0131nan: \:039b = \", r[\"\:039b\"], \" \:00b1 \", r[\"d\:039b\"]]];",
+  "\n",
+  "korset[Show[\n   ListLogPlot[Transpose[{#[\"tn\"], #[\"An\"]}] & /@ modelNat, PlotMarkers -> Automatic,\n    PlotRange -> {{0, 40}, {0.005, 1}}, PlotLegends -> (StringTemplate[\"I = `` A\"] /@ tokler)],\n   LogPlot[Evaluate[Exp[#[\"lmT\"][x]] & /@ modelNat], {x, 0, 40}, PlotStyle -> Dashed],\n   FrameLabel -> {\"t_n, s\", \"A_n, rad\"},\n   PlotLabel -> \"ln A_n = ln A_0 - \:03b4\:00b7t_n  (logarifmlik masshtab)\"], \"03_lnA_t\"];"}], "Input"],
+
+Cell["4. M\:00e1jb\:00fariy terbelisler: \:00f3tpeli process", "Section"],
+
+Cell["Mayatnik t\:0131n\:0131sh hal\:0131nan (\:03c6(0) = 0, \:03c6'(0) = 0) qozd\:0131r\:0131la baslayd\:0131. \:00d3tpeli process waqt\:0131nda menshikli h\:00e1m m\:00e1jb\:00fariy terbelisler qos\:0131lad\:0131, sonl\:0131qtan \:03a9 \:2260 \:03c90 bol\:01f5anda amplitudan\:0131\:0144 d\:00e1wirli \:00f3zgerisi (biyeniwler) baqlanad\:0131. Shama menen \:03c4 \:2248 1/\:03b4 waq\:0131ttan keyin orn\:0131ql\:0131 rejim ornayd\:0131 h\:00e1m amplituda A(\:03a9) \:01f5a te\:0144 bolad\:0131.", "Text"],
+
+Cell[BoxData[{"majburiy[d_?NumericQ, \:03a9_?NumericQ, tmax_?NumericQ] := NDSolveValue[\n   {y''[t] + 2 d y'[t] + \:03c90^2 y[t] == h Cos[\:03a9 t], y[0] == 0, y'[0] == 0},\n   y, {t, 0, tmax}, PrecisionGoal -> 10, AccuracyGoal -> 10, MaxSteps -> 10^6];",
+  "\n",
+  "korset[GraphicsColumn[Table[With[{s = majburiy[\:03b4I[0.2], k \:03c90, 60], a = amp[k \:03c90, \:03b4I[0.2]]},\n     Plot[{s[t], a, -a}, {t, 0, 60}, PlotRange -> All, PlotPoints -> 500,\n      PlotStyle -> {Automatic, Directive[Dashed, Red], Directive[Dashed, Red]},\n      FrameLabel -> {\"t, s\", \"\:03c6, rad\"}, ImageSize -> 560,\n      PlotLabel -> StringTemplate[\"I = 0.2 A,  \:03a9 = `` \:03c90   (q\:0131z\:0131l: orn\:0131ql\:0131 amplituda A(\:03a9))\"][k]]],\n    {k, {0.8, 1.0, 1.2}}]], \"04_majburiy_otpeli\"];"}], "Input"],
+
+Cell["5. Rezonans iymeklikleri", "Section"],
+
+Cell["5.1. Teoriyal\:0131q amplitudal\:0131q h\:00e1m fazal\:0131q iymeklikler", "Subsection"],
+
+Cell[BoxData[{"korset[Plot[Evaluate[Table[amp[x \:03c90, \:03b4I[i]]/\:03c6E0, {i, tokler}]], {x, 0.3, 1.7}, PlotRange -> All, PlotPoints -> 200,\n   PlotLegends -> (StringTemplate[\"I = `` A\"] /@ tokler), FrameLabel -> {\"\:03a9/\:03c90\", \"A/\:03c6E0\"},\n   PlotLabel -> \"Amplitudal\:0131q rezonans iymeklikleri (teoriya)\"], \"05_rezonans_teoriya\"];",
+  "\n",
+  "korset[Plot[Evaluate[Table[faza[x \:03c90, \:03b4I[i]]/Degree, {i, tokler}]], {x, 0.3, 1.7}, PlotRange -> {0, 180},\n   PlotLegends -> (StringTemplate[\"I = `` A\"] /@ tokler), FrameLabel -> {\"\:03a9/\:03c90\", \"\:03c8, gradus\"},\n   GridLines -> {{1}, {90}}, PlotLabel -> \"Fazal\:0131q rezonans iymeklikleri (teoriya)\"], \"06_faza_teoriya\"];"}], "Input"],
+
+Cell["5.2. Interaktiv model", "Subsection"],
+
+Cell["S\:00f3niw koefficientin \:03b4 \:00f3zgertip, rezonans iymekligini\:0144 biyikligi, eni h\:00e1m faza iymekligini\:0144 tikligi qalay \:00f3zgeretu\:01f5\:0131n\:0131n baqla\:0144.", "Text"],
+
+Cell[BoxData["Manipulate[Column[{\n   Plot[amp[x \:03c90, d]/\:03c6E0, {x, 0.3, 1.7}, PlotRange -> {0, 40}, FrameLabel -> {\"\:03a9/\:03c90\", \"A/\:03c6E0\"}, ImageSize -> 450],\n   Plot[faza[x \:03c90, d]/Degree, {x, 0.3, 1.7}, PlotRange -> {0, 180}, FrameLabel -> {\"\:03a9/\:03c90\", \"\:03c8, gradus\"}, ImageSize -> 450],\n   Row[{\"Q = \", NumberForm[Qteor[d], 4], \",   \:039b = \", NumberForm[\:039bteor[d], 4], \",   \:03a9rez/\:03c90 = \", NumberForm[\:03a9rez[d]/\:03c90, 4]}]}],\n  {{d, 0.1, \"\:03b4, 1/s\"}, 0.03, 1.0, Appearance -> \"Labeled\"}]"], "Input"],
+
+Cell["5.3. Sanl\:0131 t\:00e1jiriybe: orn\:0131ql\:0131 amplitudan\:0131 \:00ab\:00f3lshew\:00bb", "Subsection"],
+
+Cell["H\:00e1r bir qozd\:0131r\:0131wsh\:0131 jiyilik \:03a9 ush\:0131n te\:0144leme \:00f3tpeli process s\:00f3ngenshe (t \:2248 7/\:03b4) sheshiledi h\:00e1m so\:0144\:01f5\:0131 \:00fash d\:00e1wirdegi maksimal aw\:0131s\:0131w orn\:0131ql\:0131 amplituda retinde al\:0131nad\:0131 \:2014 haq\:0131yq\:0131y t\:00e1jiriybedegidey. Keyin noqatlar A(\:03a9) formulas\:0131 menen jaq\:0131nlast\:0131r\:0131l\:0131p, \:03c90, \:03b4 h\:00e1m Q tab\:0131lad\:0131.", "Text"],
+
+Cell[BoxData[{"turaqliAmp[d_?NumericQ, \:03a9_?NumericQ] := Module[{tu = 7/d + 10, Tp = 2 \:03c0/\:03a9, s},\n   s = majburiy[d, \:03a9, tu + 3 Tp];\n   Max[Abs[Table[s[t], {t, tu, tu + 3 Tp, Tp/200}]]]];",
+  "\n",
+  "rezFit[pts0_List] := Module[{pts = SortBy[pts0, First], x, hh, w0, d, imax, w0g, hg, dg, fm, par, err},\n   imax = First@Ordering[pts[[All, 2]], -1];\n   w0g = pts[[imax, 1]];\n   hg = pts[[1, 2]] Abs[w0g^2 - pts[[1, 1]]^2];\n   dg = hg/(2 w0g pts[[imax, 2]]);\n   fm = NonlinearModelFit[pts, hh/Sqrt[(w0^2 - x^2)^2 + 4 d^2 x^2], {{hh, hg}, {w0, w0g}, {d, dg}}, x];\n   par = fm[\"BestFitParameters\"]; err = fm[\"ParameterErrors\"];\n   <|\"h\" -> (hh /. par), \"\:03c90\" -> (w0 /. par), \"\:03b4\" -> Abs[d /. par],\n    \"dh\" -> err[[1]], \"d\:03c90\" -> err[[2]], \"d\:03b4\" -> err[[3]], \"model\" -> fm|>];",
+  "\n",
+  "(* rezonans jiyiligi, yar\:0131m quwat de\:0144geyindegi eni \:0394\:03c9 h\:00e1m Q = \:03c90/\:0394\:03c9 *)\neniQ[hh_, w0_, d_] := Module[{f, am, \:03a9r, \:03a91, \:03a92, z},\n   f[z_] := hh/Sqrt[(w0^2 - z^2)^2 + 4 d^2 z^2];\n   \:03a9r = Sqrt[w0^2 - 2 d^2]; am = f[\:03a9r];\n   \:03a91 = z /. FindRoot[f[z] == am/Sqrt[2], {z, \:03a9r - d, 0.01, \:03a9r}];\n   \:03a92 = z /. FindRoot[f[z] == am/Sqrt[2], {z, \:03a9r + d, \:03a9r, 3 w0}];\n   {\:03a9r, \:03a92 - \:03a91, w0/(\:03a92 - \:03a91)}];"}], "Input"],
+
+Cell[BoxData[{"\:03a9tor = \:03c90 Range[0.6, 1.4, 0.05];",
+  "\n",
+  "rezModel = AssociationMap[Function[i, Table[{\:03a9, turaqliAmp[\:03b4I[i], \:03a9]}, {\:03a9, \:03a9tor}]], tokler];",
+  "\n",
+  "rezModelNat = Table[Module[{r = rezFit[rezModel[i]], e},\n     e = eniQ[r[\"h\"], r[\"\:03c90\"], r[\"\:03b4\"]];\n     {i, \:03b4I[i], r[\"\:03b4\"], r[\"\:03c90\"], e[[1]], Qteor[\:03b4I[i]], r[\"\:03c90\"]/(2 r[\"\:03b4\"]), e[[3]]}], {i, tokler}];",
+  "\n",
+  "Print[keste[{\"I, A\", \"\:03b4 teor\", \"\:03b4 (fit)\", \"\:03c90 (fit)\", \"\:03a9rez\", \"Q teor\", \"Q = \:03c90/2\:03b4\", \"Q = \:03c90/\:0394\:03c9\"}, rezModelNat]];",
+  "\n",
+  "korset[Show[ListPlot[Values[rezModel], PlotMarkers -> Automatic,\n    PlotLegends -> (StringTemplate[\"I = `` A (sanl\:0131 t\:00e1jiriybe)\"] /@ tokler)],\n   Plot[Evaluate[Table[amp[x, \:03b4I[i]], {i, tokler}]], {x, 0.55 \:03c90, 1.45 \:03c90}, PlotStyle -> Directive[Gray, Thin]],\n   FrameLabel -> {\"\:03a9, 1/s\", \"A, rad\"}, PlotRange -> All,\n   PlotLabel -> \"Orn\:0131ql\:0131 amplituda: sanl\:0131 t\:00e1jiriybe (noqatlar) h\:00e1m teoriya (s\:0131z\:0131qlar)\"], \"07_rezonans_model\"];",
+  "\n",
+  "Print[\"Eskertiw: k\:00fashli s\:00f3niwde (kishi Q) \:03c90/\:0394\:03c9 m\:00e1nisi \:03c90/2\:03b4 dan \:00f3zgeshelenedi, sebebi \:0394\:03c9 \:2248 2\:03b4 formulas\:0131 tek \:03b4 \:226a \:03c90 bol\:01f5anda dur\:0131s.\"];"}], "Input"],
+
+Cell["6. CASSY ma\:01f5l\:0131wmatlar\:0131n qayta islew", "Section"],
+
+Cell["CASSY (LD Didactic) sistemas\:0131 menen \:00f3lshewde mayatnik k\:00f3sherine aylan\:0131w qoz\:01f5al\:0131s\:0131n\:0131\:0144 datchigi ornat\:0131lad\:0131 h\:00e1m ol Sensor-CASSY kirisine jal\:01f5anad\:0131; qozd\:0131r\:0131wsh\:0131n\:0131\:0144 aw\:0131s\:0131w\:0131 ekinshi kanal arqal\:0131 jaz\:0131l\:0131w\:0131 m\:00famkin. CASSY Lab 2 programmas\:0131nda m\:00fayesh \:03c6(t) belgilengen \:00f3lshew aral\:0131\:01f5\:0131 menen (m\:0131sal\:0131, \:0394t = 20 ms) jaz\:0131lad\:0131. \:00d3lshew kestesin tekst fayl (.txt yamasa .csv) t\:00farinde saqla\:0144.\nT\:00f3mendegi j\:00faklew funkciyas\:0131 tab, \:00ab;\:00bb h\:00e1m bos or\:0131n menen aj\:0131rat\:0131l\:01f5an ba\:01f5analard\:0131, sonday-aq onl\:0131q \:00fatir (0,123) h\:00e1m onl\:0131q noqat (0.123) jaz\:0131wlar\:0131n tan\:0131yd\:0131; sanl\:0131 bolma\:01f5an qatarlar (sarlavhalar) \:00f3tkerip jiberiledi.", "Text"],
+
+Cell["6.1. Fayllard\:0131 j\:00faklew funkciyalar\:0131", "Subsection"],
+
+Cell[BoxData[{"cassyBol[s_String] := Which[\n   StringContainsQ[s, \"\\t\"], StringSplit[s, \"\\t\"],\n   StringContainsQ[s, \";\"], StringSplit[s, \";\"],\n   StringContainsQ[s, \",\"] && StringContainsQ[s, \".\"], StringSplit[s, \",\"],\n   True, StringSplit[s]];",
+  "\n",
+  "cassySan[s_String] := Module[{u = StringReplace[StringTrim[s], \",\" -> \".\"]},\n   If[StringMatchQ[u, RegularExpression[\"[-+]?(\\\\d+\\\\.?\\\\d*|\\\\.\\\\d+)([eE][-+]?\\\\d+)?\"]],\n    N@ToExpression[StringReplace[u, {\"e\" -> \"*^\", \"E\" -> \"*^\", \"+\" -> \"\"}]], Missing[]]];",
+  "\n",
+  "cassyOqi[fayl_String] := Module[{lines, songi = \"\", bas = {}, birinshi = True, rows, v, len},\n   lines = Import[fayl, \"Lines\", CharacterEncoding -> \"UTF8\"];\n   rows = Reap[Do[\n       If[StringTrim[ln] =!= \"\",\n        v = cassySan /@ cassyBol[StringTrim[ln]];\n        If[Length[v] >= 2 && FreeQ[v, _Missing],\n         If[birinshi, birinshi = False; bas = If[songi =!= \"\", StringTrim /@ cassyBol[songi], {}]];\n         Sow[v],\n         If[birinshi, songi = StringTrim[ln]]]],\n       {ln, lines}]][[2]];\n   If[rows === {}, Print[\"Faylda sanl\:0131 ma\:01f5l\:0131wmatlar tab\:0131lmad\:0131: \", fayl]; Return[$Failed]];\n   rows = First[rows];\n   len = First@Commonest[Length /@ rows];\n   <|\"sarlavha\" -> bas, \"data\" -> Select[rows, Length[#] == len &]|>];",
+  "\n",
+  "(* fayl at\:0131nan tormoz to\:01f5\:0131: ..._I400mA.txt -> 0.4 A *)\ntokAti[f_String] := Module[{c = StringCases[FileNameTake[f], \"I\" ~~ ds : DigitCharacter .. ~~ \"mA\" :> ToExpression[ds]/1000.]},\n   If[c === {}, Missing[\"belgisiz\"], First[c]]];",
+  "\n",
+  "(* signald\:0131\:0144 tiykar\:01f5\:0131 d\:00e1wirin spektr boy\:0131nsha bahalaw *)\ndawirFFT[t_List, y_List] := Module[{n = Length[y], dt = Mean[Differences[t]], m = 8, sp, k},\n   sp = Abs[Fourier[PadRight[y - Mean[y], m n]]]^2;\n   k = First@Ordering[sp[[2 ;; Floor[m n/2]]], -1] + 1;\n   m n dt/(k - 1)];",
+  "\n",
+  "(* y \:2248 c + R cos(w t + \:03b1) \:2014 e\:0144 kishi kvadratlar us\:0131l\:0131; qaytarad\:0131 {R, \:03b1, c} *)\nharmonik[t_List, y_List, w_] := Module[{X, c0, cc, ss},\n   X = Transpose[{ConstantArray[1., Length[t]], Cos[w t], Sin[w t]}];\n   {c0, cc, ss} = LeastSquares[X, y];\n   {Sqrt[cc^2 + ss^2], ArcTan[cc, -ss], c0}];"}], "Input"],
+
+Cell["6.2. \:00dalgi (sintetikal\:0131q) CASSY fayllar", "Subsection"],
+
+Cell["Eger cassy_data papkas\:0131nda fayllar bolmasa, t\:00f3mendegi funkciya \:00falgi fayllard\:0131 jaratad\:0131. Olarda\:01f5\:0131 \:00abhaq\:0131yq\:0131y\:00bb mayatnik parametrleri modeldegi m\:00e1nislerden azmaz \:00f3zgeshe, ma\:01f5l\:0131wmatlar\:01f5a shawq\:0131m, nol s\:0131z\:0131\:01f5\:0131n\:0131\:0144 j\:0131l\:0131s\:0131w\:0131 h\:00e1m kvantlaw qos\:0131l\:01f5an \:2014 studentler parametrlerdi \:00f3lshew n\:00e1tiyjesinde tab\:0131w\:0131 kerek. \:00d3z \:00f3lshewleri\:0144iz bolsa, olard\:0131 us\:0131 papka\:01f5a k\:00f3shirip qoy\:0131\:0144.", "Text"],
+
+Cell[BoxData[{"nomer[x_] := StringReplace[ToString[Round[N[x], 0.0001]], \".\" -> \",\"];",
+  "\n",
+  "jazCassy[fayl_String, bas_List, kol_List, rows_List] := Export[fayl,\n   StringRiffle[Join[bas, {StringRiffle[kol, \"\\t\"]}, (StringRiffle[nomer /@ #, \"\\t\"] &) /@ rows], \"\\n\"],\n   \"Text\", CharacterEncoding -> \"UTF8\"];",
+  "\n",
+  "ulgiFayllar[pap_String] := Module[{w0 = 2 \:03c0/1.885, d0 = 0.034, k = 1.36, fE = 0.045, dt = 0.02, dI, nz, freqs, rows},\n   dI[i_] := d0 + k i^2;\n   nz[s_] := RandomVariate[NormalDistribution[0, s]];\n   SeedRandom[2026];\n   If[! DirectoryQ[pap], CreateDirectory[pap]];\n   (* 1) erkin s\:00f3niwshi terbelisler: mayatnik t = 0.3 s waq\:0131tta qoy\:0131p jiberiledi *)\n   Do[Module[{d = dI[i], wd, tr = 0.3, c = 0.012, a0 = 0.65, data},\n     wd = Sqrt[w0^2 - d^2];\n     data = Table[{t, Round[c + If[t < tr, a0, a0 Exp[-d (t - tr)] (Cos[wd (t - tr)] + d/wd Sin[wd (t - tr)])] + nz[0.0015], 0.001]},\n       {t, 0., 25., dt}];\n     jazCassy[FileNameJoin[{pap, \"cassy_soniw_I\" <> ToString[Round[1000 i]] <> \"mA.txt\"}],\n      {\"CASSY Lab 2 \:2014 \:00f3lshew kestesini\:0144 eksport\:0131 (\:00falgi ma\:01f5l\:0131wmatlar)\", \"T\:00e1jiriybe: Pol mayatnigi, erkin s\:00f3niwshi terbelisler\",\n       \"Tormoz to\:01f5\:0131: I = \" <> nomer[i] <> \" A;  \:00f3lshew aral\:0131\:01f5\:0131: 20 ms\"}, {\"t / s\", \"\:03c6_A1 / rad\"}, data]], {i, {0.2, 0.4, 0.6}}];\n   (* 2) rezonans iymeklikleri: h\:00e1r bir noqat \:2014 orn\:0131ql\:0131 rejimdegi amplituda *)\n   freqs = {0.30, 0.35, 0.40, 0.44, 0.47, 0.49, 0.50, 0.51, 0.515, 0.52, 0.525, 0.53, 0.535, 0.54, 0.55, 0.56, 0.58, 0.61, 0.65, 0.70, 0.80};\n   rows = Flatten[Table[With[{f = ff (1 + nz[0.002])}, With[{W = 2 \:03c0 f},\n        {i, f, fE w0^2/Sqrt[(w0^2 - W^2)^2 + 4 dI[i]^2 W^2] (1 + nz[0.015]) + nz[0.003]}]],\n      {i, {0.2, 0.4, 0.6}}, {ff, freqs}], 1];\n   jazCassy[FileNameJoin[{pap, \"cassy_rezonans.txt\"}],\n    {\"CASSY Lab 2 \:2014 rezonans iymekligi (\:00falgi ma\:01f5l\:0131wmatlar)\",\n     \"H\:00e1r bir noqat orn\:0131ql\:0131 rejimde \:00f3lshengen: qozd\:0131r\:0131wsh\:0131 jiyiligi f_E h\:00e1m mayatnik amplitudas\:0131 \:03c6_max\"},\n    {\"I / A\", \"f_E / Hz\", \"\:03c6_max / rad\"}, rows];\n   (* 3) m\:00e1jb\:00fariy terbelisler: orn\:0131ql\:0131 rejim, eki kanal *)\n   Module[{i = 0.4, d, f = 0.50, W, a, ps, a0 = 0.7, data},\n    d = dI[i]; W = 2 \:03c0 f;\n    a = fE w0^2/Sqrt[(w0^2 - W^2)^2 + 4 d^2 W^2]; ps = ArcTan[w0^2 - W^2, 2 d W];\n    data = Table[{t, 0.008 + a Cos[W t + a0 - ps] + nz[0.0015], -0.004 + fE Cos[W t + a0] + nz[0.0008]}, {t, 0., 20., dt}];\n    jazCassy[FileNameJoin[{pap, \"cassy_majburiy_I400mA.txt\"}],\n     {\"CASSY Lab 2 \:2014 m\:00e1jb\:00fariy terbelisler (\:00falgi ma\:01f5l\:0131wmatlar)\",\n      \"Tormoz to\:01f5\:0131: I = 0,40 A;  qozd\:0131r\:0131wsh\:0131 jiyiligi shama menen 0,50 Hz;  \:00f3lshew aral\:0131\:01f5\:0131: 20 ms\"},\n     {\"t / s\", \"\:03c6_A1 / rad\", \"\:03c6_B1 / rad\"}, data]];\n   Print[\"\:00dalgi CASSY fayllar jarat\:0131ld\:0131: \", pap]];",
+  "\n",
+  "If[FileNames[\"cassy_*.txt\", dataPapka] === {},\n  Print[\"CASSY fayllar tab\:0131lmad\:0131 \:2014 \:00falgi fayllar jarat\:0131lmaqta.\"]; ulgiFayllar[dataPapka],\n  Print[\"Tab\:0131l\:01f5an CASSY fayllar: \", FileNameTake /@ FileNames[\"cassy_*.txt\", dataPapka]]];"}], "Input"],
+
+Cell["6.3. Erkin s\:00f3niwshi terbelisler: \:039b, \:03b4 h\:00e1m Q", "Subsection"],
+
+Cell["Qayta islew t\:00e1rtibi: (1) d\:00e1wirdi spektr boy\:0131nsha, te\:0144 salmaql\:0131q hal\:0131n mediana boy\:0131nsha d\:00e1slepki bahalaw; (2) maksimumlard\:0131 tab\:0131w; (3) tol\:0131q model \:03c6(t) = a\:00b7e^(\:2212\:03b4(t\:2212t1))\:00b7cos(\:03c9(t\:2212t1) + p) + c menen e\:0144 kishi kvadratlar us\:0131l\:0131nda jaq\:0131nlast\:0131r\:0131w (c \:2014 datchikti\:0144 nol s\:0131z\:0131\:01f5\:0131 j\:0131l\:0131s\:0131w\:0131); (4) c al\:0131p taslan\:01f5annan keyin maksimumlard\:0131 qayta tab\:0131w h\:00e1m \:039b, \:03b4, Q esaplaw.", "Text"],
+
+Cell[BoxData[{"soniwIslew[fayl_String] := Module[{dd, data, tt, yy, I0, Tb, c0, d2, sig, thr, pk0, t1, sl, x, a, d, w, p, c, fm, par, cfit, pk, r},\n   dd = cassyOqi[fayl]; If[dd === $Failed, Return[$Failed]];\n   data = dd[\"data\"][[All, 1 ;; 2]]; {tt, yy} = Transpose[data];\n   I0 = tokAti[fayl];\n   Tb = dawirFFT[tt, yy];                                  (* d\:00e1wirdi\:0144 d\:00e1slepki bahas\:0131 *)\n   c0 = Median[yy];                                        (* nol s\:0131z\:0131\:01f5\:0131n\:0131\:0144 d\:00e1slepki bahas\:0131 *)\n   d2 = Differences[yy, 2];\n   sig = 1.4826 Median[Abs[d2 - Median[d2]]]/Sqrt[6];     (* shawq\:0131m de\:0144geyi *)\n   thr = Max[4 sig, 0.03 (Max[yy] - c0)];\n   pk0 = maksimumlar[Transpose[{tt, yy - c0}], Tb, thr];\n   If[Length[pk0] < 3, Print[\"Maksimumlar az: \", fayl]; Return[$Failed]];\n   t1 = pk0[[1, 1]];\n   sl = Select[data, #[[1]] >= t1 &];\n   fm = NonlinearModelFit[sl, a Exp[-d (x - t1)] Cos[w (x - t1) + p] + c,\n     {{a, pk0[[1, 2]]},\n      {d, Max[0.005, -LinearModelFit[Transpose[{pk0[[All, 1]], Log[pk0[[All, 2]]]}], x, x][\"BestFitParameters\"][[2]]]},\n      {w, 2 \:03c0/Mean[Differences[pk0[[All, 1]]]]}, {p, 0}, {c, c0}}, x];\n   par = fm[\"BestFitParameters\"]; cfit = c /. par;\n   pk = maksimumlar[Transpose[{tt, yy - cfit}], 2 \:03c0/(w /. par), thr];\n   r = dekrementAnaliz[pk]; If[r === $Failed, Return[$Failed]];\n   Join[r, <|\"fayl\" -> FileNameTake[fayl], \"I\" -> I0, \"data\" -> data, \"fit\" -> fm, \"c\" -> cfit,\n     \"\:03b4fit\" -> (d /. par), \"d\:03b4fit\" -> fm[\"ParameterErrors\"][[2]], \"\:03c9fit\" -> (w /. par), \"afit\" -> (a /. par), \"t1\" -> t1|>]];",
+  "\n",
+  "soniwNat = DeleteCases[soniwIslew /@ FileNames[\"cassy_soniw_*.txt\", dataPapka], $Failed];",
+  "\n",
+  "Do[Module[{fm = r[\"fit\"], a = r[\"afit\"], d = r[\"\:03b4fit\"], c = r[\"c\"], t1 = r[\"t1\"]},\n   Print[Style[r[\"fayl\"] <> \"   (I = \" <> ToString[r[\"I\"]] <> \" A)\", Bold, 14]];\n   korset[Show[\n     ListPlot[r[\"data\"], PlotStyle -> Directive[Gray, PointSize[0.004]], PlotRange -> All],\n     Plot[{fm[x], c + a Exp[-d (x - t1)], c - a Exp[-d (x - t1)]}, {x, t1, Max[r[\"data\"][[All, 1]]]}, PlotPoints -> 400,\n      PlotStyle -> {Red, Directive[Dashed, Darker@Green], Directive[Dashed, Darker@Green]}],\n     ListPlot[Transpose[{r[\"tn\"], r[\"An\"] + c}], PlotMarkers -> {Automatic, 9}, PlotStyle -> Black],\n     FrameLabel -> {\"t, s\", \"\:03c6, rad\"}, ImageSize -> 620,\n     PlotLabel -> \"CASSY ma\:01f5l\:0131wmatlar\:0131 (sur), jaq\:0131nlast\:0131r\:0131w (q\:0131z\:0131l), oraw iymekligi (jas\:0131l), maksimumlar\"],\n    \"08_soniw_\" <> FileBaseName[r[\"fayl\"]]];\n   Print[keste[{\"n\", \"t_n, s\", \"A_n, rad\", \"\:039b_n\"},\n      Transpose[{Range[Length[r[\"An\"]]], r[\"tn\"], r[\"An\"], Append[r[\"\:039bn\"], \"-\"]}]]]],\n  {r, soniwNat}];",
+  "\n",
+  "Print[Style[\"Erkin s\:00f3niw boy\:0131nsha juwmaq\", Bold, 14]];",
+  "\n",
+  "Print[keste[{\"Fayl\", \"I, A\", \"\:03b4 (maks.), 1/s\", \"\:00b1\", \"\:03b4 (fit), 1/s\", \"\:00b1\", \"\:039b\", \"\:00b1\", \"Q = \:03c0/\:039b\", \"\:00b1\", \"Q = \:03c90/2\:03b4\"},\n   {#[\"fayl\"], #[\"I\"], #[\"\:03b4\"], #[\"d\:03b4\"], #[\"\:03b4fit\"], #[\"d\:03b4fit\"], #[\"\:039b\"], #[\"d\:039b\"], #[\"Q_\:039b\"], #[\"dQ_\:039b\"], #[\"Q_\:03b4\"]} & /@ soniwNat]];"}], "Input"],
+
+Cell[BoxData["(* s\:00f3niw koefficientini\:0144 tormoz to\:01f5\:0131na baylan\:0131sl\:0131l\:0131\:01f5\:0131: \:03b4 = \:03b40 + k I^2 *)\nWith[{pts = {#[\"I\"]^2, #[\"\:03b4\"]} & /@ Select[soniwNat, NumericQ[#[\"I\"]] &]},\n  If[Length[pts] >= 2,\n   lmI = LinearModelFit[pts, x, x];\n   Print[\"\:03b4(I) = \:03b40 + k\:00b7I^2:   \:03b40 = \", lmI[\"BestFitParameters\"][[1]], \" 1/s,   k = \", lmI[\"BestFitParameters\"][[2]], \" 1/(s\:00b7A^2)\"];\n   korset[Show[ListPlot[pts, PlotMarkers -> {Automatic, 12},\n      PlotRange -> {{0, 1.1 Max[pts[[All, 1]]]}, {0, 1.2 Max[pts[[All, 2]]]}}],\n     Plot[lmI[x], {x, 0, 1.1 Max[pts[[All, 1]]]}],\n     FrameLabel -> {\"I^2, A^2\", \"\:03b4, 1/s\"}, PlotLabel -> \"S\:00f3niw koefficientini\:0144 tormoz to\:01f5\:0131na baylan\:0131sl\:0131l\:0131\:01f5\:0131\"], \"09_delta_I2\"]]];"], "Input"],
+
+Cell["6.4. Rezonans iymeklikleri (CASSY)", "Subsection"],
+
+Cell["H\:00e1r bir tok m\:00e1nisi ush\:0131n qozd\:0131r\:0131wsh\:0131 jiyiligi f_E (Hz) h\:00e1m orn\:0131ql\:0131 rejimdegi amplituda \:03c6_max \:00f3lshenedi. Noqatlar A(\:03a9) = h/\:221a((\:03c90\:00b2 \:2212 \:03a9\:00b2)\:00b2 + 4\:03b4\:00b2\:03a9\:00b2) formulas\:0131 menen jaq\:0131nlast\:0131r\:0131lad\:0131 (\:03a9 = 2\:03c0f_E); Q eki us\:0131l menen tab\:0131lad\:0131: Q = \:03c90/(2\:03b4) h\:00e1m Q = \:03c90/\:0394\:03c9.", "Text"],
+
+Cell[BoxData[{"rezCassy = {};",
+  "\n",
+  "rezFayl = FileNameJoin[{dataPapka, \"cassy_rezonans.txt\"}];",
+  "\n",
+  "If[FileExistsQ[rezFayl],\n  rezData = cassyOqi[rezFayl][\"data\"];\n  rezGr = GroupBy[rezData, Round[#[[1]], 0.001] &, #[[All, 2 ;; 3]] &];\n  rezCassy = KeyValueMap[Function[{i, fa}, Module[{pts = {2 \:03c0 #[[1]], #[[2]]} & /@ fa, r, e, qf},\n       r = rezFit[pts]; e = eniQ[r[\"h\"], r[\"\:03c90\"], r[\"\:03b4\"]]; qf = r[\"\:03c90\"]/(2 r[\"\:03b4\"]);\n       <|\"I\" -> i, \"pts\" -> pts, \"fit\" -> r, \"\:03a9rez\" -> e[[1]], \"\:0394\:03c9\" -> e[[2]], \"Q_fit\" -> qf, \"Q_eni\" -> e[[3]],\n        \"dQ\" -> qf Sqrt[(r[\"d\:03c90\"]/r[\"\:03c90\"])^2 + (r[\"d\:03b4\"]/r[\"\:03b4\"])^2]|>]], rezGr];\n  Print[keste[{\"I, A\", \"\:03c90, 1/s\", \"\:03b4, 1/s\", \"\:03a9rez, 1/s\", \"\:0394\:03c9, 1/s\", \"Q = \:03c90/2\:03b4\", \"\:00b1\", \"Q = \:03c90/\:0394\:03c9\"},\n     {#[\"I\"], #[\"fit\"][\"\:03c90\"], #[\"fit\"][\"\:03b4\"], #[\"\:03a9rez\"], #[\"\:0394\:03c9\"], #[\"Q_fit\"], #[\"dQ\"], #[\"Q_eni\"]} & /@ rezCassy]];\n  korset[Show[\n    ListPlot[#[\"pts\"] & /@ rezCassy, PlotMarkers -> Automatic, PlotRange -> All,\n     PlotLegends -> (StringTemplate[\"I = `` A\"][#[\"I\"]] & /@ rezCassy)],\n    Plot[Evaluate[#[\"fit\"][\"model\"][x] & /@ rezCassy], {x, 2 \:03c0 Min[rezData[[All, 2]]], 2 \:03c0 Max[rezData[[All, 2]]]}, PlotRange -> All],\n    FrameLabel -> {\"\:03a9, 1/s\", \"A, rad\"}, PlotLabel -> \"CASSY: rezonans iymeklikleri h\:00e1m jaq\:0131nlast\:0131r\:0131w\"], \"10_rezonans_cassy\"];\n  korset[ListLinePlot[\n    Function[r, SortBy[{#[[1]]/r[\"fit\"][\"\:03c90\"], #[[2]]/r[\"fit\"][\"model\"][r[\"\:03a9rez\"]]} & /@ r[\"pts\"], First]] /@ rezCassy,\n    PlotMarkers -> Automatic, GridLines -> {{1}, {1/Sqrt[2]}}, FrameLabel -> {\"\:03a9/\:03c90\", \"A/A_max\"},\n    PlotLegends -> (StringTemplate[\"I = `` A\"][#[\"I\"]] & /@ rezCassy),\n    PlotLabel -> \"Normalan\:01f5an iymeklikler: yar\:0131m quwat de\:0144geyi A_max/\:221a2\"], \"10b_rezonans_normal\"],\n  Print[\"Fayl tab\:0131lmad\:0131: \", rezFayl]];"}], "Input"],
+
+Cell["6.5. M\:00e1jb\:00fariy terbelisler: amplituda h\:00e1m faza j\:0131l\:0131s\:0131w\:0131 (CASSY)", "Subsection"],
+
+Cell["Orn\:0131ql\:0131 rejimde mayatnik (\:03c6_A1) h\:00e1m qozd\:0131r\:0131wsh\:0131 (\:03c6_B1) aw\:0131s\:0131wlar\:0131 bir waq\:0131tta jaz\:0131lad\:0131. Qozd\:0131r\:0131wsh\:0131 jiyiligi \:03a9 jaq\:0131nlast\:0131r\:0131w arqal\:0131 an\:0131qlanad\:0131, keyin eki signal da c + R\:00b7cos(\:03a9t + \:03b1) garmonikas\:0131 menen jaq\:0131nlast\:0131r\:0131lad\:0131. Faza j\:0131l\:0131s\:0131w\:0131 \:03c8 = \:03b1_E \:2212 \:03b1_A teoriyal\:0131q m\:00e1nis penen sal\:0131st\:0131r\:0131lad\:0131. Lissaju figuras\:0131 (\:03c6_A1 h\:00e1m \:03c6_B1 baylan\:0131s\:0131) ellips bolad\:0131; \:03a9 = \:03c90 bol\:01f5anda on\:0131\:0144 k\:00f3sherleri koordinata k\:00f3sherlerine parallel (\:03c8 = 90\:00b0).", "Text"],
+
+Cell[BoxData[{"majFayllar = FileNames[\"cassy_majburiy_*.txt\", dataPapka];",
+  "\n",
+  "If[majFayllar =!= {}, Module[{dd, tt, yp, ye, wb, h1, fmE, x, a, w, p, c, wE, he, hp, ps, i0, rr, ss, w0t, dt0, psT, ArT},\n   dd = cassyOqi[First[majFayllar]][\"data\"];\n   {tt, yp, ye} = Transpose[dd[[All, 1 ;; 3]]];\n   wb = 2 \:03c0/dawirFFT[tt, ye];\n   h1 = harmonik[tt, ye, wb];\n   fmE = NonlinearModelFit[Transpose[{tt, ye}], a Cos[w x + p] + c, {{a, h1[[1]]}, {w, wb}, {p, h1[[2]]}, {c, h1[[3]]}}, x];\n   wE = w /. fmE[\"BestFitParameters\"];\n   he = harmonik[tt, ye, wE]; hp = harmonik[tt, yp, wE];\n   ps = Mod[he[[2]] - hp[[2]], 2 \:03c0];\n   i0 = tokAti[First[majFayllar]];\n   rr = SelectFirst[rezCassy, Abs[#[\"I\"] - i0] < 0.001 &, Missing[]];\n   ss = SelectFirst[soniwNat, Abs[#[\"I\"] - i0] < 0.001 &, Missing[]];\n   {w0t, dt0} = Which[AssociationQ[rr], {rr[\"fit\"][\"\:03c90\"], rr[\"fit\"][\"\:03b4\"]},\n     AssociationQ[ss], {ss[\"\:03c90\"], ss[\"\:03b4\"]}, True, {\:03c90, \:03b4I[i0]}];\n   psT = faza[wE, dt0, w0t]; ArT = w0t^2/Sqrt[(w0t^2 - wE^2)^2 + 4 dt0^2 wE^2];\n   Print[keste[{\"\:03a9, 1/s\", \"\:03c6E0, rad\", \"A, rad\", \"A/\:03c6E0 (\:00f3lshew)\", \"A/\:03c6E0 (teoriya)\", \"\:03c8, gradus (\:00f3lshew)\", \"\:03c8, gradus (teoriya)\"},\n      {{wE, he[[1]], hp[[1]], hp[[1]]/he[[1]], ArT, ps/Degree, psT/Degree}}]];\n   korset[Show[\n     ListPlot[{Transpose[{tt, yp}], Transpose[{tt, ye}]}, PlotStyle -> PointSize[0.004], PlotRange -> All,\n      PlotLegends -> {\"mayatnik \:03c6_A1\", \"qozd\:0131r\:0131wsh\:0131 \:03c6_B1\"}],\n     Plot[{hp[[3]] + hp[[1]] Cos[wE x + hp[[2]]], he[[3]] + he[[1]] Cos[wE x + he[[2]]]}, {x, Min[tt], Max[tt]},\n      PlotStyle -> {Red, Black}, PlotPoints -> 300],\n     FrameLabel -> {\"t, s\", \"\:03c6, rad\"}, ImageSize -> 650,\n     PlotLabel -> \"CASSY: m\:00e1jb\:00fariy terbelisler h\:00e1m garmonikal\:0131q jaq\:0131nlast\:0131r\:0131w\"], \"11_majburiy_cassy\"];\n   korset[ListPlot[Transpose[{ye, yp}], AspectRatio -> 1, PlotStyle -> PointSize[0.005], ImageSize -> 420,\n     FrameLabel -> {\"\:03c6_B1 (qozd\:0131r\:0131wsh\:0131), rad\", \"\:03c6_A1 (mayatnik), rad\"},\n     PlotLabel -> \"Lissaju figuras\:0131: \:03c8 = \" <> ToString[NumberForm[ps/Degree, 3]] <> \"\:00b0\"], \"12_lissaju\"]],\n  Print[\"M\:00e1jb\:00fariy terbelisler fayl\:0131 tab\:0131lmad\:0131.\"]];"}], "Input"],
+
+Cell["6.6. Sapl\:0131l\:0131qt\:0131 eki us\:0131l menen an\:0131qlaw n\:00e1tiyjelerin sal\:0131st\:0131r\:0131w", "Subsection"],
+
+Cell[BoxData["Print[keste[{\"I, A\", \"Q (s\:00f3niw, \:03c0/\:039b)\", \"Q (s\:00f3niw, \:03c90/2\:03b4)\", \"Q (rezonans, \:03c90/2\:03b4)\", \"Q (rezonans, \:03c90/\:0394\:03c9)\"},\n   Table[With[{s = SelectFirst[soniwNat, Abs[#[\"I\"] - r[\"I\"]] < 0.001 &, Missing[]]},\n     {r[\"I\"], If[AssociationQ[s], s[\"Q_\:039b\"], \"-\"], If[AssociationQ[s], s[\"Q_\:03b4\"], \"-\"], r[\"Q_fit\"], r[\"Q_eni\"]}], {r, rezCassy}]]];"], "Input"],
+
+Cell["7. \:00d3zbetinshe or\:0131nlaw ush\:0131n taps\:0131rmalar", "Section"],
+
+Cell["1. Tormoz to\:01f5\:0131n\:0131\:0144 I = 0; 0,1; \:2026; 0,8 A m\:00e1nisleri ush\:0131n erkin s\:00f3niwshi terbelislerdi CASSY menen jaz\:0131\:0144 h\:00e1m h\:00e1r biri ush\:0131n \:039b, \:03b4 h\:00e1m Q-d\:0131 an\:0131qla\:0144.\n2. \:03b4(I\:00b2) grafiginen \:03b40 h\:00e1m k turaql\:0131lar\:0131n tab\:0131\:0144. \:03b4 \:221d I\:00b2 baylan\:0131s\:0131n\:0131\:0144 fizikal\:0131q sebebin t\:00fasindiri\:0144.\n3. \:039b-n\:0131 eki us\:0131l menen esapla\:0144: (a) qo\:0144s\:0131las maksimumlar boy\:0131nsha \:039b_n-ni\:0144 orta m\:00e1nisi; (b) ln A_n = f(n) grafigini\:0144 q\:0131yal\:0131\:01f5\:0131 boy\:0131nsha. N\:00e1tiyjelerdi h\:00e1m q\:00e1teliklerdi sal\:0131st\:0131r\:0131\:0144.\n4. H\:00e1r bir tok ush\:0131n rezonans iymekligin d\:00fazi\:0144 (keminde 15 noqat, rezonans \:00e1tirap\:0131nda t\:0131\:01f5\:0131z\:0131raq). Q-d\:0131 rezonans iymekligini\:0144 eni boy\:0131nsha an\:0131qla\:0144 h\:00e1m s\:00f3niw boy\:0131nsha al\:0131n\:01f5an m\:00e1nis penen sal\:0131st\:0131r\:0131\:0144.\n5. Fazal\:0131q rezonans iymekligin d\:00fazi\:0144: \:03c8-d\:0131 \:03a9 < \:03c90, \:03a9 \:2248 \:03c90, \:03a9 > \:03c90 ja\:01f5daylar\:0131nda \:00f3lshe\:0144. \:03a9 = \:03c90 bol\:01f5anda \:03c8 = 90\:00b0 ekenin tekseri\:0144.\n6. Modelde \:00f3tpeli process uzaql\:0131\:01f5\:0131n\:0131\:0144 \:03b4-\:01f5a qalay baylan\:0131sl\:0131 ekenin bahala\:0144 (\:03c4 \:2248 1/\:03b4).\n7. (Qos\:0131msha) Modelge qur\:01f5aq (Kulon) s\:00faykelisin qos\:0131\:0144: \:03c6'' + 2\:03b4\:03c6' + \:03c90\:00b2\:03c6 + \:03bc\:00b7sign(\:03c6') = 0. Bul ja\:01f5dayda amplitudalar arifmetikal\:0131q progressiya boy\:0131nsha kemeyetu\:01f5\:0131n\:0131n k\:00f3rseti\:0144 h\:00e1m t\:00e1jiriybe ma\:01f5l\:0131wmatlar\:0131nda bunday \:00falesti izle\:0144.", "Text"],
+
+Cell["8. Qada\:01f5alaw sorawlar\:0131", "Section"],
+
+Cell["1. S\:00f3niwshi terbelislerdi\:0144 h\:00e1reket te\:0144lemesin jaz\:0131\:0144 h\:00e1m on\:0131\:0144 sheshimin t\:00fasindiri\:0144.\n2. Logarifmlik dekrement degen ne? On\:0131\:0144 s\:00f3niw koefficienti h\:00e1m d\:00e1wir menen baylan\:0131s\:0131 qanday?\n3. Sapl\:0131l\:0131q (dobrotnost) Q-d\:0131\:0144 fizikal\:0131q m\:00e1nisi neden ibarat? Ne ush\:0131n Q \:2248 \:03c0/\:039b?\n4. Ne ush\:0131n s\:00f3niwshi terbelislerdi\:0144 jiyiligi \:03c9 menshikli jiyilik \:03c90-den kishi?\n5. Aperiodl\:0131q rejim qashan baslanad\:0131? Pol mayatnigi ush\:0131n kritikal\:0131q s\:00f3niw koefficientin bahala\:0144.\n6. M\:00e1jb\:00fariy terbelislerdi\:0144 amplitudas\:0131 h\:00e1m fazas\:0131 qozd\:0131r\:0131wsh\:0131 jiyilikke qalay baylan\:0131sl\:0131?\n7. Ne ush\:0131n amplitudal\:0131q rezonans \:03a9 = \:03c90 da emes, \:03a9_rez = \:221a(\:03c90\:00b2 \:2212 2\:03b4\:00b2) de baqlanad\:0131?\n8. Rezonans iymekligini\:0144 eni h\:00e1m sapl\:0131l\:0131q aras\:0131nda\:01f5\:0131 baylan\:0131st\:0131 keltirip sh\:0131\:01f5ar\:0131\:0144.\n9. Quy\:0131n tokl\:0131 tormozd\:0131\:0144 islew principi qanday? Ne ush\:0131n tormozlawsh\:0131 moment tezlikke proporcional?\n10. CASSY ma\:01f5l\:0131wmatlar\:0131nda maksimumlard\:0131 an\:0131qla\:01f5anda qanday q\:00e1telikler payda bolad\:0131 h\:00e1m olard\:0131 qalay kemeytiwge bolad\:0131?", "Text"]
+},
+WindowSize->{1100, 850},
+WindowMargins->{{Automatic, 40}, {Automatic, 20}},
+StyleDefinitions->"Default.nb"
+]

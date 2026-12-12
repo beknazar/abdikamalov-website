@@ -1,0 +1,50 @@
+name: Check workshop launcher
+
+on:
+  push:
+    paths:
+      - 'workshop/**'
+      - 'scripts/workshop.json'
+      - 'scripts/render_workshop.py'
+      - 'scripts/test_workshop_launcher.ps1'
+      - '.github/workflows/check-workshop.yml'
+  pull_request:
+    paths:
+      - 'workshop/**'
+      - 'scripts/workshop.json'
+      - 'scripts/render_workshop.py'
+      - 'scripts/test_workshop_launcher.ps1'
+      - '.github/workflows/check-workshop.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workshop-launcher-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows-launcher:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Preserve original notebook and helper bytes
+        shell: powershell
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            workshop
+            scripts
+      - name: Check the shipped Windows launcher without Mathematica
+        shell: powershell
+        run: ./scripts/test_workshop_launcher.ps1
+      - name: Save test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: workshop-launcher-results
+          path: ${{ runner.temp }}/workshop-launcher-results.json
+          if-no-files-found: ignore
+          retention-days: 14

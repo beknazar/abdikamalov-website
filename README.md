@@ -46,7 +46,7 @@ This repository hosts the personal website of Professor Bakhtiyar Abdikamalov, f
 - Responsive from 320px phones to wide desktops; WCAG AA contrast; keyboard accessible
 - Direct access to Interviews & media from the introduction and section navigation
 - A separate search row below the profile, with larger phone controls and Enter-to-results navigation
-- Direct access to Certificates & awards, independent of search and format filters
+- Direct access to Computer workshop, independent of search and format filters
 
 ### Interviews & media (media/index.html)
 - A dedicated recording archive at https://abdikamalov.com/media/
@@ -65,15 +65,24 @@ This repository hosts the personal website of Professor Bakhtiyar Abdikamalov, f
 ### Classic Version (classic.htm)
 - The original design, kept unchanged for reference
 
-### Certificates & awards (certificates/index.html)
-- A separate archive at https://abdikamalov.com/certificates/, linked from the home page and section navigation.
-- `/certificates/ru/` provides a complete Russian page.
-- The first record is software registration certificate DGU 71479, registered on 9 December 2026.
-- The page credits both authors and rights holders, preserves the Uzbek title, and provides a document preview and original PDF.
-- Reviewed source details live in `scripts/certificates.json`. Edit this record, then run `python3 scripts/render_certificates.py`.
-- Original PDFs live in `certificates/documents/`; lightweight previews live in `certificates/previews/`.
-- The archive works without JavaScript. It remains separate from the library's document counts and format filters.
-- Add only documented certificates and awards. Workshop files are teaching materials, not evidence of qualifications or awards.
+### Computer workshop (workshop/index.html)
+- Browse 105 Mathematica notebooks at https://abdikamalov.com/workshop/, linked from the home page and section navigation.
+- `/workshop/ru/` provides a complete Russian interface. Topic titles and descriptions remain in their original Karakalpak.
+- Six subjects cover mechanics, molecular physics, electricity and magnetism, optics, atomic physics, and nuclear and particle physics.
+- Subject navigation, topic search, individual `.nb` downloads, and a complete offline ZIP provide access to the materials.
+- All 105 notebook files preserve the supplied archive bytes. The index fixes `m14_Kepler.nb` and includes the previously unlisted `mp17.nb`.
+- The ZIP includes English/Russian index pages, fonts, notebooks, the registration document, and the optional Windows opener.
+- For direct opening on Windows, extract the whole ZIP and run `wolfram/install.cmd` once. The opener accepts only exact local paths from its 105-file allowlist. Native launch requires Windows with Mathematica installed; it was not tested on the development Mac.
+- Individual downloads remain available on all platforms. Open downloaded `.nb` files through installed Mathematica.
+- Reviewed records live in `scripts/workshop.json`. Run `python3 scripts/render_workshop.py` after changes to records or workshop assets.
+- All notebook links remain available without JavaScript. Workshop counts remain separate from the main library counts.
+
+### Workshop registration document
+- DGU 71479 appears within https://abdikamalov.com/workshop/#certificate, alongside the teaching materials.
+- The page preserves both authors and rights holders, the original Uzbek title, a preview, and the original PDF.
+- Source details remain in `scripts/certificates.json`; document files remain in `certificates/documents/` and `certificates/previews/`.
+- Old `/certificates/` and `/certificates/ru/` links redirect to the workshop registration section. Regenerate redirects with `python3 scripts/render_certificates.py`.
+- The site has no separate certificates and awards category.
 
 ## 🛠️ Local Development
 

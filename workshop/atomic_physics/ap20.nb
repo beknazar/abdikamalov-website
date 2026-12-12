@@ -1,0 +1,27 @@
+Notebook[{
+Cell["Amaliy mashg'ulot: ikki sathli atomning rezonans maydon bilan o'zaro ta'siri", "Title"],
+Cell["Rabi tebranishlari, chastota siljishi va optik Bloch tenglamalarining sodda ko'rinishi", "Subtitle"],
+Cell["Maqsad: ikki sathli atomning tashqi monoxromatik maydonga javobini sonli hisoblash, Rabi tebranishlarini kuzatish hamda rezonansdan siljish va so'nishning ta'sirini o'rganish.", "Text"],
+
+Cell["Qisqacha nazariya", "Section"],
+Cell["Atomning asosiy holati |g> va qo'zg'algan holati |e> bor deb qaraymiz. Rezonans maydon atomni bu ikki holat orasida ko'chiradi. Bloch vektori komponentalari u, v, w bilan ifodalanadi; qo'zg'algan holat populyatsiyasi Pe=(1+w)/2, asosiy holat populyatsiyasi Pg=(1-w)/2.", "Text"],
+Cell["Amaliyotda yechiladigan tenglamalar: u' = -Δ v - Γ₂ u;  v' = Δ u - Ω w - Γ₂ v;  w' = Ω v - Γ₁ (w+1). Bu yerda Ω — Rabi chastotasi, Δ — maydon chastotasining rezonansdan siljishi, Γ₁ — populyatsiya relaksatsiyasi, Γφ — sof dephazalanish, Γ₂=Γ₁/2+Γφ — koherensiyaning so'nish tezligi.", "Text"],
+Cell["Boshlang'ich holat atomning asosiy sathda ekanini bildiradi: u(0)=v(0)=0, w(0)=-1. Barcha chastotalar va so'nish tezliklari o'zaro mos bir xil vaqt birliklarida beriladi. So'nish nol va Delta=0 bo'lganda Pe(t)=Sin[Omega t/2]^2 bo'lib, rezonansdagi Rabi tebranishlari ko'rinadi.", "Text"],
+
+Cell["Interaktiv simulyator", "Section"],
+Cell["Quyidagi yacheykani baholang. U shu papkadagi two_level_atom_practicum.wl faylini yuklaydi va slayderli simulyatorni chiqaradi. Parametrlarni o'zgartirgandan so'ng grafik qayta hisoblanadi.", "Text"],
+Cell[BoxData[RowBox[{"Get", "[", RowBox[{RowBox[{"NotebookDirectory", "[", "]"}], "<>", "\"two_level_atom_practicum.wl\""}], "]"}]], "Input"],
+
+Cell["Tadqiqot topshiriqlari", "Section"],
+Cell["1. Δ=0 qilib, Γ₁ va Γφ ni imkon qadar nolga yaqin qo'ying. Ω ni o'zgartirib, Rabi tebranishlari davri qanday o'zgarishini aniqlang.", "Item"],
+Cell["2. Ω va so'nishlarni o'zgartirmasdan Δ ning modulini oshiring. Qo'zg'algan sathga o'tish ehtimoli hamda tebranish amplitudasi qanday o'zgaradi? Musbat va manfiy Δ uchun populyatsiya grafigini taqqoslang.", "Item"],
+Cell["3. Δ=0 holatida Γ₁ ni oshiring. So'ng Γ₁ ni kichik qoldirib, Γφ ni oshiring. Populyatsiya relaksatsiyasi bilan koherensiya so'nishining farqini grafiklardan tushuntiring.", "Item"],
+Cell["4. Sathlar populyatsiyasi, Bloch komponentalari va Bloch fazodagi trayektoriya ko'rinishlarini tanlab, atom holatining vaqt bo'yicha evolyutsiyasini uch usulda taqqoslang.", "Item"],
+
+Cell["Natijani tekshirish", "Section"],
+Cell["So'nishsiz holatda Pe(t) = Ω^2/(Ω^2+Δ^2) Sin[Sqrt[Ω^2+Δ^2] t/2]^2. Demak, Δ=0 da tebranishlar amplitudasi eng katta bo'ladi; rezonansdan uzoqlashganda amplituda kamayadi. Γ₁ atomni asosiy sathga qaytaradi, Γφ esa bevosita populyatsiyani o'zgartirmasdan koherensiyani so'ndiradi.", "Text"],
+Cell["Eslatma: model doimiy amplitudali, klassik maydon va ikki sathli atom taxminlariga asoslangan. Parametrlarning qiymatlari shartli; ularni tanlangan vaqt birligiga mos izohlang.", "Text"]
+},
+WindowTitle -> "Ikki sathli atom: interaktiv amaliy mashg'ulot",
+StyleDefinitions -> "Default.nb"
+]

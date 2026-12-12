@@ -1,0 +1,240 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["Elektr h\:00e1m magnetizm. Kompyuterlik praktikum \:2116 3", "Title"],
+Cell["Kulon n\:0131zam\:0131. Virtual bural\:0131w t\:00e1rezisi", "Subtitle"],
+Cell["\:00d3z-ara t\:00e1sirlesiw k\:00fashini\:0144 zaryadlar shamas\:0131na h\:00e1m olar aras\:0131nda\:01f5\:0131 aral\:0131qqa baylan\:0131sl\:0131l\:0131\:01f5\:0131; elektr turaql\:0131s\:0131 \:03b5\:2080 di an\:0131qlaw.", "Text"],
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+Cell["Kulonn\:0131\:0144 bural\:0131w t\:00e1rezisini\:0144 islew principin \:00fayreniw.", "Item"],
+Cell["Bural\:0131w turaql\:0131s\:0131n \:03ba terbelis d\:00e1wiri boy\:0131nsha an\:0131qlaw (kalibrovka).", "Item"],
+Cell["K\:00fashti\:0144 F bir zaryadqa q\:2081 baylan\:0131sl\:0131l\:0131\:01f5\:0131n tekseriw (F ~ q\:2081).", "Item"],
+Cell["K\:00fashti\:0144 F aral\:0131qqa r baylan\:0131sl\:0131l\:0131\:01f5\:0131n tekseriw (F ~ 1/r\:00b2).", "Item"],
+Cell["Barl\:0131q \:00f3lshewler boy\:0131nsha elektr turaql\:0131s\:0131n \:03b5\:2080 an\:0131qlaw h\:00e1m q\:00e1telikti bahalaw.", "Item"],
+Cell["Q\:0131sqasha teoriya", "Section"],
+Cell["Kulon n\:0131zam\:0131: F = q\:2081q\:2082/(4\:03c0\:03b5\:2080r\:00b2). Bural\:0131w t\:00e1rezisinde zaryadlan\:01f5an shar je\:0144il sterjenni\:0144 ush\:0131na bekitilgen; sterjen ji\:0144ishke sabaqqa ilingen. Ekinshi (qoz\:01f5almaytu\:01f5\:0131n) shard\:0131\:0144 t\:00e1sirinde sterjen buralad\:0131. Bural\:0131w bas\:0131n sharlar baslan\:01f5\:0131sh r aral\:0131qqa qayt\:0131p kelgenshe burap, m\:00fayeshti \:03b8 \:00f3lsheymiz. Te\:0144 salmaql\:0131l\:0131q sh\:00e1rt\:0131: \:03ba\:03b8 = FL, bunnan F = \:03ba\:03b8/L.", "Text"],
+Cell["Bural\:0131w turaql\:0131s\:0131 terbelis d\:00e1wiri arqal\:0131 an\:0131qlanad\:0131: \:03ba = 4\:03c0\:00b2I/T\:00b2, bunda I = 2mL\:00b2 + Ml\:00b2/12 \:2014 sisteman\:0131\:0144 inerciya momenti.", "Text"],
+Cell["Sharlard\:0131\:0144 radius\:0131 R aral\:0131q r ge sal\:0131st\:0131r\:01f5anda j\:00fad\:00e1 kishi bolmasa, olarda\:01f5\:0131 zaryadlar qayta b\:00f3listiriledi (induksiya). Bul effekt B = 1 \:2212 4R\:00b3/r\:00b3 d\:00fazetiw koefficienti menen esapqa al\:0131nad\:0131: F = B\:00b7q\:2081q\:2082/(4\:03c0\:03b5\:2080r\:00b2).", "Text"],
+Cell["Zaryadt\:0131 te\:0144 ekige b\:00f3liw (Kulon us\:0131l\:0131): zaryadlan\:01f5an shard\:0131 sonday zaryads\:0131z shar\:01f5a tiygizgende on\:0131\:0144 zaryad\:0131 q \:2192 q/2 bolad\:0131. Solay etip q, q/2, q/4, ... zaryadlar al\:0131nad\:0131.", "Text"],
+Cell["1. Turaql\:0131lar h\:00e1m qur\:0131lma parametrleri", "Section"],
+Cell["Variant nomerin \:00f3zgerti\:0144 (h\:00e1r bir student \:00f3z variant\:0131 menen isleydi).", "Text"],
+Cell["ClearAll[\"Global`*\"];
+variant = 1;                       (* variant nomeri *)
+SeedRandom[1000 + variant];
+
+eps0True = 8.8541878128*^-12;      (* F/m, keste m\:00e1nisi *)
+kTrue = 1/(4 Pi eps0True);
+
+L = 0.10;          (* m, iyin uz\:0131nl\:0131\:01f5\:0131 *)
+mBall = 1.0*^-3;   (* kg, shar massas\:0131 *)
+mRod = 2.0*^-3;    (* kg, sterjen massas\:0131 *)
+lRod = 0.20;       (* m, sterjen uz\:0131nl\:0131\:01f5\:0131 *)
+R = 0.010;         (* m, shar radius\:0131 *)
+Isys = 2 mBall L^2 + mRod lRod^2/12;   (* kg\:00b7m\:00b2, inerciya momenti *)
+kappaTrue = 1.0*^-4;                  (* N\:00b7m/rad, sabaqt\:0131\:0144 haq\:0131yq\:0131y bural\:0131w turaql\:0131s\:0131 *)
+q0 = 10.0*^-9;                        (* Kl, baslan\:01f5\:0131sh zaryad *)
+
+(* Virtual \:00e1sbaplard\:0131\:0144 q\:00e1telikleri *)
+sigTheta = 0.20;   (* gradus, shkala boy\:0131nsha oq\:0131w q\:00e1tesi *)
+sigQ = 0.01;       (* elektrometrdi\:0144 sal\:0131st\:0131rmal\:0131 q\:00e1tesi *)
+sigR = 0.5*^-3;    (* m, aral\:0131qt\:0131 \:00f3lshew q\:00e1tesi *)
+sigT = 0.10;       (* s, sekundomer q\:00e1tesi *)", "Input", CellChangeTimes->{}],
+Cell["2. Modeldi\:0144 funkciyalar\:0131", "Section"],
+Cell["corrB[r_] := 1 - 4 R^3/r^3;
+
+force[q1_, q2_, r_, fs_: True] := kTrue q1 q2/r^2 If[fs, corrB[r], 1];
+
+(* Virtual \:00f3lshew: bural\:0131w bas\:0131n\:0131\:0144 m\:00fayeshi (gradus), nRep ret qaytalanad\:0131 *)
+measureTheta[q1_, q2_, r_, nRep_: 3] := Module[{q1m, q2m, rm, th, rd},
+  q1m = q1 (1 + sigQ RandomVariate[NormalDistribution[]]);
+  q2m = q2 (1 + sigQ RandomVariate[NormalDistribution[]]);
+  rm = r + sigR RandomVariate[NormalDistribution[]];
+  th = force[q1m, q2m, rm] L/kappaTrue/Degree;
+  rd = Round[th + RandomVariate[NormalDistribution[0, sigTheta], nRep], 0.1];
+  {Mean[rd], StandardDeviation[rd]}];
+
+(* y = a x, koordinata bas\:0131nan \:00f3tiwshi tuwr\:0131 (e\:0144 kishi kvadratlar us\:0131l\:0131) *)
+fitOrigin[x_List, y_List] := Module[{a, res},
+  a = Total[x y]/Total[x^2];
+  res = y - a x;
+  {a, Sqrt[Total[res^2]/(Length[x] - 1)/Total[x^2]]}];
+
+sci[x_, n_: 4] := ScientificForm[x, n];
+fix[x_, n_: 3] := NumberForm[x, {6, n}];", "Input", CellChangeTimes->{}],
+Cell["3. Kalibrovka: bural\:0131w turaql\:0131s\:0131n \:03ba an\:0131qlaw", "Section"],
+Cell["Sisteman\:0131 kishi m\:00fayeshke bur\:0131p jiberemiz h\:00e1m N = 10 terbeliske ketken waq\:0131tt\:0131 sekundomer menen 5 ret \:00f3lsheymiz.", "Text"],
+Cell["nOsc = 10; nRepT = 5;
+tTrue = 2 Pi Sqrt[Isys/kappaTrue];
+tN = Round[nOsc tTrue + RandomVariate[NormalDistribution[0, sigT], nRepT], 0.01];
+Tm = Mean[tN/nOsc];
+dT = StandardDeviation[tN/nOsc]/Sqrt[nRepT];
+kappa = 4 Pi^2 Isys/Tm^2;
+dkappa = 2 kappa dT/Tm;
+
+Grid[{
+   {\"Inerciya momenti I, kg\\[CenterDot]m\\.b2\", sci[Isys]},
+   {\"10 terbeliske ketken waq\:0131t t, s\", Row[tN, \"   \"]},
+   {\"D\:00e1wir T, s\", Row[{fix[Tm, 4], \" \\[PlusMinus] \", fix[dT, 4]}]},
+   {\"Bural\:0131w turaql\:0131s\:0131 \\[Kappa], N\\[CenterDot]m/rad\", Row[{sci[kappa], \" \\[PlusMinus] \", sci[dkappa, 2]}]}},
+  Frame -> All, Alignment -> Left, Background -> {None, {LightBlue, None}}]", "Input", CellChangeTimes->{}],
+Cell["4. T\:00e1jiriybe 1. K\:00fashti\:0144 zaryadqa baylan\:0131sl\:0131l\:0131\:01f5\:0131 F(q\:2081)", "Section"],
+Cell["r = 5 sm, q\:2082 = q\:2080 = const. q\:2081 zaryad\:0131n Kulon us\:0131l\:0131 menen izbe-iz te\:0144 ekige b\:00f3lemiz: q\:2080, q\:2080/2, q\:2080/4, q\:2080/8, q\:2080/16.", "Text"],
+Cell["rFix = 0.05;
+q1List = q0/2^Range[0, 4];
+data1 = measureTheta[#, q0, rFix] & /@ q1List;
+th1 = data1[[All, 1]]; dth1 = data1[[All, 2]];
+F1 = kappa th1 Degree/L;
+dF1 = kappa Max[#, sigTheta] Degree/L & /@ dth1;
+
+{a1, sa1} = fitOrigin[q1List, F1];
+eps1raw = q0/(4 Pi a1 rFix^2);
+eps1cor = q0 corrB[rFix]/(4 Pi a1 rFix^2);
+
+Grid[Prepend[
+   Table[{i, fix[q1List[[i]] 10^9, 3], fix[th1[[i]], 2], fix[dth1[[i]], 2], fix[F1[[i]] 10^3, 4]}, {i, Length[q1List]}],
+   {\"\\[NumberSign]\", \"q\\:2081, nKl\", \"\\[Theta], \\[Degree]\", \"\\[CapitalDelta]\\[Theta], \\[Degree]\", \"F, mN\"}],
+  Frame -> All, Background -> {None, {LightBlue, None}}]
+
+Grid[{
+   {\"F = a\\[CenterDot]q\\:2081:  a, N/Kl\", Row[{sci[a1], \" \\[PlusMinus] \", sci[sa1, 2]}]},
+   {\"\\[CurlyEpsilon]\\:2080 (d\:00fazetiwsiz), F/m\", sci[eps1raw]},
+   {Row[{\"\\[CurlyEpsilon]\\:2080 (B = \", fix[corrB[rFix], 4], \" d\:00fazetiw), F/m\"}], sci[eps1cor]}},
+  Frame -> All, Alignment -> Left]
+
+plot1 = Show[
+   ListPlot[Transpose[{q1List 10^9, MapThread[Around, {F1 10^3, dF1 10^3}]}],
+    PlotStyle -> PointSize[Large], PlotLegends -> {\"t\:00e1jiriybe\"}],
+   Plot[a1 q 10^-9 10^3, {q, 0, 10.5}, PlotStyle -> Orange, PlotLegends -> {\"F = a\\[CenterDot]q\\:2081\"}],
+   PlotRange -> {{0, 10.5}, {0, All}}, Frame -> True, GridLines -> Automatic,
+   FrameLabel -> {\"q\\:2081, nKl\", \"F, mN\"}, PlotLabel -> \"(a) F(q\\:2081),  r = 5 sm\", ImageSize -> 400]", "Input", CellChangeTimes->{}],
+Cell["5. T\:00e1jiriybe 2. K\:00fashti\:0144 aral\:0131qqa baylan\:0131sl\:0131l\:0131\:01f5\:0131 F(r)", "Section"],
+Cell["q\:2081 = q\:2082 = q\:2080 = const. Aral\:0131q r = 3, 4, ..., 15 sm.", "Text"],
+Cell["rList = Range[3, 15]/100.;
+data2 = measureTheta[q0, q0, #] & /@ rList;
+th2 = data2[[All, 1]]; dth2 = data2[[All, 2]];
+F2 = kappa th2 Degree/L;
+dF2 = kappa Max[#, sigTheta] Degree/L & /@ dth2;
+
+(* log-log: ln F = n ln r + c *)
+lm = LinearModelFit[Transpose[{Log[rList], Log[F2]}], x, x];
+{c2, n2} = lm[\"BestFitParameters\"];
+{sc2, sn2} = lm[\"ParameterErrors\"];
+
+{b2raw, sb2raw} = fitOrigin[1/rList^2, F2];
+{b2cor, sb2cor} = fitOrigin[corrB[rList]/rList^2, F2];
+eps2raw = q0^2/(4 Pi b2raw);
+eps2cor = q0^2/(4 Pi b2cor);
+
+Grid[Prepend[
+   Table[{i, fix[rList[[i]] 100, 1], fix[th2[[i]], 2], fix[dth2[[i]], 2], fix[F2[[i]] 10^3, 4], fix[corrB[rList[[i]]], 4]}, {i, Length[rList]}],
+   {\"\\[NumberSign]\", \"r, sm\", \"\\[Theta], \\[Degree]\", \"\\[CapitalDelta]\\[Theta], \\[Degree]\", \"F, mN\", \"B\"}],
+  Frame -> All, Background -> {None, {LightBlue, None}}]
+
+Grid[{
+   {\"ln F = n ln r + c:   n\", Row[{fix[n2, 3], \" \\[PlusMinus] \", fix[sn2, 3], \"   (teoriya: n = \\[Minus]2)\"}]},
+   {\"F = b/r\\.b2:   \\[CurlyEpsilon]\\:2080 (d\:00fazetiwsiz), F/m\", sci[eps2raw]},
+   {\"F = bB/r\\.b2:   \\[CurlyEpsilon]\\:2080 (d\:00fazetiw menen), F/m\", sci[eps2cor]}},
+  Frame -> All, Alignment -> Left]
+
+plot2 = Show[
+   ListPlot[Transpose[{rList 100, MapThread[Around, {F2 10^3, dF2 10^3}]}],
+    PlotStyle -> PointSize[Large], PlotLegends -> {\"t\:00e1jiriybe\"}],
+   Plot[{force[q0, q0, rr/100, False] 10^3, force[q0, q0, rr/100, True] 10^3}, {rr, 2.8, 15.5},
+    PlotStyle -> {Directive[Orange, Dashed], Darker[Green]},
+    PlotLegends -> {\"noqatl\:0131q zaryadlar\", \"B d\:00fazetiwi menen\"}],
+   PlotRange -> All, Frame -> True, GridLines -> Automatic,
+   FrameLabel -> {\"r, sm\", \"F, mN\"}, PlotLabel -> \"(b) F(r),  q\\:2081 = q\\:2082 = const\", ImageSize -> 400]
+
+plot3 = Show[
+   ListLogLogPlot[Transpose[{rList 100, F2 10^3}], PlotStyle -> PointSize[Large], PlotLegends -> {\"t\:00e1jiriybe\"}],
+   LogLogPlot[Exp[c2] (rr/100)^n2 10^3, {rr, 2.8, 15.5}, PlotStyle -> Orange,
+    PlotLegends -> {Row[{\"F ~ r\\:207f,  n = \", fix[n2, 3], \" \\[PlusMinus] \", fix[sn2, 3]}]}],
+   Frame -> True, GridLines -> Automatic,
+   FrameLabel -> {\"r, sm\", \"F, mN\"}, PlotLabel -> \"(c) Logarifmlik masshtab\", ImageSize -> 400]", "Input", CellChangeTimes->{}],
+Cell["6. Ul\:0131wmal\:0131q analiz: elektr turaql\:0131s\:0131n \:03b5\:2080 an\:0131qlaw", "Section"],
+Cell["Barl\:0131q \:00f3lshewlerdi bir grafikke salam\:0131z: F = k\:00b7X, bunda X = q\:2081q\:2082B/r\:00b2, k = 1/(4\:03c0\:03b5\:2080).", "Text"],
+Cell["Xall = Join[q1List q0 corrB[rFix]/rFix^2, q0^2 corrB[rList]/rList^2];
+Fall = Join[F1, F2];
+{kFit, skFit} = fitOrigin[Xall, Fall];
+eps0 = 1/(4 Pi kFit);
+(* tol\:0131q sal\:0131st\:0131rmal\:0131 q\:00e1te: fit + kappa + eki zaryad + aral\:0131q *)
+relErr = Sqrt[(skFit/kFit)^2 + (dkappa/kappa)^2 + 2 sigQ^2 + (2 sigR/0.05)^2/Length[Fall]];
+deps0 = eps0 relErr;
+dev = (eps0 - eps0True)/eps0True 100;
+
+Grid[{
+   {\"k = 1/(4\\[Pi]\\[CurlyEpsilon]\\:2080), N\\[CenterDot]m\\.b2/Kl\\.b2\", Row[{sci[kFit], \" \\[PlusMinus] \", sci[skFit, 2]}]},
+   {Style[\"\\[CurlyEpsilon]\\:2080, F/m\", Bold], Style[Row[{sci[eps0, 4], \" \\[PlusMinus] \", sci[deps0, 2]}], Bold]},
+   {\"Sal\:0131st\:0131rmal\:0131 q\:00e1te\", Row[{fix[100 relErr, 1], \" %\"}]},
+   {\"Keste m\:00e1nisi \\[CurlyEpsilon]\\:2080, F/m\", sci[eps0True, 5]},
+   {\"Keste m\:00e1nisinen aw\:0131tq\:0131w\", Row[{NumberForm[dev, {4, 2}, NumberSigns -> {\"\\[Minus]\", \"+\"}], \" %\"}]}},
+  Frame -> All, Alignment -> Left, Background -> {None, {LightYellow, None}}]
+
+plot4 = Show[
+   ListPlot[Transpose[{Xall 10^12, Fall 10^3}], PlotStyle -> PointSize[Large], PlotLegends -> {\"barl\:0131q \:00f3lshewler\"}],
+   Plot[kFit x 10^-12 10^3, {x, 0, 1.05 Max[Xall] 10^12}, PlotStyle -> Orange,
+    PlotLegends -> {Row[{\"\\[CurlyEpsilon]\\:2080 = \", sci[eps0, 4], \" F/m\"}]}],
+   PlotRange -> {{0, All}, {0, All}}, Frame -> True, GridLines -> Automatic,
+   FrameLabel -> {\"X = q\\:2081q\\:2082B/r\\.b2, 10\\:207b\\.b9\\.b2 Kl\\.b2/m\\.b2\", \"F, mN\"},
+   PlotLabel -> \"(d) F = X/(4\\[Pi]\\[CurlyEpsilon]\\:2080)\", ImageSize -> 400]
+
+GraphicsGrid[{{plot1, plot2}, {plot3, plot4}}, ImageSize -> 900]", "Input", CellChangeTimes->{}],
+Cell["7. Interaktiv model: virtual bural\:0131w t\:00e1rezisi", "Section"],
+Cell["Joqar\:0131dan k\:00f3rinis. Q\:0131z\:0131l shar (q\:2081) sterjenge bekitilgen, k\:00f3k shar (q\:2082) qoz\:01f5almayd\:0131. Q\:0131z\:01f5\:0131lt s\:0131z\:0131q \:2014 bural\:0131w bas\:0131n\:0131\:0144 k\:00f3rsetkishi: ol sharlard\:0131 berilgen r aral\:0131qta uslap tur\:0131w ush\:0131n kerekli m\:00fayeshti \:03b8 k\:00f3rsetedi. Jas\:0131l strelka \:2014 iyteriw k\:00fashini\:0144 ba\:01f5\:0131t\:0131.", "Text"],
+Cell["Manipulate[
+ Module[{q1 = q1n 10^-9, q2 = q2n 10^-9, r = rcm/100, kap = kapn 10^-4,
+   F, th, phi, pf, u, lf},
+  F = force[q1, q2, r, fs];
+  th = F L/kap/Degree;
+  phi = 2 ArcSin[Min[r/(2 L), 1]];
+  pf = L {Cos[phi], Sin[phi]};
+  u = Normalize[{L, 0} - pf];
+  lf = 0.012 + 0.025 Min[F/10^-3, 2];
+  Row[{
+    Graphics[{
+      {Gray, Dashed, Circle[{0, 0}, 0.15]},
+      Table[{Gray, Line[{0.145 {Cos[t], Sin[t]}, 0.15 {Cos[t], Sin[t]}}]}, {t, 0, 2 Pi - 0.01, Pi/18}],
+      {Brown, Thickness[0.012], Line[{{-L, 0}, {L, 0}}]},
+      {Red, Disk[{L, 0}, R]}, {LightGray, Disk[{-L, 0}, R]}, {Blue, Disk[pf, R]},
+      {Darker[Green], Thickness[0.008], Arrowheads[0.05], Arrow[{{L, 0}, {L, 0} + lf u}]},
+      {Magenta, Thick, Line[{{0, 0}, 0.15 {Cos[Pi/2 - th Degree], Sin[Pi/2 - th Degree]}}]},
+      {Black, PointSize[0.02], Point[{0, 0}]},
+      Text[Style[\"q\\:2081\", Red, 14], {L + 0.022, 0.012}],
+      Text[Style[\"q\\:2082\", Blue, 14], pf + {0.022, 0.01}],
+      Text[Style[\"F\", Darker[Green], 14], {L, 0} + lf u + {0.01, -0.01}]},
+     PlotRange -> 0.165 {{-1, 1}, {-1, 1}}, ImageSize -> 360,
+     PlotLabel -> Style[\"Joqar\:0131dan k\:00f3rinis\", 13]],
+    Column[{
+      Grid[{
+        {\"F, mN\", fix[F 10^3, 4]},
+        {\"\\[Theta], \\[Degree] (bural\:0131w bas\:0131n\:0131\:0144 m\:00fayeshi)\", fix[th, 2]},
+        {\"B = 1 \\[Minus] 4R\\.b3/r\\.b3\", fix[corrB[r], 4]}},
+       Frame -> All, Alignment -> Left],
+      LogPlot[{force[q1, q2, rr/100, False] 10^3, force[q1, q2, rr/100, True] 10^3}, {rr, 2.5, 20},
+       PlotStyle -> {Directive[Blue, Dashed], Orange},
+       PlotLegends -> {\"noqatl\:0131q zaryadlar\", \"B d\:00fazetiwi menen\"},
+       Epilog -> {Red, PointSize[0.025], Point[{rcm, Log[F 10^3]}]},
+       Frame -> True, GridLines -> Automatic, FrameLabel -> {\"r, sm\", \"F, mN\"},
+       PlotLabel -> \"F(r) \:2014 \:00e1meldegi q\\:2081, q\\:2082 ush\:0131n\", ImageSize -> 380]}]}, \"    \"]],
+ {{q1n, 10, \"q\\:2081, nKl\"}, 0.5, 20, Appearance -> \"Labeled\"},
+ {{q2n, 10, \"q\\:2082, nKl\"}, 0.5, 20, Appearance -> \"Labeled\"},
+ {{rcm, 5, \"r, sm\"}, 2.5, 20, Appearance -> \"Labeled\"},
+ {{kapn, 1.0, \"\\[Kappa], 10\\:207b\\:2074 N\\[CenterDot]m/rad\"}, 0.2, 5, Appearance -> \"Labeled\"},
+ {{fs, True, \"B d\:00fazetiwi (shekli shar)\"}, {True, False}},
+ SaveDefinitions -> True]", "Input", CellChangeTimes->{}],
+Cell["8. \:00d3zbetinshe or\:0131nlaw ush\:0131n taps\:0131rmalar", "Section"],
+Cell["\:00d3z variant\:0131\:0144\:0131z ush\:0131n esaplawlard\:0131 or\:0131nla\:0144 h\:00e1m n\:00e1tiyjelerdi kestege jaz\:0131\:0144.", "Item"],
+Cell["T\:00e1jiriybe 1 di r = 3 sm h\:00e1m r = 10 sm ush\:0131n qaytala\:0144. B d\:00fazetiwisiz al\:0131n\:01f5an \:03b5\:2080 m\:00e1nisleri qalay \:00f3zgeredi? Nege?", "Item"],
+Cell["T\:00e1jiriybe 2 de tek r \:2265 6 sm noqatlard\:0131 paydalan\:0131p n k\:00f3rsetkishin qayta an\:0131qla\:0144 h\:00e1m sal\:0131st\:0131r\:0131\:0144.", "Item"],
+Cell["Shkalan\:0131\:0144 oq\:0131w q\:00e1tesin sigTheta eki ese artt\:0131r\:0131p, \:03b5\:2080 di\:0144 q\:00e1teligi qalay \:00f3zgeretu\:01f5\:0131n\:0131n izertle\:0144.", "Item"],
+Cell["9. Qada\:01f5alaw sorawlar\:0131", "Section"],
+Cell["Kulonn\:0131\:0144 bural\:0131w t\:00e1rezisinde k\:00fash qalay \:00f3lshenedi?", "Item"],
+Cell["Nege k\:00fashti \:00f3lshewde bural\:0131w bas\:0131n sharlar baslan\:01f5\:0131sh aral\:0131qqa qayt\:0131p kelgenshe buraw kerek?", "Item"],
+Cell["Bural\:0131w turaql\:0131s\:0131 \:03ba terbelis d\:00e1wiri arqal\:0131 qalay an\:0131qlanad\:0131?", "Item"],
+Cell["Kulon zaryadt\:0131 qalay te\:0144 ekige b\:00f3lgen? Bul us\:0131l qanday sh\:00e1rt or\:0131nlan\:01f5anda dur\:0131s bolad\:0131?", "Item"],
+Cell["Kishi aral\:0131qlarda nege t\:00e1jiriybe n\:00e1tiyjeleri F ~ 1/r\:00b2 n\:0131zam\:0131nan aw\:0131tq\:0131yd\:0131? B = 1 \:2212 4R\:00b3/r\:00b3 d\:00fazetiwini\:0144 fizikal\:0131q m\:00e1nisi qanday?", "Item"],
+Cell["Log-log grafikte tuwr\:0131n\:0131\:0144 q\:0131yal\:0131\:01f5\:0131 neni a\:0144latad\:0131?", "Item"],
+Cell["\:03b5\:2080 di an\:0131qlawda\:01f5\:0131 e\:0144 \:00falken q\:00e1telik qay \:00f3lshewden kelip sh\:0131\:01f5ad\:0131?", "Item"]
+},
+WindowSize->{1100, 800},
+StyleDefinitions->"Default.nb"
+]

@@ -1,0 +1,158 @@
+Notebook[{
+Cell["Noqatl\:0131 zaryadlar sistemas\:0131n\:0131\:0144 elektrostatikal\:0131q maydan\:0131", "Title"],
+
+Cell["\:00abElektr h\:00e1m magnetizm\:00bb kurs\:0131 boy\:0131nsha kompyuterlik praktikum. Jum\:0131s \:2116 1", "Subtitle"],
+
+Cell["Paydalan\:0131w: Mathematica-da \:00abEvaluation \:2192 Evaluate Notebook\:00bb buyr\:0131\:01f5\:0131n or\:0131nla\:0144 (.wl fayl\:0131 ush\:0131n \:2013 \:00abRun All Code\:00bb t\:00faymesi). Birlikler: zaryad \:2013 nKl, koordinatalar \:2013 m, potencial \:2013 V, kernewlilik \:2013 V/m.", "Text"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+
+Cell["Noqatl\:0131 zaryadlar sistemas\:0131n\:0131\:0144 maydan kernewliligin h\:00e1m potencial\:0131n superpoziciya principi tiykar\:0131nda esaplawd\:0131 \:00fayreniw.", "Item"],
+
+Cell["Dipol h\:00e1m kvadrupol ush\:0131n k\:00fash s\:0131z\:0131qlar\:0131n h\:00e1m ekvipotencial betlerdi (tegislikte \:2013 ekvipotencial s\:0131z\:0131qlard\:0131) d\:00faziw.", "Item"],
+
+Cell["Kernewlilik penen potencial aras\:0131nda\:01f5\:0131 baylan\:0131st\:0131 (E = \:2212grad \:03c6) analitikal\:0131q h\:00e1m sanl\:0131 tekseriw.", "Item"],
+
+Cell["\:00dalken aral\:0131qlarda monopol, dipol h\:00e1m kvadrupol maydanlar\:0131n\:0131\:0144 kemiw n\:0131zaml\:0131qlar\:0131n izertlew.", "Item"],
+
+Cell["Teoriyal\:0131q ma\:01f5l\:0131wmat", "Section"],
+
+Cell["Kulon n\:0131zam\:0131. r\:2080 noqat\:0131nda jaylasqan noqatl\:0131 q zaryad\:0131n\:0131\:0144 r noqat\:0131nda\:01f5\:0131 maydan kernewliligi h\:00e1m potencial\:0131:", "Text"],
+
+Cell["E(r) = k q (r \:2212 r\:2080) / |r \:2212 r\:2080|\:00b3 ,     \:03c6(r) = k q / |r \:2212 r\:2080| ,     k = 1/(4\:03c0\:03b5\:2080) \:2248 8,99\:00b710\:2079 N\:00b7m\:00b2/Kl\:00b2.", "DisplayFormula"],
+
+Cell["Superpoziciya principi: zaryadlar sistemas\:0131n\:0131\:0144 maydan\:0131 h\:00e1r bir zaryad payda etken maydanlard\:0131\:0144 vektorl\:0131q qos\:0131nd\:0131s\:0131na, potencial\:0131 \:2013 potenciallard\:0131\:0144 algebral\:0131q qos\:0131nd\:0131s\:0131na te\:0144:", "Text"],
+
+Cell["E = E\:2081 + E\:2082 + \:2026 + E\:2099 ,     \:03c6 = \:03c6\:2081 + \:03c6\:2082 + \:2026 + \:03c6\:2099 .", "DisplayFormula"],
+
+Cell["Kernewlilik penen potencial aras\:0131nda\:01f5\:0131 baylan\:0131s:", "Text"],
+
+Cell["E = \:2212grad \:03c6 ,     Ex = \:2212\:2202\:03c6/\:2202x ,     Ey = \:2212\:2202\:03c6/\:2202y .", "DisplayFormula"],
+
+Cell["K\:00fash s\:0131z\:0131\:01f5\:0131 \:2013 h\:00e1r bir noqat\:0131nda\:01f5\:0131 ur\:0131nbas\:0131 E vektor\:0131 menen ba\:01f5\:0131tlas bol\:01f5an s\:0131z\:0131q: dr/ds = E/|E|. K\:00fash s\:0131z\:0131qlar\:0131 o\:0144 zaryadlardan baslan\:0131p, teris zaryadlarda (yamasa sheksizlikte) tamamlanad\:0131, olar ekvipotencial betlerge perpendikulyar h\:00e1m bir-biri menen kesilispeydi.", "Text"],
+
+Cell["Elektr dipol\:0131 \:2013 shamas\:0131 te\:0144, belgisi qarama-qars\:0131, bir-birinen l aral\:0131qta jaylasqan eki zaryad. Dipol momenti p = q\:00b7l. \:00dalken aral\:0131qlarda (r \:226b l):", "Text"],
+
+Cell["\:03c6 \:2248 k p cos \:03b8 / r\:00b2 ,     |E| ~ 1/r\:00b3 .", "DisplayFormula"],
+
+Cell["Kvadrupol \:2013 j\:0131y\:0131nd\:0131 zaryad\:0131 h\:00e1m dipol momenti nolge te\:0144 sistema (m\:0131sal\:0131, kvadratt\:0131\:0144 t\:00f3belerindegi \:00b1q, yamasa s\:0131z\:0131ql\:0131 +q, \:22122q, +q). S\:0131z\:0131ql\:0131 kvadrupold\:0131\:0144 k\:00f3sherinde \:03c6 \:2248 2 k q a\:00b2 / r\:00b3 , |E| ~ 1/r\:2074.", "Text"],
+
+Cell["0. Tiykar\:01f5\:0131 funkciyalar", "Section"],
+
+Cell["Zaryadlar sistemas\:0131 {{q\:2081, {x\:2081, y\:2081}}, {q\:2082, {x\:2082, y\:2082}}, \:2026} t\:00farinde beriledi (q \:2013 nKl, x, y \:2013 m). phiGen h\:00e1m efieldGen funkciyalar\:0131 superpoziciya principin tikkeley \:00e1melge as\:0131rad\:0131; \:03ba parametri simvoll\:0131q esaplawlar ush\:0131n qald\:0131r\:0131l\:01f5an.", "Text"],
+
+Cell["ClearAll[\"Global`*\"];\nk  = 8.9875517923*^9;   (* 1/(4 \[Pi] \[CurlyEpsilon]0), N m^2/Kl^2 *)\nnC = 10.^-9;            (* 1 nKl *)\n\n(* Superpoziciya principi: potencial h\:00e1m kernewlilik *)\nphiGen[ch_List, kk_][x_, y_] := kk Total[\n   Function[c, c[[1]]/Sqrt[(x - c[[2, 1]])^2 + (y - c[[2, 2]])^2]] /@ ch];\nefieldGen[ch_List, kk_][x_, y_] := kk Total[\n   Function[c, c[[1]] {x - c[[2, 1]], y - c[[2, 2]]}/\n      ((x - c[[2, 1]])^2 + (y - c[[2, 2]])^2)^(3/2)] /@ ch];\n\nphi[ch_List]    := phiGen[ch, k nC];      (* V   *)\nefield[ch_List] := efieldGen[ch, k nC];   (* V/m *)\n\n(* Zaryadlar sistemalar\:0131 *)\ndipole[q_, a_]     := {{q, {a, 0}}, {-q, {-a, 0}}};\nsquareQuad[q_, a_] := {{q, {a, a}}, {-q, {-a, a}}, {q, {-a, -a}}, {-q, {a, -a}}};\nlinearQuad[q_, a_] := {{q, {-a, 0}}, {-2 q, {0, 0}}, {q, {a, 0}}};", "Input", CellLabelAutoDelete->True],
+
+Cell["K\:00fash s\:0131z\:0131qlar\:0131n d\:00faziw: dr/ds = \:00b1E/|E| te\:0144lemesin Runge\:2013Kutta (RK4) us\:0131l\:0131 menen sanl\:0131 integrallaw. S\:0131z\:0131q zaryadqa jaq\:0131nlasqanda yamasa aymaqtan sh\:0131qqanda toqtat\:0131lad\:0131; zaryadlar\:01f5a jaq\:0131n jerde q\:00e1dem kishireyedi.", "Text"],
+
+Cell["unitE[ch_][p_] := Module[{e = efield[ch] @@ p}, e/Norm[e]];\n\nrk4[f_, p_, h_] := Module[{k1, k2, k3, k4},\n   k1 = f[p]; k2 = f[p + h/2 k1]; k3 = f[p + h/2 k2]; k4 = f[p + h k3];\n   p + h/6 (k1 + 2 k2 + 2 k3 + k4)];\n\ndistMin[ch_, p_] := Min[Norm[p - #[[2]]] & /@ ch];\n\ntraceLine[ch_, p0_, sgn_, big_, rStop_] := NestWhileList[\n   Function[p, rk4[sgn unitE[ch][#] &, p, Clip[0.15 distMin[ch, p], {0.0005, 0.01}]]],\n   p0,\n   Function[p, Max[Abs[p]] < big && distMin[ch, p] > rStop],\n   1, 4000];\n\n(* S\:0131z\:0131qlar o\:0144 zaryadlardan sh\:0131\:01f5ad\:0131 (san\:0131 |q| \:01f5a proporcional);\n   teris zaryadlardan tek sheksizlikten keletu\:01f5\:0131n s\:0131z\:0131qlar qos\:0131lad\:0131 *)\nfieldLines[ch_, nLines_: 20, L_: 0.4, rStop_: 0.006] := Module[\n   {qmax = Max[Abs[ch[[All, 1]]]], r0 = 2.5 rStop, big = 3 L, res = {},\n    n, starts, line, endQ},\n   Do[\n    If[c[[1]] != 0,\n     n = Max[8, Round[nLines Abs[c[[1]]]/qmax]];\n     starts = N@Table[c[[2]] + r0 {Cos[2 Pi (j + 1/2)/n], Sin[2 Pi (j + 1/2)/n]},\n        {j, 0, n - 1}];\n     Do[\n      If[c[[1]] > 0,\n       AppendTo[res, traceLine[ch, s, 1, big, rStop]],\n       line = traceLine[ch, s, -1, big, rStop];\n       endQ = Select[ch, Norm[Last[line] - #[[2]]] <= rStop &];\n       If[endQ === {} || endQ[[1, 1]] < 0, AppendTo[res, Reverse[line]]]],\n      {s, starts}]],\n    {c, ch}];\n   res];", "Input", CellLabelAutoDelete->True],
+
+Cell["Grafik d\:00faziw funkciyas\:0131: qara s\:0131z\:0131qlar \:2013 k\:00fash s\:0131z\:0131qlar\:0131, q\:0131z\:0131l/k\:00f3k s\:0131z\:0131qlar \:2013 o\:0144/teris potenciald\:0131\:0144 ekvipotenciallar\:0131, sur \:00fazik s\:0131z\:0131q \:2013 \:03c6 = 0.", "Text"],
+
+Cell["levels[ch_, n_: 8, rRef_: 0.02] := Module[\n   {vmax = k nC Max[Abs[ch[[All, 1]]]]/rRef, pos, hasP, hasN},\n   pos = vmax 10.^Subdivide[-2, 0, n - 1];\n   hasP = AnyTrue[ch[[All, 1]], Positive]; hasN = AnyTrue[ch[[All, 1]], Negative];\n   Join[If[hasN, -Reverse[pos], {}], If[hasP && hasN, {0.}, {}], If[hasP, pos, {}]]];\n\narrowOn[pts_, L_] := Module[{ins = Flatten@Position[(Max[Abs[#]] < L) & /@ pts, True], m},\n   If[Length[ins] > 10,\n    m = ins[[Ceiling[Length[ins]/2]]];\n    If[m < Length[pts], Arrow[{pts[[m]], pts[[m + 1]]}], {}], {}]];\n\nchargeGraphics[ch_, L_] := Module[{qmax = Max[Abs[ch[[All, 1]]]]},\n   Graphics[{If[#[[1]] > 0, RGBColor[0.84, 0.15, 0.16], RGBColor[0.12, 0.47, 0.71]],\n       Disk[#[[2]], 0.018 L/0.4 (0.7 + 0.6 Abs[#[[1]]]/qmax)],\n       White, Text[Style[If[#[[1]] > 0, \"+\", \"\:2212\"], Bold, 12], #[[2]]]} & /@\n     Select[ch, #[[1]] != 0 &]]];\n\nplotSystem[ch_, L_: 0.4, nLines_: 20, title_: \"\"] := Module[\n   {lev = levels[ch], lines, cp},\n   cp = ContourPlot[phi[ch][x, y], {x, -L, L}, {y, -L, L},\n     Contours -> lev, ContourShading -> None, PlotPoints -> 60, MaxRecursion -> 2,\n     ContourStyle -> (Which[# < 0, Directive[RGBColor[0.12, 0.37, 0.75], Thin],\n          # > 0, Directive[RGBColor[0.75, 0.22, 0.17], Thin],\n          True, Directive[Gray, Dashed]] & /@ lev)];\n   lines = fieldLines[ch, nLines, L];\n   Show[cp,\n    Graphics[{Black, AbsoluteThickness[0.9], Line /@ lines,\n      Arrowheads[0.025], arrowOn[#, L] & /@ lines}],\n    chargeGraphics[ch, L],\n    PlotRange -> {{-L, L}, {-L, L}}, Frame -> True, AspectRatio -> 1,\n    FrameLabel -> {\"x, m\", \"y, m\"}, PlotLabel -> title, ImageSize -> 420]];\n\n(* x k\:00f3sherinde E = 0 bolatu\:01f5\:0131n noqatlar (zaryadlar x k\:00f3sherinde jaylasqanda) *)\nnullPoints[ch_, L_: 0.4] := Module[{xs = Subdivide[-3. L, 3. L, 3000], ex, idx},\n   ex = First[efield[ch][#, 0.]] & /@ xs;\n   idx = Select[Range[Length[xs] - 1],\n     ex[[#]] ex[[# + 1]] < 0 && Min[Abs[xs[[#]] - ch[[All, 2, 1]]]] > 0.01 &];\n   Table[xx /. FindRoot[First[efield[ch][xx, 0.]], {xx, xs[[i]], xs[[i + 1]]}], {i, idx}]];", "Input", CellLabelAutoDelete->True],
+
+Cell["1-taps\:0131rma. Bir noqatl\:0131 zaryadt\:0131\:0144 maydan\:0131", "Section"],
+
+Cell["q = +2 nKl zaryad\:0131n\:0131\:0144 k\:00fash s\:0131z\:0131qlar\:0131n h\:00e1m ekvipotenciallar\:0131n\:0131 d\:00fazi\:0144. \:03c6(r) h\:00e1m E(r) baylan\:0131sl\:0131l\:0131qlar\:0131n qur\:0131\:0144. \:03c6/E = r qatnas\:0131n tekseri\:0144.", "Text"],
+
+Cell["ch1 = {{2, {0, 0}}};\nGraphicsRow[{\n  plotSystem[ch1, 0.4, 16, \"Noqatl\:0131 zaryad q = +2 nKl\"],\n  Plot[phi[ch1][r, 0], {r, 0.02, 0.4}, PlotStyle -> Red, Frame -> True,\n   FrameLabel -> {\"r, m\", \"\[CurlyPhi], V\"}, PlotLabel -> \"\[CurlyPhi](r)\", ImageSize -> 330],\n  Plot[Norm[efield[ch1][r, 0]], {r, 0.02, 0.4}, PlotStyle -> Blue, Frame -> True,\n   FrameLabel -> {\"r, m\", \"E, V/m\"}, PlotLabel -> \"E(r)\", ImageSize -> 330]}, ImageSize -> Full]", "Input", CellLabelAutoDelete->True],
+
+Cell["TableForm[\n Table[With[{p = phi[ch1][r, 0.], e = Norm[efield[ch1][r, 0.]]}, {r, p, e, p/e}], {r, {0.05, 0.1, 0.2}}],\n TableHeadings -> {None, {\"r, m\", \"\[CurlyPhi], V\", \"E, V/m\", \"\[CurlyPhi]/E, m\"}}]", "Input", CellLabelAutoDelete->True],
+
+Cell["2-taps\:0131rma. Elektr dipol\:0131n\:0131\:0144 maydan\:0131", "Section"],
+
+Cell["q = \:00b12 nKl, l = 2a = 0,2 m. K\:00fash s\:0131z\:0131qlar\:0131n h\:00e1m ekvipotenciallard\:0131 d\:00fazi\:0144. \:00dalken aral\:0131qlarda d\:00e1l potenciald\:0131 dipol jaq\:0131nlas\:0131w\:0131 \:03c6 \:2248 k p cos \:03b8 / r\:00b2 menen sal\:0131st\:0131r\:0131\:0144.", "Text"],
+
+Cell["dip = dipole[2, 0.1];\npDip = 2 nC 0.2;   (* dipol momenti p = q l, Kl m *)\nPrint[\"Dipol momenti p = \", ScientificForm[pDip, 3], \" Kl\[CenterDot]m\"];\nplotSystem[dip, 0.4, 20, \"Dipold\:0131\:0144 k\:00fash s\:0131z\:0131qlar\:0131 h\:00e1m ekvipotenciallar\:0131\"]", "Input", CellLabelAutoDelete->True],
+
+Cell["Dipol jaq\:0131nlas\:0131w\:0131n\:0131\:0144 simvoll\:0131q keltirip sh\:0131\:01f5ar\:0131l\:0131w\:0131 (a boy\:0131nsha qatar\:01f5a jay\:0131w, r \:226b a):", "Text"],
+
+Cell["Simplify[Normal@Series[phiGen[dipole[q, a], \[Kappa]][r Cos[\[Theta]], r Sin[\[Theta]]], {a, 0, 1}], r > 0]", "Input", CellLabelAutoDelete->True],
+
+Cell["Show[\n LogLogPlot[Evaluate@Flatten@Table[\n     {phi[dip][r Cos[th], r Sin[th]], k pDip Cos[th]/r^2}, {th, {0, Pi/4, Pi/3}}],\n  {r, 0.12, 3},\n  PlotStyle -> {{Black}, {Red}, {Black, Dashed}, {Red, Dashed}, {Black, Dotted}, {Red, Dotted}},\n  PlotLegends -> {\"d\:00e1l, \[Theta]=0\[Degree]\", \"dipol, \[Theta]=0\[Degree]\",\n    \"d\:00e1l, \[Theta]=45\[Degree]\", \"dipol, \[Theta]=45\[Degree]\",\n    \"d\:00e1l, \[Theta]=60\[Degree]\", \"dipol, \[Theta]=60\[Degree]\"},\n  Frame -> True, FrameLabel -> {\"r, m\", \"\[CurlyPhi], V\"},\n  PlotLabel -> \"D\:00e1l potencial h\:00e1m dipol jaq\:0131nlas\:0131w\:0131\", ImageSize -> 480]]", "Input", CellLabelAutoDelete->True],
+
+Cell["TableForm[\n Table[With[{ex = phi[dip][r, 0.], ap = k pDip/r^2}, {r, r/0.2, 100. Abs[ex - ap]/ex}], {r, {0.2, 0.5, 1., 2.}}],\n TableHeadings -> {None, {\"r, m\", \"r/l\", \"sal\:0131st\:0131rmal\:0131 ay\:0131rma, %\"}}]", "Input", CellLabelAutoDelete->True],
+
+Cell["3-taps\:0131rma. Kvadrupold\:0131\:0144 maydan\:0131", "Section"],
+
+Cell["Kvadrat h\:00e1m s\:0131z\:0131ql\:0131 kvadrupollar ush\:0131n k\:00fash s\:0131z\:0131qlar\:0131n h\:00e1m ekvipotenciallard\:0131 d\:00fazi\:0144. J\:0131y\:0131nd\:0131 zaryad h\:00e1m dipol momentin esapla\:0144.", "Text"],
+
+Cell["sq = squareQuad[2, 0.1]; lq = linearQuad[2, 0.1];\nGraphicsRow[{plotSystem[sq, 0.4, 20, \"Kvadrat kvadrupol\"],\n  plotSystem[lq, 0.4, 20, \"S\:0131z\:0131ql\:0131 kvadrupol (+q, \:22122q, +q)\"]}, ImageSize -> Full]", "Input", CellLabelAutoDelete->True],
+
+Cell["TableForm[\n {{\"Kvadrat kvadrupol\", Total[sq[[All, 1]]], Total[#[[1]] #[[2]] & /@ sq]},\n  {\"S\:0131z\:0131ql\:0131 kvadrupol\", Total[lq[[All, 1]]], Total[#[[1]] #[[2]] & /@ lq]}},\n TableHeadings -> {None, {\"Sistema\", \"\[CapitalSigma]q, nKl\", \"p, nKl\[CenterDot]m\"}}]", "Input", CellLabelAutoDelete->True],
+
+Cell["S\:0131z\:0131ql\:0131 kvadrupol potencial\:0131n\:0131\:0144 \:00falken aral\:0131qlarda\:01f5\:0131 asimptotikas\:0131 (a boy\:0131nsha qatar):", "Text"],
+
+Cell["Simplify[Normal@Series[phiGen[linearQuad[q, a], \[Kappa]][r Cos[\[Theta]], r Sin[\[Theta]]], {a, 0, 2}], r > 0]", "Input", CellLabelAutoDelete->True],
+
+Cell["4-taps\:0131rma. Superpoziciya principi", "Section"],
+
+Cell["q\:2081 = +3 nKl (\:22120,1; 0) h\:00e1m q\:2082 = \:22122 nKl (0,1; 0) zaryadlar\:0131 ush\:0131n M(0,05; 0,15) noqat\:0131nda h\:00e1r bir zaryadt\:0131\:0144 maydan\:0131n h\:00e1m potencial\:0131n esapla\:0144, olard\:0131\:0144 qos\:0131nd\:0131s\:0131n tikkeley esaplaw menen sal\:0131st\:0131r\:0131\:0144. E\:2081, E\:2082 h\:00e1m E vektorlar\:0131n s\:00fawretle\:0144.", "Text"],
+
+Cell["ch4 = {{3, {-0.1, 0}}, {-2, {0.1, 0}}};\nM = {0.05, 0.15};\nparts = {efield[{#}] @@ M, phi[{#}] @@ M} & /@ ch4;\nEtot = efield[ch4] @@ M;\nTableForm[\n Join[\n  MapThread[{#1[[1]], #2[[1, 1]], #2[[1, 2]], #2[[2]]} &, {ch4, parts}],\n  {{\"Qos\:0131nd\:0131\", Total[parts[[All, 1, 1]]], Total[parts[[All, 1, 2]]], Total[parts[[All, 2]]]},\n   {\"Tuwr\:0131 esap\", Etot[[1]], Etot[[2]], phi[ch4] @@ M}}],\n TableHeadings -> {None, {\"q, nKl\", \"Ex, V/m\", \"Ey, V/m\", \"\[CurlyPhi], V\"}}]\nPrint[\"|E| = \", Norm[Etot], \" V/m,  \[Alpha] = \", ArcTan @@ Etot/Degree, \"\[Degree]\"];", "Input", CellLabelAutoDelete->True],
+
+Cell["With[{s = 0.12/Norm[Etot], e1 = parts[[1, 1]], e2 = parts[[2, 1]]},\n Show[plotSystem[ch4, 0.3, 12, \"Superpoziciya: E = E\:2081 + E\:2082\"],\n  Graphics[{Arrowheads[0.04],\n    {RGBColor[0.84, 0.15, 0.16], Thick, Arrow[{M, M + s e1}], Text[Style[\"E\:2081\", 14], M + 1.12 s e1]},\n    {RGBColor[0.12, 0.47, 0.71], Thick, Arrow[{M, M + s e2}], Text[Style[\"E\:2082\", 14], M + 1.12 s e2]},\n    {Darker[Green], AbsoluteThickness[3], Arrow[{M, M + s Etot}], Text[Style[\"E\", 15], M + 1.1 s Etot]},\n    {Darker[Green], Dotted, Line[{M + s e1, M + s Etot, M + s e2}]},\n    PointSize[0.015], Point[M], Text[\"M\", M + {-0.02, -0.015}]}]]]", "Input", CellLabelAutoDelete->True],
+
+Cell["5-taps\:0131rma. E = \:2212grad \:03c6 baylan\:0131s\:0131n tekseriw", "Section"],
+
+Cell["a) Simvoll\:0131q tekseriw: eki erkin zaryad ush\:0131n \:2212grad \:03c6 \:2212 E = 0 ekenin k\:00f3rseti\:0144.", "Text"],
+
+Cell["chSym = {{q1, {x1, y1}}, {q2, {x2, y2}}};\nSimplify[-D[phiGen[chSym, \[Kappa]][x, y], {{x, y}}] - efieldGen[chSym, \[Kappa]][x, y]]", "Input", CellLabelAutoDelete->True],
+
+Cell["b) Sanl\:0131 tekseriw: \:03c6 dan orayliq ay\:0131rmalar us\:0131l\:0131 menen al\:0131n\:01f5an E ni analitikal\:0131q m\:00e1nisi menen sal\:0131st\:0131r\:0131\:0144. Q\:00e1telik h q\:00e1demine qalay baylan\:0131sl\:0131?", "Text"],
+
+Cell["numE[ch_, {x0_, y0_}, h_] := -{phi[ch][x0 + h, y0] - phi[ch][x0 - h, y0],\n     phi[ch][x0, y0 + h] - phi[ch][x0, y0 - h]}/(2 h);\nTableForm[\n Table[Join[pt, efield[dip] @@ pt, numE[dip, pt, 10.^-4]], {pt, {{0., 0.2}, {0.2, 0.1}, {-0.25, -0.15}}}],\n TableHeadings -> {None, {\"x, m\", \"y, m\", \"Ex analit\", \"Ey analit\", \"Ex sanl\:0131\", \"Ey sanl\:0131\"}}]", "Input", CellLabelAutoDelete->True],
+
+Cell["errh = Table[{h, Norm[numE[dip, {0.2, 0.1}, h] - efield[dip][0.2, 0.1]]/Norm[efield[dip][0.2, 0.1]]},\n   {h, 10.^Range[-4, -1, 0.25]}];\nfit = LinearModelFit[Log[errh], t, t];\nPrint[\"Q\:00e1telik ~ h^\", NumberForm[fit[\"BestFitParameters\"][[2]], 3], \"  (teoriya boy\:0131nsha h^2)\"];\nListLogLogPlot[errh, Joined -> True, PlotMarkers -> Automatic, Frame -> True,\n FrameLabel -> {\"h, m\", \"sal\:0131st\:0131rmal\:0131 q\:00e1telik\"}, PlotLabel -> \"Sanl\:0131 differenciallaw q\:00e1teligi\", ImageSize -> 400]", "Input", CellLabelAutoDelete->True],
+
+Cell["c) \:2212grad \:03c6 vektorlar\:0131 ekvipotencial s\:0131z\:0131qlar\:01f5a perpendikulyar ekenin k\:00f3rseti\:0144.", "Text"],
+
+Cell["With[{g = -D[phi[dip][x, y], {{x, y}}]},\n Show[\n  ContourPlot[phi[dip][x, y], {x, -0.4, 0.4}, {y, -0.4, 0.4}, Contours -> levels[dip],\n   ContourShading -> None, PlotPoints -> 50],\n  VectorPlot[Normalize[g], {x, -0.4, 0.4}, {y, -0.4, 0.4}, VectorPoints -> 16, VectorStyle -> Black],\n  chargeGraphics[dip, 0.4], Frame -> True, FrameLabel -> {\"x, m\", \"y, m\"},\n  PlotLabel -> \"\:2212grad \[CurlyPhi] h\:00e1m ekvipotencialar\", ImageSize -> 420]]", "Input", CellLabelAutoDelete->True],
+
+Cell["6-taps\:0131rma. Monopol, dipol h\:00e1m kvadrupol maydanlar\:0131n\:0131\:0144 kemiwi", "Section"],
+
+Cell["x k\:00f3sherinde r \:226b a aral\:0131qlarda |\:03c6(r)| ~ r\:207b\:207f h\:00e1m |E(r)| ~ r\:207b\:1d50 d\:00e1rejelik baylan\:0131sl\:0131l\:0131qlar\:0131n\:0131\:0144 k\:00f3rsetkishlerin log\:2013log masshtabta s\:0131z\:0131ql\:0131 approksimaciya arqal\:0131 an\:0131qla\:0144.", "Text"],
+
+Cell["systems = {{\"Monopol\", {{2, {0, 0}}}}, {\"Dipol\", dipole[2, 0.1]}, {\"S\:0131z\:0131ql\:0131 kvadrupol\", linearQuad[2, 0.1]}};\nrs = 10.^Subdivide[Log10[0.5], Log10[5.], 39];\nslope[data_] := -LinearModelFit[Log[data], t, t][\"BestFitParameters\"][[2]];\nres6 = Table[\n   With[{dphi = {#, Abs[phi[s[[2]]][#, 0.]]} & /@ rs,\n     dE = {#, Norm[efield[s[[2]]][#, 0.]]} & /@ rs},\n    {s[[1]], slope[dphi], slope[dE], dphi, dE}], {s, systems}];\nTableForm[res6[[All, 1 ;; 3]], TableHeadings -> {None, {\"Sistema\", \"n (\[CurlyPhi] ~ r^-n)\", \"m (E ~ r^-m)\"}}]", "Input", CellLabelAutoDelete->True],
+
+Cell["GraphicsRow[{\n  ListLogLogPlot[res6[[All, 4]], Joined -> True, PlotMarkers -> Automatic, PlotLegends -> res6[[All, 1]],\n   Frame -> True, FrameLabel -> {\"r, m\", \"|\[CurlyPhi]|, V\"}, PlotLabel -> \"Potenciald\:0131\:0144 kemiwi\"],\n  ListLogLogPlot[res6[[All, 5]], Joined -> True, PlotMarkers -> Automatic, PlotLegends -> res6[[All, 1]],\n   Frame -> True, FrameLabel -> {\"r, m\", \"|E|, V/m\"}, PlotLabel -> \"Kernewlilikti\:0144 kemiwi\"]}, ImageSize -> Full]", "Input", CellLabelAutoDelete->True],
+
+Cell["7-taps\:0131rma. Interaktiv izertlew", "Section"],
+
+Cell["q\:2081, q\:2082 zaryadlar\:0131n h\:00e1m olar aras\:0131nda\:01f5\:0131 d aral\:0131\:01f5\:0131n \:00f3zgertip, maydan k\:00f3rinisini\:0144 \:00f3zgeriwin baqla\:0144. Jas\:0131l juld\:0131zsha \:2013 x k\:00f3sherinde E = 0 bolatu\:01f5\:0131n noqat. Qanday ja\:01f5dayda bul noqat zaryadlar aras\:0131nda, qanday ja\:01f5dayda s\:0131rt\:0131nda jaylasad\:0131?", "Text"],
+
+Cell["Manipulate[\n Module[{ch = Select[{{q1, {-d/200., 0}}, {q2, {d/200., 0}}}, #[[1]] != 0 &], np},\n  If[ch === {}, \"Zaryadlar nolge te\:0144\",\n   np = Select[nullPoints[ch, 0.4], Abs[#] < 0.4 &];\n   Show[plotSystem[ch, 0.4, 14,\n     Row[{\"q\:2081 = \", q1, \" nKl,  q\:2082 = \", q2, \" nKl,  d = \", d, \" sm\"}]],\n    Graphics[{Darker[Green], PointSize[0.025], Point[{#, 0}] & /@ np,\n      Black, Text[Style[\"E=0, x=\" <> ToString[NumberForm[#, 3]] <> \" m\", 9], {#, 0.03}] & /@ np}]]]],\n {{q1, 2, \"q\:2081, nKl\"}, -5, 5, 0.5, Appearance -> \"Labeled\"},\n {{q2, -2, \"q\:2082, nKl\"}, -5, 5, 0.5, Appearance -> \"Labeled\"},\n {{d, 20, \"d, sm\"}, 4, 40, 1, Appearance -> \"Labeled\"},\n ContinuousAction -> False, SynchronousUpdating -> False]", "Input", CellLabelAutoDelete->True],
+
+Cell["8-taps\:0131rma. \:00d3z betinshe jum\:0131s (variantlar boy\:0131nsha)", "Section"],
+
+Cell["q\:2081 zaryad\:0131 (\:2212d/2; 0), q\:2082 zaryad\:0131 (d/2; 0) noqat\:0131nda jaylasqan. \:00d3z variant\:0131\:0144\:0131z ush\:0131n: 1) k\:00fash s\:0131z\:0131qlar\:0131n h\:00e1m ekvipotenciallard\:0131 d\:00fazi\:0144; 2) M noqat\:0131nda E h\:00e1m \:03c6 ni esapla\:0144; 3) x k\:00f3sherinde E = 0 bolatu\:01f5\:0131n noqatt\:0131 tab\:0131\:0144 h\:00e1m on\:0131 analitikal\:0131q jol menen tekseri\:0144.", "Text"],
+
+Cell["(* {q1 nKl, q2 nKl, d sm, M {x, y} m} *)\nvariants = <|\n   1 -> {1, -1, 10, {0.05, 0.10}},   2 -> {2, -1, 12, {0., 0.15}},\n   3 -> {3, 1, 16, {0.10, 0.10}},    4 -> {-2, -2, 20, {0.05, 0.20}},\n   5 -> {4, -1, 14, {-0.10, 0.10}},  6 -> {1, 4, 18, {0.15, 0.05}},\n   7 -> {-3, 1, 10, {0., 0.10}},     8 -> {2.5, -2.5, 24, {0.20, 0.15}},\n   9 -> {5, 2, 20, {-0.05, 0.12}},   10 -> {-1, 3, 15, {0.08, -0.12}},\n   11 -> {3, -4, 16, {0.12, 0.08}},  12 -> {2, 2, 30, {0., 0.10}}|>;\nDataset[AssociationThread[{\"q1, nKl\", \"q2, nKl\", \"d, sm\", \"M, m\"} -> #] & /@ variants]", "Input", CellLabelAutoDelete->True],
+
+Cell["variantWork[nv_] := Module[{q1, q2, dd, MM, ch, e, np},\n   {q1, q2, dd, MM} = variants[nv];\n   ch = {{q1, {-dd/200., 0}}, {q2, {dd/200., 0}}};\n   e = efield[ch] @@ MM;\n   np = nullPoints[ch, 0.4];\n   Print[\"M noqat\:0131nda: Ex = \", e[[1]], \" V/m, Ey = \", e[[2]], \" V/m, |E| = \", Norm[e],\n    \" V/m, \[CurlyPhi] = \", phi[ch] @@ MM, \" V\"];\n   Print[\"x k\:00f3sherinde E = 0: \", If[np === {}, \"joq\", np], \" m\"];\n   Show[plotSystem[ch, 0.4, 20, \"Variant \:2116 \" <> ToString[nv]],\n    Graphics[{Black, PointSize[0.015], Point[MM], Text[\"M\", MM + {0.02, 0.02}],\n      Darker[Green], PointSize[0.025], Point[{#, 0}] & /@ Select[np, Abs[#] < 0.4 &]}]]];\n\nvariantWork[3]   (* \:00f3z variant\:0131\:0144\:0131zd\:0131\:0144 nomerin jaz\:0131\:0144 *)", "Input", CellLabelAutoDelete->True],
+
+Cell["Qada\:01f5alaw sorawlar\:0131", "Section"],
+
+Cell["Elektr maydan\:0131 ush\:0131n superpoziciya principin t\:00fasindiri\:0144. Ol kernewlilik h\:00e1m potencial ush\:0131n qalay jaz\:0131lad\:0131?", "Item"],
+
+Cell["K\:00fash s\:0131z\:0131qlar\:0131 ne ush\:0131n ekvipotencial betlerge perpendikulyar bolad\:0131?", "Item"],
+
+Cell["K\:00fash s\:0131z\:0131qlar\:0131 bir-biri menen kesilise ala ma? Juwab\:0131\:0144\:0131zd\:0131 tiykarla\:0144.", "Item"],
+
+Cell["K\:00fash s\:0131z\:0131qlar\:0131n\:0131\:0144 t\:0131\:01f5\:0131zl\:0131\:01f5\:0131 neni s\:0131patlayd\:0131? Bul s\:00fawretlerde qalay k\:00f3rinedi?", "Item"],
+
+Cell["Dipol momenti qalay an\:0131qlanad\:0131? Dipold\:0131\:0144 potencial\:0131 h\:00e1m kernewliligi aral\:0131qqa baylan\:0131sl\:0131 qalay kemeydi?", "Item"],
+
+Cell["Kvadrupold\:0131\:0144 j\:0131y\:0131nd\:0131 zaryad\:0131 h\:00e1m dipol momenti nege te\:0144? On\:0131\:0144 maydan\:0131 ne ush\:0131n dipol maydan\:0131nan tezirek kemeydi?", "Item"],
+
+Cell["Te\:0144 emes zaryadlar ja\:01f5day\:0131nda kernewlilik nolge te\:0144 bolatu\:01f5\:0131n noqatt\:0131 qalay tab\:0131w\:01f5a bolad\:0131? Bul noqatta potencial da nolge te\:0144 be?", "Item"],
+
+Cell["Sanl\:0131 differenciallaw q\:00e1teligi tor q\:00e1demi h qa qalay baylan\:0131sl\:0131? Nege?", "Item"],
+
+Cell["Esabatqa qoy\:0131latu\:01f5\:0131n talaplar", "Section"],
+
+Cell["Esabatta: jum\:0131st\:0131\:0144 maqseti, q\:0131sqasha teoriya, al\:0131n\:01f5an grafikler (k\:00fash s\:0131z\:0131qlar\:0131 h\:00e1m ekvipotencialar), esaplaw kesteleri (4-, 5-, 6-taps\:0131rmalar), \:00f3z variant\:0131\:0144\:0131z boy\:0131nsha n\:00e1tiyjeler h\:00e1m qada\:01f5alaw sorawlar\:0131na juwaplar, juwmaqlar bol\:0131w\:0131 kerek.", "Text"]
+},
+WindowSize->{1100, 800},
+StyleDefinitions->"Default.nb"
+]

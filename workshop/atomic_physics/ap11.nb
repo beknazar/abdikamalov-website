@@ -1,0 +1,15 @@
+Notebook[{
+ Cell["Yengil atomlar uchun o‘z-o‘ziga mos maydon (SCF)", "Title"],
+ Cell["He va Li uchun interaktiv Hartree / Hartree–Fock amaliyoti", "Subtitle"],
+ Cell["Amaliyot radial s-bazisda He (1s²) va Li (1s² 2s¹) uchun SCF iteratsiyasini bajaradi. Energiya yaqinlashuvi chizmasi va norelativistik hamda Hartree–Fock etalonlari bilan farq ko‘rsatiladi.", "Text"],
+ Cell["Interaktiv panel odatda notebook ochilganda yuklanadi. Agar panel ko‘rinmasa, pastdagi yuklash katagini tanlang va Shift+Enter bosing. .wl fayli shu notebook bilan bir papkada turishi kerak.", "Text"],
+ Cell[BoxData[DynamicBox[ToBoxes[Get[FileNameJoin[{NotebookDirectory[], "scf_he_li_praktikum.wl"}]], StandardForm]]], "Output"],
+ Cell["Zaxira yuklash katagi:", "Text"],
+ Cell[BoxData[RowBox[{"Get", "[", RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[{RowBox[{"NotebookDirectory", "[", "]"}], ",", "\"scf_he_li_praktikum.wl\""}], "}"}], "]"}], "]"}]], "Input", InitializationCell -> True, CellLabel -> "SCF panelini yuklash"],
+ Cell["Etalon manbalari: He norelativistik energiyasi — NIST, https://www.nist.gov/publications/high-precision-hy-ci-variational-calculations-ground-state-neutral-helium-and-helium ; Li norelativistik energiyasi — Physical Review A, https://www.nist.gov/system/files/documents/2017/05/09/PhysRevA_80_052507.pdf ; Hartree–Fock energiyalari — J-STAGE, https://www.jstage.jst.go.jp/article/jccjie/11/0/11_2024-0032/_html/-char/en .", "Text"]
+},
+ WindowSize -> {1120, 850},
+ WindowMargins -> {{Automatic, 40}, {Automatic, 30}},
+ Magnification -> 1.,
+ StyleDefinitions -> "Default.nb"
+]

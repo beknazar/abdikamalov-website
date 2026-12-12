@@ -1,0 +1,373 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["Kompyuter praktikum\:0131 \:2116 17. Elementar b\:00f3lekshelerdi\:0144 sistematikas\:0131", "Title"],
+Cell["\"Yadro fizikas\:0131 h\:00e1m elementar b\:00f3leksheler fizikas\:0131\" kurs\:0131", "Subtitle"],
+Cell["Jum\:0131st\:0131\:0144 maqseti: 1) elementar b\:00f3lekshelerdi klassifikaciyalaw (leptonlar, mezonlar, barionlar, t\:00e1sir tas\:0131wsh\:0131 bozonlar) us\:0131llar\:0131n \:00fayreniw; 2) kvark modeli tiykar\:0131nda adronlard\:0131\:0144 kvant sanlar\:0131n esaplaw, SU(3) multipletlerin (mezon nonetleri, barion oktet\:0131 h\:00e1m dekupleti) d\:00faziw h\:00e1m Gell-Mann \:2013 Okubo massa formulalar\:0131n tekseriw; 3) Particle Data Group (PDG) kesteleri boy\:0131nsha reakciyalar h\:00e1m \:0131d\:0131rawlarda saqlan\:0131w n\:0131zamlar\:0131n (elektr zaryad\:0131, barion h\:00e1m lepton sanlar\:0131, \:01f5alat\:0131l\:0131q) tekseriw, \:00f3z ara t\:00e1sirlesiw t\:00farin an\:0131qlaw h\:00e1m bosa\:01f5a energiyas\:0131n esaplaw.", "Text"],
+Cell["Ma\:01f5l\:0131wmatlar deregi: S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024) h\:00e1m pdg.lbl.gov sayt\:0131nda\:01f5\:0131 ja\:0144alan\:01f5an kesteler.", "Text"],
+Cell["Q\:0131sqasha teoriya", "Section"],
+Cell["\:2022 B\:00f3leksheler spini boy\:0131nsha FERMIONLAR (J = 1/2, 3/2, ...) h\:00e1m BOZONLAR (J = 0, 1, 2, ...) bol\:0131p b\:00f3linedi.", "Text"],
+Cell["\:2022 LEPTONLAR (e, \:03bc, \:03c4 h\:00e1m olard\:0131\:0144 neytrinolar\:0131) k\:00fashli t\:00e1sirlespeydi; olar\:01f5a lepton sanlar\:0131 L\:2091, L_\:03bc, L_\:03c4 beriledi.", "Text"],
+Cell["\:2022 ADRONLAR k\:00fashli t\:00e1sirlesedi h\:00e1m kvarklardan turad\:0131: MEZONLAR = kvark + antikvark (B = 0, p\:00fatin spin), BARIONLAR = \:00fash kvark (B = 1, yar\:0131m p\:00fatin spin).", "Text"],
+Cell["\:2022 Gell-Mann \:2013 Nishijima formulas\:0131: Q = I\:2083 + Y/2, bunda giperzaryad Y = B + S + C + B\:2032 + T.", "Text"],
+Cell["\:2022 u, d, s kvarklar\:0131nan SU(3) multipletleri d\:00faziledi: 3 \:2297 3\:0304 = 8 \:2295 1 (mezon nonetleri 0\:207b, 1\:207b), 3 \:2297 3 \:2297 3 = 10 \:2295 8 \:2295 8 \:2295 1 (barion oktet\:0131 1/2\:207a h\:00e1m dekupleti 3/2\:207a).", "Text"],
+Cell["\:2022 Q, B, L\:2091, L_\:03bc, L_\:03c4 barl\:0131q t\:00e1sirlesiwlerde saqlanad\:0131. Aromat sanlar\:0131 S, C, B\:2032 k\:00fashli h\:00e1m elektromagnitlik t\:00e1sirlesiwlerde saqlanad\:0131, \:00e1zzi t\:00e1sirlesiwde |\:0394S| = 1 (|\:0394C| = 1, |\:0394B\:2032| = 1) bol\:0131w\:0131 m\:00famkin.", "Text"],
+Cell["\:2022 T\:0131n\:0131shl\:0131qta\:01f5\:0131 n\:0131shana\:01f5a (b) t\:00fasken b\:00f3lekshe (a) ush\:0131n bosa\:01f5a kinetikal\:0131q energiyas\:0131: T_bos = [(\:03a3 m_f)\:00b2 \:2212 (m_a + m_b)\:00b2] / (2 m_b), c = 1.", "Text"],
+Cell["0. Baslan\:01f5\:0131sh sazlawlar", "Section"],
+Cell["ClearAll[\"Global`*\"];
+$HistoryLength = 10;
+hbar = 6.582119569*^-22;   (* \:0127, MeV\:00b7s *)", "Input"],
+Cell["1. Kvarklar h\:00e1m b\:00f3leksheler kestesi (PDG 2024)", "Section"],
+Cell["Q \:2013 elektr zaryad\:0131, B \:2013 barion san\:0131, S \:2013 \:01f5alat\:0131l\:0131q, C \:2013 sharm, Bb \:2013 t\:00f3menlik (B\:2032), T \:2013 joqar\:0131l\:0131q, I3 \:2013 izospin proekciyas\:0131, m \:2013 kvark massas\:0131 (MeV). Antikvark \"~\" belgisi menen jaz\:0131lad\:0131: \"~u\", \"~d\", ...", "Text"],
+Cell["quarks = <|
+   \"u\" -> <|\"Q\" -> 2/3, \"B\" -> 1/3, \"S\" -> 0, \"C\" -> 0, \"Bb\" -> 0, \"T\" -> 0, \"I3\" -> 1/2, \"m\" -> 2.16|>,
+   \"d\" -> <|\"Q\" -> -1/3, \"B\" -> 1/3, \"S\" -> 0, \"C\" -> 0, \"Bb\" -> 0, \"T\" -> 0, \"I3\" -> -1/2, \"m\" -> 4.70|>,
+   \"s\" -> <|\"Q\" -> -1/3, \"B\" -> 1/3, \"S\" -> -1, \"C\" -> 0, \"Bb\" -> 0, \"T\" -> 0, \"I3\" -> 0, \"m\" -> 93.5|>,
+   \"c\" -> <|\"Q\" -> 2/3, \"B\" -> 1/3, \"S\" -> 0, \"C\" -> 1, \"Bb\" -> 0, \"T\" -> 0, \"I3\" -> 0, \"m\" -> 1273.|>,
+   \"b\" -> <|\"Q\" -> -1/3, \"B\" -> 1/3, \"S\" -> 0, \"C\" -> 0, \"Bb\" -> -1, \"T\" -> 0, \"I3\" -> 0, \"m\" -> 4183.|>,
+   \"t\" -> <|\"Q\" -> 2/3, \"B\" -> 1/3, \"S\" -> 0, \"C\" -> 0, \"Bb\" -> 0, \"T\" -> 1, \"I3\" -> 0, \"m\" -> 172570.|>|>;
+qkeys = {\"Q\", \"B\", \"S\", \"C\", \"Bb\", \"T\", \"I3\"};
+
+(* kvarkt\:0131\:0144 yamasa antikvarkt\:0131\:0144 kvant sanlar\:0131 *)
+quarkQN[t_String] := If[StringStartsQ[t, \"~\"],
+   AssociationThread[qkeys, -Lookup[quarks[StringDrop[t, 1]], qkeys]],
+   AssociationThread[qkeys, Lookup[quarks[t], qkeys]]];
+
+(* kvark quram\:0131 (\"u u d\", \"u ~d\") boy\:0131nsha kvant sanlar\:0131n\:0131\:0144 qos\:0131nd\:0131s\:0131 *)
+contentQN[q_String] := AssociationThread[qkeys,
+   Total[Prepend[Lookup[quarkQN[#], qkeys] & /@ StringSplit[q], ConstantArray[0, Length[qkeys]]]]];
+
+Grid[Prepend[KeyValueMap[Prepend[Lookup[#2, {\"Q\", \"B\", \"I3\", \"S\", \"C\", \"Bb\", \"T\", \"m\"}], #1] &, quarks],
+  Style[#, Bold] & /@ {\"kvark\", \"Q\", \"B\", \"I\:2083\", \"S\", \"C\", \"B\:2032\", \"T\", \"m, MeV\"}],
+ Frame -> All, Background -> {None, {LightBlue}}]", "Input"],
+Cell["add[...] funkciyas\:0131 b\:00f3leksheni h\:00e1m on\:0131\:0144 antib\:00f3lekshesin kestege qosad\:0131: belgisi, at\:0131, klass\:0131, s\:00fawrettegi belgisi, massas\:0131 (MeV), Q, B, {L\:2091, L_\:03bc, L_\:03c4}, {S, C, B\:2032}, spin J, jupl\:0131q P, kvark quram\:0131; opciyalar: \"tau\" \:2013 ortasha jasaw waqt\:0131 (s), \"Gamma\" \:2013 \:0131d\:0131raw ke\:0144ligi (MeV), \:03c4 = \:0127/\:0393, \"decay\" \:2013 tiykar\:01f5\:0131 \:0131d\:0131raw t\:00e1sirlesiwi, \"anti\" \:2013 antib\:00f3lekshe belgisi (\"self\" \:2013 \:00f3zi-\:00f3zine antib\:00f3lekshe).", "Text"],
+Cell["qn = {\"Q\", \"B\", \"Le\", \"Lmu\", \"Ltau\", \"S\", \"C\", \"Bb\"};
+db = <||>; base = {};
+flipSup[s_String] := StringReplace[s, {\"\:207a\" -> \"\:207b\", \"\:207b\" -> \"\:207a\"}];
+antiQ[q_String] := StringRiffle[If[StringStartsQ[#, \"~\"], StringDrop[#, 1], \"~\" <> #] & /@ StringSplit[q], \" \"];
+
+Options[add] = {\"tau\" -> Missing[], \"Gamma\" -> Missing[], \"decay\" -> \"\",
+   \"anti\" -> Automatic, \"alab\" -> Automatic, \"aname\" -> Automatic};
+add[sym_, name_, cls_, lab_, m_, q0_, b0_, {le_, lm_, lt_}, {s_, c_, bb_}, j_, p_, qc_, OptionsPattern[]] :=
+  Module[{tau = OptionValue[\"tau\"], g = OptionValue[\"Gamma\"], rec, a},
+   If[MissingQ[tau] && NumericQ[g], tau = hbar/g];
+   rec = <|\"sym\" -> sym, \"name\" -> name, \"cls\" -> cls, \"lab\" -> lab, \"m\" -> m,
+     \"Q\" -> q0, \"B\" -> b0, \"Le\" -> le, \"Lmu\" -> lm, \"Ltau\" -> lt, \"S\" -> s, \"C\" -> c, \"Bb\" -> bb,
+     \"J\" -> j, \"P\" -> p, \"q\" -> qc, \"tau\" -> tau, \"Gamma\" -> g, \"decay\" -> OptionValue[\"decay\"]|>;
+   db[sym] = rec; AppendTo[base, sym];
+   a = OptionValue[\"anti\"];
+   If[a =!= \"self\",
+    If[a === Automatic, a = \"~\" <> sym];
+    db[a] = Join[rec,
+      <|\"sym\" -> a,
+       \"name\" -> Replace[OptionValue[\"aname\"], Automatic -> \"anti\" <> name],
+       \"lab\" -> Replace[OptionValue[\"alab\"], Automatic -> flipSup[StringInsert[lab, \"\\:0304\", 2]]],
+       \"q\" -> antiQ[qc], \"base\" -> sym,
+       \"P\" -> If[! MissingQ[p] && OddQ[2 j], -p, p]|>,   (* fermion antib\:00f3lekshesini\:0144 jupl\:0131\:01f5\:0131 qarama-qars\:0131 *)
+      AssociationThread[qn, -Lookup[rec, qn]]]];
+   ];
+
+(* ---- Leptonlar, bozonlar, mezonlar, barionlar (PDG 2024) ---- *)
+add[\"e-\", \"elektron\", \"lepton\", \"e\:207b\", 0.51099895, -1, 0, {1, 0, 0}, {0, 0, 0}, 1/2, 1, \"\", \"tau\" -> Infinity, \"decay\" -> \"turaql\:0131\", \"anti\" -> \"e+\", \"alab\" -> \"e\:207a\", \"aname\" -> \"pozitron\"];
+add[\"mu-\", \"myuon\", \"lepton\", \"\:03bc\:207b\", 105.6583755, -1, 0, {0, 1, 0}, {0, 0, 0}, 1/2, 1, \"\", \"tau\" -> 2.1969811*^-6, \"decay\" -> \"\:00e1zzi\", \"anti\" -> \"mu+\", \"alab\" -> \"\:03bc\:207a\", \"aname\" -> \"antimyuon\"];
+add[\"tau-\", \"tau-lepton\", \"lepton\", \"\:03c4\:207b\", 1776.93, -1, 0, {0, 0, 1}, {0, 0, 0}, 1/2, 1, \"\", \"tau\" -> 2.903*^-13, \"decay\" -> \"\:00e1zzi\", \"anti\" -> \"tau+\", \"alab\" -> \"\:03c4\:207a\", \"aname\" -> \"antitau-lepton\"];
+add[\"nu_e\", \"elektron neytrinos\:0131\", \"lepton\", \"\:03bd\:2091\", 0.0, 0, 0, {1, 0, 0}, {0, 0, 0}, 1/2, Missing[], \"\", \"tau\" -> Infinity, \"decay\" -> \"turaql\:0131\"];
+add[\"nu_mu\", \"myuon neytrinos\:0131\", \"lepton\", \"\:03bd_\:03bc\", 0.0, 0, 0, {0, 1, 0}, {0, 0, 0}, 1/2, Missing[], \"\", \"tau\" -> Infinity, \"decay\" -> \"turaql\:0131\"];
+add[\"nu_tau\", \"tau neytrinos\:0131\", \"lepton\", \"\:03bd_\:03c4\", 0.0, 0, 0, {0, 0, 1}, {0, 0, 0}, 1/2, Missing[], \"\", \"tau\" -> Infinity, \"decay\" -> \"turaql\:0131\"];
+add[\"gamma\", \"foton\", \"bozon\", \"\:03b3\", 0.0, 0, 0, {0, 0, 0}, {0, 0, 0}, 1, -1, \"\", \"tau\" -> Infinity, \"decay\" -> \"turaql\:0131\", \"anti\" -> \"self\"];
+add[\"W+\", \"W-bozon\", \"bozon\", \"W\:207a\", 80369.2, 1, 0, {0, 0, 0}, {0, 0, 0}, 1, Missing[], \"\", \"Gamma\" -> 2085.0, \"decay\" -> \"\:00e1zzi\", \"anti\" -> \"W-\", \"alab\" -> \"W\:207b\", \"aname\" -> \"W-bozon\"];
+add[\"Z0\", \"Z-bozon\", \"bozon\", \"Z\:2070\", 91188.0, 0, 0, {0, 0, 0}, {0, 0, 0}, 1, Missing[], \"\", \"Gamma\" -> 2495.5, \"decay\" -> \"\:00e1zzi\", \"anti\" -> \"self\"];
+add[\"H0\", \"Higgs bozon\:0131\", \"bozon\", \"H\:2070\", 125200.0, 0, 0, {0, 0, 0}, {0, 0, 0}, 0, 1, \"\", \"Gamma\" -> 3.7, \"decay\" -> \"\:00e1zzi\", \"anti\" -> \"self\"];
+add[\"pi+\", \"pion\", \"mezon\", \"\:03c0\:207a\", 139.57039, 1, 0, {0, 0, 0}, {0, 0, 0}, 0, -1, \"u ~d\", \"tau\" -> 2.6033*^-8, \"decay\" -> \"\:00e1zzi\", \"anti\" -> \"pi-\", \"alab\" -> \"\:03c0\:207b\", \"aname\" -> \"pion\"];
+add[\"pi0\", \"pion\", \"mezon\", \"\:03c0\:2070\", 134.9768, 0, 0, {0, 0, 0}, {0, 0, 0}, 0, -1, \"u ~u\", \"tau\" -> 8.43*^-17, \"decay\" -> \"elektromagnitlik\", \"anti\" -> \"self\"];
+add[\"K+\", \"kaon\", \"mezon\", \"K\:207a\", 493.677, 1, 0, {0, 0, 0}, {1, 0, 0}, 0, -1, \"u ~s\", \"tau\" -> 1.238*^-8, \"decay\" -> \"\:00e1zzi\", \"anti\" -> \"K-\", \"alab\" -> \"K\:207b\", \"aname\" -> \"kaon\"];
+add[\"K0\", \"neytral kaon\", \"mezon\", \"K\:2070\", 497.611, 0, 0, {0, 0, 0}, {1, 0, 0}, 0, -1, \"d ~s\", \"decay\" -> \"\:00e1zzi\"];
+add[\"eta\", \"eta-mezon\", \"mezon\", \"\:03b7\", 547.862, 0, 0, {0, 0, 0}, {0, 0, 0}, 0, -1, \"s ~s\", \"Gamma\" -> 0.00131, \"decay\" -> \"elektromagnitlik\", \"anti\" -> \"self\"];
+add[\"eta'\", \"eta-shtrix mezon\", \"mezon\", \"\:03b7\:2032\", 957.78, 0, 0, {0, 0, 0}, {0, 0, 0}, 0, -1, \"s ~s\", \"Gamma\" -> 0.188, \"decay\" -> \"k\:00fashli\", \"anti\" -> \"self\"];
+add[\"D+\", \"D-mezon\", \"mezon\", \"D\:207a\", 1869.66, 1, 0, {0, 0, 0}, {0, 1, 0}, 0, -1, \"c ~d\", \"tau\" -> 1.033*^-12, \"decay\" -> \"\:00e1zzi\", \"anti\" -> \"D-\", \"alab\" -> \"D\:207b\", \"aname\" -> \"D-mezon\"];
+add[\"D0\", \"neytral D-mezon\", \"mezon\", \"D\:2070\", 1864.84, 0, 0, {0, 0, 0}, {0, 1, 0}, 0, -1, \"c ~u\", \"tau\" -> 4.103*^-13, \"decay\" -> \"\:00e1zzi\"];
+add[\"Ds+\", \"D_s-mezon\", \"mezon\", \"D_s\:207a\", 1968.35, 1, 0, {0, 0, 0}, {1, 1, 0}, 0, -1, \"c ~s\", \"tau\" -> 5.012*^-13, \"decay\" -> \"\:00e1zzi\", \"anti\" -> \"Ds-\", \"alab\" -> \"D_s\:207b\", \"aname\" -> \"D_s-mezon\"];
+add[\"B+\", \"B-mezon\", \"mezon\", \"B\:207a\", 5279.41, 1, 0, {0, 0, 0}, {0, 0, 1}, 0, -1, \"u ~b\", \"tau\" -> 1.638*^-12, \"decay\" -> \"\:00e1zzi\", \"anti\" -> \"B-\", \"alab\" -> \"B\:207b\", \"aname\" -> \"B-mezon\"];
+add[\"B0\", \"neytral B-mezon\", \"mezon\", \"B\:2070\", 5279.72, 0, 0, {0, 0, 0}, {0, 0, 1}, 0, -1, \"d ~b\", \"tau\" -> 1.517*^-12, \"decay\" -> \"\:00e1zzi\"];
+add[\"rho+\", \"ro-mezon\", \"mezon\", \"\:03c1\:207a\", 775.11, 1, 0, {0, 0, 0}, {0, 0, 0}, 1, -1, \"u ~d\", \"Gamma\" -> 149.1, \"decay\" -> \"k\:00fashli\", \"anti\" -> \"rho-\", \"alab\" -> \"\:03c1\:207b\", \"aname\" -> \"ro-mezon\"];
+add[\"rho0\", \"ro-mezon\", \"mezon\", \"\:03c1\:2070\", 775.26, 0, 0, {0, 0, 0}, {0, 0, 0}, 1, -1, \"u ~u\", \"Gamma\" -> 147.4, \"decay\" -> \"k\:00fashli\", \"anti\" -> \"self\"];
+add[\"omega\", \"omega-mezon\", \"mezon\", \"\:03c9\", 782.66, 0, 0, {0, 0, 0}, {0, 0, 0}, 1, -1, \"u ~u\", \"Gamma\" -> 8.68, \"decay\" -> \"k\:00fashli\", \"anti\" -> \"self\"];
+add[\"K*+\", \"K*-mezon\", \"mezon\", \"K*\:207a\", 891.67, 1, 0, {0, 0, 0}, {1, 0, 0}, 1, -1, \"u ~s\", \"Gamma\" -> 51.4, \"decay\" -> \"k\:00fashli\", \"anti\" -> \"K*-\", \"alab\" -> \"K*\:207b\", \"aname\" -> \"K*-mezon\"];
+add[\"K*0\", \"neytral K*-mezon\", \"mezon\", \"K*\:2070\", 895.55, 0, 0, {0, 0, 0}, {1, 0, 0}, 1, -1, \"d ~s\", \"Gamma\" -> 47.3, \"decay\" -> \"k\:00fashli\"];
+add[\"phi\", \"fi-mezon\", \"mezon\", \"\:03c6\", 1019.461, 0, 0, {0, 0, 0}, {0, 0, 0}, 1, -1, \"s ~s\", \"Gamma\" -> 4.249, \"decay\" -> \"k\:00fashli\", \"anti\" -> \"self\"];
+add[\"J/psi\", \"J/psi-mezon\", \"mezon\", \"J/\:03c8\", 3096.9, 0, 0, {0, 0, 0}, {0, 0, 0}, 1, -1, \"c ~c\", \"Gamma\" -> 0.0926, \"decay\" -> \"k\:00fashli\", \"anti\" -> \"self\"];
+add[\"Upsilon\", \"ipsilon-mezon\", \"mezon\", \"\:03a5\", 9460.4, 0, 0, {0, 0, 0}, {0, 0, 0}, 1, -1, \"b ~b\", \"Gamma\" -> 0.05402, \"decay\" -> \"k\:00fashli\", \"anti\" -> \"self\"];
+add[\"p\", \"proton\", \"barion\", \"p\", 938.27208816, 1, 1, {0, 0, 0}, {0, 0, 0}, 1/2, 1, \"u u d\", \"tau\" -> Infinity, \"decay\" -> \"turaql\:0131\"];
+add[\"n\", \"neytron\", \"barion\", \"n\", 939.56542052, 0, 1, {0, 0, 0}, {0, 0, 0}, 1/2, 1, \"u d d\", \"tau\" -> 878.4, \"decay\" -> \"\:00e1zzi\"];
+add[\"Lambda\", \"lyambda-giperon\", \"barion\", \"\:039b\", 1115.683, 0, 1, {0, 0, 0}, {-1, 0, 0}, 1/2, 1, \"u d s\", \"tau\" -> 2.617*^-10, \"decay\" -> \"\:00e1zzi\"];
+add[\"Sigma+\", \"sigma-giperon\", \"barion\", \"\:03a3\:207a\", 1189.37, 1, 1, {0, 0, 0}, {-1, 0, 0}, 1/2, 1, \"u u s\", \"tau\" -> 8.018*^-11, \"decay\" -> \"\:00e1zzi\"];
+add[\"Sigma0\", \"sigma-giperon\", \"barion\", \"\:03a3\:2070\", 1192.642, 0, 1, {0, 0, 0}, {-1, 0, 0}, 1/2, 1, \"u d s\", \"tau\" -> 7.4*^-20, \"decay\" -> \"elektromagnitlik\"];
+add[\"Sigma-\", \"sigma-giperon\", \"barion\", \"\:03a3\:207b\", 1197.449, -1, 1, {0, 0, 0}, {-1, 0, 0}, 1/2, 1, \"d d s\", \"tau\" -> 1.479*^-10, \"decay\" -> \"\:00e1zzi\"];
+add[\"Xi0\", \"kaskad-giperon\", \"barion\", \"\:039e\:2070\", 1314.86, 0, 1, {0, 0, 0}, {-2, 0, 0}, 1/2, 1, \"u s s\", \"tau\" -> 2.9*^-10, \"decay\" -> \"\:00e1zzi\"];
+add[\"Xi-\", \"kaskad-giperon\", \"barion\", \"\:039e\:207b\", 1321.71, -1, 1, {0, 0, 0}, {-2, 0, 0}, 1/2, 1, \"d s s\", \"tau\" -> 1.639*^-10, \"decay\" -> \"\:00e1zzi\"];
+add[\"Lambda_c+\", \"lyambda-c barion\", \"barion\", \"\:039b_c\:207a\", 2286.46, 1, 1, {0, 0, 0}, {0, 1, 0}, 1/2, 1, \"u d c\", \"tau\" -> 2.026*^-13, \"decay\" -> \"\:00e1zzi\"];
+add[\"Delta++\", \"delta-rezonans\", \"barion\", \"\:0394\:207a\:207a\", 1232.0, 2, 1, {0, 0, 0}, {0, 0, 0}, 3/2, 1, \"u u u\", \"Gamma\" -> 117.0, \"decay\" -> \"k\:00fashli\"];
+add[\"Delta+\", \"delta-rezonans\", \"barion\", \"\:0394\:207a\", 1232.0, 1, 1, {0, 0, 0}, {0, 0, 0}, 3/2, 1, \"u u d\", \"Gamma\" -> 117.0, \"decay\" -> \"k\:00fashli\"];
+add[\"Delta0\", \"delta-rezonans\", \"barion\", \"\:0394\:2070\", 1232.0, 0, 1, {0, 0, 0}, {0, 0, 0}, 3/2, 1, \"u d d\", \"Gamma\" -> 117.0, \"decay\" -> \"k\:00fashli\"];
+add[\"Delta-\", \"delta-rezonans\", \"barion\", \"\:0394\:207b\", 1232.0, -1, 1, {0, 0, 0}, {0, 0, 0}, 3/2, 1, \"d d d\", \"Gamma\" -> 117.0, \"decay\" -> \"k\:00fashli\"];
+add[\"Sigma*+\", \"sigma*-rezonans\", \"barion\", \"\:03a3*\:207a\", 1382.83, 1, 1, {0, 0, 0}, {-1, 0, 0}, 3/2, 1, \"u u s\", \"Gamma\" -> 36.2, \"decay\" -> \"k\:00fashli\"];
+add[\"Sigma*0\", \"sigma*-rezonans\", \"barion\", \"\:03a3*\:2070\", 1383.7, 0, 1, {0, 0, 0}, {-1, 0, 0}, 3/2, 1, \"u d s\", \"Gamma\" -> 36.0, \"decay\" -> \"k\:00fashli\"];
+add[\"Sigma*-\", \"sigma*-rezonans\", \"barion\", \"\:03a3*\:207b\", 1387.2, -1, 1, {0, 0, 0}, {-1, 0, 0}, 3/2, 1, \"d d s\", \"Gamma\" -> 39.4, \"decay\" -> \"k\:00fashli\"];
+add[\"Xi*0\", \"ksi*-rezonans\", \"barion\", \"\:039e*\:2070\", 1531.8, 0, 1, {0, 0, 0}, {-2, 0, 0}, 3/2, 1, \"u s s\", \"Gamma\" -> 9.1, \"decay\" -> \"k\:00fashli\"];
+add[\"Xi*-\", \"ksi*-rezonans\", \"barion\", \"\:039e*\:207b\", 1535.0, -1, 1, {0, 0, 0}, {-2, 0, 0}, 3/2, 1, \"d s s\", \"Gamma\" -> 9.9, \"decay\" -> \"k\:00fashli\"];
+add[\"Omega-\", \"omega-giperon\", \"barion\", \"\:03a9\:207b\", 1672.45, -1, 1, {0, 0, 0}, {-3, 0, 0}, 3/2, 1, \"s s s\", \"tau\" -> 8.21*^-11, \"decay\" -> \"\:00e1zzi\"];
+
+Print[\"Kestedegi b\:00f3leksheler h\:00e1m antib\:00f3leksheler san\:0131: \", Length[db]];
+
+
+fmtTau[t_] := Which[MissingQ[t], \"\:2014\", t === Infinity, \"\:221e\", True, ScientificForm[t, 4]];
+jpStr[r_] := ToString[r[\"J\"], InputForm] <> Switch[r[\"P\"], 1, \"+\", -1, \"\:2212\", _, \"\"];
+partTable[syms_List] := Grid[Prepend[
+    Table[With[{r = db[x]}, {x, r[\"name\"], r[\"cls\"], NumberForm[r[\"m\"], {12, 4}], r[\"Q\"], r[\"B\"],
+       r[\"Le\"], r[\"Lmu\"], r[\"Ltau\"], r[\"S\"], r[\"C\"], r[\"Bb\"], jpStr[r], r[\"q\"], fmtTau[r[\"tau\"]]}], {x, syms}],
+    Style[#, Bold] & /@ {\"Belgi\", \"At\:0131\", \"Klass\", \"m, MeV\", \"Q\", \"B\", \"L\:2091\", \"L_\:03bc\", \"L_\:03c4\", \"S\", \"C\", \"B\:2032\",
+      \"J^P\", \"Kvarklar\", \"\:03c4, s\"}],
+   Frame -> All, Background -> {None, {LightBlue}}, Alignment -> Left, BaseStyle -> {FontSize -> 10}];
+partTable[base]", "Input"],
+Cell["2. B\:00f3lekshelerdi klassifikaciyalaw", "Section"],
+Cell["Klassifikaciya algoritmi: lepton san\:0131 nolden \:00f3zgeshe \:2192 lepton; B \:2260 0 \:2192 barion; B = 0, biraq kvark quram\:0131 bar (q q\:0304) \:2192 mezon; qal\:01f5anlar\:0131 \:2013 fundamental bozonlar (\:03b3, W, Z, H). Spin boy\:0131nsha: yar\:0131m p\:00fatin J \:2013 fermion, p\:00fatin J \:2013 bozon.", "Text"],
+Cell["classify[r_] := Which[
+   r[\"Le\"] != 0 || r[\"Lmu\"] != 0 || r[\"Ltau\"] != 0, \"lepton\",
+   r[\"B\"] != 0, \"barion\",
+   r[\"q\"] =!= \"\", \"mezon\",
+   True, \"bozon\"];
+statType[r_] := If[OddQ[2 r[\"J\"]], \"fermion\", \"bozon\"];
+
+Print[\"Algoritm n\:00e1tiyjesi kestedegi klass penen s\:00e1ykes kelmeytu\:01f5\:0131n b\:00f3leksheler: \",
+  Replace[Select[Keys[db], classify[db[#]] =!= db[#][\"cls\"] &], {} -> \"joq (h\:00e1mmesi dur\:0131s)\"]];
+Print[\"Klasslar boy\:0131nsha san\:0131 (antib\:00f3leksheler menen): \", Counts[classify /@ Values[db]]];
+Print[\"Klass \:2192 statistika: \", Counts[{classify[#], statType[#]} & /@ Values[db]]];
+Print[\"JUWMAQ: barl\:0131q leptonlar h\:00e1m barionlar \:2013 fermionlar, mezonlar h\:00e1m t\:00e1sir tas\:0131wsh\:0131 bozonlar \:2013 bozonlar.\"];
+
+
+clsColors = <|\"lepton\" -> RGBColor[\"#1f77b4\"], \"mezon\" -> RGBColor[\"#2ca02c\"],
+   \"barion\" -> RGBColor[\"#d62728\"], \"bozon\" -> RGBColor[\"#9467bd\"]|>;
+sorted = SortBy[Select[db /@ base, #[\"m\"] > 0 &], #[\"m\"] &];
+idx = AssociationThread[#[\"sym\"] & /@ sorted, Range[Length[sorted]]];
+grp = GroupBy[sorted, #[\"cls\"] &];
+clsList = Keys[grp];
+ListLogPlot[
+ Table[Callout[{idx[r[\"sym\"]], r[\"m\"]}, r[\"lab\"], Above], {cl, clsList}, {r, grp[cl]}],
+ PlotStyle -> (clsColors /@ clsList), PlotMarkers -> {Automatic, 9}, PlotLegends -> clsList,
+ Frame -> True, FrameLabel -> {None, \"Massa, MeV\"}, FrameTicks -> {{Automatic, None}, {None, None}},
+ PlotRange -> {{0, Length[sorted] + 1}, {0.2, 10^6}}, GridLines -> {None, Automatic},
+ PlotLabel -> \"1-s\:00fawret. B\:00f3lekshelerdi\:0144 massalar spektri (PDG 2024)\", ImageSize -> 850]
+
+
+decColors = <|\"k\:00fashli\" -> RGBColor[\"#d62728\"], \"elektromagnitlik\" -> RGBColor[\"#ff7f0e\"],
+   \"\:00e1zzi\" -> RGBColor[\"#1f77b4\"]|>;
+lifeData = Select[db /@ base, #[\"cls\"] =!= \"bozon\" && NumericQ[#[\"tau\"]] &];
+dg = GroupBy[lifeData, #[\"decay\"] &];
+ListLogLogPlot[
+ Table[Callout[{r[\"m\"], r[\"tau\"]}, r[\"lab\"]], {d, Keys[dg]}, {r, dg[d]}],
+ PlotStyle -> (decColors /@ Keys[dg]), PlotMarkers -> {Automatic, 9},
+ PlotLegends -> (# <> \" \:0131d\:0131raw\" & /@ Keys[dg]),
+ Prolog -> {Opacity[0.08],
+   decColors[\"k\:00fashli\"], Rectangle[{Log[50.], Log[1.*^-25]}, {Log[2.*^4], Log[1.*^-20]}],
+   decColors[\"elektromagnitlik\"], Rectangle[{Log[50.], Log[1.*^-20]}, {Log[2.*^4], Log[1.*^-16]}],
+   decColors[\"\:00e1zzi\"], Rectangle[{Log[50.], Log[1.*^-14]}, {Log[2.*^4], Log[1.*^4]}]},
+ Frame -> True, FrameLabel -> {\"Massa, MeV\", \"Ortasha jasaw waqt\:0131 \:03c4, s\"}, GridLines -> Automatic,
+ PlotLabel -> \"2-s\:00fawret. Jasaw waqt\:0131 boy\:0131nsha t\:00e1sirlesiw t\:00farlerin aj\:0131rat\:0131w\", ImageSize -> 750]", "Input"],
+Cell["3. Kvark modeli h\:00e1m SU(3) multipletleri", "Section"],
+Cell["3.1. Adronlard\:0131\:0144 kvant sanlar\:0131n kvark quram\:0131 boy\:0131nsha tekseriw", "Subsection"],
+Cell["hadrons = Select[Keys[db], MemberQ[{\"mezon\", \"barion\"}, db[#][\"cls\"]] &];
+checkHadron[x_] := Module[{r = db[x], c, y},
+   c = contentQN[r[\"q\"]];
+   y = c[\"B\"] + c[\"S\"] + c[\"C\"] + c[\"Bb\"] + c[\"T\"];   (* giperzaryad *)
+   {x, r[\"q\"], c[\"Q\"], c[\"B\"], c[\"S\"], c[\"C\"], c[\"Bb\"], c[\"I3\"], y, c[\"I3\"] + y/2,
+    If[c[\"Q\"] == r[\"Q\"] && c[\"B\"] == r[\"B\"] && c[\"S\"] == r[\"S\"] && c[\"C\"] == r[\"C\"] &&
+      c[\"Bb\"] == r[\"Bb\"] && c[\"I3\"] + y/2 == r[\"Q\"], \"\:2713\", \"\:2717 Q\:00c1TE\"]}];
+chk = checkHadron /@ hadrons;
+Grid[Prepend[Select[chk, ! KeyExistsQ[db[#[[1]]], \"base\"] &],
+  Style[#, Bold] & /@ {\"Adron\", \"kvarklar\", \"Q\", \"B\", \"S\", \"C\", \"B\:2032\", \"I\:2083\", \"Y\", \"I\:2083+Y/2\", \"n\:00e1tiyje\"}],
+ Frame -> All, Background -> {None, {LightBlue}}]
+Print[\"Tekserilgen adronlar (antiadronlar menen): \", Length[chk], \",  dur\:0131s: \", Count[chk[[All, -1]], \"\:2713\"]];
+Print[\"Gell-Mann \:2013 Nishijima formulas\:0131 Q = I\:2083 + Y/2 barl\:0131q adronlar ush\:0131n or\:0131nlanad\:0131.\"];", "Input"],
+Cell["3.2. SU(3) k\:00f3beytpeleri: salmaq diagrammalar\:0131n\:0131\:0144 kratl\:0131l\:0131\:01f5\:0131", "Subsection"],
+Cell["3 \:2297 3\:0304 (9 hal) h\:00e1m 3 \:2297 3 \:2297 3 (27 hal) ush\:0131n h\:00e1r bir (I\:2083, S) noqat\:0131nda\:01f5\:0131 hallar san\:0131n esaplaym\:0131z. Mezonlarda orayda\:01f5\:0131 3 hal = oktetti\:0144 2 hal\:0131 (\:03c0\:2070, \:03b7\:2088) + singlet (\:03b7\:2081): 3 \:2297 3\:0304 = 8 \:2295 1. Barionlarda (uds) noqat\:0131nda 6 hal = 1 (\:03a3*\:2070) + 2\:00b72 (\:039b, \:03a3\:2070) + 1 (singlet): 27 = 10 \:2295 8 \:2295 8 \:2295 1.", "Text"],
+Cell["l3 = {\"u\", \"d\", \"s\"};
+weight[toks_List] := With[{c = contentQN[StringRiffle[toks, \" \"]]}, {c[\"I3\"], c[\"S\"]}];
+mesW = Counts[weight[{#1, \"~\" <> #2}] & @@@ Tuples[l3, 2]];
+barW = Counts[weight /@ Tuples[l3, 3]];
+multDiagram[w_Association, title_String] := Graphics[{
+    PointSize[0.03], Point[N[Keys[w]]],
+    KeyValueMap[Text[Style[ToString[#2], 15, Bold, Red], N[#1] + {0.12, 0.15}] &, w]},
+   Frame -> True, FrameLabel -> {\"I\:2083\", \"S\"}, PlotLabel -> Style[title, 13],
+   GridLines -> Automatic, PlotRangePadding -> 0.5, ImageSize -> 330];
+Row[{multDiagram[mesW, \"3 \:2297 3\:0304 = 8 \:2295 1  (9 hal)\"], Spacer[30], multDiagram[barW, \"3 \:2297 3 \:2297 3 = 10 \:2295 8 \:2295 8 \:2295 1  (27 hal)\"]}]
+Print[\"Simmetriyal\:0131 aromat kombinaciyalar\:0131 san\:0131 (dekuplet): \", Length[DeleteDuplicates[Sort /@ Tuples[l3, 3]]]];", "Input"],
+Cell["3.3. Mezon nonetleri, barion oktet\:0131 h\:00e1m dekupleti", "Subsection"],
+Cell["weightDiagram[syms_List, title_String] := Module[{pts, cx, cy, bnd, gr},
+   pts = {N@contentQN[db[#][\"q\"]][\"I3\"], N@db[#][\"S\"], #} & /@ syms;
+   {cx, cy} = Mean[pts[[All, {1, 2}]]];
+   (* shegaral\:0131q noqatlar: oraydan al\:0131s, m\:00fayesh boy\:0131nsha t\:00e1rtiplengen *)
+   bnd = SortBy[DeleteDuplicates[Select[pts[[All, {1, 2}]], Norm[# - {cx, cy}] > 0.1 &]],
+     ArcTan[#[[1]] - cx, #[[2]] - cy] &];
+   gr = GatherBy[pts, #[[{1, 2}]] &];
+   Graphics[{Gray, Thick, Line[Append[bnd, First[bnd]]],
+     Black, PointSize[0.025], Point[pts[[All, {1, 2}]]],
+     Table[With[{g = gr[[i]], n = Length[gr[[i]]]},
+       Table[Text[Style[db[g[[k, 3]]][\"lab\"] <> \" (\" <> ToString[Round[db[g[[k, 3]]][\"m\"]]] <> \")\", 12],
+         g[[k, {1, 2}]] + {0.08, 0.05 + 0.28 (k - (n + 1)/2)}, {-1, -1}], {k, n}]], {i, Length[gr]}]},
+    Frame -> True, FrameLabel -> {\"Izospin proekciyas\:0131 I\:2083\", \"\:01f4alat\:0131l\:0131q S\"},
+    PlotLabel -> Style[title, 13], GridLines -> Automatic,
+    PlotRange -> {{Min[pts[[All, 1]]] - 0.5, Max[pts[[All, 1]]] + 1.0}, {Min[pts[[All, 2]]] - 0.5, Max[pts[[All, 2]]] + 0.6}},
+    ImageSize -> 430, AspectRatio -> 1]];
+
+Grid[{
+  {weightDiagram[{\"K0\", \"K+\", \"pi-\", \"pi0\", \"eta\", \"eta'\", \"pi+\", \"K-\", \"~K0\"}, \"Psevdoskalyar mezonlar nonet\:0131 J^P = 0\:207b\"],
+   weightDiagram[{\"K*0\", \"K*+\", \"rho-\", \"rho0\", \"omega\", \"phi\", \"rho+\", \"K*-\", \"~K*0\"}, \"Vektorl\:0131q mezonlar nonet\:0131 J^P = 1\:207b\"]},
+  {weightDiagram[{\"n\", \"p\", \"Sigma-\", \"Sigma0\", \"Lambda\", \"Sigma+\", \"Xi-\", \"Xi0\"}, \"Barion oktet\:0131 J^P = 1/2\:207a\"],
+   weightDiagram[{\"Delta-\", \"Delta0\", \"Delta+\", \"Delta++\", \"Sigma*-\", \"Sigma*0\", \"Sigma*+\", \"Xi*-\", \"Xi*0\", \"Omega-\"},
+    \"Barion dekupleti J^P = 3/2\:207a\"]}}]", "Input"],
+Cell["3.4. Gell-Mann \:2013 Okubo massa formulalar\:0131", "Subsection"],
+Cell["mm[x_] := db[x][\"m\"];
+mN = (mm[\"p\"] + mm[\"n\"])/2; mXi = (mm[\"Xi0\"] + mm[\"Xi-\"])/2;
+mSig = (mm[\"Sigma+\"] + mm[\"Sigma0\"] + mm[\"Sigma-\"])/3;
+lhs = (mN + mXi)/2; rhs = (3 mm[\"Lambda\"] + mSig)/4;
+Print[\"a) Barion oktet\:0131: (m_N + m_\:039e)/2 = (3 m_\:039b + m_\:03a3)/4\"];
+Print[\"   shep t\:00e1rep = \", NumberForm[lhs, {6, 2}], \" MeV,  o\:0144 t\:00e1rep = \", NumberForm[rhs, {6, 2}],
+  \" MeV,  sal\:0131st\:0131rmal\:0131 ay\:0131rma = \", NumberForm[100 Abs[lhs - rhs]/rhs, {3, 2}], \" %\"];
+
+mK = (mm[\"K+\"] + mm[\"K0\"])/2; mpi = (2 mm[\"pi+\"] + mm[\"pi0\"])/3;
+metaPred = Sqrt[(4 mK^2 - mpi^2)/3];
+Print[\"b) Psevdoskalyar mezonlar: 4 m_K\:00b2 = m_\:03c0\:00b2 + 3 m_\:03b7\:00b2\"];
+Print[\"   boljaw m_\:03b7 = \", NumberForm[metaPred, {5, 1}], \" MeV,  t\:00e1jiriybe m_\:03b7 = \", mm[\"eta\"],
+  \" MeV,  ay\:0131rma = \", NumberForm[100 Abs[metaPred - mm[\"eta\"]]/mm[\"eta\"], {2, 1}], \" %\"];
+
+decM = {mm[\"Delta+\"], Mean[mm /@ {\"Sigma*+\", \"Sigma*0\", \"Sigma*-\"}], Mean[mm /@ {\"Xi*0\", \"Xi*-\"}]};
+lmDec = LinearModelFit[Transpose[{{0, 1, 2}, decM}], x, x];
+{m0, aDec} = lmDec[\"BestFitParameters\"];
+mOmPred = m0 + 3 aDec;
+Print[\"c) Dekuplet: te\:0144 aral\:0131qlar qa\:01f5\:0131ydas\:0131 m(S) = m\:2080 + a\:00b7|S|\"];
+Print[\"   aral\:0131qlar: \:03a3*\:2212\:0394 = \", NumberForm[decM[[2]] - decM[[1]], {4, 1}], \" MeV,  \:039e*\:2212\:03a3* = \",
+  NumberForm[decM[[3]] - decM[[2]], {4, 1}], \" MeV\"];
+Print[\"   m\:2080 = \", NumberForm[m0, {5, 1}], \" MeV,  a = \", NumberForm[aDec, {4, 1}], \" MeV\"];
+Print[\"   \:03a9\:207b massas\:0131n\:0131\:0144 boljaw\:0131 = \", NumberForm[mOmPred, {5, 1}],
+  \" MeV (Gell-Mann, 1962: \:22481685 MeV);  t\:00e1jiriybe (1964, Brukxeyven; PDG) = \", mm[\"Omega-\"], \" MeV\"];
+
+muP = 2.792847; muN = -1.913043;   (* yadrol\:0131q magnetonlarda *)
+Print[\"d) Kvark modeli: \:03bc_p/\:03bc_n = \:22123/2 = \:22121.500;  t\:00e1jiriybe: \:03bc_p/\:03bc_n = \", NumberForm[muP/muN, {5, 4}]];
+
+
+Show[
+ Plot[m0 + aDec x, {x, 0, 3}, PlotStyle -> {Gray, Dashed}],
+ ListPlot[Transpose[{{0, 1, 2}, decM}], PlotStyle -> {Red, PointSize[0.025]}],
+ Graphics[{
+   MapThread[Text[Style[#1 <> \"  \" <> ToString[NumberForm[#2, {5, 1}]], 12], {#3, #2}, {-1.3, 0}] &,
+    {{\"\:0394\", \"\:03a3*\", \"\:039e*\"}, decM, {0, 1, 2}}],
+   EdgeForm[Black], FaceForm[None], Rectangle[{3, mOmPred} - {0.05, 4}, {3, mOmPred} + {0.05, 4}],
+   Text[Style[\"boljaw \:03a9\:207b: \" <> ToString[Round[mOmPred]] <> \" MeV\", 12], {3, mOmPred}, {1.15, -1.5}],
+   Blue, PointSize[0.03], Point[{3, mm[\"Omega-\"]}],
+   Text[Style[\"t\:00e1jiriybe \:03a9\:207b: \" <> ToString[mm[\"Omega-\"]] <> \" MeV\", 12, Blue], {3, mm[\"Omega-\"]}, {1.1, 1.8}]}],
+ Frame -> True, FrameLabel -> {\"|S|\", \"Massa, MeV\"}, PlotRange -> {{-0.2, 3.4}, {1200, 1720}},
+ GridLines -> Automatic, ImageSize -> 600,
+ PlotLabel -> \"4-s\:00fawret. Dekuplettegi te\:0144 aral\:0131qlar h\:00e1m \:03a9\:207b giperon\:0131n\:0131\:0144 boljaw\:0131\"]", "Input"],
+Cell["4. Reakciyalarda saqlan\:0131w n\:0131zamlar\:0131n tekseriw", "Section"],
+Cell["Reakciya tekst t\:00farinde jaz\:0131lad\:0131, b\:00f3leksheler \" + \" arqal\:0131, t\:00e1repler \"->\" arqal\:0131 aj\:0131rat\:0131lad\:0131, m\:0131sal\:0131 \"pi- + p -> K0 + Lambda\". Antib\:00f3leksheler \"~\" belgisi menen: \"~p\", \"~nu_e\", \"~K0\". Tekseriledi: Q, B, L\:2091, L_\:03bc, L_\:03c4, fermionlar san\:0131n\:0131\:0144 jupl\:0131\:01f5\:0131 (m\:00fayeshlik moment), \:0131d\:0131rawda energiya h\:00e1m aromat (S, C, B\:2032).", "Text"],
+Cell["absLaws = {\"Q\", \"B\", \"Le\", \"Lmu\", \"Ltau\"};
+parseReac[r_String] := (StringTrim /@ StringSplit[#, \" + \"]) & /@ (StringTrim /@ StringSplit[r, \"->\" | \"\:2192\"]);
+tot[l_List] := AssociationThread[qn, Total[Lookup[db[#], qn] & /@ l]];
+nFerm[l_List] := Count[l, x_ /; OddQ[2 db[x][\"J\"]]];
+pretty[r_String] := With[{pr = parseReac[r]},
+   StringRiffle[db[#][\"lab\"] & /@ pr[[1]], \" + \"] <> \" \:2192 \" <> StringRiffle[db[#][\"lab\"] & /@ pr[[2]], \" + \"]];
+
+(* t\:0131n\:0131shl\:0131qta\:01f5\:0131 n\:0131shana (ini[[2]]) ush\:0131n bosa\:01f5a kinetikal\:0131q energiyas\:0131, MeV *)
+threshold[ini_List, fin_List] := Module[{ma = db[ini[[1]]][\"m\"], mb = db[ini[[2]]][\"m\"], ms = Total[db[#][\"m\"] & /@ fin]},
+   If[mb == 0, Missing[], Max[0., (ms^2 - (ma + mb)^2)/(2 mb)]]];
+
+analyze[r_String] := Module[{ini, fin, d, viol, fermOK, mi, mf, eOK, tth, dfl, allp, hasNu, hasWZ, hasEM, verdict, type},
+   {ini, fin} = parseReac[r];
+   If[! AllTrue[Join[ini, fin], KeyExistsQ[db, #] &],
+    Print[\"Kestede joq b\:00f3lekshe: \", Select[Join[ini, fin], ! KeyExistsQ[db, #] &]]; Return[$Failed]];
+   d = tot[fin] - tot[ini];
+   viol = Select[absLaws, d[#] != 0 &];
+   fermOK = EvenQ[nFerm[ini] - nFerm[fin]];
+   If[! fermOK, AppendTo[viol, \"J\"]];
+   mi = Total[db[#][\"m\"] & /@ ini]; mf = Total[db[#][\"m\"] & /@ fin];
+   If[Length[ini] == 1,
+    eOK = mi >= mf; tth = None,                (* \:0131d\:0131raw *)
+    eOK = None; tth = threshold[ini, fin]];     (* soql\:0131\:01f5\:0131s\:0131w *)
+   If[eOK === False, AppendTo[viol, \"E\"]];
+   dfl = Max[Abs[{d[\"S\"], d[\"C\"], d[\"Bb\"]}]];
+   allp = Join[ini, fin];
+   hasNu = AnyTrue[allp, db[#][\"cls\"] == \"lepton\" && db[#][\"Q\"] == 0 &];
+   hasWZ = AnyTrue[allp, MemberQ[{\"W+\", \"W-\", \"Z0\"}, #] &];
+   hasEM = AnyTrue[allp, # == \"gamma\" || (db[#][\"cls\"] == \"lepton\" && db[#][\"Q\"] != 0) &];
+   Which[
+    viol =!= {}, verdict = \"QADA\:01f4AN\"; type = \"\:2014\",
+    dfl > 1, verdict = \"QADA\:01f4AN\"; type = \"|\:0394S|>1\"; AppendTo[viol, \"S\"],
+    hasNu || hasWZ || dfl == 1, verdict = \"RUQSAT\"; type = \"\:00e1zzi\",
+    hasEM, verdict = \"RUQSAT\"; type = \"elektromagnitlik\",
+    True, verdict = \"RUQSAT\"; type = \"k\:00fashli\"];
+   <|\"reac\" -> r, \"ini\" -> ini, \"fin\" -> fin, \"d\" -> d, \"viol\" -> viol, \"fermOK\" -> fermOK,
+    \"eOK\" -> eOK, \"Qval\" -> mi - mf, \"Tth\" -> tth, \"dflav\" -> dfl, \"verdict\" -> verdict, \"type\" -> type|>];
+
+green = RGBColor[\"#54a24b\"]; red = RGBColor[\"#e45756\"]; yellow = RGBColor[\"#f2cf5b\"];
+okCell[v_] := Which[v === None, Item[\"\:00b7\", Background -> LightGray],
+   TrueQ[v], Item[\"\:2713\", Background -> green], True, Item[\"\:2717\", Background -> red]];
+flavCell[n_] := Switch[n, 0, Item[\"\:2713\", Background -> green], 1, Item[\"\:0394=1\", Background -> yellow],
+   _, Item[\"\:2717\", Background -> red]];
+verdictStr[res_] := If[res[\"verdict\"] == \"RUQSAT\",
+   Style[\"RUQSAT (\" <> res[\"type\"] <> \")\", Darker[Green]], Style[\"QADA\:01f4AN\", Red]];
+reportRow[i_, res_] := Join[{i, pretty[res[\"reac\"]]}, okCell[res[\"d\"][#] == 0] & /@ absLaws,
+   {okCell[res[\"fermOK\"]], okCell[res[\"eOK\"]], flavCell[res[\"dflav\"]],
+    res[\"d\"][\"S\"], res[\"d\"][\"C\"], res[\"d\"][\"Bb\"], verdictStr[res]}];
+reportHeader = Style[#, Bold] & /@ {\"\:2116\", \"Reakciya\", \"Q\", \"B\", \"L\:2091\", \"L_\:03bc\", \"L_\:03c4\", \"fermion\\nsan\:0131\",
+    \"energiya\", \"aromat\", \"\:0394S\", \"\:0394C\", \"\:0394B\:2032\", \"Juwmaq\"};
+reportGrid[rows_] := Grid[Prepend[rows, reportHeader], Frame -> All, Alignment -> Center,
+   BaseStyle -> {FontSize -> 11}];
+
+(* studentler ush\:0131n: bir reakciyan\:0131 tekseriw *)
+tekseriw[r_String] := Module[{res = analyze[r]},
+   If[res === $Failed, Return[$Failed]];
+   Print[reportGrid[{reportRow[\"\", res]}]];
+   Which[
+    res[\"Tth\"] === None, Print[\"   \:0131d\:0131raw energiyas\:0131 Q = \", NumberForm[res[\"Qval\"], {8, 3}], \" MeV\"],
+    NumericQ[res[\"Tth\"]], Print[\"   bosa\:01f5a energiyas\:0131 T_bos = \", NumberForm[res[\"Tth\"], {8, 2}], \" MeV\"]];
+   res];
+
+
+reactions = {
+   (* k\:00fashli t\:00e1sirlesiw *)
+   \"p + p -> p + n + pi+\", \"p + p -> p + p + p + ~p\", \"pi- + p -> K0 + Lambda\",
+   \"pi- + p -> K+ + Sigma-\", \"pi- + p -> K- + Sigma+\", \"K- + p -> Omega- + K+ + K0\",
+   \"p + ~p -> pi+ + pi- + pi0\", \"Delta++ -> p + pi+\", \"Lambda -> p + K-\",
+   (* elektromagnitlik t\:00e1sirlesiw *)
+   \"pi0 -> gamma + gamma\", \"Sigma0 -> Lambda + gamma\", \"e+ + e- -> mu+ + mu-\", \"gamma + p -> p + pi0\",
+   (* \:00e1zzi t\:00e1sirlesiw *)
+   \"n -> p + e- + ~nu_e\", \"n -> p + e- + nu_e\", \"n -> p + e-\", \"mu- -> e- + ~nu_e + nu_mu\",
+   \"mu- -> e- + gamma\", \"pi+ -> mu+ + nu_mu\", \"tau- -> mu- + ~nu_mu + nu_tau\", \"~nu_e + p -> n + e+\",
+   \"nu_mu + n -> p + e-\", \"Lambda -> p + pi-\", \"Omega- -> Xi0 + pi-\", \"Xi- -> n + pi-\",
+   \"K+ -> pi+ + pi0\", \"D0 -> K- + pi+\", \"B0 -> J/psi + K0\",
+   (* barion san\:0131n\:0131\:0144 buz\:0131l\:0131w\:0131 *)
+   \"p -> e+ + pi0\", \"p -> e+ + gamma\"};
+results = analyze /@ reactions;
+Print[Style[\"5-keste. Saqlan\:0131w n\:0131zamlar\:0131n tekseriw: jas\:0131l \:2013 saqlanad\:0131, q\:0131z\:0131l \:2013 buz\:0131lad\:0131, sar\:0131 \:2013 tek \:00e1zzi t\:00e1sirlesiwde ruqsat etilgen |\:0394| = 1, sur \:2013 soql\:0131\:01f5\:0131s\:0131w (bosa\:01f5an\:0131 qara\:0144)\", Bold]];
+reportGrid[MapIndexed[reportRow[First[#2], #1] &, results]]", "Input"],
+Cell["4.2. Bosa\:01f5a energiyalar\:0131 h\:00e1m \:0131d\:0131raw energiyalar\:0131", "Subsection"],
+Cell["Grid[Prepend[{pretty[#[\"reac\"]], If[NumericQ[#[\"Tth\"]], NumberForm[#[\"Tth\"], {8, 2}], \"\:2014 (n\:0131shana massas\:0131 nol)\"]} & /@
+   Select[results, #[\"Tth\"] =!= None && #[\"verdict\"] == \"RUQSAT\" &],
+  Style[#, Bold] & /@ {\"Reakciya (n\:0131shana t\:0131n\:0131shl\:0131qta)\", \"T_bos, MeV\"}], Frame -> All, Alignment -> Left]
+Grid[Prepend[{pretty[#[\"reac\"]], NumberForm[#[\"Qval\"], {8, 3}]} & /@
+   Select[results, #[\"Tth\"] === None && #[\"verdict\"] == \"RUQSAT\" &],
+  Style[#, Bold] & /@ {\"Id\:0131raw\", \"Q, MeV\"}], Frame -> All, Alignment -> Left]", "Input"],
+Cell["Esletpe: e\:207a + e\:207b \:2192 \:03bc\:207a + \:03bc\:207b reakciyas\:0131 ush\:0131n t\:0131n\:0131shl\:0131qta\:01f5\:0131 elektron\:01f5a t\:00fasken pozitronn\:0131\:0144 bosa\:01f5as\:0131 \:2248 43.7 GeV; sonl\:0131qtan bunday processler qarama-qars\:0131 d\:00e1stelerde (kollayderlerde) \:00fayreniledi, onda bosa\:01f5a \:221as = 2m_\:03bc \:2248 211 MeV.", "Text"],
+Cell["5. \:00d3z betinshe or\:0131nlaw ush\:0131n taps\:0131rmalar", "Section"],
+Cell["1. T\:00f3mendegi reakciyalard\:0131 ald\:0131n qolda, keyin tekseriw[...] funkciyas\:0131 j\:00e1rdeminde tekseri\:0144 h\:00e1m t\:00e1sirlesiw t\:00farin an\:0131qla\:0144: a) pi+ + p -> Sigma+ + K+; b) K- + p -> Xi- + K+; c) Sigma- -> n + pi-; d) Lambda_c+ -> p + K- + pi+; e) p + p -> Sigma+ + n + K0 + pi+; f) tau+ -> e+ + nu_e + ~nu_tau; g) nu_e + e- -> nu_e + e-; h) K0 -> pi+ + pi-.", "Text"],
+Cell["2. Kestege \:039e_c\:207a (usc), \:03a3_c\:207a\:207a (uuc), \:03a9_c\:2070 (ssc) barionlar\:0131n PDG kesteleri boy\:0131nsha qos\:0131\:0144 h\:00e1m olard\:0131\:0144 kvant sanlar\:0131n kvark modeli menen tekseri\:0144.", "Text"],
+Cell["3. Sharml\:0131 mezonlar ush\:0131n (D\:2070, D\:207a, D_s\:207a) I\:2083 \:2013 C diagrammas\:0131n d\:00fazi\:0144.", "Text"],
+Cell["4. Antiprotonn\:0131\:0144 payda bol\:0131w bosa\:01f5as\:0131n (p + p \:2192 p + p + p + p\:0304) Bevatron tezletkishini\:0144 energiyas\:0131 (6.2 GeV) menen sal\:0131st\:0131r\:0131\:0144.", "Text"],
+Cell["5. Gell-Mann \:2013 Okubo formulas\:0131n vektorl\:0131q mezonlar ush\:0131n (4m_K*\:00b2 = m_\:03c1\:00b2 + 3m_\:03c9\:2088\:00b2) paydalan\:0131p \:03c9\:2088 massas\:0131n esapla\:0144 h\:00e1m \:03c9\:2013\:03c6 aralas\:0131w\:0131n t\:00fasindiri\:0144.", "Text"],
+Cell["6. Mathematica-n\:0131\:0144 ishki ParticleData[...] funkciyas\:0131 (internet baylan\:0131s\:0131 kerek) j\:00e1rdeminde kestedegi massalard\:0131 tekseri\:0144, m\:0131sal\:0131 ParticleData[\"OmegaMinus\", \"Mass\"].", "Text"],
+Cell["Qada\:01f5alaw sorawlar\:0131: \:2022 Ne ush\:0131n proton turaql\:0131, al neytron \:0131d\:0131rayd\:0131? \:2022 Ne ush\:0131n \:03a3\:2070 giperon\:0131n\:0131\:0144 jasaw waqt\:0131 \:03a3\:207a giperon\:0131n\:0131\:0144 jasaw waqt\:0131nan 10\:2079 ese kishi? \:2022 Qanday saqlan\:0131w n\:0131zam\:0131 \:03bc\:207b \:2192 e\:207b + \:03b3 \:0131d\:0131raw\:0131n qada\:01f5an etedi? \:2022 \:01f4alat\:0131l\:0131qt\:0131\:0144 jup payda bol\:0131w\:0131 (associated production) degenimiz ne? \:2022 Ne ush\:0131n \:0394\:207a\:207a (uuu) hal\:0131 ush\:0131n kvarklarda re\:0144 kvant san\:0131 kerek bold\:0131?", "Text"],
+Cell["tekseriw[\"pi+ + p -> Sigma+ + K+\"];", "Input"]
+},
+WindowSize->{1100, 800},
+StyleDefinitions->"Default.nb"
+]

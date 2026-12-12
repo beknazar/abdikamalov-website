@@ -1,0 +1,23 @@
+Notebook[{
+ Cell["Lazer bilan sovitish va tuzoqlar", "Title"],
+ Cell["Bir o'lchamli Doppler sovitish: ishqalanish kuchi, tezlik taqsimoti va Doppler harorat chegarasi", "Subtitle"],
+ Cell["Interaktiv amaliy mashg'ulot | Mathematica / Wolfram Language", "Section"],
+ Cell["Ishga tushirish", "Subsection"],
+ Cell["DopplerCoolingUzbek.wl faylini shu notebook bilan bir papkada saqlang. Quyidagi kod katagini tanlab Shift+Enter bosing. Interaktiv amaliy mashg'ulot natijasi katak ostida ochiladi.", "Text"],
+ Cell[BoxData[RowBox[{"Get", "[", RowBox[{"FileNameJoin", "[", RowBox[{"{", RowBox[{RowBox[{"NotebookDirectory", "[", "]"}], ",", "\"DopplerCoolingUzbek.wl\""}], "}"}], "]"}], "]"}]], "Input", CellLabel -> "Amaliyotni ochish"],
+ Cell["Amaliyot mazmuni", "Subsection"],
+ Cell["1. Kuch va ishqalanish: ikki qarama-qarshi lazer nuri atomga ta'sir qiladigan yig'indi kuchni detuning va to'yinish parametriga bog'liq holda chizing. Kichik tezliklarda F ≈ -beta v bo'lishini kuzating.", "Text"],
+ Cell["2. Tezlik taqsimoti: chiziqli ishqalanish va impuls diffuziyasi ostida boshlang'ich Gauss taqsimotining muvozanat taqsimotiga yaqinlashishini o'rganing. Vaqt tau = beta t/m birliklarida beriladi.", "Text"],
+ Cell["3. Doppler chegarasi: haroratning detuningga bog'liqligini ko'ring va minimumni toping. Zaif nurlanishda optimal detuning Delta = -Gamma/2, Doppler harorati esa TD = hbar Gamma/(2 kB). Rb-87 D2 chizig'i uchun TD taxminan 146 mikroK.", "Text"],
+ Cell["4. Mustaqil topshiriqlar: uchta savolga javob bering va natijani tekshiring.", "Text"],
+ Cell["Model va qo'llanish chegarasi", "Subsection"],
+ Cell["Modelda Rb-87 atomining ikki sathli yaqinlashuvi, bir o'lchamli qarama-qarshi nurlar va har bir nur uchun s0 to'yinish parametri ishlatiladi. Tezlik taqsimoti F ≈ -beta v chiziqli sohasidagi Langevin/Fokker-Plank yaqinlashuvida hisoblanadi. Impuls diffuziyasi uchun samarali 1D yopiq model tanlangan; ko'p sathli atom tuzilishi va to'qnashuvlar kiritilmagan.", "Text"],
+ Cell["Optik melassa atomni sovitadi, ammo faqat qarama-qarshi nurlar fazoda qaytaruvchi kuch bermaydi. Haqiqiy fazoviy qamash, masalan MOT, uchun pozitsiyaga bog'liq kuch hosil qiluvchi magnit maydon gradienti va qutblangan nurlar kerak.", "Text"],
+ Cell["Parametrlar", "Subsection"],
+ Cell["Koddagi atom: Rb-87, lambda = 780.241 nm, Gamma/(2 Pi) = 6.065 MHz, massa = 1.44316*10^-25 kg. O'zgartirish uchun DopplerCoolingUzbek.wl faylining boshidagi atom konstantalarini tahrir qiling.", "Text"]
+},
+ WindowTitle -> "Doppler sovitish — interaktiv amaliyot",
+ WindowSize -> {1100, 820},
+ Magnification -> 1.0,
+ StyleDefinitions -> "Default.nb"
+]

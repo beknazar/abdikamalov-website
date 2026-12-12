@@ -1,0 +1,4 @@
+# Keep the supplied notebook bytes and packaged Windows helpers unchanged.
+workshop/**/*.nb binary
+workshop/wolfram/* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/test_workshop_launcher.ps1 -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

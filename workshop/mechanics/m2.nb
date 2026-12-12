@@ -1,0 +1,903 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     41197,        893]
+NotebookOptionsPosition[     34029,        777]
+NotebookOutlinePosition[     34431,        793]
+CellTagsIndexPosition[     34388,        790]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Mexanika boy\[DotlessI]nsha kompyuter praktikum\[DotlessI]", "Title",ExpressionUUID->"d43eac4b-c6f5-d140-b9af-0d21d9c0a1eb"],
+
+Cell["\<\
+\:21162 laboratoriyal\[DotlessI]q jum\[DotlessI]s. Gorizontqa m\[UAcute]yesh \
+jasap \[DotlessI]laqt\[DotlessI]r\[DotlessI]l\:01f5an deneni\:0144 \
+qoz\:01f5al\[DotlessI]s\[DotlessI]\
+\>", "Subtitle",ExpressionUUID->"5c6c85b0-ed0b-7043-9c8d-ba618137b7cc"],
+
+Cell["\<\
+Jum\[DotlessI]st\[DotlessI]\:0144 maqseti: hawan\[DotlessI]\:0144 qars\
+\[DotlessI]l\[DotlessI]\:01f5\[DotlessI]n esapqa al\[DotlessI]p h\[AAcute]m \
+almay deneni\:0144 traektoriyas\[DotlessI]n modellestiriw; ush\[DotlessI]w \
+uzaql\[DotlessI]\:01f5\[DotlessI] L h\[AAcute]m k\[OAcute]teriliw biyikligi \
+H-t\[DotlessI]\:0144 baslan\:01f5\[DotlessI]sh tezlik v0 h\[AAcute]m \
+\[DotlessI]laqt\[DotlessI]r\[DotlessI]w m\[UAcute]yeshi \[Alpha]-\:01f5a \
+baylan\[DotlessI]sl\[DotlessI]l\[DotlessI]\:01f5\[DotlessI]n izertlew; sanl\
+\[DotlessI] sheshimdi analitikal\[DotlessI]q sheshim menen sal\[DotlessI]st\
+\[DotlessI]r\[DotlessI]w.\
+\>", "Text",ExpressionUUID->"522b3b1d-4eed-8b42-aaa4-72674fe9339a"],
+
+Cell["\<\
+Kodt\[DotlessI] joqar\[DotlessI]dan t\[OAcute]menge qaray izbe-iz or\
+\[DotlessI]nla\:0144 (Evaluation \[RightArrow] Evaluate Notebook). Eger fayl \
+wolframscript arqal\[DotlessI] terminalda iske t\[UAcute]sirilse, barl\
+\[DotlessI]q grafikler \"suwretler\" papkas\[DotlessI]na PNG t\[UAcute]rinde \
+saqlanad\[DotlessI].\
+\>", "Text",ExpressionUUID->"ea6cee68-7966-b941-af6f-ba8f8798ff03"],
+
+Cell[CellGroupData[{
+
+Cell["Q\[DotlessI]sqasha teoriya", "Section",ExpressionUUID->"2deb9362-2627-3545-868e-df1a58905ccb"],
+
+Cell["\<\
+Hawan\[DotlessI]\:0144 qars\[DotlessI]l\[DotlessI]\:01f5\[DotlessI] esapqa al\
+\[DotlessI]nbasa, denege tek aw\[DotlessI]rl\[DotlessI]q k\[UAcute]shi mg t\
+\[AAcute]sir etedi. Nyutonn\[DotlessI]\:0144 ekinshi n\[DotlessI]zam\
+\[DotlessI] boy\[DotlessI]nsha x'' = 0,  y'' = \[Minus]g;  baslan\:01f5\
+\[DotlessI]sh sh\[AAcute]rtler: x(0) = y(0) = 0,  x'(0) = v0 cos \[Alpha],  \
+y'(0) = v0 sin \[Alpha].\
+\>", "Text",ExpressionUUID->"ba7ee3ac-c515-5845-a908-aab7de6bd11b"],
+
+Cell["\<\
+Sheshimi: x = v0 cos \[Alpha] \[CenterDot] t,  y = v0 sin \[Alpha] \
+\[CenterDot] t \[Minus] g t\.b2/2. Ush\[DotlessI]w waqt\[DotlessI] T = 2 v0 \
+sin \[Alpha] / g, ush\[DotlessI]w uzaql\[DotlessI]\:01f5\[DotlessI] L = \
+v0\.b2 sin 2\[Alpha] / g, k\[OAcute]teriliw biyikligi H = v0\.b2 sin\.b2\
+\[Alpha] / (2g). Traektoriya \[LongDash] parabola.\
+\>", "Text",ExpressionUUID->"7975fe6e-355c-2142-afd7-aa1a71094a2c"],
+
+Cell["\<\
+Hawan\[DotlessI]\:0144 qars\[DotlessI]l\[DotlessI]q k\[UAcute]shi tezlikke \
+qarama-qars\[DotlessI] ba\:01f5\[DotlessI]tlan\:01f5an. Kishi tezliklerde s\
+\[DotlessI]z\[DotlessI]ql\[DotlessI] n\[DotlessI]zam F = \[Minus]\[Beta] v or\
+\[DotlessI]nlanad\[DotlessI] (Stoks n\[DotlessI]zam\[DotlessI]), \
+\[UAcute]lken tezliklerde kvadratl\[DotlessI]q n\[DotlessI]zam F = \[Minus]\
+\.bd C_d \[Rho] S |v| v. Massa\:01f5a b\[OAcute]lip, k1 = \[Beta]/m \
+h\[AAcute]m k2 = C_d \[Rho] S / (2m) belgilewlerin kirgizemiz:\
+\>", "Text",ExpressionUUID->"dee61ea3-a143-a54a-8ba8-30404778b56f"],
+
+Cell["\<\
+x'' = \[Minus]k1 x' \[Minus] k2 |v| x',   y'' = \[Minus]g \[Minus] k1 y' \
+\[Minus] k2 |v| y',   |v| = \[Sqrt](x'\.b2 + y'\.b2).\
+\>", "Text",ExpressionUUID->"c5f53d67-78ab-2840-8581-a05ede43eabc"],
+
+Cell["\<\
+S\[DotlessI]z\[DotlessI]ql\[DotlessI] qars\[DotlessI]l\[DotlessI]qta (k2 = 0) \
+te\:0144lemeler analitikal\[DotlessI]q sheshiledi, kvadratl\[DotlessI]q qars\
+\[DotlessI]l\[DotlessI]qta tek sanl\[DotlessI] sheshim al\[DotlessI]nad\
+\[DotlessI].\
+\>", "Text",ExpressionUUID->"001dcb33-4f0e-214f-9bd5-c823ca8f52ae"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["0. Parametrler", "Section",ExpressionUUID->"ebb3846c-56d8-314b-89d0-7b32808a4a57"],
+
+Cell["\<\
+ClearAll[\"Global`*\"];
+
+(* Fizikal\[DotlessI]q parametrler *)
+g = 9.81;              (* erkin t\[UAcute]siw tezleniwi, m/s^2 *)
+m = 0.145;             (* dene (beysbol top\[DotlessI]) massas\[DotlessI], kg \
+*)
+dd = 0.074;            (* top diametri, m *)
+rho = 1.225;           (* hawan\[DotlessI]\:0144 \
+t\[DotlessI]\:01f5\[DotlessI]zl\[DotlessI]\:01f5\[DotlessI], kg/m^3 *)
+cd = 0.47;             (* aerodinamikal\[DotlessI]q qars\[DotlessI]l\
+\[DotlessI]q koefficienti (shar) *)
+area = Pi (dd/2)^2;    (* kese-kesim maydan\[DotlessI], m^2 *)
+
+k1 = 0.10;                    (* s\[DotlessI]z\[DotlessI]ql\[DotlessI] qars\
+\[DotlessI]l\[DotlessI]q koefficienti, 1/s *)
+k2 = rho cd area/(2 m);       (* kvadratl\[DotlessI]q qars\[DotlessI]l\
+\[DotlessI]q koefficienti, 1/m *)
+
+(* Baslan\:01f5\[DotlessI]sh sh\[AAcute]rtler *)
+v0 = 30.;              (* baslan\:01f5\[DotlessI]sh tezlik, m/s *)
+alpha0 = 45. Degree;   (* \[DotlessI]laqt\[DotlessI]r\[DotlessI]w \
+m\[UAcute]yeshi *)
+
+Print[\"k2 = \", k2, \" 1/m;  terminal tezlik v_t = Sqrt[g/k2] = \", \
+Sqrt[g/k2], \" m/s\"];\
+\>", "Input",ExpressionUUID->"cb30ab5a-346c-774a-84c3-83eee0609b60"],
+
+Cell["\<\
+(* Grafiklerdi k\[OAcute]rsetiw h\[AAcute]m (terminalda iske \
+t\[UAcute]sirilgende) PNG-ge saqlaw *)
+suwretPapka = FileNameJoin[{Directory[], \"suwretler\"}];
+korset[gr_, nam_String] := (
+   If[$FrontEnd === Null,
+    Quiet@CreateDirectory[suwretPapka];
+    Export[FileNameJoin[{suwretPapka, nam <> \".png\"}], gr, ImageResolution \
+-> 150];
+    Print[\"   -> grafik saqland\[DotlessI]: \", nam, \".png\"]];
+   gr);
+(* Keste: notebook-ta k\[OAcute]rsetiledi, terminalda Print arqal\[DotlessI] \
+sh\[DotlessI]\:01f5ar\[DotlessI]lad\[DotlessI] *)
+kesteKorset[data_] := With[{gd = Grid[
+      Map[If[NumberQ[#], NumberForm[#, {10, 6}], #] &, data, {2}],
+      Frame -> All, Background -> {None, {LightGray}}, Alignment -> Right]},
+   If[$FrontEnd === Null, Print[gd]];
+   gd];\
+\>", "Input",ExpressionUUID->"43027511-0b8f-994e-9aab-71a98df3c217"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["1. Analitikal\[DotlessI]q sheshim (hawa qars\[DotlessI]l\[DotlessI]\
+\:01f5\[DotlessI]s\[DotlessI]z)", "Section",ExpressionUUID->"fae7658b-8575-\
+6e46-90b3-94dc416c71f4"],
+
+Cell[CellGroupData[{
+
+Cell["1.1. DSolve j\[AAcute]rdeminde simvoll\[DotlessI]q sheshim", \
+"Subsection",ExpressionUUID->"04b99e92-1420-b641-b247-1c7f587b921f"],
+
+Cell["\<\
+analit = First@DSolve[{x''[t] == 0, y''[t] == -gs,
+     x[0] == 0, y[0] == 0, x'[0] == u Cos[a], y'[0] == u Sin[a]},
+    {x[t], y[t]}, t];
+Print[\"Sheshim: \", analit];
+
+(* Ush\[DotlessI]w waqt\[DotlessI]: y(T) = 0, T > 0 *)
+tUsh = First@DeleteCases[t /. Solve[(y[t] /. analit) == 0, t], 0];
+(* Ush\[DotlessI]w uzaql\[DotlessI]\:01f5\[DotlessI] *)
+lUsh = TrigReduce@Simplify[(x[t] /. analit) /. t -> tUsh];
+(* E\:0144 joqar\[DotlessI] noqat: y'(t) = 0 *)
+tTop = t /. First@Solve[D[y[t] /. analit, t] == 0, t];
+hUsh = Simplify[(y[t] /. analit) /. t -> tTop];
+(* Traektoriya te\:0144lemesi y(x) *)
+traek = Simplify[(y[t] /. analit) /. t -> xx/(u Cos[a])];
+
+Print[\"Ush\[DotlessI]w waqt\[DotlessI] T = \", tUsh];
+Print[\"Ush\[DotlessI]w uzaql\[DotlessI]\:01f5\[DotlessI] L = \", lUsh];
+Print[\"K\[OAcute]teriliw biyikligi H = \", hUsh];
+Print[\"Traektoriya y(x) = \", traek];\
+\>", "Input",ExpressionUUID->"5cec9f62-6fca-7940-b968-ad1d67c42e2e"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["1.2. Analitikal\[DotlessI]q formulalar (funkciyalar t\[UAcute]rinde)", \
+"Subsection",ExpressionUUID->"777f7aa2-4376-5a41-bbed-dcf26d06122e"],
+
+Cell["\<\
+xAn[t_, v_, a_] := v Cos[a] t;
+yAn[t_, v_, a_] := v Sin[a] t - g t^2/2;
+tAn[v_, a_] := 2 v Sin[a]/g;
+lAn[v_, a_] := v^2 Sin[2 a]/g;
+hAn[v_, a_] := v^2 Sin[a]^2/(2 g);
+
+Print[\"v0 = \", v0, \" m/s, \[Alpha] = \", alpha0/Degree, \"\[Degree]:  T = \
+\", tAn[v0, alpha0],
+  \" s,  L = \", lAn[v0, alpha0], \" m,  H = \", hAn[v0, alpha0], \" m\"];\
+\>", "Input",ExpressionUUID->"642ac44a-672b-e443-907d-f73042258e64"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["2. Sanl\[DotlessI] us\[DotlessI]llar: Eyler h\[AAcute]m \
+Runge\[Dash]Kutta (4-t\[AAcute]rtipli)", "Section",ExpressionUUID->"2c231a15-\
+3931-9a47-9f9a-318c9e4b211c"],
+
+Cell["\<\
+Qoz\:01f5al\[DotlessI]s te\:0144lemelerin birinshi t\[AAcute]rtipli sistema t\
+\[UAcute]rinde jazam\[DotlessI]z: s = (x, y, vx, vy), ds/dt = f(s). \
+Integrallaw turaql\[DotlessI] h ad\[DotlessI]m menen dene jerge \
+t\[UAcute]skenshe (y < 0) dawam etedi; aq\[DotlessI]r\:01f5\[DotlessI] ad\
+\[DotlessI]m jerge t\[UAcute]siw momentine shekem \
+q\[DotlessI]sqart\[DotlessI]lad\[DotlessI] (Nyuton iteraciyas\[DotlessI]).\
+\>", "Text",ExpressionUUID->"354b8d53-1c51-194d-8ca9-122ef7a70b34"],
+
+Cell["\<\
+(* Te\:0144lemeler sistemas\[DotlessI]n\[DotlessI]\:0144 o\:0144 \
+t\[AAcute]repi f(s) *)
+rhs[{xx_, yy_, vx_, vy_}, kl_, kq_] := With[{v = Sqrt[vx^2 + vy^2]},
+   {vx, vy, -kl vx - kq v vx, -g - kl vy - kq v vy}];
+
+(* Eyler us\[DotlessI]l\[DotlessI]n\[DotlessI]\:0144 bir ad\[DotlessI]m\
+\[DotlessI] (1-t\[AAcute]rtipli) *)
+eulerStep[f_, s_, h_] := s + h f[s];
+
+(* Klassikal\[DotlessI]q Runge\[Dash]Kutta us\[DotlessI]l\[DotlessI]n\
+\[DotlessI]\:0144 bir ad\[DotlessI]m\[DotlessI] (4-t\[AAcute]rtipli) *)
+rk4Step[f_, s_, h_] := Module[{q1, q2, q3, q4},
+   q1 = f[s]; q2 = f[s + h q1/2]; q3 = f[s + h q2/2]; q4 = f[s + h q3];
+   s + h (q1 + 2 q2 + 2 q3 + q4)/6];
+
+(* Sanl\[DotlessI] sheshim: qatarlar {t, x, y, vx, vy} *)
+numSolve[step_, v_, a_, h_, kl_: 0., kq_: 0.] := Module[
+   {f, s, sNew, tt = 0., hh, st},
+   f = rhs[#, kl, kq] &;
+   s = N[{0, 0, v Cos[a], v Sin[a]}];
+   Reap[
+     Sow[Prepend[s, tt]];
+     While[True,
+      sNew = step[f, s, h];
+      If[sNew[[2]] < 0,
+       hh = h s[[2]]/(s[[2]] - sNew[[2]]);           (* s\[DotlessI]z\
+\[DotlessI]ql\[DotlessI] interpolyaciya *)
+       Do[st = step[f, s, hh]; hh = hh - st[[2]]/st[[4]], {4}];  (* Nyuton *)
+       Sow[Prepend[step[f, s, hh], tt + hh]];
+       Break[]];
+      s = sNew; tt = tt + h;
+      Sow[Prepend[s, tt]]]
+     ][[2, 1]]];\
+\>", "Input",ExpressionUUID->"69cdd506-4353-dd4a-a0c2-6160b0910066"],
+
+Cell[CellGroupData[{
+
+Cell["2.1. Hawa qars\[DotlessI]l\[DotlessI]\:01f5\[DotlessI]s\[DotlessI]z ja\
+\:01f5dayda sal\[DotlessI]st\[DotlessI]r\[DotlessI]w", "Subsection",Expression\
+UUID->"78c0b7a1-2f74-ff49-ac4a-6a5615c72a0c"],
+
+Cell["\<\
+hStep = 0.05;
+solE = numSolve[eulerStep, v0, alpha0, hStep];
+solR = numSolve[rk4Step, v0, alpha0, hStep];
+
+kesteKorset[{
+  {\"Shama\", \"Analitikal\[DotlessI]q\", \"Eyler\", \"RK4\"},
+  {\"Ush\[DotlessI]w waqt\[DotlessI] T, s\", tAn[v0, alpha0], solE[[-1, 1]], \
+solR[[-1, 1]]},
+  {\"Uzaql\[DotlessI]q L, m\", lAn[v0, alpha0], solE[[-1, 2]], solR[[-1, 2]]},
+  {\"Biyiklik H, m\", hAn[v0, alpha0], Max[solE[[All, 3]]], Max[solR[[All, \
+3]]]}}]\
+\>", "Input",ExpressionUUID->"c9bb7432-6a4e-8042-bc30-3210bbef5a75"],
+
+Cell["\<\
+Eskertiw: hawa qars\[DotlessI]l\[DotlessI]\:01f5\[DotlessI]s\[DotlessI]z \
+x(t), y(t) \[LongDash] t-\:01f5a qarata 2-d\[AAcute]rejeli k\[OAcute]p \
+a\:01f5zal\[DotlessI], sonl\[DotlessI]qtan RK4 us\[DotlessI]l\[DotlessI] \
+olard\[DotlessI] d\[AAcute]l beredi (tek d\[OAcute]\:0144geleklew \
+q\[AAcute]teligi qalad\[DotlessI]). Eyler us\[DotlessI]l\[DotlessI]n\
+\[DotlessI]\:0144 q\[AAcute]teligi h-qa proporcional.\
+\>", "Text",ExpressionUUID->"1eee31d9-dc91-414f-92b9-ec353d16133a"],
+
+Cell["\<\
+gr1 = Show[
+   ParametricPlot[{xAn[t, v0, alpha0], yAn[t, v0, alpha0]}, {t, 0, tAn[v0, \
+alpha0]},
+    PlotStyle -> Directive[Black, Thick], PlotLegends -> {\"Analitikal\
+\[DotlessI]q sheshim\"}],
+   ListPlot[{solE[[All, {2, 3}]], solR[[All, {2, 3}]]},
+    PlotMarkers -> {Automatic, Small},
+    PlotLegends -> {\"Eyler us\[DotlessI]l\[DotlessI], h = \" <> \
+ToString[hStep] <> \" s\",
+      \"RK4 us\[DotlessI]l\[DotlessI], h = \" <> ToString[hStep] <> \" s\"}],
+   PlotRange -> All, Frame -> True, FrameLabel -> {\"x, m\", \"y, m\"},
+   PlotLabel -> \"Hawa qars\[DotlessI]l\[DotlessI]\:01f5\[DotlessI]s\
+\[DotlessI]z traektoriya: sanl\[DotlessI] h\[AAcute]m analitikal\[DotlessI]q \
+sheshim\",
+   ImageSize -> 600];
+korset[gr1, \"01_traektoriya_salistiriw\"]\
+\>", "Input",ExpressionUUID->"5f333ade-ba52-ad4c-8bf4-7e36f2ba19d6"],
+
+Cell["\<\
+(* Or\[DotlessI]n an\[DotlessI]qlawda\:01f5\[DotlessI] absolyut \
+q\[AAcute]telik |\[CapitalDelta]r|(t) *)
+qatelik[sol_, xf_, yf_] := {#[[1]], Max[Norm[{#[[2]] - xf[#[[1]]], #[[3]] - \
+yf[#[[1]]]}], 10.^-17]} & /@ Rest[sol];
+
+gr2 = ListLogPlot[{
+    qatelik[solE, xAn[#, v0, alpha0] &, yAn[#, v0, alpha0] &],
+    qatelik[solR, xAn[#, v0, alpha0] &, yAn[#, v0, alpha0] &]},
+   Joined -> True, PlotLegends -> {\"Eyler\", \"RK4\"}, Frame -> True,
+   FrameLabel -> {\"t, s\", \"|\[CapitalDelta]r|, m\"}, PlotRange -> All,
+   PlotLabel -> \"Or\[DotlessI]n an\[DotlessI]qlawda\:01f5\[DotlessI] \
+absolyut q\[AAcute]telik (h = \" <> ToString[hStep] <> \" s)\",
+   ImageSize -> 600];
+korset[gr2, \"02_qatelik_waqit\"]\
+\>", "Input",ExpressionUUID->"db48b6a5-4040-4d42-94f3-1c7a9fe3e528"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["3. S\[DotlessI]z\[DotlessI]ql\[DotlessI] qars\[DotlessI]l\[DotlessI]q: \
+analitikal\[DotlessI]q h\[AAcute]m sanl\[DotlessI] sheshim", "Section",Express\
+ionUUID->"40632e99-c812-be46-b20d-13a720a98be1"],
+
+Cell["\<\
+S\[DotlessI]z\[DotlessI]ql\[DotlessI] qars\[DotlessI]l\[DotlessI]qta (k2 = 0) \
+analitikal\[DotlessI]q sheshim: x = (v0x/k)(1 \[Minus] e^(\[Minus]kt)),  y = \
+(v0y + g/k)(1 \[Minus] e^(\[Minus]kt))/k \[Minus] g t/k. Ush\[DotlessI]w waqt\
+\[DotlessI] Lambert W-funkciyas\[DotlessI] (ProductLog) arqal\[DotlessI]: T = \
+[b + W0(\[Minus]b e^(\[Minus]b))]/k, b = 1 + k v0y/g. K\[OAcute]teriliw \
+biyikligi: H = v0y/k \[Minus] (g/k\.b2) ln(1 + k v0y/g).\
+\>", "Text",ExpressionUUID->"d6dd557d-b92d-3f44-bb02-c058e9c69c96"],
+
+Cell["\<\
+(* DSolve j\[AAcute]rdeminde tekseriw h\[AAcute]m k -> 0 shegi *)
+linSym = First@DSolve[{x''[t] == -k x'[t], y''[t] == -gs - k y'[t],
+     x[0] == 0, y[0] == 0, x'[0] == u Cos[a], y'[0] == u Sin[a]},
+    {x[t], y[t]}, t];
+Print[\"S\[DotlessI]z\[DotlessI]ql\[DotlessI] qars\[DotlessI]l\[DotlessI]qta\
+\:01f5\[DotlessI] sheshim: \", Simplify[linSym]];
+Print[\"k -> 0 shegi: \", Simplify[Limit[{x[t], y[t]} /. linSym, k -> 0]]];\
+\>", "Input",ExpressionUUID->"5bb6a50b-a0dc-dd41-bd3e-bb0a0f249987"],
+
+Cell["\<\
+xLin[t_, v_, a_, k_] := v Cos[a]/k (1 - Exp[-k t]);
+yLin[t_, v_, a_, k_] := (v Sin[a] + g/k) (1 - Exp[-k t])/k - g t/k;
+tLin[v_, a_, k_] := With[{b = 1 + k v Sin[a]/g}, (b + ProductLog[-b \
+Exp[-b]])/k];
+lLin[v_, a_, k_] := xLin[tLin[v, a, k], v, a, k];
+hLin[v_, a_, k_] := v Sin[a]/k - g/k^2 Log[1 + k v Sin[a]/g];
+
+solRL = numSolve[rk4Step, v0, alpha0, 0.01, k1, 0.];
+kesteKorset[{
+  {\"Shama\", \"Analitikal\[DotlessI]q\", \"RK4 (h = 0.01 s)\", \"Ay\
+\[DotlessI]rma\"},
+  {\"Ush\[DotlessI]w waqt\[DotlessI] T, s\", tLin[v0, alpha0, k1], solRL[[-1, \
+1]], Abs[tLin[v0, alpha0, k1] - solRL[[-1, 1]]]},
+  {\"Uzaql\[DotlessI]q L, m\", lLin[v0, alpha0, k1], solRL[[-1, 2]], \
+Abs[lLin[v0, alpha0, k1] - solRL[[-1, 2]]]},
+  {\"Biyiklik H, m\", hLin[v0, alpha0, k1], Max[solRL[[All, 3]]], \
+Abs[hLin[v0, alpha0, k1] - Max[solRL[[All, 3]]]]}}]\
+\>", "Input",ExpressionUUID->"3e1a8256-354b-bb44-8b0f-bec36816ac3d"],
+
+Cell["\<\
+gr3 = GraphicsRow[{
+    Show[
+     ParametricPlot[{xLin[t, v0, alpha0, k1], yLin[t, v0, alpha0, k1]}, {t, \
+0, tLin[v0, alpha0, k1]},
+      PlotStyle -> Directive[Black, Thick], PlotLegends -> {\"Analitikal\
+\[DotlessI]q\"}],
+     ListPlot[solRL[[;; ;; 10, {2, 3}]], PlotStyle -> Red, PlotLegends -> \
+{\"RK4 (sanl\[DotlessI])\"}],
+     PlotRange -> All, Frame -> True, FrameLabel -> {\"x, m\", \"y, m\"},
+     PlotLabel -> \"S\[DotlessI]z\[DotlessI]ql\[DotlessI] qars\[DotlessI]l\
+\[DotlessI]qta\:01f5\[DotlessI] traektoriya\"],
+    ListLogPlot[qatelik[solRL, xLin[#, v0, alpha0, k1] &, yLin[#, v0, alpha0, \
+k1] &],
+     Joined -> True, Frame -> True, FrameLabel -> {\"t, s\", \"|\
+\[CapitalDelta]r|, m\"}, PlotRange -> All,
+     PlotLabel -> \"RK4 us\[DotlessI]l\[DotlessI]n\[DotlessI]\:0144 \
+q\[AAcute]teligi\"]},
+   ImageSize -> 900];
+korset[gr3, \"03_siziqli_qarsiliq\"]\
+\>", "Input",ExpressionUUID->"c11f3b9d-9727-7e4c-99d1-c1f41b78ce67"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["4. Us\[DotlessI]llard\[DotlessI]\:0144 jaq\[DotlessI]nlas\[DotlessI]w t\
+\[AAcute]rtibi", "Section",ExpressionUUID->"aec652c9-ec5a-7945-82e4-\
+e54f2920e2bb"],
+
+Cell["\<\
+Jaq\[DotlessI]nlas\[DotlessI]w t\[AAcute]rtibin analitikal\[DotlessI]q \
+sheshimi belgili bol\:01f5an s\[DotlessI]z\[DotlessI]ql\[DotlessI] qars\
+\[DotlessI]l\[DotlessI]q ja\:01f5day\[DotlessI]nda tekseremiz: |\
+\[CapitalDelta]L| ~ C h^p. Eyler us\[DotlessI]l\[DotlessI] ush\[DotlessI]n p \
+= 1, RK4 us\[DotlessI]l\[DotlessI] ush\[DotlessI]n p = 4 bol\[DotlessI]w\
+\[DotlessI] kerek.\
+\>", "Text",ExpressionUUID->"ced5d693-f056-5a47-a735-48c761efb5a3"],
+
+Cell["\<\
+steps = {0.2, 0.1, 0.05, 0.02, 0.01, 0.005};
+lEx = lLin[v0, alpha0, k1];
+errE = Table[Abs[numSolve[eulerStep, v0, alpha0, hh, k1, 0.][[-1, 2]] - lEx], \
+{hh, steps}];
+errR = Table[Abs[numSolve[rk4Step, v0, alpha0, hh, k1, 0.][[-1, 2]] - lEx], \
+{hh, steps}];
+
+dataE = Transpose[{steps, errE}];
+dataR = Select[Transpose[{steps, errR}], #[[2]] > 10.^-11 &];  (* d\[OAcute]\
+\:0144geleklew q\[AAcute]teliginen \[UAcute]lkenleri *)
+pE = Coefficient[Fit[Log[dataE], {1, z}, z], z];
+pR = Coefficient[Fit[Log[dataR], {1, z}, z], z];
+
+kesteKorset[Prepend[Transpose[{steps, ScientificForm[#, 4] & /@ errE, \
+ScientificForm[#, 4] & /@ errR}],
+   {\"h, s\", \"Eyler |\[CapitalDelta]L|, m\", \"RK4 |\[CapitalDelta]L|, m\"}]]
+Print[\"Bahalan\:01f5an jaq\[DotlessI]nlas\[DotlessI]w t\[AAcute]rtibi: Eyler \
+p \[TildeTilde] \", NumberForm[pE, 3], \",  RK4 p \[TildeTilde] \", \
+NumberForm[pR, 3]];\
+\>", "Input",ExpressionUUID->"5d2b56c5-db16-f540-90b9-0fa76447598b"],
+
+Cell["\<\
+gr4 = Show[
+   ListLogLogPlot[{dataE, dataR}, Joined -> True, PlotMarkers -> Automatic,
+    PlotLegends -> {\"Eyler (p \[TildeTilde] \" <> ToString[NumberForm[pE, \
+3]] <> \")\",
+      \"RK4 (p \[TildeTilde] \" <> ToString[NumberForm[pR, 3]] <> \")\"}],
+   ListLogLogPlot[{Transpose[{steps, errE[[1]] steps/steps[[1]]}],
+     Transpose[{steps, errR[[1]] (steps/steps[[1]])^4}]}, Joined -> True,
+    PlotStyle -> {Directive[Gray, Dashed], Directive[Gray, Dotted]},
+    PlotLegends -> {\"~ h\", \"~ h^4\"}],
+   PlotRange -> All, Frame -> True, FrameLabel -> {\"Integrallaw \
+ad\[DotlessI]m\[DotlessI] h, s\", \"|L_sanl\[DotlessI] \[Minus] L_analit|, \
+m\"},
+   PlotLabel -> \"Sanl\[DotlessI] us\[DotlessI]llard\[DotlessI]\:0144 jaq\
+\[DotlessI]nlas\[DotlessI]w t\[AAcute]rtibi (s\[DotlessI]z\[DotlessI]ql\
+\[DotlessI] qars\[DotlessI]l\[DotlessI]q)\", ImageSize -> 600];
+korset[gr4, \"04_jaqinlasiw_tartibi\"]\
+\>", "Input",ExpressionUUID->"9415579d-a01f-5f4a-9219-7b25273dc266"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["5. Kvadratl\[DotlessI]q qars\[DotlessI]l\[DotlessI]q: NDSolve \
+j\[AAcute]rdeminde sanl\[DotlessI] sheshim", "Section",ExpressionUUID->\
+"fc759214-b583-e14d-9465-93f38b59a497"],
+
+Cell["\<\
+Ul\[DotlessI]wma ja\:01f5day ush\[DotlessI]n joqar\[DotlessI] \
+d\[AAcute]llikli NDSolve sheshimin qollanam\[DotlessI]z. WhenEvent dene jerge \
+t\[UAcute]skende (y = 0, y' < 0) integrallawd\[DotlessI] toqtatad\[DotlessI]. \
+Funkciya T, L, H shamalar\[DotlessI]n h\[AAcute]m x(t), y(t) interpolyaciyal\
+\[DotlessI]q funkciyalar\[DotlessI]n qaytarad\[DotlessI].\
+\>", "Text",ExpressionUUID->"20d4da11-22d1-dc43-9064-8b036424dc88"],
+
+Cell["\<\
+flight[v_?NumericQ, a_?NumericQ, kl_?NumericQ, kq_?NumericQ] := Module[
+   {sol, xs, ys, tEnd, tTop},
+   sol = First@NDSolve[{
+       x''[t] == -kl x'[t] - kq Sqrt[x'[t]^2 + y'[t]^2] x'[t],
+       y''[t] == -g - kl y'[t] - kq Sqrt[x'[t]^2 + y'[t]^2] y'[t],
+       x[0] == 0, y[0] == 0, x'[0] == v Cos[a], y'[0] == v Sin[a],
+       WhenEvent[y[t] == 0 && y'[t] < 0, \"StopIntegration\"]},
+      {x, y}, {t, 0, 2 v/g + 10},
+      PrecisionGoal -> 10, AccuracyGoal -> 10, MaxSteps -> Infinity];
+   xs = x /. sol; ys = y /. sol;
+   tEnd = xs[\"Domain\"][[1, 2]];                         (* jerge \
+t\[UAcute]siw waqt\[DotlessI] *)
+   tTop = t /. FindRoot[ys'[t] == 0, {t, tEnd/2, 0, tEnd}];  (* e\:0144 joqar\
+\[DotlessI] noqat *)
+   <|\"x\" -> xs, \"y\" -> ys, \"T\" -> tEnd, \"L\" -> xs[tEnd], \"H\" -> \
+ys[tTop]|>];
+
+(* Tekseriw: NDSolve analitikal\[DotlessI]q formulalard\[DotlessI] beriwi \
+kerek *)
+r0 = flight[v0, alpha0, 0., 0.];
+rL = flight[v0, alpha0, k1, 0.];
+Print[\"Tekseriw (qars\[DotlessI]l\[DotlessI]qs\[DotlessI]z): \
+|\[CapitalDelta]L| = \", Abs[r0[\"L\"] - lAn[v0, alpha0]], \" m,  |\
+\[CapitalDelta]H| = \", Abs[r0[\"H\"] - hAn[v0, alpha0]], \" m\"];
+Print[\"Tekseriw (s\[DotlessI]z\[DotlessI]ql\[DotlessI]):     \
+|\[CapitalDelta]L| = \", Abs[rL[\"L\"] - lLin[v0, alpha0, k1]], \" m,  |\
+\[CapitalDelta]H| = \", Abs[rL[\"H\"] - hLin[v0, alpha0, k1]], \" m\"];\
+\>", "Input",ExpressionUUID->"7511033d-2969-1c4e-881a-4cfe5eaea5de"],
+
+Cell["\<\
+jagdaylar = {{\"Hawa \
+qars\[DotlessI]l\[DotlessI]\:01f5\[DotlessI]s\[DotlessI]z\", 0., 0.},
+   {\"S\[DotlessI]z\[DotlessI]ql\[DotlessI] qars\[DotlessI]l\[DotlessI]q (k1 \
+= \" <> ToString[k1] <> \")\", k1, 0.},
+   {\"Kvadratl\[DotlessI]q qars\[DotlessI]l\[DotlessI]q (k2 = \" <> \
+ToString[NumberForm[k2, 3]] <> \")\", 0., k2}};
+nat = flight[v0, alpha0, #[[2]], #[[3]]] & /@ jagdaylar;
+
+kesteKorset[Prepend[
+   Table[{jagdaylar[[i, 1]], nat[[i]][\"T\"], nat[[i]][\"L\"], \
+nat[[i]][\"H\"]}, {i, 3}],
+   {\"Ja\:01f5day\", \"T, s\", \"L, m\", \"H, m\"}]]\
+\>", "Input",ExpressionUUID->"6a9d5dc6-3e58-da43-8453-30f8bb8759d8"],
+
+Cell["\<\
+traekNoqat[r_, n_: 300] := Table[{r[\"x\"][s], r[\"y\"][s]}, {s, \
+Subdivide[0., r[\"T\"], n]}];
+tezlikNoqat[r_, n_: 300] := Table[{s, Norm[{r[\"x\"]'[s], r[\"y\"]'[s]}]}, \
+{s, Subdivide[0., r[\"T\"], n]}];
+
+gr5 = ListLinePlot[traekNoqat /@ nat, PlotLegends -> jagdaylar[[All, 1]],
+   PlotStyle -> Thick, AspectRatio -> Automatic, Frame -> True, FrameLabel -> \
+{\"x, m\", \"y, m\"},
+   PlotLabel -> \"Traektoriyalar: v0 = \" <> ToString[v0] <> \" m/s, \[Alpha] \
+= \" <> ToString[Round[alpha0/Degree]] <> \"\[Degree]\",
+   ImageSize -> 650];
+korset[gr5, \"05_traektoriyalar_qarsiliq\"]
+
+gr6 = Show[
+   ListLinePlot[tezlikNoqat /@ nat, PlotLegends -> jagdaylar[[All, 1]], \
+PlotStyle -> Thick],
+   Plot[Sqrt[g/k2], {t, 0, nat[[1]][\"T\"]}, PlotStyle -> Directive[Gray, \
+Dashed],
+    PlotLegends -> {\"terminal tezlik v_t = \" <> \
+ToString[NumberForm[Sqrt[g/k2], 3]] <> \" m/s\"}],
+   PlotRange -> All, Frame -> True, FrameLabel -> {\"t, s\", \"|v|, m/s\"},
+   PlotLabel -> \"Tezlik modulini\:0144 waq\[DotlessI]tqa baylan\[DotlessI]sl\
+\[DotlessI]l\[DotlessI]\:01f5\[DotlessI]\", ImageSize -> 650];
+korset[gr6, \"06_tezlik_moduli\"]\
+\>", "Input",ExpressionUUID->"fd2c33d4-9c6c-bc48-a5b6-212bb4f030db"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+6. Ush\[DotlessI]w uzaql\[DotlessI]\:01f5\[DotlessI] h\[AAcute]m biyikligini\
+\:0144 baslan\:01f5\[DotlessI]sh tezlikke baylan\[DotlessI]sl\[DotlessI]l\
+\[DotlessI]\:01f5\[DotlessI]\
+\>", "Section",ExpressionUUID->"9241a8ae-d369-814f-a2cc-b7bc6dfb171a"],
+
+Cell["\<\
+vs = Range[2., 60., 1.];
+dataV = Table[With[{r = flight[v, alpha0, 0., k2]},
+    {v, lAn[v, alpha0], r[\"L\"], hAn[v, alpha0], r[\"H\"]}], {v, vs}];
+
+gr7 = GraphicsRow[{
+    ListLinePlot[{dataV[[All, {1, 2}]], dataV[[All, {1, 3}]]},
+     PlotStyle -> {Directive[Black, Thick], Directive[Red, Thick]},
+     PlotLegends -> Placed[{\"Qars\[DotlessI]l\[DotlessI]qs\[DotlessI]z \
+(analitikal\[DotlessI]q)\", \"Kvadratl\[DotlessI]q \
+qars\[DotlessI]l\[DotlessI]q (sanl\[DotlessI])\"}, Below],
+     Frame -> True, FrameLabel -> {\"v0, m/s\", \"L, m\"}, PlotLabel -> \
+\"L(v0), \[Alpha] = 45\[Degree]\"],
+    ListLinePlot[{dataV[[All, {1, 4}]], dataV[[All, {1, 5}]]},
+     PlotStyle -> {Directive[Black, Thick], Directive[Red, Thick]},
+     PlotLegends -> Placed[{\"Qars\[DotlessI]l\[DotlessI]qs\[DotlessI]z \
+(analitikal\[DotlessI]q)\", \"Kvadratl\[DotlessI]q \
+qars\[DotlessI]l\[DotlessI]q (sanl\[DotlessI])\"}, Below],
+     Frame -> True, FrameLabel -> {\"v0, m/s\", \"H, m\"}, PlotLabel -> \
+\"H(v0), \[Alpha] = 45\[Degree]\"]},
+   ImageSize -> 900];
+korset[gr7, \"07_L_H_tezlikke_baylanisli\"]
+
+kesteKorset[Prepend[dataV[[1 ;; -1 ;; 8]], {\"v0, m/s\", \"L\:2080, m\", \
+\"L_q, m\", \"H\:2080, m\", \"H_q, m\"}]]\
+\>", "Input",ExpressionUUID->"31029db8-8c49-9940-a410-e142618fb1b3"],
+
+Cell["\<\
+Qars\[DotlessI]l\[DotlessI]qs\[DotlessI]z ja\:01f5dayda L ~ v0\.b2, H ~ \
+v0\.b2. Qars\[DotlessI]l\[DotlessI]q bol\:01f5anda tezlik artqan say\
+\[DotlessI]n \[OAcute]siw \[AAcute]ste-aq\[DotlessI]r\[DotlessI]n \
+p\[AAcute]seyedi.\
+\>", "Text",ExpressionUUID->"7580e50e-350b-8f49-a95a-8dc4c2d1269a"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+7. Ush\[DotlessI]w uzaql\[DotlessI]\:01f5\[DotlessI] h\[AAcute]m biyikligini\
+\:0144 \[DotlessI]laqt\[DotlessI]r\[DotlessI]w m\[UAcute]yeshine baylan\
+\[DotlessI]sl\[DotlessI]l\[DotlessI]\:01f5\[DotlessI]\
+\>", "Section",ExpressionUUID->"c328d369-705f-3c4d-931e-9a8ba2dbeaed"],
+
+Cell["\<\
+dataA = Table[With[{r = flight[v0, deg Degree, 0., k2]},
+    {deg, lAn[v0, deg Degree], r[\"L\"], hAn[v0, deg Degree], r[\"H\"]}], \
+{deg, 1, 89}];
+
+(* Kvadratl\[DotlessI]q qars\[DotlessI]l\[DotlessI]qta maksimal uzaql\
+\[DotlessI]q beretu\:01f5\[DotlessI]n optimal m\[UAcute]yesh *)
+lQuad[a_?NumericQ] := flight[v0, a, 0., k2][\"L\"];
+opt = FindMaximum[lQuad[aa], {aa, 40 Degree}];
+aOpt = aa /. opt[[2]]; lMax = opt[[1]];
+Print[\"Qars\[DotlessI]l\[DotlessI]qs\[DotlessI]z: optimal m\[UAcute]yesh 45\
+\[Degree], L_max = \", lAn[v0, 45 Degree], \" m\"];
+Print[\"Kvadratl\[DotlessI]q qars\[DotlessI]l\[DotlessI]q: optimal \
+m\[UAcute]yesh \", NumberForm[aOpt/Degree, 4], \"\[Degree], L_max = \", \
+NumberForm[lMax, 6], \" m\"];\
+\>", "Input",ExpressionUUID->"341d8412-d49f-444f-9d5e-01e69e817295"],
+
+Cell["\<\
+gr8 = GraphicsRow[{
+    ListLinePlot[{dataA[[All, {1, 2}]], dataA[[All, {1, 3}]]},
+     PlotStyle -> {Directive[Black, Thick], Directive[Red, Thick]},
+     PlotLegends -> Placed[{\"Qars\[DotlessI]l\[DotlessI]qs\[DotlessI]z\", \
+\"Kvadratl\[DotlessI]q qars\[DotlessI]l\[DotlessI]q\"}, Below],
+     Epilog -> {Red, PointSize[0.02], Point[{aOpt/Degree, lMax}],
+       Text[\"\[Alpha]_opt = \" <> ToString[NumberForm[aOpt/Degree, 3]] <> \"\
+\[Degree]\", {aOpt/Degree, lMax}, {0, -2}],
+       Dotted, Black, Line[{{45, 0}, {45, lAn[v0, 45 Degree]}}]},
+     Frame -> True, FrameLabel -> {\"\[Alpha], gradus\", \"L, m\"}, PlotLabel \
+-> \"L(\[Alpha]), v0 = \" <> ToString[v0] <> \" m/s\"],
+    ListLinePlot[{dataA[[All, {1, 4}]], dataA[[All, {1, 5}]]},
+     PlotStyle -> {Directive[Black, Thick], Directive[Red, Thick]},
+     PlotLegends -> Placed[{\"Qars\[DotlessI]l\[DotlessI]qs\[DotlessI]z\", \
+\"Kvadratl\[DotlessI]q qars\[DotlessI]l\[DotlessI]q\"}, Below],
+     Frame -> True, FrameLabel -> {\"\[Alpha], gradus\", \"H, m\"}, PlotLabel \
+-> \"H(\[Alpha]), v0 = \" <> ToString[v0] <> \" m/s\"]},
+   ImageSize -> 900];
+korset[gr8, \"08_L_H_muyeshke_baylanisli\"]\
+\>", "Input",ExpressionUUID->"b002ffaa-2d20-3544-ba03-d26bcf8c7874"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["8. H\[AAcute]r q\[DotlessI]yl\[DotlessI] m\[UAcute]yeshlerdegi \
+traektoriyalar d\[AAcute]stesi", "Section",ExpressionUUID->"e4f53357-fee1-\
+674d-96e7-6fcbeee0efb2"],
+
+Cell["\<\
+muyeshler = {15, 30, 45, 60, 75};
+gr9 = GraphicsRow[{
+    ListLinePlot[Table[traekNoqat[flight[v0, deg Degree, 0., 0.]], {deg, \
+muyeshler}],
+     PlotLegends -> (ToString[#] <> \"\[Degree]\" & /@ muyeshler), Frame -> \
+True,
+     FrameLabel -> {\"x, m\", \"y, m\"}, PlotLabel -> \"Hawa qars\[DotlessI]l\
+\[DotlessI]\:01f5\[DotlessI]s\[DotlessI]z\",
+     PlotRange -> {{0, 1.02 lAn[v0, 45 Degree]}, {0, 1.05 hAn[v0, 75 \
+Degree]}}],
+    ListLinePlot[Table[traekNoqat[flight[v0, deg Degree, 0., k2]], {deg, \
+muyeshler}],
+     PlotLegends -> (ToString[#] <> \"\[Degree]\" & /@ muyeshler), Frame -> \
+True,
+     FrameLabel -> {\"x, m\", \"y, m\"}, PlotLabel -> \"Kvadratl\[DotlessI]q \
+qars\[DotlessI]l\[DotlessI]q penen\",
+     PlotRange -> {{0, 1.02 lAn[v0, 45 Degree]}, {0, 1.05 hAn[v0, 75 \
+Degree]}}]},
+   ImageSize -> 900];
+korset[gr9, \"09_traektoriyalar_dastesi\"]\
+\>", "Input",ExpressionUUID->"be93ad5c-75f0-204b-a44f-2c9804bb7003"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["9. Interaktiv model (Manipulate)", "Section",ExpressionUUID->"389712fd-404f-ec48-9c7b-994f5616acf9"],
+
+Cell["\<\
+Slayderler j\[AAcute]rdeminde v0, \[Alpha], k1 h\[AAcute]m k2 parametrlerin \
+\[OAcute]zgertip, traektoriyan\[DotlessI]\:0144 \[OAcute]zgeriwin \
+baqla\:0144. (Tek notebook rejiminde isleydi.)\
+\>", "Text",ExpressionUUID->"1a486961-4344-e348-ba0b-dac48a61190c"],
+
+Cell["\<\
+If[$FrontEnd =!= Null,
+ With[{k2v = k2},
+  Manipulate[
+   Module[{rr0 = flight[v, aDeg Degree, 0., 0.], rr = flight[v, aDeg Degree, \
+kl, kq]},
+    ListLinePlot[{traekNoqat[rr0, 200], traekNoqat[rr, 200]},
+     PlotStyle -> {Directive[Gray, Dashed], Directive[Red, Thick]},
+     PlotLegends -> Placed[{\"Qars\[DotlessI]l\[DotlessI]qs\[DotlessI]z\", \
+\"Qars\[DotlessI]l\[DotlessI]q penen\"}, Below],
+     PlotRange -> {{0, 1.05 v^2/g}, {0, 0.55 v^2/g}}, AspectRatio -> Automatic,
+     Frame -> True, FrameLabel -> {\"x, m\", \"y, m\"}, ImageSize -> 600,
+     PlotLabel -> Row[{\"L = \", NumberForm[rr[\"L\"], 4], \" m,   H = \", \
+NumberForm[rr[\"H\"], 4],
+        \" m,   T = \", NumberForm[rr[\"T\"], 3], \" s\"}]]],
+   {{v, 30., \"v0, m/s\"}, 5., 60., Appearance -> \"Labeled\"},
+   {{aDeg, 45., \"\[Alpha], gradus\"}, 5., 85., Appearance -> \"Labeled\"},
+   {{kl, 0., \"k1, 1/s\"}, 0., 0.5, Appearance -> \"Labeled\"},
+   {{kq, k2v, \"k2, 1/m\"}, 0., 0.03, Appearance -> \"Labeled\"}]]]\
+\>", "Input",ExpressionUUID->"43ae1bef-48df-be46-890d-bafa1c407311"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Juwmaq", "Section",ExpressionUUID->"6d5fc4b6-3d1d-4a4d-b1a9-f355f36bf39a"],
+
+Cell["\<\
+Sanl\[DotlessI] sheshim h \[RightArrow] 0 bol\:01f5anda \
+analitikal\[DotlessI]q sheshimge jaq\[DotlessI]nlasad\[DotlessI]: Eyler us\
+\[DotlessI]l\[DotlessI]n\[DotlessI]\:0144 q\[AAcute]teligi ~h, RK4 us\
+\[DotlessI]l\[DotlessI]n\[DotlessI]\:0144 q\[AAcute]teligi ~h\:2074.\
+\>", "Item",ExpressionUUID->"df4800ee-2bd7-b943-ac89-23bc39bf8685"],
+
+Cell["\<\
+Hawa qars\[DotlessI]l\[DotlessI]\:01f5\[DotlessI] ush\[DotlessI]w uzaql\
+\[DotlessI]\:01f5\[DotlessI]n, biyiklikti h\[AAcute]m ush\[DotlessI]w waqt\
+\[DotlessI]n kemeytedi; traektoriya simmetriyal\[DotlessI]q \
+bolmayd\[DotlessI] (t\[UAcute]siw b\[OAcute]limi tiklew).\
+\>", "Item",ExpressionUUID->"a9f1ca17-1caf-2144-a4c3-a4065cdf5073"],
+
+Cell["\<\
+Qars\[DotlessI]l\[DotlessI]q bol\:01f5anda maksimal uzaql\[DotlessI]q beretu\
+\:01f5\[DotlessI]n m\[UAcute]yesh 45\[Degree]-tan kishi bolad\[DotlessI].\
+\>", "Item",ExpressionUUID->"12b204c2-8aef-2647-bbd3-2b001afc4d23"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\[CapitalOAcute]z betinshe or\[DotlessI]nlaw ush\[DotlessI]n taps\
+\[DotlessI]rmalar", "Section",ExpressionUUID->"386c5a17-198c-b349-ac51-\
+3cd8a75a0de2"],
+
+Cell["\<\
+h ad\[DotlessI]m\[DotlessI]n \[OAcute]zgertip, Eyler \
+us\[DotlessI]l\[DotlessI]nda L-di\:0144 q\[AAcute]teligi 1 sm-den kishi bol\
+\[DotlessI]w\[DotlessI] ush\[DotlessI]n qanday ad\[DotlessI]m kerek ekenin an\
+\[DotlessI]qla\:0144.\
+\>", "Item",ExpressionUUID->"6c72cfdd-83bd-6443-8d79-2b0f6c6f2451"],
+
+Cell["\<\
+Dene h0 > 0 biyiklikten \[DotlessI]laqt\[DotlessI]r\[DotlessI]l\:01f5an ja\
+\:01f5dayd\[DotlessI] modellestiri\:0144 (y(0) = h0). Optimal m\[UAcute]yesh \
+qalay \[OAcute]zgeredi?\
+\>", "Item",ExpressionUUID->"72df8deb-9530-894b-b9b5-0791c7b1fe82"],
+
+Cell["\<\
+Futbol top\[DotlessI] (m = 0.43 kg, d = 0.22 m) h\[AAcute]m stol tennisi top\
+\[DotlessI] (m = 0.0027 kg, d = 0.04 m) ush\[DotlessI]n L(\[Alpha]) baylan\
+\[DotlessI]sl\[DotlessI]l\[DotlessI]\:01f5\[DotlessI]n sal\[DotlessI]st\
+\[DotlessI]r\[DotlessI]\:0144.\
+\>", "Item",ExpressionUUID->"6f5a3a8e-49ae-1340-a714-cdf84e1d5c87"],
+
+Cell["\<\
+Optimal m\[UAcute]yeshti\:0144 baslan\:01f5\[DotlessI]sh tezlikke baylan\
+\[DotlessI]sl\[DotlessI]l\[DotlessI]\:01f5\[DotlessI]n \[Alpha]_opt(v0) \
+grafigin d\[UAcute]zi\:0144.\
+\>", "Item",ExpressionUUID->"fc455b2c-d215-d840-9428-b620d0f1a2be"],
+
+Cell["\<\
+Samal tezligin (u, 0) esapqa al\[DotlessI]\:0144: \
+qars\[DotlessI]l\[DotlessI]q k\[UAcute]shi sal\[DotlessI]st\[DotlessI]rmal\
+\[DotlessI] tezlik v \[Minus] u arqal\[DotlessI] an\[DotlessI]qlanad\
+\[DotlessI].\
+\>", "Item",ExpressionUUID->"8444ec3a-d809-754a-b509-f28729d0fe10"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Qada\:01f5alaw sorawlar\[DotlessI]", "Section",ExpressionUUID->"aa481c47-79b2-464c-8d5a-9eac0e6bb0ae"],
+
+Cell["Hawa qars\[DotlessI]l\[DotlessI]\:01f5\[DotlessI]s\[DotlessI]z \
+traektoriya qanday iymeklik bolad\[DotlessI]? Nege?", "Item",ExpressionUUID->\
+"461aa65e-9ae9-4249-b510-507b18b24bfb"],
+
+Cell["\<\
+Qanday sh\[AAcute]rtlerde s\[DotlessI]z\[DotlessI]ql\[DotlessI], qashan \
+kvadratl\[DotlessI]q qars\[DotlessI]l\[DotlessI]q n\[DotlessI]zam\[DotlessI] \
+qollan\[DotlessI]lad\[DotlessI] (Reynolds san\[DotlessI])?\
+\>", "Item",ExpressionUUID->"cf35c5f3-3f4d-dc4e-9f73-7abe501cc54b"],
+
+Cell["\<\
+Eyler h\[AAcute]m RK4 us\[DotlessI]llar\[DotlessI]n\[DotlessI]\:0144 jaq\
+\[DotlessI]nlas\[DotlessI]w t\[AAcute]rtibi neshege te\:0144? Bun\[DotlessI] \
+grafikten qalay an\[DotlessI]qlaw\:01f5a bolad\[DotlessI]?\
+\>", "Item",ExpressionUUID->"9ec36407-bfa7-9140-b2ad-1a3b3456ae35"],
+
+Cell["\<\
+Ne ush\[DotlessI]n qars\[DotlessI]l\[DotlessI]q bol\:01f5anda optimal m\
+\[UAcute]yesh 45\[Degree]-tan kishi bolad\[DotlessI]?\
+\>", "Item",ExpressionUUID->"d764e58b-2546-dc46-8e89-193c1af4dffb"],
+
+Cell["Terminal tezlik degen ne h\[AAcute]m ol neden \:01f5\[AAcute]rezli?", \
+"Item",ExpressionUUID->"9d8839a9-b00d-b446-97bc-7dd35a9eb82e"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{1096.125, 631.5},
+WindowMargins->{{0, Automatic}, {Automatic, 0}},
+FrontEndVersion->"15.0 for Microsoft Windows (64-bit) (July 2, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"fa93eca1-31fb-6940-92f2-6ce6aa05b8d9"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 130, 0, 96, "Title",ExpressionUUID->"d43eac4b-c6f5-d140-b9af-0d21d9c0a1eb"],
+Cell[709, 24, 265, 4, 52, "Subtitle",ExpressionUUID->"5c6c85b0-ed0b-7043-9c8d-ba618137b7cc"],
+Cell[977, 30, 709, 10, 55, "Text",ExpressionUUID->"522b3b1d-4eed-8b42-aaa4-72674fe9339a"],
+Cell[1689, 42, 399, 6, 55, "Text",ExpressionUUID->"ea6cee68-7966-b941-af6f-ba8f8798ff03"],
+Cell[CellGroupData[{
+Cell[2113, 52, 100, 0, 66, "Section",ExpressionUUID->"2deb9362-2627-3545-868e-df1a58905ccb"],
+Cell[2216, 54, 480, 7, 55, "Text",ExpressionUUID->"ba7ee3ac-c515-5845-a908-aab7de6bd11b"],
+Cell[2699, 63, 424, 6, 55, "Text",ExpressionUUID->"7975fe6e-355c-2142-afd7-aa1a71094a2c"],
+Cell[3126, 71, 588, 8, 55, "Text",ExpressionUUID->"dee61ea3-a143-a54a-8ba8-30404778b56f"],
+Cell[3717, 81, 207, 3, 39, "Text",ExpressionUUID->"c5f53d67-78ab-2840-8581-a05ede43eabc"],
+Cell[3927, 86, 322, 5, 33, "Text",ExpressionUUID->"001dcb33-4f0e-214f-9bd5-c823ca8f52ae"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4286, 96, 88, 0, 66, "Section",ExpressionUUID->"ebb3846c-56d8-314b-89d0-7b32808a4a57"],
+Cell[4377, 98, 1156, 26, 303, "Input",ExpressionUUID->"cb30ab5a-346c-774a-84c3-83eee0609b60"],
+Cell[5536, 126, 854, 18, 239, "Input",ExpressionUUID->"43027511-0b8f-994e-9aab-71a98df3c217"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[6427, 149, 176, 2, 70, "Section",ExpressionUUID->"fae7658b-8575-6e46-90b3-94dc416c71f4"],
+Cell[CellGroupData[{
+Cell[6628, 155, 137, 1, 70, "Subsection",ExpressionUUID->"04b99e92-1420-b641-b247-1c7f587b921f"],
+Cell[6768, 158, 952, 20, 70, "Input",ExpressionUUID->"5cec9f62-6fca-7940-b968-ad1d67c42e2e"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[7757, 183, 147, 1, 70, "Subsection",ExpressionUUID->"777f7aa2-4376-5a41-bbed-dcf26d06122e"],
+Cell[7907, 186, 422, 10, 70, "Input",ExpressionUUID->"642ac44a-672b-e443-907d-f73042258e64"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[8378, 202, 172, 2, 70, "Section",ExpressionUUID->"2c231a15-3931-9a47-9f9a-318c9e4b211c"],
+Cell[8553, 206, 495, 7, 70, "Text",ExpressionUUID->"354b8d53-1c51-194d-8ca9-122ef7a70b34"],
+Cell[9051, 215, 1385, 34, 70, "Input",ExpressionUUID->"69cdd506-4353-dd4a-a0c2-6160b0910066"],
+Cell[CellGroupData[{
+Cell[10461, 253, 203, 2, 70, "Subsection",ExpressionUUID->"78c0b7a1-2f74-ff49-ac4a-6a5615c72a0c"],
+Cell[10667, 257, 522, 12, 70, "Input",ExpressionUUID->"c9bb7432-6a4e-8042-bc30-3210bbef5a75"],
+Cell[11192, 271, 493, 7, 70, "Text",ExpressionUUID->"1eee31d9-dc91-414f-92b9-ec353d16133a"],
+Cell[11688, 280, 840, 17, 70, "Input",ExpressionUUID->"5f333ade-ba52-ad4c-8bf4-7e36f2ba19d6"],
+Cell[12531, 299, 789, 15, 70, "Input",ExpressionUUID->"db48b6a5-4040-4d42-94f3-1c7a9fe3e528"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[13369, 320, 207, 2, 70, "Section",ExpressionUUID->"40632e99-c812-be46-b20d-13a720a98be1"],
+Cell[13579, 324, 527, 7, 70, "Text",ExpressionUUID->"d6dd557d-b92d-3f44-bb02-c058e9c69c96"],
+Cell[14109, 333, 505, 8, 70, "Input",ExpressionUUID->"5bb6a50b-a0dc-dd41-bd3e-bb0a0f249987"],
+Cell[14617, 343, 918, 18, 70, "Input",ExpressionUUID->"3e1a8256-354b-bb44-8b0f-bec36816ac3d"],
+Cell[15538, 363, 957, 20, 70, "Input",ExpressionUUID->"c11f3b9d-9727-7e4c-99d1-c1f41b78ce67"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[16532, 388, 163, 2, 70, "Section",ExpressionUUID->"aec652c9-ec5a-7945-82e4-e54f2920e2bb"],
+Cell[16698, 392, 462, 7, 70, "Text",ExpressionUUID->"ced5d693-f056-5a47-a735-48c761efb5a3"],
+Cell[17163, 401, 962, 20, 70, "Input",ExpressionUUID->"5d2b56c5-db16-f540-90b9-0fa76447598b"],
+Cell[18128, 423, 986, 17, 70, "Input",ExpressionUUID->"9415579d-a01f-5f4a-9219-7b25273dc266"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[19151, 445, 182, 2, 70, "Section",ExpressionUUID->"fc759214-b583-e14d-9465-93f38b59a497"],
+Cell[19336, 449, 438, 6, 70, "Text",ExpressionUUID->"20d4da11-22d1-dc43-9064-8b036424dc88"],
+Cell[19777, 457, 1457, 28, 70, "Input",ExpressionUUID->"7511033d-2969-1c4e-881a-4cfe5eaea5de"],
+Cell[21237, 487, 633, 13, 70, "Input",ExpressionUUID->"6a9d5dc6-3e58-da43-8453-30f8bb8759d8"],
+Cell[21873, 502, 1215, 25, 70, "Input",ExpressionUUID->"fd2c33d4-9c6c-bc48-a5b6-212bb4f030db"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[23125, 532, 263, 4, 70, "Section",ExpressionUUID->"9241a8ae-d369-814f-a2cc-b7bc6dfb171a"],
+Cell[23391, 538, 1288, 25, 70, "Input",ExpressionUUID->"31029db8-8c49-9940-a410-e142618fb1b3"],
+Cell[24682, 565, 308, 5, 70, "Text",ExpressionUUID->"7580e50e-350b-8f49-a95a-8dc4c2d1269a"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[25027, 575, 286, 4, 70, "Section",ExpressionUUID->"c328d369-705f-3c4d-931e-9a8ba2dbeaed"],
+Cell[25316, 581, 805, 15, 70, "Input",ExpressionUUID->"341d8412-d49f-444f-9d5e-01e69e817295"],
+Cell[26124, 598, 1237, 20, 70, "Input",ExpressionUUID->"b002ffaa-2d20-3544-ba03-d26bcf8c7874"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[27398, 623, 171, 2, 70, "Section",ExpressionUUID->"e4f53357-fee1-674d-96e7-6fcbeee0efb2"],
+Cell[27572, 627, 950, 21, 70, "Input",ExpressionUUID->"be93ad5c-75f0-204b-a44f-2c9804bb7003"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[28559, 653, 106, 0, 70, "Section",ExpressionUUID->"389712fd-404f-ec48-9c7b-994f5616acf9"],
+Cell[28668, 655, 271, 4, 70, "Text",ExpressionUUID->"1a486961-4344-e348-ba0b-dac48a61190c"],
+Cell[28942, 661, 1070, 19, 70, "Input",ExpressionUUID->"43ae1bef-48df-be46-890d-bafa1c407311"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[30049, 685, 80, 0, 70, "Section",ExpressionUUID->"6d5fc4b6-3d1d-4a4d-b1a9-f355f36bf39a"],
+Cell[30132, 687, 352, 5, 70, "Item",ExpressionUUID->"df4800ee-2bd7-b943-ac89-23bc39bf8685"],
+Cell[30487, 694, 347, 5, 70, "Item",ExpressionUUID->"a9f1ca17-1caf-2144-a4c3-a4065cdf5073"],
+Cell[30837, 701, 230, 3, 70, "Item",ExpressionUUID->"12b204c2-8aef-2647-bbd3-2b001afc4d23"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[31104, 709, 160, 2, 70, "Section",ExpressionUUID->"386c5a17-198c-b349-ac51-3cd8a75a0de2"],
+Cell[31267, 713, 311, 5, 70, "Item",ExpressionUUID->"6c72cfdd-83bd-6443-8d79-2b0f6c6f2451"],
+Cell[31581, 720, 257, 4, 70, "Item",ExpressionUUID->"72df8deb-9530-894b-b9b5-0791c7b1fe82"],
+Cell[31841, 726, 336, 5, 70, "Item",ExpressionUUID->"6f5a3a8e-49ae-1340-a714-cdf84e1d5c87"],
+Cell[32180, 733, 255, 4, 70, "Item",ExpressionUUID->"fc455b2c-d215-d840-9428-b620d0f1a2be"],
+Cell[32438, 739, 289, 5, 70, "Item",ExpressionUUID->"8444ec3a-d809-754a-b509-f28729d0fe10"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[32764, 749, 108, 0, 70, "Section",ExpressionUUID->"aa481c47-79b2-464c-8d5a-9eac0e6bb0ae"],
+Cell[32875, 751, 189, 2, 70, "Item",ExpressionUUID->"461aa65e-9ae9-4249-b510-507b18b24bfb"],
+Cell[33067, 755, 290, 4, 70, "Item",ExpressionUUID->"cf35c5f3-3f4d-dc4e-9f73-7abe501cc54b"],
+Cell[33360, 761, 290, 4, 70, "Item",ExpressionUUID->"9ec36407-bfa7-9140-b2ad-1a3b3456ae35"],
+Cell[33653, 767, 205, 3, 70, "Item",ExpressionUUID->"d764e58b-2546-dc46-8e89-193c1af4dffb"],
+Cell[33861, 772, 140, 1, 70, "Item",ExpressionUUID->"9d8839a9-b00d-b446-97bc-7dd35a9eb82e"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+

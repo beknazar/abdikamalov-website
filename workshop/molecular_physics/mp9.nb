@@ -1,0 +1,243 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+Notebook[{
+Cell["Kompyuterlik praktikum \:21169", "Title"],
+
+Cell["Entropiya h\:00e1m termodinamikan\:0131\:0144 ekinshi baslamas\:0131", "Subtitle"],
+
+Cell["\:00abMolekulal\:0131q fizika h\:00e1m termodinamika\:00bb kurs\:0131 boy\:0131nsha kompyuterlik praktikum", "Subsubtitle"],
+
+Cell["Entropiyan\:0131\:0144 statistikal\:0131q m\:00e1nisi (Boltsman formulas\:0131); qayt\:0131ms\:0131z processlerdi modellestiriw: gazd\:0131\:0144 bosl\:0131qqa ke\:0144eyiwi, gazlard\:0131\:0144 aralas\:0131w\:0131, temperaturalard\:0131\:0144 te\:0144lesiwi; entropiyan\:0131\:0144 \:00f3zgerisin esaplaw.", "Text"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+
+Cell["Entropiyan\:0131\:0144 statistikal\:0131q m\:00e1nisin (S = k ln W) \:00fayreniw: makrohal menen mikrohallar san\:0131 aras\:0131nda\:01f5\:0131 baylan\:0131st\:0131 kompyuterde k\:00f3rsetiw.", "Item"],
+
+Cell["Qayt\:0131ms\:0131z processlerdi (bosl\:0131qqa ke\:0144eyiw, aralas\:0131w, j\:0131ll\:0131l\:0131q almas\:0131w) modellestiriw h\:00e1m olarda entropiyan\:0131\:0144 \:00f3setu\:01f5\:0131n\:0131n k\:00f3riw.", "Item"],
+
+Cell["H\:00e1r q\:0131yl\:0131 processlerde entropiyan\:0131\:0144 \:00f3zgerisin esaplawd\:0131 \:00fayreniw h\:00e1m entropiyan\:0131\:0144 hal funkciyas\:0131 ekenin tekseriw.", "Item"],
+
+Cell["Q\:0131sqasha teoriya", "Section"],
+
+Cell["Klauzius boy\:0131nsha entropiya qayt\:0131ml\:0131 processte al\:0131n\:01f5an j\:0131ll\:0131l\:0131q arqal\:0131 an\:0131qlanad\:0131:", "Text"],
+
+Cell["dS = \:03b4Q_qayt / T", "DisplayFormula"],
+
+Cell["Boltsman formulas\:0131 entropiyan\:0131 berilgen makrohald\:0131 \:00e1melge as\:0131ratu\:01f5\:0131n mikrohallar san\:0131 W (termodinamikal\:0131q itimall\:0131q) penen baylan\:0131st\:0131rad\:0131:", "Text"],
+
+Cell["S = k ln W,    k = 1,380649\:00b710\:207b\:00b2\:00b3 J/K", "DisplayFormula"],
+
+Cell["Termodinamikan\:0131\:0144 ekinshi baslamas\:0131 (entropiyan\:0131\:0144 \:00f3siw n\:0131zam\:0131): izolyaciyalan\:01f5an sistemada \:0394S \:2265 0; qayt\:0131ml\:0131 processlerde \:0394S = 0, qayt\:0131ms\:0131z processlerde \:0394S > 0. Statistikal\:0131q k\:00f3z-qarastan: sistema \:00f3z-\:00f3zinen az itimal haldan k\:00f3birek itimal hal\:01f5a \:00f3tedi.", "Text"],
+
+Cell["Esaplaw formulalar\:0131:", "Text"],
+
+Cell["ideal gaz:   \:0394S = \:03bd C_V ln(T\:2082/T\:2081) + \:03bd R ln(V\:2082/V\:2081)", "DisplayFormula"],
+
+Cell["aralas\:0131w:   \:0394S = \:2212R (\:03bd_A ln x_A + \:03bd_B ln x_B)", "DisplayFormula"],
+
+Cell["eki dene:   \:0394S = C\:2081 ln(T_f/T\:2081) + C\:2082 ln(T_f/T\:2082),   T_f = (C\:2081T\:2081 + C\:2082T\:2082)/(C\:2081 + C\:2082)", "DisplayFormula"],
+
+Cell["0. Baslan\:01f5\:0131sh sazlawlar h\:00e1m j\:00e1rdemshi funkciyalar", "Section"],
+
+Cell["Eskertiw: Mathematica-da N, C, D, E, I s\:0131yaql\:0131 belgiler qor\:01f5al\:01f5an, sonl\:0131qtan b\:00f3leksheler san\:0131 ush\:0131n nn, np s\:0131yaql\:0131 atlar qollan\:0131lad\:0131.", "Text"],
+
+Cell["ClearAll[\"Global`*\"];\nkB = 1.380649*^-23;    (* Boltsman turaql\:0131s\:0131, J/K *)\nnAv = 6.02214076*^23;  (* Avogadro san\:0131, 1/mol *)\nrGas = kB nAv;         (* universal gaz turaql\:0131s\:0131, J/(mol K) *)\nSetOptions[{Plot, ListPlot, ListLinePlot, LogLogPlot, ParametricPlot},\n  Frame -> True, GridLines -> Automatic, GridLinesStyle -> GrayLevel[0.88], ImageSize -> 420];", "Input"],
+
+Cell["(* ln W = ln[N!/(n!(N-n)!)] \:2014 mikrohallar san\:0131n\:0131\:0144 logarifmi (\:00falken N ush\:0131n da dur\:0131s) *)\nlnW[nn_, n_] := LogGamma[nn + 1.] - LogGamma[n + 1.] - LogGamma[nn - n + 1.];\n(* Diywallardan aynal\:0131q serpiliw: koordinatan\:0131 [0, l] aral\:0131\:01f5\:0131na \"b\:00faklew\" *)\nfold[x_, l_] := l - Abs[l - Mod[x, 2 l]];\n(* \:00cdd\:0131st\:0131 mx \:00d7 my uyash\:0131qqa b\:00f3lip, h\:00e1r uyash\:0131qta\:01f5\:0131 b\:00f3leksheler san\:0131 *)\ncellCounts[pts_, lx_, ly_, mx_, my_] :=\n  BinCounts[pts, {Subdivide[0., lx, mx]}, {Subdivide[0., ly, my]}];\n(* Iri d\:00e1nesheli entropiya (k birliklerinde): S/k = -\:03a3 n_i ln(n_i/N) *)\nsCoarse[counts_] := Module[{c = N[Select[Flatten[counts], # > 0 &]], n},\n  n = Total[c]; -Total[c Log[c/n]]];", "Input"],
+
+Cell["1. Entropiyan\:0131\:0144 statistikal\:0131q m\:00e1nisi. Boltsman formulas\:0131", "Section"],
+
+Cell["\:00cdd\:0131s oy menen eki te\:0144 yar\:0131m\:01f5a b\:00f3lingen, onda N b\:00f3lekshe bar. Makrohal \:2014 shep yar\:0131mda\:01f5\:0131 b\:00f3leksheler san\:0131 n. Bul makrohald\:0131 \:00e1melge as\:0131ratu\:01f5\:0131n mikrohallar san\:0131 h\:00e1m entropiya:", "Text"],
+
+Cell["W(n) = N! / (n! (N \:2212 n)!),     S(n) = k ln W(n)", "DisplayFormula"],
+
+Cell["E\:0144 itimal hal n = N/2; bunda W h\:00e1m S maksimal, \:00falken N-de S_max \:2248 N k ln 2.", "Text"],
+
+Cell["1.1. Mikrohallar san\:0131", "Subsection"],
+
+Cell["nn = 20;\nListPlot[Table[{n, Binomial[nn, n]}, {n, 0, nn}], Filling -> Axis,\n FillingStyle -> Directive[Thickness[0.02], RGBColor[0.3, 0.5, 0.8]],\n PlotStyle -> PointSize[Medium],\n FrameLabel -> {\"shep yar\:0131mda\:01f5\:0131 b\:00f3leksheler san\:0131, n\", \"W(n)\"},\n PlotLabel -> \"Mikrohallar san\:0131, N = 20 (barl\:0131\:01f5\:0131 2^N = \" <> ToString[2^nn] <> \")\"]", "Input"],
+
+Cell["(* W_max, S_max h\:00e1m barl\:0131q b\:00f3lekshelerdi\:0144 bir yar\:0131mda bol\:0131w itimall\:0131\:01f5\:0131 P = 2^(-N) *)\nTableForm[\n Table[{nn, lnW[nn, Quotient[nn, 2]], nn Log[2.],\n   lnW[nn, Quotient[nn, 2]]/(nn Log[2.]), -nn Log10[2.]}, {nn, {10, 100, 1000, 10^4, 10^6}}],\n TableHeadings -> {None, {\"N\", \"ln W_max\", \"N ln 2\", \"qatnas\", \"lg P(n = N)\"}}]", "Input"],
+
+Cell["Juwmaq: N \:00falkeygen say\:0131n ln W_max \:2192 N ln 2, al barl\:0131q b\:00f3lekshelerdi\:0144 bir yar\:0131m\:01f5a \:00f3z-\:00f3zinen j\:0131ynal\:0131w itimall\:0131\:01f5\:0131 \:00e1melde nolge te\:0144 (1 mol ush\:0131n lg P \:2248 \:22121,8\:00b710\:00b2\:00b3).", "Text"],
+
+Cell["1.2. Bir b\:00f3lekshege tuwra keletu\:01f5\:0131n entropiya", "Subsection"],
+
+Cell["Show[\n ListLinePlot[Table[Table[{n/nn, lnW[nn, n]/nn}, {n, 0, nn}], {nn, {10, 100, 1000}}],\n  PlotStyle -> {Red, Darker[Green], Blue}, PlotLegends -> {\"N = 10\", \"N = 100\", \"N = 1000\"}],\n Plot[-(x Log[x] + (1 - x) Log[1 - x]), {x, 0, 1}, PlotStyle -> {Black, Dashed}],\n PlotRange -> All, FrameLabel -> {\"x = n/N\", \"S/(N k)\"},\n PlotLabel -> \"S/(Nk); punktir \:2014 Stirling: -[x ln x + (1-x) ln(1-x)]\", ImageSize -> 500]", "Input"],
+
+Cell["1.3. N artqan say\:0131n e\:0144 itimal hald\:0131\:0144 \:00ab\:00f3tkirleniwi\:00bb (interaktiv)", "Subsection"],
+
+Cell["Manipulate[\n ListLinePlot[Table[{n/nn, Exp[lnW[nn, n] - lnW[nn, Quotient[nn, 2]]]}, {n, 0, nn}],\n  PlotRange -> {{0, 1}, {0, 1.05}}, Frame -> True, ImageSize -> 500,\n  FrameLabel -> {\"x = n/N\", \"W(n)/W_max\"},\n  PlotLabel -> Row[{\"N = \", nn, \",   sal\:0131st\:0131rmal\:0131 fluktuaciya 1/\:221aN = \",\n     NumberForm[1/Sqrt[N[nn]], 3]}]],\n {{nn, 100, \"N\"}, 10, 10000, 10, Appearance -> \"Labeled\"}]", "Input"],
+
+Cell["LogLogPlot[1/Sqrt[x], {x, 10, 10^24}, PlotStyle -> Blue,\n FrameLabel -> {\"N\", \"\:03c3/\:27e8n\:27e9 = 1/\:221aN\"}, PlotLabel -> \"Sal\:0131st\:0131rmal\:0131 fluktuaciya\",\n Epilog -> {Red, Dashed, Line[{{Log[6.022*^23], Log[10.^-13]}, {Log[6.022*^23], 0}}],\n   Text[Style[\"1 mol\", Red], {Log[10.^19], Log[0.03]}]}]", "Input"],
+
+Cell["1.4. Stirling formulas\:0131n\:0131\:0144 d\:00e1lligi:  ln N! \:2248 N ln N \:2212 N", "Subsection"],
+
+Cell["TableForm[\n Table[{nn, LogGamma[nn + 1.], nn Log[1. nn] - nn,\n   100 (LogGamma[nn + 1.] - (nn Log[1. nn] - nn))/LogGamma[nn + 1.]},\n  {nn, {5, 10, 50, 100, 1000, 10^5}}],\n TableHeadings -> {None, {\"N\", \"ln N! (d\:00e1l)\", \"N ln N - N\", \"q\:00e1telik, %\"}}]", "Input"],
+
+Cell["2. Gazd\:0131\:0144 bosl\:0131qqa ke\:0144eyiwi (qayt\:0131ms\:0131z process)", "Section"],
+
+Cell["2.1. Erenfest modeli", "Subsection"],
+
+Cell["Baslan\:01f5\:0131sh halda barl\:0131q N b\:00f3lekshe shep yar\:0131mda. H\:00e1r qadamda tos\:0131nnan saylan\:01f5an bir b\:00f3lekshe qarama-qars\:0131 yar\:0131m\:01f5a \:00f3tedi. Ortasha m\:00e1nis: \:27e8n\:27e9(t) = N/2 + (N/2) exp(\:22122t), bunda t = (qadamlar san\:0131)/N. Entropiya S(t)/k = ln C(N, n(t)).", "Text"],
+
+Cell["ehrenfest = Compile[{{nn, _Integer}, {steps, _Integer}},\n   Module[{n = nn, res = Table[0, {steps + 1}]},\n    res[[1]] = nn;\n    Do[If[RandomReal[] < n/(1. nn), n = n - 1, n = n + 1]; res[[i + 1]] = n, {i, steps}];\n    res]];", "Input"],
+
+Cell["SeedRandom[1];\nehrPlots = Table[\n   Module[{steps = If[nn == 10, 300, 6 nn], traj, ts, smax},\n    traj = ehrenfest[nn, steps]; ts = Range[0, steps]/N[nn];\n    smax = lnW[nn, Quotient[nn, 2]];\n    {Show[ListLinePlot[Transpose[{ts, traj/N[nn]}], PlotRange -> {0, 1.05}],\n      Plot[0.5 + 0.5 Exp[-2 t], {t, 0, Max[ts]}, PlotStyle -> {Red, Dashed}],\n      FrameLabel -> {\"t = qadam/N\", \"n/N\"}, PlotLabel -> \"N = \" <> ToString[nn],\n      ImageSize -> 320],\n     Show[ListLinePlot[Transpose[{ts, lnW[nn, traj]/nn}], PlotRange -> {0, 0.75}],\n      Plot[{smax/nn, Log[2.]}, {t, 0, Max[ts]}, PlotStyle -> {{Red, Dashed}, {Black, Dotted}}],\n      FrameLabel -> {\"t = qadam/N\", \"S/(N k)\"}, ImageSize -> 320]}],\n   {nn, {10, 100, 1000}}];\nGrid[Transpose[ehrPlots]]", "Input"],
+
+Cell["Q\:0131z\:0131l punktir \:2014 teoriyal\:0131q \:27e8n\:27e9/N h\:00e1m S_max/(Nk), qara noqatl\:0131 s\:0131z\:0131q \:2014 ln 2.", "Text"],
+
+Cell["(* Te\:0144 salmaql\:0131q \:00e1tirap\:0131nda\:01f5\:0131 fluktuaciyalar: \:03c3_n \:2248 \:221aN/2 *)\nTableForm[\n Table[With[{tail = N[Drop[ehrenfest[nn, 200 nn], 2 nn]]},\n   {nn, Mean[tail], StandardDeviation[tail], Sqrt[N[nn]]/2}], {nn, {10, 100, 1000}}],\n TableHeadings -> {None, {\"N\", \"\:27e8n\:27e9\", \"\:03c3_n\", \"\:221aN/2\"}}]", "Input"],
+
+Cell["2.2. Ballistikal\:0131q model", "Subsection"],
+
+Cell["\:00cdd\:0131s (L_x = 2, L_y = 1) tos\:0131q penen b\:00f3lingen, gaz shep yar\:0131mda. t = 0 waq\:0131tta tos\:0131q al\:0131p taslanad\:0131. B\:00f3leksheler bir-biri menen t\:00e1sirlespeydi (ideal gaz), tuwr\:0131 s\:0131z\:0131q boy\:0131nsha qoz\:01f5alad\:0131 h\:00e1m diywallardan serpiledi, sonl\:0131qtan or\:0131nlar\:0131 analitikal\:0131q t\:00farde tab\:0131lad\:0131: x(t) = fold(x\:2080 + v\:2093t). Tezlikler Maksvell taral\:0131w\:0131 boy\:0131nsha (kT/m = 1 birliklerinde). Entropiya \:00edd\:0131st\:0131 10 \:00d7 5 uyash\:0131qqa b\:00f3lip, iri d\:00e1nesheli formula boy\:0131nsha esaplanad\:0131. Teoriya: \:0394S = N k ln(V\:2082/V\:2081) = N k ln 2.", "Text"],
+
+Cell["SeedRandom[2];\nnp = 5000; lx = 2.; ly = 1.; mx = 10; my = 5;\nx0 = RandomReal[{0, lx/2}, np]; y0 = RandomReal[{0, ly}, np];\nvx = RandomVariate[NormalDistribution[0, 1], np];\nvy = RandomVariate[NormalDistribution[0, 1], np];\npos[t_] := Transpose[{fold[x0 + vx t, lx], fold[y0 + vy t, ly]}];\nsGas[t_] := sCoarse[cellCounts[pos[t], lx, ly, mx, my]];\ns0 = sGas[0];\nsnap[t_] := ListPlot[pos[t], PlotStyle -> {PointSize[0.004], Blue}, AspectRatio -> ly/lx,\n   PlotRange -> {{0, lx}, {0, ly}}, FrameTicks -> None, GridLines -> {{lx/2}, None},\n   PlotLabel -> \"t = \" <> ToString[t], ImageSize -> 220];\nGraphicsRow[snap /@ {0, 0.3, 1., 4.}, ImageSize -> 950]", "Input"],
+
+Cell["times = Range[0, 6, 0.025];\ndsData = Table[{t, (sGas[t] - s0)/np}, {t, times}];\nleftData = Table[{t, Total[UnitStep[lx/2 - fold[x0 + vx t, lx]]]/N[np]}, {t, times}];\nGraphicsRow[{\n  ListLinePlot[leftData, PlotRange -> {0.45, 1.02}, FrameLabel -> {\"t\", \"N_shep/N\"},\n   PlotLabel -> \"Shep yar\:0131mda\:01f5\:0131 b\:00f3leksheler \:00falesi\",\n   Epilog -> {Red, Dashed, Line[{{0, 0.5}, {6, 0.5}}]}],\n  ListLinePlot[dsData, PlotRange -> {0, 0.75}, FrameLabel -> {\"t\", \"\:0394S/(N k)\"},\n   PlotLabel -> \"Entropiyan\:0131\:0144 \:00f3siwi (q\:0131z\:0131l \:2014 ln 2)\",\n   Epilog -> {Red, Dashed, Line[{{0, Log[2.]}, {6, Log[2.]}}]}]}, ImageSize -> 950]", "Input"],
+
+Cell["Print[\"Modellestiriw: \:0394S/(N k) = \", Mean[Take[dsData[[All, 2]], -60]],\n  \";   teoriya: ln 2 = \", Log[2.]];\nPrint[\"1 mol gaz ush\:0131n (V\:2082 = 2V\:2081): \:0394S = R ln 2 = \", rGas Log[2.], \" J/K\"];\nPrint[\"Bul processte Q = 0, A = 0, \:0394U = 0, biraq \:0394S > 0  \:2192  process qayt\:0131ms\:0131z.\"];", "Input"],
+
+Cell["(* Interaktiv animaciya: slayderdi j\:0131lj\:0131t\:0131\:0144 yamasa \"Play\" t\:00faymesin bas\:0131\:0144 *)\nManipulate[\n ListPlot[pos[t], PlotStyle -> {PointSize[0.004], Blue}, AspectRatio -> ly/lx,\n  PlotRange -> {{0, lx}, {0, ly}}, FrameTicks -> None, GridLines -> {{lx/2}, None},\n  ImageSize -> 500, PlotLabel -> Row[{\"t = \", NumberForm[t, {3, 2}],\n     \"     \:0394S/(Nk) = \", NumberForm[(sGas[t] - s0)/np, {4, 3}]}]],\n {{t, 0, \"t\"}, 0, 6, 0.02, Appearance -> \"Labeled\", AnimationRate -> 0.5}]", "Input"],
+
+Cell["2.3. Loshmidt paradoks\:0131: tezliklerdi keri ayland\:0131r\:0131w", "Subsection"],
+
+Cell["t* = 2 waq\:0131tta barl\:0131q b\:00f3lekshelerdi\:0144 tezlikleri d\:00e1l keri ayland\:0131r\:0131lsa, mexanika te\:0144lemelerini\:0144 qayt\:0131ml\:0131l\:0131\:01f5\:0131na baylan\:0131sl\:0131 gaz t = 2t* waq\:0131tta qaytadan shep yar\:0131m\:01f5a j\:0131ynalad\:0131 h\:00e1m entropiya kemeyedi. Biraq \:00e1melde barl\:0131q tezliklerdi d\:00e1l keri ayland\:0131r\:0131w m\:00famkin emes: kishi \:01f5ana q\:00e1telik (\:0131\:01f5\:0131s\:0131w) bul effektti joq etedi.", "Text"],
+
+Cell["tStar = 2.;\ndsRev = Table[{t, (sGas[If[t <= tStar, t, 2 tStar - t]] - s0)/np}, {t, times}];\nListLinePlot[{dsRev, dsData}, PlotStyle -> {Magenta, {Blue, Dotted}}, ImageSize -> 650,\n PlotLegends -> {\"t* = 2 waq\:0131tta tezlikler keri ayland\:0131r\:0131ld\:0131\", \"\:00e1dettegi ke\:0144eyiw\"},\n FrameLabel -> {\"t\", \"\:0394S/(N k)\"}, PlotLabel -> \"Loshmidt paradoks\:0131\"]", "Input"],
+
+Cell["3. Gazlard\:0131\:0144 aralas\:0131w\:0131. Gibbs paradoks\:0131", "Section"],
+
+Cell["\:00cdd\:0131s tos\:0131q penen b\:00f3lingen: shepte A gaz (k\:00f3lemi V_A = x_A V), o\:0144da B gaz (V_B = (1 \:2212 x_A) V). Bas\:0131m h\:00e1m temperatura birdey, sonl\:0131qtan t\:0131\:01f5\:0131zl\:0131qlar da birdey. Tos\:0131qt\:0131 al\:01f5annan so\:0144 h\:00e1r bir gaz p\:00fatkil \:00edd\:0131s boylap tarqalad\:0131. Teoriya:", "Text"],
+
+Cell["\:0394S = k [N_A ln(V/V_A) + N_B ln(V/V_B)] = \:2212R (\:03bd_A ln x_A + \:03bd_B ln x_B)", "DisplayFormula"],
+
+Cell["Eger A h\:00e1m B birdey gazlar bolsa, \:0394S = 0 (Gibbs paradoks\:0131). Modellestiriwde A h\:00e1m B molekulalar\:0131n\:0131\:0144 massalar\:0131 h\:00e1r q\:0131yl\:0131 (m_B = 2m_A).", "Text"],
+
+Cell["makeMix[xa_, nTot_, ma_, mb_] := Module[{na, nb, a0, b0, va, vb},\n  na = Round[xa nTot]; nb = nTot - na;\n  a0 = {RandomReal[{0, xa lx}, na], RandomReal[{0, ly}, na]};\n  b0 = {RandomReal[{xa lx, lx}, nb], RandomReal[{0, ly}, nb]};\n  va = RandomVariate[NormalDistribution[0, 1/Sqrt[ma]], {2, na}];\n  vb = RandomVariate[NormalDistribution[0, 1/Sqrt[mb]], {2, nb}];\n  <|\"nA\" -> na, \"nB\" -> nb,\n   \"A\" -> Function[t, Transpose[{fold[a0[[1]] + va[[1]] t, lx], fold[a0[[2]] + va[[2]] t, ly]}]],\n   \"B\" -> Function[t, Transpose[{fold[b0[[1]] + vb[[1]] t, lx], fold[b0[[2]] + vb[[2]] t, ly]}]]|>];\n(* {S_h\:00e1r q\:0131yl\:0131, S_birdey}: A h\:00e1m B ay\:0131r\:0131w\:01f5a bolatu\:01f5\:0131n / bolmaytu\:01f5\:0131n b\:00f3leksheler *)\nmixS[mix_, t_] := Module[{ca, cb},\n  ca = cellCounts[mix[\"A\"][t], lx, ly, mx, my];\n  cb = cellCounts[mix[\"B\"][t], lx, ly, mx, my];\n  {sCoarse[ca] + sCoarse[cb], sCoarse[ca + cb]}];", "Input"],
+
+Cell["SeedRandom[3];\nxA = 0.5; nTot = 4000;\nmix = makeMix[xA, nTot, 1., 2.];\nmixSnap[t_] := ListPlot[{mix[\"A\"][t], mix[\"B\"][t]},\n   PlotStyle -> {{PointSize[0.004], Red}, {PointSize[0.004], Blue}}, AspectRatio -> ly/lx,\n   PlotRange -> {{0, lx}, {0, ly}}, FrameTicks -> None, GridLines -> None,\n   PlotLabel -> \"t = \" <> ToString[t], ImageSize -> 220];\nGraphicsRow[mixSnap /@ {0, 0.5, 1.5, 6.}, ImageSize -> 950]", "Input"],
+
+Cell["{sd0, si0} = mixS[mix, 0];\nmixTimes = Range[0, 8, 0.04];\nmixData = Table[Prepend[(mixS[mix, t] - {sd0, si0})/nTot, t], {t, mixTimes}];\ndsTheory = (mix[\"nA\"] Log[1/xA] + mix[\"nB\"] Log[1/(1 - xA)])/nTot;\nprofile[t_] := Module[{edges = Subdivide[0., lx, 20], ha, hb},\n   ha = BinCounts[mix[\"A\"][t][[All, 1]], {edges}];\n   hb = BinCounts[mix[\"B\"][t][[All, 1]], {edges}];\n   Transpose[{MovingAverage[edges, 2], N[ha/(ha + hb)]}]];\nGraphicsRow[{\n  ListLinePlot[profile /@ {0, 0.5, 1.5, 6.},\n   PlotStyle -> {Red, {Red, Dashed}, {Red, DotDashed}, {Red, Dotted}},\n   PlotLegends -> {\"t = 0\", \"t = 0.5\", \"t = 1.5\", \"t = 6\"},\n   FrameLabel -> {\"x\", \"A gazd\:0131\:0144 molyar \:00falesi\"}, PlotLabel -> \"Koncentraciya profili\"],\n  ListLinePlot[{mixData[[All, {1, 2}]], mixData[[All, {1, 3}]]}, PlotStyle -> {Red, Blue},\n   PlotRange -> {-0.05, 0.75}, PlotLegends -> {\"A \:2260 B (h\:00e1r q\:0131yl\:0131)\", \"A = B (birdey)\"},\n   Epilog -> {Black, Dashed, Line[{{0, dsTheory}, {8, dsTheory}}]},\n   FrameLabel -> {\"t\", \"\:0394S/(N k)\"}, PlotLabel -> \"Aralas\:0131w entropiyas\:0131 (punktir \:2014 teoriya)\"]},\n ImageSize -> 1000]", "Input"],
+
+Cell["Print[\"x_A = \", xA, \":  \:0394S/(Nk) modellestiriw = \", Mean[Take[mixData[[All, 2]], -40]],\n  \",  teoriya = \", dsTheory];\nPrint[\"Birdey gazlar: \:0394S/(Nk) = \", Mean[Take[mixData[[All, 3]], -40]], \"  (teoriya: 0)\"];\nPrint[\"M\:0131sal: 1 mol N\:2082 + 1 mol O\:2082 aralasqanda \:0394S = 2R ln 2 = \", 2 rGas Log[2.], \" J/K\"];", "Input"],
+
+Cell["3.1. Aralas\:0131w entropiyas\:0131n\:0131\:0144 quram\:01f5a baylan\:0131sl\:0131l\:0131\:01f5\:0131", "Subsection"],
+
+Cell["SeedRandom[4];\nsimPoints = Table[\n   Module[{m = makeMix[xv, nTot, 1., 2.], d0},\n    d0 = First[mixS[m, 0]];\n    {xv, Mean[Table[First[mixS[m, t]] - d0, {t, 6, 10, 0.5}]]/nTot}],\n   {xv, Range[0.1, 0.9, 0.1]}];\nShow[\n Plot[-(x Log[x] + (1 - x) Log[1 - x]), {x, 0, 1}, PlotStyle -> Black,\n  PlotLegends -> {\"teoriya: -[x ln x + (1-x) ln(1-x)]\"}],\n ListPlot[simPoints, PlotStyle -> {Red, PointSize[Large]}, PlotLegends -> {\"modellestiriw\"}],\n FrameLabel -> {\"x_A = N_A/N\", \"\:0394S_aral/(N k)\"}, ImageSize -> 600,\n PlotLabel -> \"Aralas\:0131w entropiyas\:0131n\:0131\:0144 quram boy\:0131nsha \:00f3zgeriwi\"]", "Input"],
+
+Cell["TableForm[{#[[1]], #[[2]], -(#[[1]] Log[#[[1]]] + (1 - #[[1]]) Log[1 - #[[1]]])} & /@ simPoints,\n TableHeadings -> {None, {\"x_A\", \"\:0394S/(Nk) model\", \"\:0394S/(Nk) teoriya\"}}]", "Input"],
+
+Cell["(* Interaktiv aralas\:0131w *)\nManipulate[\n ListPlot[{mix[\"A\"][t], mix[\"B\"][t]},\n  PlotStyle -> {{PointSize[0.004], Red}, {PointSize[0.004], Blue}}, AspectRatio -> ly/lx,\n  PlotRange -> {{0, lx}, {0, ly}}, FrameTicks -> None, GridLines -> None, ImageSize -> 500,\n  PlotLabel -> Row[{\"t = \", NumberForm[t, {3, 2}], \"     \:0394S/(Nk) = \",\n     NumberForm[(First[mixS[mix, t]] - sd0)/nTot, {4, 3}]}]],\n {{t, 0, \"t\"}, 0, 8, 0.02, Appearance -> \"Labeled\", AnimationRate -> 0.5}]", "Input"],
+
+Cell["4. Temperaturalard\:0131\:0144 te\:0144lesiwi", "Section"],
+
+Cell["4.1. Makroskopiyal\:0131q model", "Subsection"],
+
+Cell["J\:0131ll\:0131l\:0131q s\:0131y\:0131ml\:0131l\:0131qlar\:0131 C\:2081, C\:2082 bol\:01f5an eki dene j\:0131ll\:0131l\:0131q \:00f3tkeriwshi qab\:0131r\:01f5a arqal\:0131 tiyisedi, s\:0131rttan izolyaciyalan\:01f5an. J\:0131ll\:0131l\:0131q a\:01f5\:0131m\:0131 P = \:03ba (T\:2081 \:2212 T\:2082) (Nyuton n\:0131zam\:0131):", "Text"],
+
+Cell["C\:2081 dT\:2081/dt = \:2212\:03ba (T\:2081 \:2212 T\:2082),     C\:2082 dT\:2082/dt = \:03ba (T\:2081 \:2212 T\:2082)", "DisplayFormula"],
+
+Cell["\:0394S(t) = C\:2081 ln(T\:2081/T\:2081\:2080) + C\:2082 ln(T\:2082/T\:2082\:2080),     dS/dt = \:03ba (T\:2081 \:2212 T\:2082)\:00b2 / (T\:2081T\:2082) \:2265 0", "DisplayFormula"],
+
+Cell["cw = 4190.; m1 = 1.; t10 = 80. + 273.15; m2 = 2.; t20 = 20. + 273.15; kappa = 10.;\nc1 = m1 cw; c2 = m2 cw;\ntf = (c1 t10 + c2 t20)/(c1 + c2);\ntau = 1/(kappa (1/c1 + 1/c2));\nsol = First[NDSolve[{c1 T1'[t] == -kappa (T1[t] - T2[t]), c2 T2'[t] == kappa (T1[t] - T2[t]),\n     T1[0] == t10, T2[0] == t20}, {T1, T2}, {t, 0, 6 tau}]];\ntemp1[t_] := Evaluate[T1[t] /. sol];\ntemp2[t_] := Evaluate[T2[t] /. sol];\ndS1[t_] := c1 Log[temp1[t]/t10];\ndS2[t_] := c2 Log[temp2[t]/t20];\nsigma[t_] := kappa (temp1[t] - temp2[t])^2/(temp1[t] temp2[t]);", "Input"],
+
+Cell["GraphicsRow[{\n  Plot[{temp1[60 u] - 273.15, temp2[60 u] - 273.15, tf - 273.15}, {u, 0, 5 tau/60},\n   PlotStyle -> {Red, Blue, {Black, Dashed}}, PlotLegends -> {\"T\:2081\", \"T\:2082\", \"T_f\"},\n   FrameLabel -> {\"t, min\", \"t, \:00b0C\"}, PlotLabel -> \"Temperaturalar\"],\n  Plot[{dS1[60 u], dS2[60 u], dS1[60 u] + dS2[60 u]}, {u, 0, 5 tau/60},\n   PlotStyle -> {Red, Blue, {Black, Thick}}, PlotLegends -> {\"\:0394S\:2081\", \"\:0394S\:2082\", \"\:0394S\"},\n   FrameLabel -> {\"t, min\", \"\:0394S, J/K\"}, PlotLabel -> \"Entropiyan\:0131\:0144 \:00f3zgerisi\"],\n  Plot[sigma[60 u], {u, 0, 5 tau/60}, PlotStyle -> Magenta, PlotRange -> All,\n   FrameLabel -> {\"t, min\", \"dS/dt, W/K\"}, PlotLabel -> \"Entropiya \:00f3ndiriliwi \:03c3 \:2265 0\"]},\n ImageSize -> 1100]", "Input"],
+
+Cell["Print[\"T_f = \", tf, \" K = \", tf - 273.15, \" \:00b0C;   \:03c4 = \", tau, \" s\"];\nPrint[\"\:0394S\:2081 = \", c1 Log[tf/t10], \" J/K,   \:0394S\:2082 = \", c2 Log[tf/t20], \" J/K\"];\nPrint[\"\:0394S = \", c1 Log[tf/t10] + c2 Log[tf/t20], \" J/K (analitikal\:0131q);   \:222b\:03c3 dt = \",\n  NIntegrate[sigma[t], {t, 0, 6 tau}], \" J/K (sanl\:0131)\"];", "Input"],
+
+Cell["4.2. Mikroskopiyal\:0131q model: eki Eynshteyn qatt\:0131 denesi", "Subsection"],
+
+Cell["A denesinde N_A, B denesinde N_B garmonikal\:0131q ostsillyator bar, olarda barl\:0131\:01f5\:0131 q energiya kvant\:0131 b\:00f3listirilgen. Mikrohallar san\:0131:", "Text"],
+
+Cell["\:03a9(N, q) = (q + N \:2212 1)! / (q! (N \:2212 1)!),     \:03a9_tol(q_A) = \:03a9_A(q_A) \:00b7 \:03a9_B(q \:2212 q_A)", "DisplayFormula"],
+
+Cell["E\:0144 itimal hal (S_tol maksimum\:0131) q_A/N_A = q_B/N_B sh\:00e1rtinen, ya\:01f5n\:0131y T_A = T_B bol\:01f5anda \:00e1melge asad\:0131. Temperatura 1/T = \:2202S/\:2202U formulas\:0131nan: kT/\:03b5 = 1/ln(1 + N/q).", "Text"],
+
+Cell["lnOmega[nosc_, q_] := LogGamma[q + nosc + 0.] - LogGamma[q + 1.] - LogGamma[nosc + 0.];\ntEin[nosc_, q_] := If[q > 0, 1/Log[1. + nosc/q], 0.];\nSetAttributes[tEin, Listable];\nna = 300; nb = 200; qt = 200;\nqaL = Range[0, qt];\nla = lnOmega[na, qaL]; lb = lnOmega[nb, qt - qaL]; lt = la + lb;\nqaMax = qaL[[First[Ordering[lt, -1]]]];\nListLinePlot[{Transpose[{qaL, la}], Transpose[{qaL, lb}], Transpose[{qaL, lt}]},\n PlotStyle -> {Red, Blue, {Black, Thick}}, PlotLegends -> {\"ln \:03a9_A\", \"ln \:03a9_B\", \"ln \:03a9_tol = S/k\"},\n GridLines -> {{qaMax}, Automatic}, FrameLabel -> {\"q_A\", \"S/k\"},\n PlotLabel -> \"Eynshteyn deneleri: N_A = 300, N_B = 200, q = 200\"]", "Input"],
+
+Cell["Print[\"S_tol maksimum\:0131 q_A = \", qaMax, \" de (teoriya: q N_A/(N_A + N_B) = \", qt na/(na + nb), \")\"];\nPrint[\"\:03a9(q_A = q)/\:03a9_maks = e^(\", Last[lt] - Max[lt], \") \:2248 10^(\", (Last[lt] - Max[lt])/Log[10.], \")\"];", "Input"],
+
+Cell["Kvant almas\:0131w\:0131n modellestiriw: h\:00e1r qadamda tos\:0131nnan saylan\:01f5an ostsillyatordan (eger kvant\:0131 bolsa) bir kvant tos\:0131nnan saylan\:01f5an basqa ostsillyator\:01f5a \:00f3tedi. Baslan\:01f5\:0131sh halda barl\:0131q kvantlar A denesinde.", "Text"],
+
+Cell["einsteinSim = Compile[{{nosA, _Integer}, {nosB, _Integer}, {qq, _Integer},\n    {steps, _Integer}, {every, _Integer}},\n   Module[{n = nosA + nosB, osc = Table[0, {nosA + nosB}], qa = qq,\n     res = Table[0, {Quotient[steps, every] + 1}], i = 1, j = 1, k = 1},\n    Do[i = RandomInteger[{1, nosA}]; osc[[i]] = osc[[i]] + 1, {qq}];\n    res[[1]] = qa;\n    Do[\n     i = RandomInteger[{1, n}];\n     If[osc[[i]] > 0,\n      j = RandomInteger[{1, n}];\n      osc[[i]] = osc[[i]] - 1; osc[[j]] = osc[[j]] + 1;\n      If[i <= nosA, qa = qa - 1;]; If[j <= nosA, qa = qa + 1;];];\n     If[Mod[s, every] == 0, k = k + 1; res[[k]] = qa;],\n     {s, steps}];\n    res]];", "Input"],
+
+Cell["SeedRandom[5];\nevery = 20;\ntraj = einsteinSim[na, nb, qt, 40000, every];\ntt = N[Range[0, Length[traj] - 1] every/1000];\nteq = tEin[na + nb, qt];\nGraphicsRow[{\n  ListLinePlot[{Transpose[{tt, tEin[na, traj]}], Transpose[{tt, tEin[nb, qt - traj]}]},\n   PlotStyle -> {Red, Blue}, PlotLegends -> {\"T_A\", \"T_B\"}, PlotRange -> All,\n   Epilog -> {Black, Dashed, Line[{{0, teq}, {Max[tt], teq}}]},\n   FrameLabel -> {\"qadamlar san\:0131, \:00d71000\", \"kT/\:03b5\"}, PlotLabel -> \"Temperaturalar\"],\n  ListLinePlot[Transpose[{tt, lnOmega[na, traj] + lnOmega[nb, qt - traj]}],\n   PlotStyle -> Black, PlotRange -> All,\n   Epilog -> {Red, Dashed, Line[{{0, Max[lt]}, {Max[tt], Max[lt]}}]},\n   FrameLabel -> {\"qadamlar san\:0131, \:00d71000\", \"S/k\"},\n   PlotLabel -> \"Tol\:0131q entropiyan\:0131\:0144 \:00f3siwi (q\:0131z\:0131l \:2014 S_max)\"]}, ImageSize -> 950]", "Input"],
+
+Cell["Print[\"Te\:0144 salmaql\:0131qta \:27e8q_A\:27e9 = \", Mean[N[Drop[traj, Quotient[Length[traj], 2]]]],\n  \";   kT_te\:0144/\:03b5 = \", teq];", "Input"],
+
+Cell["5. Entropiyan\:0131\:0144 \:00f3zgerisin esaplaw", "Section"],
+
+Cell["5.1. Entropiya \:2014 hal funkciyas\:0131", "Subsection"],
+
+Cell["1 mol eki atoml\:0131 ideal gaz (C_V = 5R/2) 1-haldan (T\:2081 = 300 K, V\:2081 = 10 l) 2-hal\:01f5a (T\:2082 = 600 K, V\:2082 = 30 l) \:00fash h\:00e1r q\:0131yl\:0131 jol menen \:00f3tedi: a) izoxora (V\:2081) + izoterma (T\:2082); b) izoterma (T\:2081) + izoxora (V\:2082); c) p\:2013V diagrammas\:0131nda tuwr\:0131 s\:0131z\:0131q (sanl\:0131 integrallaw). \:03b4Q = \:03bd C_V dT + p dV.", "Text"],
+
+Cell["dSideal[nu_, cv_, t1_, v1_, t2_, v2_] := nu cv Log[t2/t1] + nu rGas Log[v2/v1];\nnu = 1.; cv = 2.5 rGas;\ntI = 300.; vI = 10.*^-3; tII = 600.; vII = 30.*^-3;\npI = nu rGas tI/vI; pII = nu rGas tII/vII;\nqa = nu cv (tII - tI) + nu rGas tII Log[vII/vI];\nqb = nu rGas tI Log[vII/vI] + nu cv (tII - tI);\ndsa = nu cv Log[tII/tI] + nu rGas Log[vII/vI];\ndsb = nu rGas Log[vII/vI] + nu cv Log[tII/tI];\nvS[s_] := vI + (vII - vI) s;  pS[s_] := pI + (pII - pI) s;  tS[s_] := pS[s] vS[s]/(nu rGas);\ndqds[s_] := nu cv tS'[s] + pS[s] vS'[s];\nqc = NIntegrate[dqds[s], {s, 0, 1}];\ndsc = NIntegrate[dqds[s]/tS[s], {s, 0, 1}];\nTableForm[{{\"a\", qa, dsa}, {\"b\", qb, dsb}, {\"c\", qc, dsc},\n  {\"formula\", \"\:2014\", dSideal[nu, cv, tI, vI, tII, vII]}},\n TableHeadings -> {None, {\"jol\", \"Q, J\", \"\:0394S = \:222b\:03b4Q/T, J/K\"}}]", "Input"],
+
+Cell["Juwmaq: Q joldan \:01f5\:00e1rezli, al \:0394S \:01f5\:00e1rezsiz \:2014 entropiya hal funkciyas\:0131.", "Text"],
+
+Cell["Legended[\n Show[\n  ParametricPlot[{1000 vS[s], pS[s]/1000}, {s, 0, 1}, PlotStyle -> Darker[Green]],\n  Plot[{nu rGas tII/(v/1000)/1000, nu rGas tI/(v/1000)/1000}, {v, 1000 vI, 1000 vII},\n   PlotStyle -> {Red, Blue}],\n  Graphics[{Red, Line[{{1000 vI, pI/1000}, {1000 vI, nu rGas tII/vI/1000}}],\n    Blue, Line[{{1000 vII, nu rGas tI/vII/1000}, {1000 vII, pII/1000}}],\n    Black, PointSize[Large], Point[{{1000 vI, pI/1000}, {1000 vII, pII/1000}}],\n    Text[\"1\", {1000 vI, pI/1000}, {-2, 0}], Text[\"2\", {1000 vII, pII/1000}, {-2, 0}]}],\n  PlotRange -> All, AspectRatio -> 0.75, Frame -> True, ImageSize -> 500,\n  FrameLabel -> {\"V, l\", \"p, kPa\"}, PlotLabel -> \"1\:21922 \:00f3tiwdi\:0144 \:00fash jol\:0131\"],\n LineLegend[{Red, Blue, Darker[Green]},\n  {\"a) izoxora + izoterma\", \"b) izoterma + izoxora\", \"c) tuwr\:0131 s\:0131z\:0131q\"}]]", "Input"],
+
+Cell["5.2. Karno cikli: p\:2013V h\:00e1m T\:2013S diagrammalar\:0131", "Subsection"],
+
+Cell["th = 500.; tc = 300.; gam = 1 + rGas/cv;\nv1c = 1.*^-3; v2c = 3.*^-3;\nv3c = v2c (th/tc)^(1/(gam - 1)); v4c = v1c (th/tc)^(1/(gam - 1));\nqh = nu rGas th Log[v2c/v1c]; qcold = nu rGas tc Log[v3c/v4c];\nPrint[\"Q_q = \", qh, \" J,  Q_s = \", qcold, \" J,  \:03b7 = 1 - Q_s/Q_q = \", 1 - qcold/qh,\n  \"  (1 - T_s/T_q = \", 1 - tc/th, \")\"];\nPrint[\"\:222e\:03b4Q/T = Q_q/T_q - Q_s/T_s = \", qh/th - qcold/tc, \" J/K\"];\nsB = nu rGas Log[v2c/v1c];\nGraphicsRow[{\n  Show[\n   LogLogPlot[nu rGas th/v, {v, v1c, v2c}, PlotStyle -> Red],\n   LogLogPlot[nu rGas th/v2c (v2c/v)^gam, {v, v2c, v3c}, PlotStyle -> Darker[Green]],\n   LogLogPlot[nu rGas tc/v, {v, v4c, v3c}, PlotStyle -> Blue],\n   LogLogPlot[nu rGas tc/v4c (v4c/v)^gam, {v, v1c, v4c}, PlotStyle -> Darker[Green]],\n   PlotRange -> All, FrameLabel -> {\"V, m\:00b3\", \"p, Pa\"},\n   PlotLabel -> \"Karno cikli: p\:2013V (log. shkala)\"],\n  Graphics[{Opacity[0.4], Yellow, Rectangle[{0, tc}, {sB, th}],\n    LightBlue, Rectangle[{0, 0}, {sB, tc}], Opacity[1], Black, Thick,\n    Line[{{0, th}, {sB, th}, {sB, tc}, {0, tc}, {0, th}}],\n    Text[\"A = Q_q \:2212 Q_s\", {sB/2, (th + tc)/2}], Text[\"Q_s\", {sB/2, tc/2}]},\n   Frame -> True, AspectRatio -> 0.75, GridLines -> Automatic,\n   FrameLabel -> {\"S \:2212 S\:2080, J/K\", \"T, K\"}, PlotRange -> {{-0.5, sB + 0.5}, {0, 1.15 th}},\n   PlotLabel -> \"Karno cikli: T\:2013S diagrammas\:0131\"]}, ImageSize -> 950]", "Input"],
+
+Cell["5.3. \:00c1meliy m\:0131sallar", "Subsection"],
+
+Cell["cIce = 2100.; lam = 3.34*^5; tZero = 273.15;\ntMix = (353.15 + 293.15)/2;\nmi = 0.1; mw = 1.; tw = 323.15;\ntFin = (mw cw tw + mi cw tZero - mi lam)/((mw + mi) cw);\nexamples = {\n   {\"1 mol gaz, izoterma, V\:21922V\", rGas Log[2.]},\n   {\"1 mol N\:2082, izobara, 300\:2192600 K\", 3.5 rGas Log[2.]},\n   {\"1 kg suw, 20\:219280 \:00b0C\", cw Log[353.15/293.15]},\n   {\"1 kg muz eriydi, 0 \:00b0C\", lam/tZero},\n   {\"1 kg 80 \:00b0C + 1 kg 20 \:00b0C suw\", cw Log[tMix/353.15] + cw Log[tMix/293.15]},\n   {\"0,1 kg muz + 1 kg suw (50 \:00b0C)\",\n    mi lam/tZero + mi cw Log[tFin/tZero] + mw cw Log[tFin/tw]},\n   {\"Q = 1 kJ: 400 K \:2192 300 K\", 1000./300. - 1000./400.},\n   {\"1 mol gaz bosl\:0131qqa, V\:21923V\", rGas Log[3.]}};\nTableForm[examples, TableHeadings -> {None, {\"process\", \"\:0394S, J/K\"}}]", "Input"],
+
+Cell["Print[\"6-m\:0131salda aq\:0131r\:01f5\:0131 temperatura t_f = \", tFin - tZero, \" \:00b0C\"];\nBarChart[Reverse[examples[[All, 2]]], BarOrigin -> Left, ScalingFunctions -> \"Log\",\n ChartLabels -> Placed[Reverse[examples[[All, 1]]], Before], LabelingFunction -> After,\n ChartStyle -> Reverse[Join[ConstantArray[RGBColor[0.2, 0.45, 0.75], 4],\n    ConstantArray[RGBColor[0.85, 0.2, 0.2], 4]]], ImageSize -> 700,\n PlotLabel -> \"\:0394S, J/K: k\:00f3k \:2014 s\:0131rtq\:0131 derek penen j\:0131ll\:0131l\:0131q almas\:0131w, q\:0131z\:0131l \:2014 izolyaciyalan\:01f5an sistemada\:01f5\:0131 qayt\:0131ms\:0131z process\"]", "Input"],
+
+Cell["6. Taps\:0131rmalar h\:00e1m qada\:01f5alaw sorawlar\:0131", "Section"],
+
+Cell["Taps\:0131rmalar", "Subsection"],
+
+Cell["Variant boy\:0131nsha N b\:00f3lekshe ush\:0131n W(n) h\:00e1m S(n) = k ln W(n) grafiklerin d\:00fazi\:0144. S_max-t\:0131 N k ln 2 menen sal\:0131st\:0131r\:0131\:0144. Barl\:0131q b\:00f3lekshelerdi\:0144 bir yar\:0131mda bol\:0131w itimall\:0131\:01f5\:0131n tab\:0131\:0144. Stirling formulas\:0131n\:0131\:0144 q\:00e1tesin bahala\:0144.", "Item"],
+
+Cell["Erenfest modelinde N = 10, 100, 1000 ush\:0131n n(t) h\:00e1m S(t) grafiklerin al\:0131\:0144. Te\:0144 salmaql\:0131q \:00e1tirap\:0131nda\:01f5\:0131 fluktuaciyalard\:0131\:0144 \:03c3 \:2248 \:221aN/2 n\:0131zam\:0131na boys\:0131natu\:01f5\:0131n\:0131n tekseri\:0144.", "Item"],
+
+Cell["Gazd\:0131\:0144 bosl\:0131qqa ke\:0144eyiwin modellestiri\:0144. \:0394S(t)-n\:0131 al\:0131\:0144 h\:00e1m N k ln 2 menen sal\:0131st\:0131r\:0131\:0144. Uyash\:0131qlar san\:0131n (mx \:00d7 my) \:00f3zgertip, n\:00e1tiyjeni\:0144 qalay \:00f3zgeretu\:01f5\:0131n\:0131n talq\:0131la\:0144. Variant boy\:0131nsha \:03bd mol gaz V\:2081-den V\:2082 = r\:00b7V\:2081 ge shekem bosl\:0131qqa ke\:0144eygendegi \:0394S-ti esapla\:0144.", "Item"],
+
+Cell["Aralas\:0131w processin modellestiri\:0144; x_A-n\:0131 \:00f3zgertip \:0394S_aral(x_A) baylan\:0131sl\:0131l\:0131\:01f5\:0131n al\:0131\:0144 h\:00e1m teoriya menen sal\:0131st\:0131r\:0131\:0144. Birdey gazlar ush\:0131n n\:00e1tiyjeni t\:00fasindiri\:0144 (Gibbs paradoks\:0131). Variant boy\:0131nsha \:03bd_A h\:00e1m \:03bd_B mol gazlard\:0131\:0144 aralas\:0131w entropiyas\:0131n esapla\:0144.", "Item"],
+
+Cell["Variant boy\:0131nsha m\:2081 kg suw (t\:2081) h\:00e1m m\:2082 kg suw (t\:2082) aralasqanda aq\:0131r\:01f5\:0131 temperaturan\:0131 h\:00e1m \:0394S-ti esapla\:0144. \:03ba-n\:0131 \:00f3zgertip, \:0394S-ti\:0144 \:03ba-\:01f5a \:01f5\:00e1rezsiz ekenin k\:00f3rseti\:0144. Eynshteyn modelinde N_A, N_B, q parametrlerin \:00f3zgertip te\:0144 salmaql\:0131q hald\:0131 tab\:0131\:0144.", "Item"],
+
+Cell["Entropiyan\:0131\:0144 hal funkciyas\:0131 ekenin \:00f3z ta\:0144la\:01f5an 1 h\:00e1m 2 hallar\:0131 ush\:0131n \:00fash jol boy\:0131nsha tekseri\:0144. Karno ciklini\:0144 T\:2013S diagrammas\:0131n d\:00fazi\:0144.", "Item"],
+
+Cell["Variantlar kestesi", "Subsection"],
+
+Cell["variant[k_] := <|\"N\" -> 40 + 10 k, \"\:03bd, mol\" -> 0.5 k, \"V\:2082/V\:2081\" -> 1.5 + 0.5 Mod[k - 1, 5],\n   \"\:03bd_A\" -> 1 + Mod[k - 1, 3], \"\:03bd_B\" -> 1 + Mod[k - 1, 4], \"m\:2081, kg\" -> 0.5 + 0.1 k,\n   \"t\:2081, \:00b0C\" -> 60 + 2 k, \"m\:2082, kg\" -> 1.5 - 0.05 k, \"t\:2082, \:00b0C\" -> 10 + k|>;\nTableForm[Table[Values[variant[k]], {k, 12}],\n TableHeadings -> {Range[12], Keys[variant[1]]}]", "Input"],
+
+Cell["(* Oq\:0131t\:0131wsh\:0131 ush\:0131n: k-variant n\:00e1tiyjelerin tekseriw *)\ncheckVariant[k_] := Module[{p = variant[k], nn, lnw, ds2, na1, nb1, xa1, ds3, t1, t2, tfin, ds4},\n  nn = p[\"N\"]; lnw = lnW[nn, Quotient[nn, 2]];\n  Print[\"1) N = \", nn, \":  W_max = \", ScientificForm[Exp[lnw], 5], \",  S_max/k = \", lnw,\n   \",  N ln 2 = \", nn Log[2.], \",  P(n = N) = \", ScientificForm[2.^-nn, 4]];\n  ds2 = p[\"\:03bd, mol\"] rGas Log[p[\"V\:2082/V\:2081\"]];\n  Print[\"3) \:03bd = \", p[\"\:03bd, mol\"], \" mol, V\:2082/V\:2081 = \", p[\"V\:2082/V\:2081\"], \":  \:0394S = \", ds2, \" J/K\"];\n  na1 = p[\"\:03bd_A\"]; nb1 = p[\"\:03bd_B\"]; xa1 = na1/(na1 + nb1);\n  ds3 = -rGas (na1 Log[N[xa1]] + nb1 Log[N[1 - xa1]]);\n  Print[\"4) \:03bd_A = \", na1, \", \:03bd_B = \", nb1, \" mol:  x_A = \", N[xa1], \",  \:0394S_aral = \", ds3, \" J/K\"];\n  t1 = p[\"t\:2081, \:00b0C\"] + 273.15; t2 = p[\"t\:2082, \:00b0C\"] + 273.15;\n  tfin = (p[\"m\:2081, kg\"] t1 + p[\"m\:2082, kg\"] t2)/(p[\"m\:2081, kg\"] + p[\"m\:2082, kg\"]);\n  ds4 = p[\"m\:2081, kg\"] cw Log[tfin/t1] + p[\"m\:2082, kg\"] cw Log[tfin/t2];\n  Print[\"5) t_f = \", tfin - 273.15, \" \:00b0C,  \:0394S = \", ds4, \" J/K\"]];\ncheckVariant[7]", "Input"],
+
+Cell["Qada\:01f5alaw sorawlar\:0131", "Subsection"],
+
+Cell["Makrohal h\:00e1m mikrohal degen ne? Termodinamikal\:0131q itimall\:0131q neni a\:0144latad\:0131?", "Item"],
+
+Cell["Boltsman formulas\:0131n jaz\:0131\:0144. Nege entropiya W-n\:0131\:0144 logarifmine proporcional?", "Item"],
+
+Cell["Termodinamikan\:0131\:0144 ekinshi baslamas\:0131n\:0131\:0144 Klauzius, Tomson (Kelvin) h\:00e1m statistikal\:0131q tuj\:0131r\:0131mlar\:0131n ayt\:0131\:0144.", "Item"],
+
+Cell["Nege makroskopiyal\:0131q processler qayt\:0131ms\:0131z, al mexanika n\:0131zamlar\:0131 qayt\:0131ml\:0131? (Loshmidt h\:00e1m Tsermelo paradokslar\:0131)", "Item"],
+
+Cell["Gazd\:0131\:0144 bosl\:0131qqa ke\:0144eyiwinde Q = 0. Nege entropiya \:00f3sedi?", "Item"],
+
+Cell["Gibbs paradoks\:0131 nede? Ol qalay sheshiledi?", "Item"],
+
+Cell["Nege j\:0131ll\:0131l\:0131q \:00f3z-\:00f3zinen salq\:0131n deneden \:0131ss\:0131 denege \:00f3tpeydi? Mikroskopiyal\:0131q t\:00fasindirme beri\:0144 (Eynshteyn modeli).", "Item"],
+
+Cell["Kishi sistemalarda (N ~ 10) ekinshi baslama or\:0131nlanad\:0131 ma? Fluktuaciyalar haqq\:0131nda ne ayt\:0131w\:01f5a bolad\:0131?", "Item"],
+
+Cell["Entropiyan\:0131\:0144 hal funkciyas\:0131 ekenin qalay d\:00e1lillewge bolad\:0131?", "Item"],
+
+Cell["T\:2013S diagrammas\:0131nda maydan neni a\:0144latad\:0131?", "Item"]
+},
+WindowSize->{1150, 850},
+WindowMargins->{{Automatic, 40}, {Automatic, 20}},
+Magnification->1.,
+StyleDefinitions->"Default.nb"
+]

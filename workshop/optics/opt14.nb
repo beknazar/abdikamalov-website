@@ -1,0 +1,131 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["14-kompyuterlik praktikum", "Title"],
+
+Cell["Jaqt\:0131l\:0131qt\:0131\:0144 jut\:0131l\:0131w\:0131 h\:00e1m shash\:0131raw\:0131", "Subtitle"],
+
+Cell["\:00abOptika\:00bb kurs\:0131. Bugher\:2013Lambert\:2013Ber n\:0131zam\:0131; jut\:0131l\:0131w koefficientin h\:00e1m eritpelerdi\:0144 konsentraciyas\:0131n an\:0131qlaw; Reley shash\:0131raw\:0131 h\:00e1m on\:0131\:0144 tolq\:0131n uz\:0131nl\:0131\:01f5\:0131na baylan\:0131sl\:0131l\:0131\:01f5\:0131.", "Text"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+
+Cell["\:2022 Bugher\:2013Lambert\:2013Ber n\:0131zam\:0131n kompyuterlik modellestiriw arqal\:0131 \:00fayreniw;\n\:2022 \:00f3lshew n\:00e1tiyjeleri boy\:0131nsha jut\:0131l\:0131w koefficientin e\:0144 kishi kvadratlar us\:0131l\:0131 menen an\:0131qlaw;\n\:2022 kalibrovka (d\:00e1rejelew) iymekligi j\:00e1rdeminde eritpe konsentraciyas\:0131n an\:0131qlaw;\n\:2022 jut\:0131l\:0131w spektri h\:00e1m eritpe re\:0144i aras\:0131nda\:01f5\:0131 baylan\:0131st\:0131 t\:00fasiniw;\n\:2022 Reley shash\:0131raw\:0131n\:0131\:0144 1/\:03bb\:2074 n\:0131zam\:0131n, m\:00fayeshlik b\:00f3listiriliwin h\:00e1m polyarizaciyas\:0131n \:00fayreniw; aspann\:0131\:0144 k\:00f3k re\:0144in h\:00e1m k\:00fan bat\:0131w\:0131n\:0131\:0144 q\:0131z\:0131l re\:0144in t\:00fasindiriw.", "Text"],
+
+Cell["Q\:0131sqasha teoriya", "Section"],
+
+Cell["Jaqt\:0131l\:0131qt\:0131\:0144 jut\:0131l\:0131w\:0131", "Subsection"],
+
+Cell["Jaqt\:0131l\:0131q zat arqal\:0131 \:00f3tkende on\:0131\:0144 energiyas\:0131n\:0131\:0144 bir b\:00f3legi zat t\:00e1repinen jut\:0131lad\:0131 (basqa t\:00fardegi energiya\:01f5a, k\:00f3binese j\:0131ll\:0131l\:0131qqa aylanad\:0131), al bir b\:00f3legi h\:00e1r t\:00farli ba\:01f5\:0131tlar\:01f5a shash\:0131rayd\:0131. N\:00e1tiyjede tuwr\:0131 \:00f3tken jaqt\:0131l\:0131qt\:0131\:0144 intensivligi kemeyedi.", "Text"],
+
+Cell["Bugher n\:0131zam\:0131: qal\:0131\:0144l\:0131\:01f5\:0131 x bol\:01f5an bir tekli qatlamnan \:00f3tken jaqt\:0131l\:0131qt\:0131\:0144 intensivligi\n        I = I\:2080\:00b7exp(\:2212\:03b1x),\nbunda \:03b1 \:2014 jut\:0131l\:0131wd\:0131\:0144 s\:0131z\:0131ql\:0131 (natural) koefficienti, sm\:207b\:00b9. Intensivlik e m\:00e1rte kemeyetu\:01f5\:0131n qal\:0131\:0144l\:0131q x_e = 1/\:03b1, eki m\:00e1rte kemeyetu\:01f5\:0131n qal\:0131\:0144l\:0131q x_\:00bd = ln2/\:03b1.", "Text"],
+
+Cell["Ber n\:0131zam\:0131: m\:00f3lsheri kishi eritpelerde jut\:0131l\:0131w koefficienti jut\:0131wsh\:0131 molekulalard\:0131\:0144 konsentraciyas\:0131na proporcional: \:03b1 = \:03c7c.", "Text"],
+
+Cell["Bugher\:2013Lambert\:2013Ber n\:0131zam\:0131 (onl\:0131q logarifm arqal\:0131):\n        I = I\:2080\:00b710^(\:2212\:03b5cl),     D = lg(I\:2080/I) = \:03b5cl,     T = I/I\:2080,     D = \:2212lg T,\nbunda \:03b5 \:2014 molyar jut\:0131l\:0131w (ekstinkciya) koefficienti, l/(mol\:00b7sm); c \:2014 konsentraciya, mol/l; l \:2014 kyuvetan\:0131\:0144 qal\:0131\:0144l\:0131\:01f5\:0131, sm; D \:2014 optikal\:0131q t\:0131\:01f5\:0131zl\:0131q; T \:2014 \:00f3tkiziw koefficienti. Baylan\:0131s: \:03b1 = \:03b5c\:00b7ln10 \:2248 2,303\:03b5c.", "Text"],
+
+Cell["Reley shash\:0131raw\:0131", "Subsection"],
+
+Cell["\:00d3lshemi tolq\:0131n uz\:0131nl\:0131\:01f5\:0131nan \:00e1dewir kishi (a \:2272 0,1\:03bb) b\:00f3leksheler h\:00e1m t\:0131\:01f5\:0131zl\:0131q fluktuaciyalar\:0131 t\:00e1repinen shash\:0131ra\:01f5an jaqt\:0131l\:0131qt\:0131\:0144 intensivligi\n        I_sh \:221d 1/\:03bb\:2074.\nPolyarizaciyalanba\:01f5an jaqt\:0131l\:0131q ush\:0131n m\:00fayeshlik b\:00f3listiriliw I(\:03b8) \:221d 1 + cos\:00b2\:03b8, shash\:0131ra\:01f5an jaqt\:0131l\:0131qt\:0131\:0144 polyarizaciya d\:00e1rejesi P(\:03b8) = sin\:00b2\:03b8/(1 + cos\:00b2\:03b8).\nAtmosferan\:0131\:0144 Reley optikal\:0131q qal\:0131\:0144l\:0131\:01f5\:0131 (te\:0144iz q\:00e1ddinde, vertikal ba\:01f5\:0131tta): \:03c4(\:03bb) \:2248 0,0088\:00b7\:03bb^(\:22124,05), \:03bb \:2014 mkm. Atmosfera arqal\:0131 \:00f3tken tuwr\:0131 Quyash nur\:0131: I = I\:2080\:00b7exp(\:2212\:03c4m), m \:2014 hawa massas\:0131.", "Text"],
+
+Cell["0. Baslan\:01f5\:0131sh sazlawlar h\:00e1m funkciyalar", "Section"],
+
+Cell["ClearAll[\"Global`*\"];\nScan[SetOptions[#, Frame -> True, GridLines -> Automatic,\n    GridLinesStyle -> Directive[GrayLevel[0.85]], ImageSize -> 420,\n    BaseStyle -> {FontSize -> 12}] &,\n  {Plot, ListPlot, ListLinePlot, LogPlot, LogLogPlot, ListLogLogPlot}];", "Input"],
+
+Cell["J\:00e1rdemshi funkciyalar: tolq\:0131n uz\:0131nl\:0131\:01f5\:0131n\:0131\:0144 re\:0144i, spektrdi\:0144 ortasha (sapal\:0131q) re\:0144i, Bugher h\:00e1m Bugher\:2013Lambert\:2013Ber n\:0131zamlar\:0131, Plank funkciyas\:0131 (Quyash spektrini\:0144 modeli), Reley optikal\:0131q qal\:0131\:0144l\:0131\:01f5\:0131 h\:00e1m hawa massas\:0131 (Kasten\:2013Yang formulas\:0131).", "Text"],
+
+Cell["tolqinReni[lam_] := ColorData[\"VisibleSpectrum\"][Clip[lam, {380, 750}]];\nspektrReni[lams_List, w_List, ref_ : None] := Module[{rgb, cl, c0},\n   rgb = (List @@ ColorConvert[tolqinReni[#], \"RGB\"])[[1 ;; 3]] & /@ lams;\n   cl = (w . rgb)/Total[w];\n   If[ref =!= None, c0 = (ref . rgb)/Total[ref]; cl = cl/c0];\n   RGBColor @@ (cl/Max[cl])];\nbouguer[i0_, \:03b1_, x_] := i0 Exp[-\:03b1 x];\nblb[i0_, \:03b5_, c_, l_] := i0 10^(-\:03b5 c l);\nplanck[lamNm_, temp_ : 5778.] := Module[{h = 6.626*^-34, cs = 2.998*^8,\n    kb = 1.381*^-23, lm = lamNm 10.^-9},\n   1/(lm^5 (Exp[h cs/(lm kb temp)] - 1))];\ntauReley[lamNm_] := 0.0088 (lamNm/1000.)^-4.05;\nhawaMassasi[z_] := 1/(Cos[z Degree] + 0.50572 (96.07995 - z)^-1.6364);\nlamGrid = Range[380., 750., 2.];", "Input"],
+
+Cell["1-taps\:0131rma. Bugher n\:0131zam\:0131", "Section"],
+
+Cell["H\:00e1r q\:0131yl\:0131 jut\:0131l\:0131w koefficientleri ush\:0131n I/I\:2080 qatnas\:0131n\:0131\:0144 qatlam qal\:0131\:0144l\:0131\:01f5\:0131na baylan\:0131sl\:0131l\:0131\:01f5\:0131n s\:0131z\:0131\:0144. Yar\:0131m logarifmlik masshtabta baylan\:0131sl\:0131l\:0131q tuwr\:0131 s\:0131z\:0131qqa aylanatu\:01f5\:0131n\:0131n k\:00f3rseti\:0144.", "Text"],
+
+Cell["alfalar = {0.5, 1., 2., 4.};\nlegA = (\"\:03b1 = \" <> ToString[#] <> \" sm\:207b\:00b9\") & /@ alfalar;\nGraphicsRow[{\n  Plot[Evaluate[bouguer[1, #, x] & /@ alfalar], {x, 0, 3},\n   PlotRange -> {0, 1.02}, PlotLegends -> legA,\n   FrameLabel -> {\"Qatlam qal\:0131\:0144l\:0131\:01f5\:0131 x, sm\", \"I/I\:2080\"},\n   PlotLabel -> \"Intensivlikti\:0144 qal\:0131\:0144l\:0131qqa baylan\:0131sl\:0131l\:0131\:01f5\:0131\",\n   Epilog -> {Gray, Dashed, Line[{{0, 1/E}, {3, 1/E}}],\n     Text[\"I/I\:2080 = 1/e\", {2.5, 1/E + 0.05}]}],\n  LogPlot[Evaluate[bouguer[1, #, x] & /@ alfalar], {x, 0, 3},\n   PlotLegends -> legA,\n   FrameLabel -> {\"Qatlam qal\:0131\:0144l\:0131\:01f5\:0131 x, sm\", \"I/I\:2080 (log shkala)\"},\n   PlotLabel -> \"Yar\:0131m logarifmlik masshtab\"]}, ImageSize -> 950]", "Input"],
+
+Cell["TableForm[{#, 1./#, Log[2.]/#} & /@ alfalar,\n TableHeadings -> {None, {\"\:03b1, sm\:207b\:00b9\", \"x_e = 1/\:03b1, sm\", \"x_\:00bd = ln2/\:03b1, sm\"}}]", "Input"],
+
+Cell["Interaktiv modeller: \:03b1 h\:00e1m qatlamn\:0131\:0144 maksimal qal\:0131\:0144l\:0131\:01f5\:0131n \:00f3zgertip, intensivlikti\:0144 eki m\:00e1rte kemeyetu\:01f5\:0131n qal\:0131\:0144l\:0131\:01f5\:0131n baqla\:0144.", "Text"],
+
+Cell["Manipulate[\n Plot[bouguer[1, \:03b1, x], {x, 0, xm}, PlotRange -> {0, 1.05},\n  FrameLabel -> {\"x, sm\", \"I/I\:2080\"},\n  PlotLabel -> Row[{\"x_\:00bd = ln2/\:03b1 = \", NumberForm[Log[2.]/\:03b1, 3], \" sm\"}],\n  Epilog -> {Red, Dashed,\n    Line[{{Log[2.]/\:03b1, 0}, {Log[2.]/\:03b1, 0.5}, {0, 0.5}}]}, ImageSize -> 480],\n {{\:03b1, 1., \"\:03b1, sm\:207b\:00b9\"}, 0.1, 5, Appearance -> \"Labeled\"},\n {{xm, 3., \"x_max, sm\"}, 1, 10, Appearance -> \"Labeled\"},\n SaveDefinitions -> True]", "Input"],
+
+Cell["2-taps\:0131rma. Jut\:0131l\:0131w koefficientin \:00f3lshew n\:00e1tiyjeleri boy\:0131nsha an\:0131qlaw", "Section"],
+
+Cell["Qal\:0131\:0144l\:0131qlar\:0131 h\:00e1r q\:0131yl\:0131 plastinkalar arqal\:0131 \:00f3tken jaqt\:0131l\:0131qt\:0131\:0144 intensivligi \:00ab\:00f3lshengen\:00bb (2 % tos\:0131nnan q\:00e1telik penen modellestirilgen). ln(I\:2080/I) = \:03b1x baylan\:0131sl\:0131l\:0131\:01f5\:0131n e\:0144 kishi kvadratlar us\:0131l\:0131 menen approksimaciyalap, \:03b1-n\:0131 tab\:0131\:0144. N\:00e1tiyjeni s\:0131z\:0131qs\:0131z approksimaciya I = I\:2080\:00b7exp(\:2212\:03b1x) penen sal\:0131st\:0131r\:0131\:0144.", "Text"],
+
+Cell["SeedRandom[14];\ni0 = 100.; \:03b1Haq = 1.35;\nxs = Range[0.2, 2.0, 0.2];\nints = bouguer[i0, \:03b1Haq, xs] (1 + 0.02 RandomVariate[NormalDistribution[], Length[xs]]);\nTableForm[Transpose[{xs, ints, Log[i0/ints]}],\n TableHeadings -> {None, {\"x, sm\", \"I, s.b.\", \"ln(I\:2080/I)\"}}]", "Input"],
+
+Cell["lm = LinearModelFit[Transpose[{xs, Log[i0/ints]}], {x}, x,\n   IncludeConstantBasis -> False];\n\:03b1Fit = lm[\"BestFitParameters\"][[1]]; \:03b4\:03b1 = lm[\"ParameterErrors\"][[1]];\nPrint[\"(a) S\:0131z\:0131ql\:0131 regressiya: \:03b1 = \", NumberForm[\:03b1Fit, 5], \" \:00b1 \",\n  NumberForm[\:03b4\:03b1, 2], \" sm\:207b\:00b9\"];\nnlm = NonlinearModelFit[Transpose[{xs, ints}], a0 Exp[-a1 x], {{a0, 90.}, {a1, 1.}}, x];\nPrint[\"(b) S\:0131z\:0131qs\:0131z approksimaciya: I\:2080 = \", NumberForm[a0 /. nlm[\"BestFitParameters\"], 5],\n  \",  \:03b1 = \", NumberForm[a1 /. nlm[\"BestFitParameters\"], 5], \" sm\:207b\:00b9\"];\nPrint[\"Modeldegi \:00abhaq\:0131yq\:0131y\:00bb m\:00e1nis \:03b1 = \", \:03b1Haq, \" sm\:207b\:00b9;  sal\:0131st\:0131rmal\:0131 q\:00e1telik: \",\n  NumberForm[100 Abs[\:03b1Fit - \:03b1Haq]/\:03b1Haq, 3], \" %\"];", "Input"],
+
+Cell["GraphicsRow[{\n  Show[ListPlot[Transpose[{xs, ints}], PlotStyle -> PointSize[0.02]],\n   Plot[i0 Exp[-\:03b1Fit x], {x, 0, 2.1}, PlotStyle -> Red],\n   FrameLabel -> {\"x, sm\", \"I, s.b.\"}, PlotLabel -> \"I(x) baylan\:0131sl\:0131l\:0131\:01f5\:0131\",\n   PlotRange -> All],\n  Show[ListPlot[Transpose[{xs, Log[i0/ints]}], PlotStyle -> PointSize[0.02]],\n   Plot[lm[x], {x, 0, 2.1}, PlotStyle -> Red],\n   FrameLabel -> {\"x, sm\", \"ln(I\:2080/I)\"}, PlotLabel -> \"S\:0131z\:0131qlast\:0131r\:0131l\:01f5an grafik\",\n   PlotRange -> All]}, ImageSize -> 950]", "Input"],
+
+Cell["3-taps\:0131rma. Ber n\:0131zam\:0131. Kalibrovka iymekligi h\:00e1m konsentraciyan\:0131 an\:0131qlaw", "Section"],
+
+Cell["\:00dalgi: KMnO\:2084 eritpesi, \:03bb = 525 nm, kyuveta qal\:0131\:0144l\:0131\:01f5\:0131 l = 1 sm. Belgili konsentraciyal\:0131 standart eritpeler ush\:0131n \:00f3tkiziw koefficienti T \:00f3lshengen. D = \:2212lg T m\:00e1nislerin esaplap, D(c) kalibrovka tuwr\:0131s\:0131n d\:00fazi\:0144, \:03b5-n\:0131 tab\:0131\:0144 h\:00e1m \:00f3tkiziw koefficienti T_x = 0,42 bol\:01f5an belgisiz eritpeni\:0144 konsentraciyas\:0131n an\:0131qla\:0144.", "Text"],
+
+Cell["SeedRandom[3];\n\:03b5Haq = 2450.; l = 1.;\nconcs = {0.5, 1., 1.5, 2., 2.5, 3.}*10^-4;\ntrs = 10^(-\:03b5Haq concs l) (1 + 0.01 RandomVariate[NormalDistribution[], Length[concs]]);\ndOpt = -Log10[trs];\nTableForm[Transpose[{concs 10^4, trs, dOpt}],\n TableHeadings -> {None, {\"c, 10\:207b\:2074 mol/l\", \"T\", \"D = \:2212lg T\"}}]", "Input"],
+
+Cell["kal = LinearModelFit[Transpose[{concs, dOpt}], c, c];\n{bK, kK} = kal[\"BestFitParameters\"];\n\:03b5Fit = kK/l;\nPrint[\"Kalibrovka tuwr\:0131s\:0131: D = \", NumberForm[kK, 5], \"\:00b7c + (\", NumberForm[bK, 3],\n  \"),   R\:00b2 = \", NumberForm[kal[\"RSquared\"], 6]];\nPrint[\"Molyar jut\:0131l\:0131w koefficienti: \:03b5 = \", Round[\:03b5Fit], \" l/(mol\:00b7sm)  (modelde \", \:03b5Haq, \")\"];\ntX = 0.42; dX = -Log10[tX]; cX = (dX - bK)/kK;\nPrint[\"Belgisiz \:00falgi: T = \", tX, \"  \:2192  D = \", NumberForm[dX, 4]];\nPrint[\"Izlenip at\:0131r\:01f5an konsentraciya: c_x = \", NumberForm[cX 10^4, 4], \"\:00b710\:207b\:2074 mol/l\"];\nPrint[\"Natural jut\:0131l\:0131w koefficienti: \:03b1 = 2,303\:00b7\:03b5\:00b7c = \", NumberForm[\:03b5Fit cX Log[10.], 4], \" sm\:207b\:00b9\"];", "Input"],
+
+Cell["GraphicsRow[{\n  Show[ListPlot[Transpose[{concs 10^4, dOpt}], PlotStyle -> PointSize[0.02]],\n   Plot[kal[cc 10^-4], {cc, 0, 3.3}],\n   Graphics[{Red, Dashed, Line[{{0, dX}, {cX 10^4, dX}, {cX 10^4, 0}}],\n     PointSize[0.03], Point[{cX 10^4, dX}]}],\n   PlotRange -> {{0, 3.3}, {0, 0.85}}, FrameLabel -> {\"c, 10\:207b\:2074 mol/l\", \"D\"},\n   PlotLabel -> \"Kalibrovka (d\:00e1rejelew) iymekligi\"],\n  Show[Plot[10^(-\:03b5Fit cc 10^-4 l), {cc, 0, 3.3}, PlotStyle -> Darker[Green]],\n   ListPlot[Transpose[{concs 10^4, trs}], PlotStyle -> PointSize[0.02]],\n   Graphics[{Red, PointSize[0.03], Point[{cX 10^4, tX}]}],\n   PlotRange -> {0, 1}, FrameLabel -> {\"c, 10\:207b\:2074 mol/l\", \"T = I/I\:2080\"},\n   PlotLabel -> \"\:00d3tkiziw koefficienti\"]}, ImageSize -> 950]", "Input"],
+
+Cell["Interaktiv model: \:03b5 h\:00e1m l parametrlerin \:00f3zgertip, T(c) h\:00e1m D(c) baylan\:0131sl\:0131l\:0131qlar\:0131n\:0131\:0144 \:00f3zgerisin baqla\:0144. Ne ush\:0131n \:00f3lshewdi D \:2248 0,2\:20130,8 aral\:0131\:01f5\:0131nda j\:00fargiziw maqsetke muwap\:0131q?", "Text"],
+
+Cell["Manipulate[\n GraphicsRow[{\n   Plot[10^(-\:03b5 cc 10^-4 ll), {cc, 0, 6}, PlotRange -> {0, 1},\n    FrameLabel -> {\"c, 10\:207b\:2074 mol/l\", \"T\"}, PlotLabel -> \"T(c)\"],\n   Plot[\:03b5 cc 10^-4 ll, {cc, 0, 6}, PlotRange -> {0, 3},\n    FrameLabel -> {\"c, 10\:207b\:2074 mol/l\", \"D\"}, PlotLabel -> \"D(c)\",\n    Epilog -> {Opacity[0.15], Green, Rectangle[{0, 0.2}, {6, 0.8}]}]},\n  ImageSize -> 850],\n {{\:03b5, 2450, \"\:03b5, l/(mol\:00b7sm)\"}, 500, 5000, Appearance -> \"Labeled\"},\n {{ll, 1, \"l, sm\"}, 0.1, 5, Appearance -> \"Labeled\"}]", "Input"],
+
+Cell["4-taps\:0131rma. Jut\:0131l\:0131w spektri h\:00e1m eritpe re\:0144i", "Section"],
+
+Cell["Jut\:0131l\:0131w jola\:01f5\:0131n Gauss funkciyas\:0131 menen modellestiremiz: \:03b5(\:03bb) = \:03b5_max\:00b7exp[\:2212(\:03bb\:2212\:03bb\:2080)\:00b2/(2\:03c3\:00b2)], \:03bb\:2080 = 525 nm, \:03c3 = 35 nm. H\:00e1r q\:0131yl\:0131 konsentraciyalar ush\:0131n \:00f3tkiziw spektrin T(\:03bb) = 10^(\:2212\:03b5(\:03bb)cl) esapla\:0144 h\:00e1m eritpeni\:0144 re\:0144in an\:0131qla\:0144. Eritpe jut\:0131l\:01f5an re\:0144ge qos\:0131msha re\:0144ge boyalad\:0131.", "Text"],
+
+Cell["\:03bb0 = 525.; \:03c3\:03bb = 35.; \:03b5Max = 2450.;\n\:03b5Spektr[lam_] := \:03b5Max Exp[-(lam - \:03bb0)^2/(2 \:03c3\:03bb^2)];\nkoncs = {0.5, 1.5, 3., 6.}*10^-4;\nlegC = (\"c = \" <> ToString[NumberForm[# 10^4, {2, 1}]] <> \"\:00b710\:207b\:2074 mol/l\") & /@ koncs;\nGraphicsRow[{\n  Plot[\:03b5Spektr[lam], {lam, 380, 750}, ColorFunction -> (tolqinReni[#1] &),\n   ColorFunctionScaling -> False, Filling -> Axis, PlotStyle -> Thick,\n   FrameLabel -> {\"\:03bb, nm\", \"\:03b5, l/(mol\:00b7sm)\"}, PlotLabel -> \"Jut\:0131l\:0131w jola\:01f5\:0131\"],\n  Plot[Evaluate[Table[10^(-\:03b5Spektr[lam] cc l), {cc, koncs}]], {lam, 380, 750},\n   PlotRange -> {0, 1.05}, PlotLegends -> legC,\n   FrameLabel -> {\"\:03bb, nm\", \"T(\:03bb)\"}, PlotLabel -> \"\:00d3tkiziw spektri\"]}, ImageSize -> 950]", "Input"],
+
+Cell["Row[Table[Column[{Graphics[{spektrReni[lamGrid, 10^(-\:03b5Spektr[lamGrid] cc l)],\n       Rectangle[{0, 0}, {1, 1.4}]}, ImageSize -> 80],\n    ToString[NumberForm[cc 10^4, {2, 1}]] <> \"\:00b710\:207b\:2074 mol/l\"}, Alignment -> Center],\n  {cc, koncs}], \"    \"]", "Input"],
+
+Cell["Interaktiv model: jut\:0131l\:0131w maksimum\:0131n\:0131\:0144 orn\:0131n h\:00e1m konsentraciyan\:0131 \:00f3zgertip, eritpe re\:0144ini\:0144 qalay \:00f3zgeretu\:01f5\:0131n\:0131n baqla\:0144.", "Text"],
+
+Cell["Manipulate[\n Module[{t},\n  t = 10^(-\:03b5Max Exp[-(lamGrid - lm0)^2/(2 \:03c3\:03bb^2)] cc 10^-4 l);\n  Row[{ListLinePlot[Transpose[{lamGrid, t}], PlotRange -> {0, 1.05},\n     FrameLabel -> {\"\:03bb, nm\", \"T(\:03bb)\"}, ImageSize -> 450,\n     PlotLabel -> \"\:00d3tkiziw spektri\"], \"   \",\n    Graphics[{spektrReni[lamGrid, t], Rectangle[{0, 0}, {1, 1.5}]}, ImageSize -> 110]}]],\n {{lm0, 525, \"\:03bb_max, nm\"}, 400, 700, Appearance -> \"Labeled\"},\n {{cc, 1.5, \"c, 10\:207b\:2074 mol/l\"}, 0.1, 10, Appearance -> \"Labeled\"},\n SaveDefinitions -> True]", "Input"],
+
+Cell["5-taps\:0131rma. Reley shash\:0131raw\:0131: 1/\:03bb\:2074 n\:0131zam\:0131, indikatrisa h\:00e1m polyarizaciya", "Section"],
+
+Cell["Plot[(700/lam)^4, {lam, 380, 750}, ColorFunction -> (tolqinReni[#1] &),\n ColorFunctionScaling -> False, Filling -> Axis, PlotStyle -> Thick,\n FrameLabel -> {\"\:03bb, nm\", \"I_sh(\:03bb)/I_sh(700 nm)\"}, PlotLabel -> \"Reley shash\:0131raw\:0131 \:221d \:03bb\:207b\:2074\"]", "Input"],
+
+Cell["TableForm[{#1, #2, NumberForm[(700./#2)^4, {4, 2}]} & @@@\n  {{\"k\:00falgin\", 400}, {\"k\:00f3k\", 450}, {\"jas\:0131l\", 530}, {\"sar\:0131\", 580},\n   {\"q\:0131z\:01f5\:0131lt sar\:0131\", 610}, {\"q\:0131z\:0131l\", 700}},\n TableHeadings -> {None, {\"Re\:0144\", \"\:03bb, nm\", \"I/I(700 nm)\"}}]\nPrint[\"K\:00f3k (450 nm) jaqt\:0131l\:0131q q\:0131z\:0131l\:01f5a (650 nm) qara\:01f5anda \",\n  NumberForm[(650./450)^4, 3], \" m\:00e1rte k\:00fashli shash\:0131rayd\:0131.\"];", "Input"],
+
+Cell["GraphicsRow[{\n  PolarPlot[{(1 + Cos[\:03b8]^2)/2, 1/2, Cos[\:03b8]^2/2}, {\:03b8, 0, 2 Pi},\n   PlotStyle -> {{Black, Thick}, {Blue, Dashed}, {Red, Dashed}},\n   PlotLegends -> {\"tol\:0131q: (1+cos\:00b2\:03b8)/2\", \"I\:22a5 (perpendikulyar)\", \"I\:2225 (parallel)\"},\n   PlotLabel -> \"M\:00fayeshlik b\:00f3listiriliw (indikatrisa)\", ImageSize -> 420],\n  Plot[Sin[\:03b8 Degree]^2/(1 + Cos[\:03b8 Degree]^2), {\:03b8, 0, 180},\n   PlotStyle -> Directive[Magenta, Thick], FrameLabel -> {\"Shash\:0131raw m\:00fayeshi \:03b8, \:00b0\", \"P(\:03b8)\"},\n   PlotLabel -> \"Polyarizaciya d\:00e1rejesi\"]}, ImageSize -> 950]", "Input"],
+
+Cell["\:03b8 = 90\:00b0 ba\:01f5\:0131t\:0131nda shash\:0131ra\:01f5an jaqt\:0131l\:0131q tol\:0131q s\:0131z\:0131ql\:0131 polyarizaciyalan\:01f5an (P = 1): t\:00fasiwshi tolq\:0131nn\:0131\:0144 elektr maydan\:0131 terbeltken dipol \:00f3z k\:00f3sheri boy\:0131nsha nurland\:0131rmayd\:0131.", "Text"],
+
+Cell["6-taps\:0131rma. Atmosferada shash\:0131raw: aspann\:0131\:0144 k\:00f3k re\:0144i h\:00e1m k\:00fan bat\:0131w\:0131", "Section"],
+
+Cell["Quyash spektrin T = 5778 K temperatural\:0131 absolyut qara dene spektri menen modellestiremiz. Tuwr\:0131 Quyash nur\:0131 atmosferadan \:00f3tkende I(\:03bb) = S(\:03bb)\:00b7exp(\:2212\:03c4(\:03bb)m) n\:0131zam\:0131 boy\:0131nsha \:00e1lsireydi, al shash\:0131ra\:01f5an (aspan) jaqt\:0131l\:0131\:01f5\:0131n\:0131\:0144 spektri S(\:03bb)\:00b7[1 \:2212 exp(\:2212\:03c4(\:03bb))] \:2248 S(\:03bb)\:00b7\:03c4(\:03bb) ~ \:03bb\:207b\:2074. Quyasht\:0131\:0144 h\:00e1r q\:0131yl\:0131 zenit m\:00fayeshleri ush\:0131n spektrlerdi h\:00e1m re\:0144lerdi sal\:0131st\:0131r\:0131\:0144.", "Text"],
+
+Cell["sS = planck[lamGrid]; tauG = tauReley[lamGrid];\nzenit = {0, 60, 80, 88};\nPrint[\"\:03c4(450 nm) = \", NumberForm[tauReley[450.], 4], \",   \:03c4(650 nm) = \", NumberForm[tauReley[650.], 4]];\nTableForm[{#, NumberForm[hawaMassasi[#], 4], NumberForm[Exp[-tauReley[450.] hawaMassasi[#]], 3],\n    NumberForm[Exp[-tauReley[650.] hawaMassasi[#]], 3]} & /@ zenit,\n TableHeadings -> {None, {\"z, \:00b0\", \"m\", \"T(450 nm)\", \"T(650 nm)\"}}]", "Input"],
+
+Cell["ListLinePlot[\n Append[Table[Transpose[{lamGrid, sS Exp[-tauG hawaMassasi[z]]/Max[sS]}], {z, zenit}],\n  Transpose[{lamGrid, sS/Max[sS]}]],\n PlotStyle -> Append[Table[{ColorData[97][i], Thick}, {i, 4}], {Black, Dashed}],\n PlotLegends -> Append[(\"z = \" <> ToString[#] <> \"\:00b0\") & /@ zenit, \"atmosferadan t\:0131sqar\:0131\"],\n PlotRange -> {0, 1.05}, FrameLabel -> {\"\:03bb, nm\", \"Sal\:0131st\:0131rmal\:0131 intensivlik\"},\n PlotLabel -> \"Atmosfera arqal\:0131 \:00f3tken tuwr\:0131 Quyash nur\:0131\", ImageSize -> 550]", "Input"],
+
+Cell["Row[Append[\n  Table[Column[{Graphics[{EdgeForm[Black], spektrReni[lamGrid, sS Exp[-tauG hawaMassasi[z]], sS],\n       Disk[]}, ImageSize -> 75], \"Quyash, z = \" <> ToString[z] <> \"\:00b0\"}, Alignment -> Center],\n   {z, zenit}],\n  Column[{Graphics[{spektrReni[lamGrid, sS (1 - Exp[-tauG]), sS], Rectangle[{0, 0}, {1.6, 1}]},\n     ImageSize -> 120], \"Aspan (shash\:0131ra\:01f5an jaqt\:0131l\:0131q)\"}, Alignment -> Center]], \"   \"]", "Input"],
+
+Cell["Interaktiv model: Quyasht\:0131\:0144 zenit m\:00fayeshin \:00f3zgerti\:0144 (z \:2192 90\:00b0 \:2014 k\:00fan bat\:0131w\:0131).", "Text"],
+
+Cell["Manipulate[\n Module[{sd = sS Exp[-tauG hawaMassasi[z]]},\n  Row[{ListLinePlot[Transpose[{lamGrid, sd/Max[sS]}], PlotRange -> {0, 1.05},\n     PlotStyle -> Directive[Thick, spektrReni[lamGrid, sd, sS]],\n     FrameLabel -> {\"\:03bb, nm\", \"I(\:03bb)\"}, ImageSize -> 450,\n     PlotLabel -> Row[{\"Hawa massas\:0131 m = \", NumberForm[hawaMassasi[z], 3]}]], \"   \",\n    Graphics[{spektrReni[lamGrid, sS (1 - Exp[-tauG]), sS], Rectangle[{-1.5, -1.5}, {1.5, 1.5}],\n      EdgeForm[Black], spektrReni[lamGrid, sd, sS], Disk[]}, ImageSize -> 140]}]],\n {{z, 0, \"Zenit m\:00fayeshi z, \:00b0\"}, 0, 89, Appearance -> \"Labeled\"},\n SaveDefinitions -> True]", "Input"],
+
+Cell["7-taps\:0131rma. I \:221d \:03bb\:207b\:207f n\:0131zam\:0131nda\:01f5\:0131 n k\:00f3rsetkishin an\:0131qlaw", "Section"],
+
+Cell["H\:00e1r q\:0131yl\:0131 tolq\:0131n uz\:0131nl\:0131qlar\:0131nda shash\:0131ra\:01f5an jaqt\:0131l\:0131qt\:0131\:0144 intensivligi \:00ab\:00f3lshengen\:00bb (3 % q\:00e1telik). lg I = \:2212n\:00b7lg \:03bb + const baylan\:0131sl\:0131l\:0131\:01f5\:0131nan n k\:00f3rsetkishin tab\:0131\:0144 h\:00e1m Reley n\:0131zam\:0131 (n = 4) menen sal\:0131st\:0131r\:0131\:0144.", "Text"],
+
+Cell["SeedRandom[7];\nlams = {400., 450., 500., 550., 600., 650., 700.};\nintsR = 100 (550/lams)^4 (1 + 0.03 RandomVariate[NormalDistribution[], Length[lams]]);\nfitN = LinearModelFit[Log[Transpose[{lams, intsR}]], u, u];\nnKor = -fitN[\"BestFitParameters\"][[2]];\nPrint[\"n = \", NumberForm[nKor, 4], \" \:00b1 \", NumberForm[fitN[\"ParameterErrors\"][[2]], 2],\n  \"   (Reley ush\:0131n n = 4)\"];\nShow[ListLogLogPlot[Transpose[{lams, intsR}], PlotStyle -> PointSize[0.02]],\n LogLogPlot[Exp[fitN[Log[lam]]], {lam, 390, 710}, PlotStyle -> Red],\n FrameLabel -> {\"\:03bb, nm\", \"I, s.b.\"},\n PlotLabel -> Row[{\"I \:221d \:03bb^(\:2212\", NumberForm[nKor, 3], \")\"}]]", "Input"],
+
+Cell["Eskertiw: iri b\:00f3leksheler (aerozol, tuman) ush\:0131n n < 4 (Mi shash\:0131raw\:0131); \:00f3lshemi \:03bb-dan \:00e1dewir \:00falken tamsh\:0131lar ush\:0131n n \:2192 0 \:2014 sonl\:0131qtan bul\:0131tlar aq re\:0144li k\:00f3rinedi.", "Text"],
+
+Cell["\:00d3z betinshe or\:0131nlaw ush\:0131n taps\:0131rmalar", "Section"],
+
+Cell["\:00d3z variant\:0131\:0144\:0131zd\:0131\:0144 nomeri N boy\:0131nsha parametrlerdi al\:0131\:0144, 2\:20134-taps\:0131rmalarda\:01f5\:0131 \:03b1Haq, \:03b5Haq, tX h\:00e1m \:03bb0 m\:00e1nislerin almast\:0131r\:0131p, esaplawlard\:0131 qaytala\:0144. N\:00e1tiyjelerdi (\:03b1, \:03b5, c_x) kestege jaz\:0131p, juwmaq jasa\:0144.", "Text"],
+
+Cell["variant[nv_Integer] := {Round[0.8 + 0.1 nv, 0.01], 2000 + 50 nv,\n   Round[0.20 + 0.02 Mod[7 nv, 30], 0.01], 430 + 8 Mod[nv, 25]};\nTableForm[Table[Prepend[variant[k], k], {k, 1, 30}],\n TableHeadings -> {None, {\"N\", \"\:03b1, sm\:207b\:00b9\", \"\:03b5, l/(mol\:00b7sm)\", \"T_x\", \"\:03bb_max, nm\"}}]", "Input"],
+
+Cell["Qada\:01f5alaw sorawlar\:0131", "Section"],
+
+Cell["1. Jaqt\:0131l\:0131qt\:0131\:0144 jut\:0131l\:0131w\:0131 h\:00e1m shash\:0131raw\:0131 qanday fizikal\:0131q processler? Olard\:0131\:0144 ay\:0131rmash\:0131l\:0131\:01f5\:0131 nede?\n2. Bugher n\:0131zam\:0131n keltirip sh\:0131\:01f5ar\:0131\:0144. \:03b1 koefficientini\:0144 fizikal\:0131q m\:00e1nisi qanday?\n3. Ber n\:0131zam\:0131 qanday sh\:00e1rtlerde or\:0131nlanad\:0131? Onnan aw\:0131s\:0131w sebepleri neler?\n4. Optikal\:0131q t\:0131\:01f5\:0131zl\:0131q D h\:00e1m \:00f3tkiziw koefficienti T qalay baylan\:0131sqan?\n5. \:03b1 h\:00e1m \:03b5 koefficientleri aras\:0131nda\:01f5\:0131 baylan\:0131st\:0131 jaz\:0131\:0144.\n6. Kalibrovka iymekligi us\:0131l\:0131 menen konsentraciyan\:0131 an\:0131qlaw qalay \:00e1melge as\:0131r\:0131lad\:0131?\n7. Nege \:00f3lshewlerdi D \:2248 0,2\:20130,8 aral\:0131\:01f5\:0131nda j\:00fargiziw maqsetke muwap\:0131q?\n8. Eritpeni\:0144 re\:0144i on\:0131\:0144 jut\:0131l\:0131w spektri menen qalay baylan\:0131sqan?\n9. Reley n\:0131zam\:0131n (I \:221d \:03bb\:207b\:2074) t\:00fasindiri\:0144. Ol qanday b\:00f3leksheler ush\:0131n or\:0131nl\:0131?\n10. Nege aspan k\:00f3k, al k\:00fan batarda Quyash q\:0131z\:0131l re\:0144li k\:00f3rinedi?\n11. Nege 90\:00b0 m\:00fayeshte shash\:0131ra\:01f5an jaqt\:0131l\:0131q polyarizaciyalan\:01f5an?\n12. Mi shash\:0131raw\:0131 Reley shash\:0131raw\:0131nan nesi menen ayr\:0131lad\:0131? Nege bul\:0131tlar aq?", "Text"]
+},
+WindowSize->{1100, 800},
+WindowTitle->"14-praktikum: Jaqtiliqtin jutiliwi ham shashirawi",
+StyleDefinitions->"Default.nb"
+]

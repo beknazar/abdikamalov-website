@@ -488,8 +488,12 @@ Copy a whole `<section class="cat">` (heading with `data-n` and `data-i18n="sec.
 - `classic.htm`: the previous page, linked from the footer, not maintained.
 
 
-## Certificates and landing page update — 2026-12-12
+## Computer workshop and landing page update — 2026-12-12
 
-The profile now spans the header width. Library search sits in its own row below a thin rule. Interviews & media and Certificates & awards appear beside each other below the contact details. Both remain available during library filtering. Phone controls have larger touch targets, and Google Scholar remains visible. Enter in the search field focuses and scrolls to the results.
+The profile now spans the header width. Library search sits in its own row below a thin rule. Computer workshop and Interviews & media appear beside each other below the contact details. Both remain available during library filtering. Phone controls have larger touch targets, and Google Scholar remains visible. Enter in the search field focuses and scrolls to the results.
 
-The certificate archive uses the existing black, off-white, red, and self-hosted Fira Sans system. A document detail column sits beside a full-page preview on desktop. Phones show details, PDF actions, and then the preview. Original titles and both named authors remain visible. English and Russian use static pages. No JavaScript is required.
+The workshop uses the existing black, off-white, red, and self-hosted Fira Sans system. A subject rail sits beside notebook topics on desktop. The rail becomes a disclosure control on phones. Each topic shows its original Karakalpak title and description, filename, file size, download link, and optional Mathematica action. Search covers all six subjects. Without JavaScript, all 105 notebook links remain available.
+
+The Windows opening instructions appear within an expandable panel. The Mathematica action opens this panel until the visitor confirms setup. Download links remain available independently. The offline package contains the same page layout and local fonts.
+
+The registration document appears within the workshop, after the notebook content, with a direct link near the page introduction. It retains the original Uzbek title, both named authors, a preview, and the original PDF. There is no separate awards category. Old certificate page URLs redirect to this section.

@@ -1,0 +1,392 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+Notebook[{
+Cell["Kompyuterlik praktikum \:2116 4", "Title"],
+
+Cell["S\:00faykelis k\:00fashleri. Deneni\:0144 q\:0131ya tegislik boy\:0131nsha qoz\:01f5al\:0131s\:0131", "Subtitle"],
+
+Cell["Mexanika \:00b7 Wolfram Mathematica", "Subsubtitle"],
+
+Cell["Kodt\:0131 or\:0131nlaw ush\:0131n: Evaluation \:2192 Evaluate Notebook (yamasa h\:00e1r bir uyash\:0131qta Shift + Enter). \:00d3z variant\:0131\:0144\:0131zd\:0131\:0144 nomerin \:00ab0. Baslan\:01f5\:0131sh ma\:01f5l\:0131wmatlar\:00bb b\:00f3liminde kiriti\:0144.", "Text"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+
+Cell["t\:0131n\:0131shl\:0131qta\:01f5\:0131 s\:00faykelis koefficienti \:03bcs h\:00e1m s\:0131r\:01f5anaw s\:00faykelis koefficienti \:03bck n\:0131 virtual t\:00e1jiriybe j\:00e1rdeminde an\:0131qlaw;", "Item"],
+
+Cell["deneni\:0144 tezleniwini\:0144 q\:0131yal\:0131q m\:00fayeshine baylan\:0131sl\:0131l\:0131\:01f5\:0131n izertlew;", "Item"],
+
+Cell["denege t\:00e1sir etiwshi k\:00fashlerdi vektorl\:0131q diagrammalar (k\:00fashler s\:00fawreti h\:00e1m k\:00fashler k\:00f3pm\:00fayeshligi) j\:00e1rdeminde analizlew;", "Item"],
+
+Cell["q\:0131ya tegislik boy\:0131nsha joqar\:0131\:01f5a \:0131t\:0131r\:0131l\:01f5an deneni\:0144 qoz\:01f5al\:0131s\:0131n sanl\:0131 (Eyler us\:0131l\:0131) h\:00e1m analitikal\:0131q us\:0131llar menen modellestiriw.", "Item"],
+
+Cell["Q\:0131sqasha teoriya", "Section"],
+
+Cell["Q\:0131ya tegislikte jat\:0131r\:01f5an m massal\:0131 denege \:00fash k\:00fash t\:00e1sir etedi: aw\:0131rl\:0131q k\:00fashi mg (vertikal t\:00f3menge), tayan\:0131sht\:0131\:0144 normal reakciya k\:00fashi N = mg cos \:03b1 h\:00e1m tegislik boy\:0131nsha ba\:01f5\:0131tlan\:01f5an s\:00faykelis k\:00fashi F_s\:00fay.", "Text"],
+
+Cell["T\:0131n\:0131shl\:0131qta\:01f5\:0131 s\:00faykelis: 0 \:2264 F_s\:00fay \:2264 \:03bcs N. Dene t\:0131n\:0131sh turad\:0131, eger mg sin \:03b1 \:2264 \:03bcs mg cos \:03b1, ya\:01f5n\:0131y tg \:03b1 \:2264 \:03bcs. Demek, kritikal\:0131q m\:00fayesh \:03b1_kr = arctg \:03bcs, al \:03bcs = tg \:03b1_kr.", "Text"],
+
+Cell["S\:0131r\:01f5anaw s\:00faykelisi: F_s\:00fay = \:03bck N = \:03bck mg cos \:03b1. Dene t\:00f3menge s\:0131r\:01f5ana\:01f5anda a = g (sin \:03b1 \:2212 \:03bck cos \:03b1), al joqar\:0131\:01f5a qoz\:01f5al\:01f5anda a = \:2212g (sin \:03b1 + \:03bck cos \:03b1).", "Text"],
+
+Cell["T\:00e1jiriybede dene t\:0131n\:0131shl\:0131q hal\:0131nan baslap L jold\:0131 t waq\:0131tta \:00f3tedi: L = a t\:00b2/2, bunnan a = 2L/t\:00b2 h\:00e1m \:03bck = tg \:03b1 \:2212 a/(g cos \:03b1). S\:0131z\:0131qland\:0131r\:0131w: y = a/(g cos \:03b1) h\:00e1m x = tg \:03b1 ush\:0131n y = x \:2212 \:03bck, ya\:01f5n\:0131y tuwr\:0131n\:0131\:0144 m\:00fayeshlik koefficienti 1-ge, al erkin a\:01f5zas\:0131 \:2212\:03bck \:01f5a te\:0144.", "Text"],
+
+Cell["0. Baslan\:01f5\:0131sh ma\:01f5l\:0131wmatlar h\:00e1m variantlar", "Section"],
+
+Cell["ClearAll[\"Global`*\"];
+g = 9.81;    (* erkin t\:00fasiw tezleniwi, m/s^2 *)
+L = 1.0;     (* q\:0131ya tegislikti\:0144 uz\:0131nl\:0131\:01f5\:0131 (dene \:00f3tetu\:01f5\:0131n jol), m *)
+fmt[x_, k_] := NumberForm[x, {10, k}];   (* sanlard\:0131 k belgi menen sh\:0131\:01f5ar\:0131w *)
+
+(* Variantlar: {s\:0131yqalas\:0131wsh\:0131 materiallar, \:03bcs, \:03bck, massa m (kg)}.
+   \:03bcs h\:00e1m \:03bck \:2014 \:00abkestedegi\:00bb m\:00e1nisler; virtual t\:00e1jiriybe olard\:0131 \:00abjas\:0131rad\:0131\:00bb. *)
+variantlar = {
+   {\"a\:01f5ash \:2013 a\:01f5ash\",     0.50, 0.30, 0.20},
+   {\"polat \:2013 polat\",     0.74, 0.57, 0.25},
+   {\"rezina \:2013 beton\",    1.00, 0.80, 0.30},
+   {\"alyuminiy \:2013 polat\", 0.61, 0.47, 0.35},
+   {\"shiyshe \:2013 shiyshe\", 0.94, 0.40, 0.40},
+   {\"teri \:2013 a\:01f5ash\",      0.60, 0.45, 0.45},
+   {\"m\:0131s \:2013 polat\",       0.53, 0.36, 0.50},
+   {\"a\:01f5ash \:2013 metall\",    0.45, 0.30, 0.55},
+   {\"plastik \:2013 plastik\", 0.35, 0.25, 0.60},
+   {\"muz \:2013 polat\",       0.10, 0.05, 0.65}};
+TableForm[variantlar[[All, {1, 4}]],
+ TableHeadings -> {Range[Length[variantlar]], {\"Materiallar\", \"m, kg\"}}]", "Input"],
+
+Cell["variant = 1;   (* <-- \:00f3z variant\:0131\:0144\:0131zd\:0131\:0144 nomerin kiriti\:0144 (1\:201310) *)
+{material, muS, muK, m} = variantlar[[variant]];
+SeedRandom[100 + variant];   (* h\:00e1r variantqa \:00f3z \:00abt\:00e1jiriybesi\:00bb *)
+Grid[{{\"Variant\", variant}, {\"Materiallar\", material}, {\"Massa m, kg\", m},
+  {\"Jol uz\:0131nl\:0131\:01f5\:0131 L, m\", L}, {\"g, m/s\:00b2\", g}},
+ Frame -> All, Alignment -> Left, Background -> {{LightBlue, None}}]", "Input"],
+
+Cell["1-taps\:0131rma. T\:0131n\:0131shl\:0131qta\:01f5\:0131 s\:00faykelis koefficientin an\:0131qlaw", "Section"],
+
+Cell["Virtual t\:00e1jiriybe: q\:0131ya tegislikti\:0144 m\:00fayeshin \:00e1ste-aq\:0131r\:0131n \:00falkeytip, dene qoz\:01f5ala basla\:01f5an kritikal\:0131q m\:00fayesh \:03b1_kr belgilenedi. T\:00e1jiriybe n = 10 ret qaytalanad\:0131; h\:00e1r bir \:00f3lshewge tos\:0131nnan q\:00e1telik (\:03c3 = 0.8\:00b0) qos\:0131l\:01f5an.", "Text"],
+
+Cell["n1 = 10;                                  (* \:00f3lshewler san\:0131 *)
+alfaKrTeor = ArcTan[muS]/Degree;          (* \:00abhaq\:0131yq\:0131y\:00bb \:03b1_kr, \:00b0 (studentke belgisiz) *)
+alfaOlshew = Round[alfaKrTeor + RandomVariate[NormalDistribution[0, 0.8], n1], 0.1];
+Grid[Prepend[
+  Transpose[{Range[n1], fmt[#, 1] & /@ alfaOlshew, fmt[#, 3] & /@ Tan[alfaOlshew Degree]}],
+  {\"\:2116\", \"\:03b1_kr, \:00b0\", \"tg \:03b1_kr\"}], Frame -> All, Background -> {None, {LightGray}}]", "Input"],
+
+Cell["alfaOrt = Mean[alfaOlshew];                              (* ortasha m\:00e1nis *)
+sAlfa = StandardDeviation[alfaOlshew];                   (* standart aw\:0131tq\:0131w *)
+tSt1 = Quantile[StudentTDistribution[n1 - 1], 0.975];    (* Styudent koefficienti, P = 0.95 *)
+dAlfa = tSt1 sAlfa/Sqrt[n1];                             (* isenimlilik interval\:0131, \:00b0 *)
+muSTaj = Tan[alfaOrt Degree];
+dMuS = dAlfa Degree/Cos[alfaOrt Degree]^2;   (* q\:00e1telikti tas\:0131w: \:0394(tg \:03b1) = \:0394\:03b1/cos\:00b2\:03b1 *)
+Print[\"Ortasha m\:00e1nis: <\:03b1_kr> = \", fmt[alfaOrt, 2], \"\:00b0;  S = \", fmt[sAlfa, 2],
+  \"\:00b0;  t(0.95; \", n1 - 1, \") = \", fmt[tSt1, 2]];
+Print[\"Isenimlilik interval\:0131: \:0394\:03b1 = \", fmt[dAlfa, 2], \"\:00b0\"];
+Print[Style[Row[{\"N\:00c1TIYJE:  \:03bcs = \", fmt[muSTaj, 3], \" \:00b1 \", fmt[dMuS, 3],
+    \"   (\:03b5 = \", fmt[100 dMuS/muSTaj, 1], \" %)\"}], Bold, Blue]];", "Input"],
+
+Cell["ListPlot[Transpose[{Range[n1], alfaOlshew}],
+ PlotStyle -> Directive[Blue, PointSize[0.02]],
+ Prolog -> {Opacity[0.15], Red, Rectangle[{0.5, alfaOrt - dAlfa}, {n1 + 0.5, alfaOrt + dAlfa}]},
+ Epilog -> {Red, Thick, Line[{{0.5, alfaOrt}, {n1 + 0.5, alfaOrt}}]},
+ PlotRange -> {{0.5, n1 + 0.5}, All}, Frame -> True, GridLines -> Automatic,
+ FrameLabel -> {\"\:00d3lshew nomeri\", \"\:03b1_kr, \:00b0\"},
+ PlotLabel -> \"1-taps\:0131rma: kritikal\:0131q m\:00fayeshti \:00f3lshew (q\:0131z\:0131l \:2014 <\:03b1_kr> \:00b1 \:0394\:03b1)\",
+ ImageSize -> 560]", "Input"],
+
+Cell["2-taps\:0131rma. S\:0131r\:01f5anaw s\:00faykelis koefficientin an\:0131qlaw", "Section"],
+
+Cell["Dene \:03b1 > \:03b1_kr m\:00fayeshlerde L uz\:0131nl\:0131qta\:01f5\:0131 jold\:0131 t\:0131n\:0131shl\:0131q hal\:0131nan baslap \:00f3tedi. H\:00e1r bir m\:00fayesh ush\:0131n t waq\:0131t k = 5 ret \:00f3lshenedi (sekundomerdi\:0144 q\:00e1telikleri: sal\:0131st\:0131rmal\:0131 1 % h\:00e1m reakciya waq\:0131t\:0131 \:2248 0.01 s). Tezleniw a = 2L/t\:00b2, al s\:00faykelis koefficienti \:03bck = tg \:03b1 \:2212 a/(g cos \:03b1).", "Text"],
+
+Cell["aTeor[al_] := g (Sin[al Degree] - muK Cos[al Degree]);   (* teoriyal\:0131q tezleniw, al \:2014 gradusta *)
+alfaMin = Ceiling[alfaKrTeor] + 3;
+alfaMax = Min[alfaMin + 30, 80];
+alfaLar = N[Round[Subdivide[alfaMin, alfaMax, 5]]];      (* 6 m\:00fayesh, \:00b0 *)
+k2 = 5;                                                  (* h\:00e1r m\:00fayesh ush\:0131n \:00f3lshewler san\:0131 *)
+waqitlar = Table[
+   Sqrt[2 L/aTeor[al]] (1 + RandomVariate[NormalDistribution[0, 0.01]]) +
+    RandomVariate[NormalDistribution[0, 0.01]], {al, alfaLar}, {k2}];
+Grid[Prepend[MapThread[Prepend, {Map[fmt[#, 3] &, waqitlar, {2}], Round[alfaLar]}],
+  Prepend[Table[\"t\" <> ToString[j] <> \", s\", {j, k2}], \"\:03b1, \:00b0\"]],
+ Frame -> All, Background -> {None, {LightGray}}]", "Input"],
+
+Cell["tOrt = Mean /@ waqitlar;                                 (* ortasha waq\:0131t, s *)
+aTaj = 2 L/tOrt^2;                                        (* t\:00e1jiriybelik tezleniw, m/s^2 *)
+muKi = Tan[alfaLar Degree] - aTaj/(g Cos[alfaLar Degree]);
+Grid[Prepend[
+  Transpose[{Round[alfaLar], fmt[#, 3] & /@ tOrt, fmt[#, 3] & /@ aTaj,
+    fmt[#, 3] & /@ (aTeor /@ alfaLar), fmt[#, 3] & /@ muKi}],
+  {\"\:03b1, \:00b0\", \"<t>, s\", \"a_t\:00e1j, m/s\:00b2\", \"a_teor, m/s\:00b2\", \"\:03bck\"}],
+ Frame -> All, Background -> {None, {LightGray}}]", "Input"],
+
+Cell["(a) Ortasha m\:00e1nis boy\:0131nsha", "Subsection"],
+
+Cell["muKOrt = Mean[muKi];
+dMuKOrt = Quantile[StudentTDistribution[Length[muKi] - 1], 0.975] StandardDeviation[muKi]/Sqrt[Length[muKi]];
+Print[Style[Row[{\"\:03bck = \", fmt[muKOrt, 3], \" \:00b1 \", fmt[dMuKOrt, 3]}], Bold, Blue]];", "Input"],
+
+Cell["(b) S\:0131z\:0131ql\:0131 approksimaciya (e\:0144 kishi kvadratlar us\:0131l\:0131)", "Subsection"],
+
+Cell["xD = Tan[alfaLar Degree];                  (* x = tg \:03b1 *)
+yD = aTaj/(g Cos[alfaLar Degree]);         (* y = a/(g cos \:03b1) *)
+model = LinearModelFit[Transpose[{xD, yD}], u, u];
+{bFit, kFit} = model[\"BestFitParameters\"];
+tSt2 = Quantile[StudentTDistribution[Length[xD] - 2], 0.975];
+{dbFit, dkFit} = tSt2 model[\"ParameterErrors\"];
+muKFit = -bFit; dMuKFit = dbFit;
+Print[\"y = k x + b:   k = \", fmt[kFit, 3], \" \:00b1 \", fmt[dkFit, 3], \"  (teoriya boy\:0131nsha k = 1)\"];
+Print[\"               b = \", fmt[bFit, 3], \" \:00b1 \", fmt[dbFit, 3]];
+Print[Style[Row[{\"N\:00c1TIYJE:  \:03bck = \:2212b = \", fmt[muKFit, 3], \" \:00b1 \", fmt[dMuKFit, 3]}], Bold, Blue]];", "Input"],
+
+Cell["Show[
+ Plot[{model[u], u - muK}, {u, Min[xD] - 0.1, Max[xD] + 0.1},
+  PlotStyle -> {{Red, Thick}, {Gray, Dashed}},
+  PlotLegends -> {\"Approksimaciya\", \"Teoriya: y = tg \:03b1 \:2212 \:03bck\"}],
+ ListPlot[Transpose[{xD, yD}], PlotStyle -> Directive[Blue, PointSize[0.02]],
+  PlotLegends -> {\"T\:00e1jiriybe\"}],
+ Frame -> True, GridLines -> Automatic, FrameLabel -> {\"x = tg \:03b1\", \"y = a / (g cos \:03b1)\"},
+ PlotLabel -> \"2-taps\:0131rma: s\:0131z\:0131qland\:0131r\:0131w us\:0131l\:0131 menen \:03bck n\:0131 an\:0131qlaw\", ImageSize -> 560]", "Input"],
+
+Cell["3-taps\:0131rma. Tezleniwdi\:0144 q\:0131yal\:0131q m\:00fayeshine baylan\:0131sl\:0131l\:0131\:01f5\:0131", "Section"],
+
+Cell["Dene t\:0131n\:0131shl\:0131q hal\:0131nan baslasa, tg \:03b1 \:2264 \:03bcs bol\:01f5anda a = 0, al \:03b1 > \:03b1_kr bol\:01f5anda a = g (sin \:03b1 \:2212 \:03bck cos \:03b1). \:03bcs > \:03bck bol\:01f5anl\:0131qtan \:03b1 = \:03b1_kr noqat\:0131nda tezleniw sekiriw menen \:00f3zgeredi.", "Text"],
+
+Cell["aModel[al_] := If[Tan[al Degree] <= muS, 0, g (Sin[al Degree] - muK Cos[al Degree])];
+Show[
+ Plot[aModel[al], {al, 0, 90}, Exclusions -> {al == alfaKrTeor},
+  PlotStyle -> Directive[Darker[Green], Thickness[0.006]], PlotLegends -> {\"Teoriya\"}],
+ ListPlot[Transpose[{alfaLar, aTaj}], PlotStyle -> Directive[Red, PointSize[0.018]],
+  PlotLegends -> {\"T\:00e1jiriybe\"}],
+ Graphics[{Gray, Dashed, Line[{{alfaKrTeor, 0}, {alfaKrTeor, 10}}],
+   Text[Style[\"\:03b1_kr = \" <> ToString[NumberForm[alfaKrTeor, {10, 1}]] <> \"\:00b0\", 12], {alfaKrTeor, 9.5}, {-1.1, 0}]}],
+ PlotRange -> {{0, 90}, {0, 10.2}}, Frame -> True, GridLines -> Automatic,
+ FrameLabel -> {\"\:03b1, \:00b0\", \"a, m/s\:00b2\"}, PlotLabel -> \"a(\:03b1): t\:0131n\:0131shl\:0131q hal\:0131nan basla\:01f5anda\",
+ ImageSize -> 560]", "Input"],
+
+Cell["fSuy[al_] := If[Tan[al Degree] <= muS, m g Sin[al Degree], muK m g Cos[al Degree]];
+Plot[{fSuy[al], m g Cos[al Degree], m g Sin[al Degree]}, {al, 0, 90},
+ Exclusions -> {al == alfaKrTeor},
+ PlotStyle -> {Directive[Red, Thickness[0.006]], Directive[Blue, Dashed], Directive[Gray, Dotted]},
+ PlotLegends -> {\"S\:00faykelis k\:00fashi F_s\:00fay\", \"N = mg cos \:03b1\", \"mg sin \:03b1\"},
+ Frame -> True, GridLines -> Automatic, FrameLabel -> {\"\:03b1, \:00b0\", \"F, N\"},
+ PlotLabel -> \"S\:00faykelis k\:00fashini\:0144 \:03b1 \:01f5a baylan\:0131sl\:0131l\:0131\:01f5\:0131\", ImageSize -> 560]", "Input"],
+
+Cell["muLar = {0, 0.2, 0.4, 0.6, 0.8, 1};
+Plot[Evaluate[Table[Max[0, g (Sin[al Degree] - mu Cos[al Degree])], {mu, muLar}]], {al, 0, 90},
+ PlotLegends -> Table[\"\:03bc = \" <> ToString[mu], {mu, muLar}],
+ Frame -> True, GridLines -> Automatic, FrameLabel -> {\"\:03b1, \:00b0\", \"a, m/s\:00b2\"},
+ PlotLabel -> \"a(\:03b1) t\:00farli s\:00faykelis koefficientlerinde (\:03bcs = \:03bck = \:03bc)\", ImageSize -> 560]", "Input"],
+
+Cell["aSekiriw = g (Sin[alfaKrTeor Degree] - muK Cos[alfaKrTeor Degree]);
+Print[\"\:03b1 = \:03b1_kr = \", fmt[alfaKrTeor, 2], \"\:00b0 noqat\:0131nda tezleniw 0 den \", fmt[aSekiriw, 2],
+  \" m/s\:00b2 ge shekem sekiredi.\"];
+Print[\"Te\:0144 \:00f3lshewli s\:0131r\:01f5anaw m\:00fayeshi (dene t\:00fartip jiberilse): \:03b10 = arctg \:03bck = \",
+  fmt[ArcTan[muK]/Degree, 2], \"\:00b0\"];
+Print[\"\:03b1 \:2192 90\:00b0 bol\:01f5anda a \:2192 g = \", g, \" m/s\:00b2 (erkin t\:00fasiw).\"];", "Input"],
+
+Cell["4-taps\:0131rma. K\:00fashlerdi vektorl\:0131q diagrammalar j\:00e1rdeminde analizlew", "Section"],
+
+Cell["Shep t\:00e1repte \:2014 q\:0131ya tegislik, brusok h\:00e1m o\:01f5an t\:00e1sir etiwshi k\:00fashler (punktir \:2014 aw\:0131rl\:0131q k\:00fashini\:0144 proekciyalar\:0131), o\:0144 t\:00e1repte \:2014 k\:00fashler k\:00f3pm\:00fayeshligi: vektorlar izbe-iz qos\:0131lad\:0131, olard\:0131\:0144 qos\:0131nd\:0131s\:0131 m a \:01f5a te\:0144. Dene t\:0131n\:0131sh tur\:01f5anda k\:00f3pm\:00fayeshlik tuy\:0131q bolad\:0131.", "Text"],
+
+Cell["kushDiagrammasi[alDeg_?NumericQ, bagit_String] := Module[
+  {al = N[alDeg Degree], et, en, s = 0.45, d = 1.1, uz = 3.2, c, sc, mgMag,
+   fg, fn, ftr, fr, holat, aVal, strelka, proekciya, g1, g2, q1, q2, q3, noqatlar},
+  et = {Cos[al], Sin[al]};         (* tegislik boy\:0131nsha joqar\:0131\:01f5a birlik vektor *)
+  en = {-Sin[al], Cos[al]};        (* tegislikke perpendikulyar birlik vektor *)
+  c = d et + (s/2) (et + en);      (* deneni\:0144 massa oray\:0131 *)
+  mgMag = m g;
+  sc = 1.3/mgMag;                  (* masshtab: mg -> 1.3 birlik *)
+  fg = {0, -mgMag};                (* aw\:0131rl\:0131q k\:00fashi *)
+  fn = mgMag Cos[al] en;           (* tayan\:0131sht\:0131\:0144 normal reakciya k\:00fashi *)
+  Which[
+   bagit == \"joqari\",
+   holat = \"dene joqar\:0131\:01f5a qoz\:01f5alad\:0131\"; ftr = -muK mgMag Cos[al] et,
+   Tan[al] <= muS,
+   holat = \"dene t\:0131n\:0131sh turad\:0131\"; ftr = mgMag Sin[al] et,
+   True,
+   holat = \"dene t\:00f3menge s\:0131r\:01f5anayd\:0131\"; ftr = muK mgMag Cos[al] et];
+  fr = fg + fn + ftr;              (* te\:0144 t\:00e1sir etiwshi k\:00fash: F = m a *)
+  aVal = Chop[fr . et/m];          (* tezleniwdi\:0144 tegislik boy\:0131nsha proekciyas\:0131 *)
+  (* strelka: bas noqat p, vektor v (N), re\:0144, belgi; orta = True \:2014 belgi ortada *)
+  strelka[p_, v_, col_, lab_, th_ : 0.006, orta_ : False] := Module[{w = sc v, e},
+    e = If[Norm[w] > 10^-9, Normalize[w], {0, 0}];
+    {col, Thickness[th], Arrowheads[0.035], Arrow[{p, p + w}],
+     Text[Style[lab, 14, Bold, col],
+      If[orta, p + w/2 + 0.22 {e[[2]], -e[[1]]}, p + w + 0.2 e]]}];
+  proekciya[p_, v_, lab_] := Module[{w = sc v},
+    {Gray, Dashed, Thickness[0.003], Arrowheads[0.025], Arrow[{p, p + w}],
+     Text[Style[lab, 11, Gray], p + w + 0.3 If[Norm[w] > 10^-9, Normalize[w], {0, 0}]]}];
+  g1 = Graphics[{
+     {GrayLevel[0.88], EdgeForm[Gray], Polygon[{{0, 0}, {uz Cos[al], 0}, uz et}]},
+     {Black, Circle[{0, 0}, 0.6, {0, al}], Text[Style[\"\:03b1\", 14], 0.8 {Cos[al/2], Sin[al/2]}]},
+     {Lighter[Orange], EdgeForm[Black], Polygon[{d et, (d + s) et, (d + s) et + s en, d et + s en}]},
+     proekciya[c, -mgMag Sin[al] et, \"mg sin\:03b1\"],
+     proekciya[c, -mgMag Cos[al] en, \"mg cos\:03b1\"],
+     strelka[c, fg, Black, \"mg\"],
+     strelka[c, fn, Blue, \"N\"],
+     strelka[c, ftr, Red, Subscript[\"F\", \"s\:00fay\"]],
+     If[Norm[fr] > 10^-6 mgMag, strelka[c, fr, Darker[Green], \"ma\", 0.009, True], {}],
+     {Black, PointSize[0.015], Point[c]}},
+    PlotRange -> {{-1.6, 3.9}, {-1.7, 3.6}}, ImageSize -> 440,
+    PlotLabel -> Style[Column[{
+        Row[{\"\:03b1 = \", NumberForm[alDeg, {10, 1}], \"\:00b0: \", holat}],
+        Row[{\"N = \", NumberForm[Norm[fn], {10, 2}], \" N,  \", Subscript[\"F\", \"s\:00fay\"], \" = \",
+          NumberForm[Norm[ftr], {10, 2}], \" N,  a = \", NumberForm[aVal, {10, 2}], \" m/s\:00b2\"}]},
+       Alignment -> Center], 12]];
+  (* k\:00fashler k\:00f3pm\:00fayeshligi *)
+  q1 = {0, 0}; q2 = q1 + sc fg; q3 = q2 + sc fn;
+  noqatlar = {q1, q2, q3, q3 + sc ftr};
+  g2 = Graphics[{
+     strelka[q1, fg, Black, \"mg\"],
+     strelka[q2, fn, Blue, \"N\"],
+     strelka[q3, ftr, Red, Subscript[\"F\", \"s\:00fay\"]],
+     If[Norm[fr] > 10^-6 mgMag, strelka[q1, fr, Darker[Green], \"ma\", 0.009, True], {}]},
+    PlotRange -> {MinMax[noqatlar[[All, 1]]] + {-0.4, 0.4}, MinMax[noqatlar[[All, 2]]] + {-0.4, 0.4}},
+    Frame -> True, FrameTicks -> None, GridLines -> Automatic, ImageSize -> 260,
+    PlotLabel -> Style[If[Norm[fr] > 10^-6 mgMag,
+       \"K\:00fashler k\:00f3pm\:00fayeshligi:\\nmg + N + F_s\:00fay = ma\",
+       \"K\:00fashler k\:00f3pm\:00fayeshligi tuy\:0131q:\\nmg + N + F_s\:00fay = 0\"], 12]];
+  Row[{g1, Spacer[20], g2}]]", "Input"],
+
+Cell["Interaktiv diagramma", "Subsection"],
+
+Cell["Manipulate[
+ kushDiagrammasi[alfa, bagit],
+ {{alfa, Max[1, Round[alfaKrTeor] - 5], \"Q\:0131yal\:0131q m\:00fayeshi \:03b1, \:00b0\"}, 0, 85, 0.5, Appearance -> \"Labeled\"},
+ {{bagit, \"tomen\", \"Qoz\:01f5al\:0131s ba\:01f5\:0131t\:0131\"}, {\"tomen\" -> \"t\:00f3menge (yamasa t\:0131n\:0131sh)\", \"joqari\" -> \"joqar\:0131\:01f5a \:0131t\:0131r\:0131l\:01f5an\"}},
+ SaveDefinitions -> True]", "Input"],
+
+Cell["\:00dash xarakterli ja\:01f5day", "Subsection"],
+
+Cell["alfa1 = Round[0.6 alfaKrTeor, 0.5];           (* \:03b1 < \:03b1_kr: dene t\:0131n\:0131sh *)
+alfa2 = Min[Round[alfaKrTeor] + 12, 80];      (* \:03b1 > \:03b1_kr: dene s\:0131r\:01f5anayd\:0131 *)
+jagdaylar = {{alfa1, \"tomen\"}, {alfa2, \"tomen\"}, {alfa2, \"joqari\"}};
+Column[kushDiagrammasi @@@ jagdaylar, Spacings -> 2]", "Input"],
+
+Cell["kushKestesi[{alDeg_, bagit_}] := Module[{al = N[alDeg Degree], fn, ftr, holat, fr, et},
+  et = {Cos[al], Sin[al]};
+  fn = m g Cos[al];
+  {holat, ftr} = Which[
+    bagit == \"joqari\", {\"joqar\:0131\:01f5a qoz\:01f5alad\:0131\", -muK m g Cos[al]},
+    Tan[al] <= muS, {\"t\:0131n\:0131sh turad\:0131\", m g Sin[al]},
+    True, {\"t\:00f3menge s\:0131r\:01f5anayd\:0131\", muK m g Cos[al]}];
+  fr = -m g Sin[al] + ftr;    (* k\:00fashlerdi\:0144 tegislik boy\:0131nsha qos\:0131nd\:0131s\:0131 *)
+  {fmt[alDeg, 1], holat, fmt[m g, 2], fmt[fn, 2], fmt[Abs[ftr], 2], fmt[Abs[fr], 2], fmt[Chop[fr/m], 2]}];
+Grid[Prepend[kushKestesi /@ jagdaylar,
+  {\"\:03b1, \:00b0\", \"Hal\", \"mg, N\", \"N, N\", \"F_s\:00fay, N\", \"ma, N\", \"a, m/s\:00b2\"}],
+ Frame -> All, Background -> {None, {LightGray}}]", "Input"],
+
+Cell["Eskertiw: a > 0 \:2014 tezleniw tegislik boy\:0131nsha joqar\:0131\:01f5a, a < 0 \:2014 t\:00f3menge ba\:01f5\:0131tlan\:01f5an.", "Text"],
+
+Cell["5-taps\:0131rma. Joqar\:0131\:01f5a \:0131t\:0131r\:0131l\:01f5an deneni\:0144 qoz\:01f5al\:0131s\:0131n modellestiriw", "Section"],
+
+Cell["Dene tegislik boy\:0131nsha joqar\:0131\:01f5a v0 tezlik penen \:0131t\:0131r\:0131lad\:0131. Joqar\:0131\:01f5a qoz\:01f5al\:0131sta a1 = \:2212g (sin \:03b1 + \:03bck cos \:03b1); dene t1 = v0/|a1| waq\:0131tta toqtayd\:0131 h\:00e1m s1 = v0\:00b2/(2|a1|) jold\:0131 \:00f3tedi. Keyin tg \:03b1 > \:03bcs bolsa, dene a2 = \:2212g (sin \:03b1 \:2212 \:03bck cos \:03b1) tezleniw menen qayt\:0131p s\:0131r\:01f5anayd\:0131, kerisinshe \:2014 t\:0131n\:0131sh qalad\:0131. M\:00e1sele Eyler us\:0131l\:0131 menen sanl\:0131 h\:00e1m analitikal\:0131q sheshiledi (x k\:00f3sheri tegislik boy\:0131nsha joqar\:0131\:01f5a).", "Text"],
+
+Cell["v0 = 3.0;   (* baslan\:01f5\:0131sh tezlik, m/s *)
+
+(* Eyler us\:0131l\:0131 menen sanl\:0131 sheshim: {t, x, v} dizimi *)
+eulerModeli[alDeg_, vBas_, tMax_, dt_ : 0.001] := Module[
+  {al = N[alDeg Degree], t = 0., x = 0., v = N[vBas], a, vNew},
+  First@Last@Reap[
+     While[t <= tMax,
+      Sow[{t, x, v}];
+      a = If[Abs[v] > 10^-9,
+        -g Sin[al] - Sign[v] muK g Cos[al],                     (* qoz\:01f5al\:0131s bar *)
+        If[Tan[al] > muS, -g (Sin[al] - muK Cos[al]), 0.]];     (* t\:0131n\:0131sh halda *)
+      vNew = v + a dt;
+      If[v != 0 && Sign[vNew] != Sign[v], vNew = 0.];          (* toqtaw momenti *)
+      x = x + vNew dt; v = vNew; t = t + dt]]];
+
+(* Analitikal\:0131q sheshim *)
+analitikSheshim[alDeg_, vBas_] := Module[{al = N[alDeg Degree], a1, t1, s1, a2},
+  a1 = -g (Sin[al] + muK Cos[al]);                              (* joqar\:0131\:01f5a qoz\:01f5al\:01f5anda *)
+  t1 = -vBas/a1;                                                (* toqtaw waq\:0131t\:0131 *)
+  s1 = vBas^2/(2 Abs[a1]);                                      (* maksimal jol *)
+  a2 = If[Tan[al] > muS, -g (Sin[al] - muK Cos[al]), 0];        (* toqta\:01f5annan keyin *)
+  <|\"v0\" -> vBas, \"a1\" -> a1, \"t1\" -> t1, \"s1\" -> s1, \"a2\" -> a2|>];
+
+(* Analitikal\:0131q koordinata h\:00e1m tezlik (an \:2014 analitikSheshim n\:00e1tiyjesi) *)
+xAnalitik[an_, tt_] := If[tt <= an[\"t1\"], an[\"v0\"] tt + an[\"a1\"] tt^2/2,
+   an[\"s1\"] + an[\"a2\"] (tt - an[\"t1\"])^2/2];
+vAnalitik[an_, tt_] := If[tt <= an[\"t1\"], an[\"v0\"] + an[\"a1\"] tt, an[\"a2\"] (tt - an[\"t1\"])];", "Input"],
+
+Cell["alfaA = Round[0.5 alfaKrTeor, 0.5];        (* \:03b1 < \:03b1_kr: dene toqtap qalad\:0131 *)
+alfaB = Min[Round[alfaKrTeor] + 15, 80];   (* \:03b1 > \:03b1_kr: dene qayt\:0131p s\:0131r\:01f5anayd\:0131 *)
+
+qozgalisGrafigi[alDeg_] := Module[{an, tMax, san, hal},
+  an = analitikSheshim[alDeg, v0];
+  tMax = 3 an[\"t1\"];
+  san = eulerModeli[alDeg, v0, tMax];
+  hal = If[an[\"a2\"] == 0, \"toqtap qalad\:0131\", \"qayt\:0131p s\:0131r\:01f5anayd\:0131\"];
+  GraphicsRow[{
+    Show[ListLinePlot[san[[All, {1, 2}]], PlotStyle -> Directive[Blue, Thickness[0.008]],
+      PlotLegends -> {\"Eyler us\:0131l\:0131\"}],
+     Plot[xAnalitik[an, tt], {tt, 0, tMax}, PlotStyle -> Directive[Red, Dashed],
+      PlotLegends -> {\"Analitikal\:0131q\"}],
+     Frame -> True, GridLines -> Automatic, FrameLabel -> {\"t, s\", \"x, m\"},
+     PlotLabel -> Row[{\"\:03b1 = \", alDeg, \"\:00b0: koordinata (dene \", hal, \")\"}]],
+    Show[ListLinePlot[san[[All, {1, 3}]], PlotStyle -> Directive[Blue, Thickness[0.008]],
+      PlotLegends -> {\"Eyler us\:0131l\:0131\"}],
+     Plot[vAnalitik[an, tt], {tt, 0, tMax}, PlotStyle -> Directive[Red, Dashed],
+      PlotLegends -> {\"Analitikal\:0131q\"}],
+     Frame -> True, GridLines -> Automatic, FrameLabel -> {\"t, s\", \"v, m/s\"},
+     PlotLabel -> Row[{\"\:03b1 = \", alDeg, \"\:00b0: tezlik\"}]]}, ImageSize -> 900]];
+
+Column[{qozgalisGrafigi[alfaA], qozgalisGrafigi[alfaB]}, Spacings -> 2]", "Input"],
+
+Cell["salistiriw[alDeg_] := Module[{an, san, iToq},
+  an = analitikSheshim[alDeg, v0];
+  san = eulerModeli[alDeg, v0, 1.5 an[\"t1\"]];
+  iToq = LengthWhile[san[[All, 3]], # > 0 &] + 1;           (* sanl\:0131 toqtaw momenti *)
+  {alDeg, fmt[an[\"a1\"], 3], fmt[an[\"t1\"], 3], fmt[san[[iToq, 1]], 3],
+   fmt[an[\"s1\"], 3], fmt[Max[san[[All, 2]]], 3], fmt[an[\"a2\"], 3]}];
+Grid[Prepend[salistiriw /@ {alfaA, alfaB},
+  {\"\:03b1, \:00b0\", \"a1, m/s\:00b2\", \"t1 (an.), s\", \"t1 (Eyler), s\", \"s1 (an.), m\", \"s1 (Eyler), m\", \"a2, m/s\:00b2\"}],
+ Frame -> All, Background -> {None, {LightGray}}]", "Input"],
+
+Cell["Juwmaq: n\:00e1tiyjelerdi kestedegi m\:00e1nisler menen sal\:0131st\:0131r\:0131w", "Section"],
+
+Cell["ayirma[x_, x0_] := fmt[100 Abs[x - x0]/x0, 1];
+Grid[{
+  {\"Shama\", \"T\:00e1jiriybe\", \"Kestede\", \"Ay\:0131rma, %\"},
+  {\"\:03bcs\", Row[{fmt[muSTaj, 3], \" \:00b1 \", fmt[dMuS, 3]}], muS, ayirma[muSTaj, muS]},
+  {\"\:03bck (ortasha)\", Row[{fmt[muKOrt, 3], \" \:00b1 \", fmt[dMuKOrt, 3]}], muK, ayirma[muKOrt, muK]},
+  {\"\:03bck (approks.)\", Row[{fmt[muKFit, 3], \" \:00b1 \", fmt[dMuKFit, 3]}], muK, ayirma[muKFit, muK]}},
+ Frame -> All, Background -> {None, {LightGray}}]", "Input"],
+
+Cell["Juwmaqta student t\:00f3mendegilerdi k\:00f3rsetiwi kerek: \:03bcs > \:03bck ekenin; a(\:03b1) baylan\:0131sl\:0131l\:0131\:01f5\:0131n\:0131\:0144 xarakterin (\:03b1_kr noqat\:0131nda\:01f5\:0131 sekiriw, \:03b1 \:2192 90\:00b0 de a \:2192 g); k\:00fashler k\:00f3pm\:00fayeshligi j\:00e1rdeminde Nyutonn\:0131\:0144 ekinshi n\:0131zam\:0131n\:0131\:0144 or\:0131nlan\:0131w\:0131n; sanl\:0131 h\:00e1m analitikal\:0131q sheshimlerdi\:0144 s\:00e1ykesligin.", "Text"],
+
+Cell["Qada\:01f5alaw sorawlar\:0131", "Section"],
+
+Cell["T\:0131n\:0131shl\:0131qta\:01f5\:0131 s\:00faykelis k\:00fashi menen s\:0131r\:01f5anaw s\:00faykelis k\:00fashini\:0144 parq\:0131 nede?", "ItemNumbered"],
+
+Cell["Nege \:00e1dette \:03bcs > \:03bck bolad\:0131?", "ItemNumbered"],
+
+Cell["Kritikal\:0131q m\:00fayesh \:03b1_kr qalay an\:0131qlanad\:0131? Ol deneni\:0144 massas\:0131na baylan\:0131sl\:0131 ma?", "ItemNumbered"],
+
+Cell["a(\:03b1) grafiginde \:03b1 = \:03b1_kr noqat\:0131nda nege sekiriw baqlanad\:0131?", "ItemNumbered"],
+
+Cell["Joqar\:0131\:01f5a qoz\:01f5al\:01f5anda tezleniwdi\:0144 moduli nege t\:00f3menge qoz\:01f5al\:01f5anda\:01f5\:0131dan \:00falken?", "ItemNumbered"],
+
+Cell["Joqar\:0131\:01f5a \:0131t\:0131r\:0131l\:01f5an dene qanday sh\:00e1rtte toqta\:01f5annan keyin qayt\:0131p s\:0131r\:01f5anayd\:0131?", "ItemNumbered"],
+
+Cell["K\:00fashler k\:00f3pm\:00fayeshligini\:0144 tuy\:0131q bol\:0131w\:0131 neni a\:0144latad\:0131?", "ItemNumbered"],
+
+Cell["Nege a/(g cos \:03b1) h\:00e1m tg \:03b1 aras\:0131nda\:01f5\:0131 baylan\:0131s s\:0131z\:0131ql\:0131? M\:00fayeshlik koefficient neshege te\:0144?", "ItemNumbered"],
+
+Cell["S\:00faykelis koefficientin an\:0131qlawda\:01f5\:0131 q\:00e1teliklerdi\:0144 tiykar\:01f5\:0131 d\:00e1rekleri qanday?", "ItemNumbered"],
+
+Cell["\:00d3zbetinshe or\:0131nlaw ush\:0131n qos\:0131msha taps\:0131rmalar", "Section"],
+
+Cell["\:03bcs = \:03bck bol\:01f5an ja\:01f5day ush\:0131n a(\:03b1) grafigin d\:00fazi\:0144; sekiriwdi\:0144 jo\:01f5al\:0131w\:0131n t\:00fasindiri\:0144.", "ItemNumbered"],
+
+Cell["Joqar\:0131\:01f5a \:0131t\:0131r\:0131l\:01f5an dene baslan\:01f5\:0131sh noqatqa qayt\:0131p kelgendegi tezlikti tab\:0131\:0144 h\:00e1m s\:00faykeliske ketken energiyan\:0131 esapla\:0144.", "ItemNumbered"],
+
+Cell["n = 5, 10, 20 \:00f3lshewlerde \:03bcs q\:00e1teligini\:0144 qalay \:00f3zgeretu\:01f5\:0131n\:0131n izertle\:0144.", "ItemNumbered"],
+
+Cell["Eyler us\:0131l\:0131nda\:01f5\:0131 q\:00e1dem dt n\:0131 0.1, 0.01, 0.001 s etip al\:0131p, sanl\:0131 sheshimni\:0144 d\:00e1llik \:00f3zgerisin analizle\:0144.", "ItemNumbered"]
+},
+WindowSize->{1100, 850},
+WindowTitle->"Kompyuterlik praktikum 4",
+StyleDefinitions->"Default.nb"
+]

@@ -1,0 +1,426 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+Notebook[{
+Cell["Kompyuterlik praktikum \[NumberSign] 2. Radioaktiv \:0131d\:0131raw n\:0131zam\:0131. Yar\:0131m \:0131d\:0131raw d\:00e1wiri", "Title"],
+
+Cell["\:00abYadro fizikas\:0131 h\:00e1m elementar b\:00f3leksheler fizikas\:0131\:00bb kurs\:0131", "Subtitle"],
+
+Cell["Fayld\:0131 j\:00faklew: Get[\"Praktikum_02_Radioaktiv_idiraw.wl\", CharacterEncoding -> \"UTF-8\"]  yamasa  wolframscript -file Praktikum_02_Radioaktiv_idiraw.wl", "Text"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+
+Cell["1) Q\:0131sqa jasawsh\:0131 izotopt\:0131\:0144 aktivligin virtual \:00f3lshew. 2) \:00cdd\:0131raw turaql\:0131s\:0131 \[Lambda] h\:00e1m yar\:0131m \:0131d\:0131raw d\:00e1wiri T\:00bd di an\:0131qlaw. 3) \:00d3lshew n\:00e1tiyjelerinde fond\:0131 esapqa al\:0131w h\:00e1m fond\:0131 esapqa almawd\:0131\:0144 sistematikal\:0131q q\:00e1telikke al\:0131p keletu\:01f5\:0131n\:0131n k\:00f3rsetiw. 4) Radioaktiv \:0131d\:0131rawd\:0131\:0144 statistikal\:0131q (Puasson) t\:00e1biyat\:0131n \:00fayreniw.", "Text"],
+
+Cell["Teoriyal\:0131q ma\:01f5l\:0131wmatlar", "Section"],
+
+Cell["Radioaktiv yadrolar san\:0131 waq\:0131t boy\:0131nsha eksponencial n\:0131zam boy\:0131nsha kemeyedi: N(t) = N0 exp(-\[Lambda]t), bul jerde \[Lambda] \:2014 \:0131d\:0131raw turaql\:0131s\:0131, ya\:01f5n\:0131y bir yadron\:0131\:0144 birlik waq\:0131t ishinde \:0131d\:0131raw itimall\:0131\:01f5\:0131.", "Text"],
+
+Cell["Aktivlik \:2014 birlik waq\:0131t ishindegi \:0131d\:0131rawlar san\:0131: A(t) = \[Lambda]N(t) = A0 exp(-\[Lambda]t). Aktivlikti\:0144 birligi \:2014 Bekkerel (1 Bq = 1 \:0131d\:0131raw/s).", "Text"],
+
+Cell["Yar\:0131m \:0131d\:0131raw d\:00e1wiri \:2014 baslan\:01f5\:0131sh yadrolard\:0131\:0144 yar\:0131m\:0131 \:0131d\:0131raytu\:01f5\:0131n waq\:0131t: T\:00bd = ln2/\[Lambda] \[TildeTilde] 0,693/\[Lambda]. Yadron\:0131\:0144 ortasha jasaw waqt\:0131: \[Tau] = 1/\[Lambda] = T\:00bd/ln2.", "Text"],
+
+Cell["Detektorda\:01f5\:0131 sanaq tezligi: R(t) = \[CurlyEpsilon]A(t) + R_f, bul jerde \[CurlyEpsilon] \:2014 detektor effektivligi, R_f \:2014 fon sanaq tezligi (kosmosl\:0131q nurlar, \:00e1tirapta\:01f5\:0131 materiallard\:0131\:0144 radioaktivligi h.t.b.). [t, t+\[CapitalDelta]t] interval\:0131nda tirkelgen impulslar san\:0131 Puasson b\:00f3listiriliwine ba\:01f5\:0131nad\:0131: \[Sigma]_N = \[Sqrt]N.", "Text"],
+
+Cell["Fond\:0131 esapqa al\:0131w: preparats\:0131z t_f waq\:0131t dawam\:0131nda N_f impuls tirkeledi, R_f = N_f/t_f, \[Sigma]_f = \[Sqrt]N_f/t_f. Taza sanaq tezligi r = N/\[CapitalDelta]t - R_f, on\:0131\:0144 q\:00e1teligi \[Sigma]_r = \[Sqrt](N/\[CapitalDelta]t^2 + \[Sigma]_f^2). Logarifmlesek: ln r = const - \[Lambda]t \:2014 tuwr\:0131 s\:0131z\:0131q, on\:0131\:0144 m\:00fayeshlik koefficienti (q\:0131yal\:0131\:01f5\:0131) -\[Lambda] ge te\:0144.", "Text"],
+
+Cell["1. Q\:0131sqa jasawsh\:0131 izotoplar kestesi h\:00e1m j\:00e1rdemshi funkciyalar", "Section"],
+
+Cell["ClearAll[\"Global`*\"];
+ln2 = Log[2.];
+
+(* T\:00bd \:2014 sekundlarda (NNDC/ENSDF, d\:00f3\:0144geleklengen) *)
+izotoplar = <|
+   \"Ag-110\"  -> <|\"T\" -> 24.56,  \"idiraw\" -> \"\[Beta]-\",    \"aliniw\" -> \"Ag-109(n,\[Gamma])\"|>,
+   \"Rh-104\"  -> <|\"T\" -> 42.3,   \"idiraw\" -> \"\[Beta]-\",    \"aliniw\" -> \"Rh-103(n,\[Gamma])\"|>,
+   \"Al-28\"   -> <|\"T\" -> 134.7,  \"idiraw\" -> \"\[Beta]-\",    \"aliniw\" -> \"Al-27(n,\[Gamma])\"|>,
+   \"Ag-108\"  -> <|\"T\" -> 142.92, \"idiraw\" -> \"\[Beta]-\",    \"aliniw\" -> \"Ag-107(n,\[Gamma])\"|>,
+   \"Ba-137m\" -> <|\"T\" -> 153.12, \"idiraw\" -> \"IP (\[Gamma])\", \"aliniw\" -> \"Cs-137/Ba-137m generator\:0131\"|>,
+   \"V-52\"    -> <|\"T\" -> 224.6,  \"idiraw\" -> \"\[Beta]-\",    \"aliniw\" -> \"V-51(n,\[Gamma])\"|>,
+   \"I-128\"   -> <|\"T\" -> 1499.4, \"idiraw\" -> \"\[Beta]-\",    \"aliniw\" -> \"I-127(n,\[Gamma])\"|>,
+   \"Cl-38\"   -> <|\"T\" -> 2234.4, \"idiraw\" -> \"\[Beta]-\",    \"aliniw\" -> \"Cl-37(n,\[Gamma])\"|>,
+   \"In-116m\" -> <|\"T\" -> 3257.4, \"idiraw\" -> \"\[Beta]-\",    \"aliniw\" -> \"In-115(n,\[Gamma])\"|>,
+   \"Mn-56\"   -> <|\"T\" -> 9284.0, \"idiraw\" -> \"\[Beta]-\",    \"aliniw\" -> \"Mn-55(n,\[Gamma])\"|>
+   |>;
+izotopAtlari = Keys[izotoplar];
+
+(* sanlard\:0131 tekst t\:00farinde jaz\:0131w *)
+fmt[x_, d_Integer] := ToString[NumberForm[N[x], {Infinity, d}, ExponentFunction -> (Null &)]];
+sci[x_, d_Integer] := Module[{e, m},
+   If[x == 0, \"0\",
+    e = Floor[Log10[Abs[x]]]; m = Round[x/10.^e, 10.^-d];
+    If[Abs[m] >= 10, m = m/10; e = e + 1];
+    fmt[m, d] <> \"e\" <> ToString[e]]];
+waqitFormat[t_] := Which[t < 120, fmt[t, 2] <> \" s\", t < 7200, fmt[t/60, 3] <> \" min\",
+   True, fmt[t/3600, 3] <> \" saat\"];
+
+(* Grafik ishindegi legenda: elementler {stil, t\:00fari, tekst}; t\:00fari: \"nuqta\", \"kvadrat\", \"siziq\", \"punktir\", \"blok\" *)
+belgi[st_, \"nuqta\"] := Graphics[{st, Disk[{0, 0}, 0.3]}, PlotRange -> {{-1, 1}, {-0.5, 0.5}}, ImageSize -> {24, 12}];
+belgi[st_, \"kvadrat\"] := Graphics[{EdgeForm[{st, AbsoluteThickness[1.2]}], FaceForm[None],
+     Rectangle[{-0.3, -0.3}, {0.3, 0.3}]}, PlotRange -> {{-1, 1}, {-0.5, 0.5}}, ImageSize -> {24, 12}];
+belgi[st_, \"siziq\"] := Graphics[{st, AbsoluteThickness[2], Line[{{-1, 0}, {1, 0}}]},
+    PlotRange -> {{-1, 1}, {-0.5, 0.5}}, ImageSize -> {24, 12}];
+belgi[st_, \"punktir\"] := Graphics[{st, AbsoluteThickness[1.6], AbsoluteDashing[{4, 3}], Line[{{-1, 0}, {1, 0}}]},
+    PlotRange -> {{-1, 1}, {-0.5, 0.5}}, ImageSize -> {24, 12}];
+belgi[st_, \"blok\"] := Graphics[{st, Rectangle[{-0.8, -0.4}, {0.8, 0.4}]},
+    PlotRange -> {{-1, 1}, {-0.5, 0.5}}, ImageSize -> {24, 12}];
+
+legenda[items_List, pos_: {0.98, 0.97}, jay_: {Right, Top}] := Inset[
+   Framed[Grid[{belgi[#[[1]], #[[2]]], Style[#[[3]], 10, FontFamily -> \"Arial\"]} & /@ items,
+     Alignment -> {Left, Center}, Spacings -> {0.6, 0.4}],
+    Background -> Directive[White, Opacity[0.9]], FrameStyle -> GrayLevel[0.75],
+    RoundingRadius -> 4, FrameMargins -> 6],
+   Scaled[pos], jay];
+
+(* Barl\:0131q grafikler ush\:0131n birdey stil *)
+grafikStili[atama_String, belgiler_List] := Sequence[
+   Frame -> True, GridLines -> Automatic, GridLinesStyle -> GrayLevel[0.88],
+   PlotRange -> All, FrameLabel -> belgiler, LabelStyle -> {11, FontFamily -> \"Arial\"},
+   PlotLabel -> Style[atama, 13], ImageSize -> 500, AspectRatio -> 0.75];
+
+(* N\:00e1tiyjeler saqlanatu\:01f5\:0131n papka: notebook papkas\:0131, skript papkas\:0131 yamasa \:00e1meldegi papka *)
+natiyjePapkasi[] := Which[
+   $FrontEnd =!= Null && StringQ[Quiet[Check[NotebookDirectory[], $Failed]]], NotebookDirectory[],
+   StringQ[$InputFileName] && $InputFileName =!= \"\", DirectoryName[$InputFileName],
+   True, Directory[]];", "Input"],
+
+Cell["(* Izotoplar kestesi *)
+izotoplarKestesi[] := Grid[
+   Prepend[KeyValueMap[{#1, waqitFormat[#2[\"T\"]], #2[\"idiraw\"], #2[\"aliniw\"]} &, izotoplar],
+    {\"Izotop\", \"T\:00bd\", \"\:00cdd\:0131raw t\:00fari\", \"Al\:0131n\:0131w us\:0131l\:0131\"}],
+   Frame -> All, Background -> {None, {LightBlue}}];", "Input"],
+
+Cell["2. Variant parametrleri", "Section"],
+
+Cell["Variant nomeri boy\:0131nsha izotop, detektor effektivligi, baslan\:01f5\:0131sh aktivlik h\:00e1m fon d\:00e1rejesi an\:0131qlanad\:0131. Interval \[CapitalDelta]t = T\:00bd/10, intervallar san\:0131 n = 50 (ul\:0131wma \:00f3lshew waqt\:0131 \[TildeTilde] 5 T\:00bd).", "Text"],
+
+Cell["variantParametrleri[v_Integer, iz_: Automatic] := Module[
+   {izot, tYarim, lam, dt, n, eps, nBir, r0, a0, rf, tf},
+   SeedRandom[1000 + v];
+   izot = If[iz === Automatic, izotopAtlari[[Mod[v - 1, Length[izotopAtlari]] + 1]], iz];
+   tYarim = izotoplar[izot][\"T\"];
+   lam = ln2/tYarim;
+   dt = tYarim/10.;                          (* bir \:00f3lshew interval\:0131 *)
+   n = 50;                                   (* intervallar san\:0131 *)
+   eps = RandomReal[{0.10, 0.30}];           (* detektor effektivligi *)
+   nBir = RandomReal[{1500, 5000}];          (* birinshi intervalda\:01f5\:0131 k\:00fatilgen impulslar *)
+   r0 = nBir lam/(1 - Exp[-lam dt]);         (* baslan\:01f5\:0131sh sanaq tezligi, imp/s *)
+   a0 = r0/eps;                              (* baslan\:01f5\:0131sh aktivlik, Bq *)
+   rf = RandomReal[{0.02, 0.06}] nBir/dt;    (* fon, imp/s *)
+   tf = 2. n dt;                             (* fond\:0131 \:00f3lshew waqt\:0131 *)
+   <|\"variant\" -> v, \"izotop\" -> izot, \"T\" -> tYarim, \"lam\" -> lam, \"dt\" -> dt,
+    \"n\" -> n, \"eps\" -> eps, \"R0\" -> r0, \"A0\" -> a0, \"N0\" -> a0/lam, \"Rf\" -> rf,
+    \"tf\" -> tf, \"seed\" -> 2000 + v|>];", "Input"],
+
+Cell["3. Virtual \:00f3lshewler", "Section"],
+
+Cell["(* [t, t+\[CapitalDelta]t] interval\:0131nda k\:00fatilgen impulslar san\:0131 (integrallan\:01f5an model) *)
+kutilgenSanaq[t_, r0_, lam_, rf_, dt_] := r0/lam (Exp[-lam t] - Exp[-lam (t + dt)]) + rf dt;
+
+(* Puasson tos\:0131narl\:0131 san\:0131 (\[Mu] = 0 ja\:01f5day\:0131 ush\:0131n qor\:01f5aw menen) *)
+puasson[mu_] := If[mu <= 0, 0, RandomVariate[PoissonDistribution[mu]]];
+
+(* Preparats\:0131z fond\:0131 \:00f3lshew: N_f ~ Poisson(R_f t_f) *)
+fonOlshew[p_] := Module[{nf},
+   nf = puasson[p[\"Rf\"] p[\"tf\"]];
+   {nf, N[nf/p[\"tf\"]], Sqrt[N[Max[nf, 1]]]/p[\"tf\"]}];
+
+(* Preparat penen n izbe-iz intervalda impulslard\:0131 sanaw *)
+aktivlikOlshew[p_] := Module[{t, mu},
+   t = N[Range[0, p[\"n\"] - 1] p[\"dt\"]];
+   mu = kutilgenSanaq[t, p[\"R0\"], p[\"lam\"], p[\"Rf\"], p[\"dt\"]];
+   {t, puasson /@ mu}];", "Input"],
+
+Cell["4. Ma\:01f5l\:0131wmatlard\:0131 qayta islew us\:0131llar\:0131", "Section"],
+
+Cell["(* Fon al\:0131p taslan\:01f5an taza sanaq tezligi h\:00e1m on\:0131\:0144 q\:00e1teligi *)
+tazaTezlik[t_, cnt_, dt_, rfo_, srf_] := Module[{r, sr},
+   r = cnt/dt - rfo;
+   sr = Sqrt[(Max[#, 1] & /@ cnt)/dt^2 + srf^2];
+   {t + dt/2, r, sr}];
+
+(* 1-us\:0131l: ln r = a - \[Lambda]t ush\:0131n salmaql\:0131 e\:0144 kishi kvadratlar us\:0131l\:0131 (EKKU).
+   Tek r > 2\[Sigma]_r bol\:01f5an noqatlar al\:0131nad\:0131. *)
+siziqliApproks[tm_, r_, sr_] := Module[
+   {mask, x, y, sy, w, s, sx, sY, sxx, sxy, d, b, a, sb, sa, chi2, lam},
+   mask = MapThread[#1 > 2 #2 &, {r, sr}];
+   x = Pick[tm, mask]; y = Log[Pick[r, mask]];
+   sy = Pick[sr, mask]/Pick[r, mask];          (* \[Sigma](ln r) = \[Sigma]_r / r *)
+   w = 1/sy^2;
+   s = Total[w]; sx = Total[w x]; sY = Total[w y];
+   sxx = Total[w x^2]; sxy = Total[w x y];
+   d = s sxx - sx^2;
+   b = (s sxy - sx sY)/d; a = (sxx sY - sx sxy)/d;   (* q\:0131yal\:0131q h\:00e1m kesindi *)
+   sb = Sqrt[s/d]; sa = Sqrt[sxx/d];
+   chi2 = Total[w (y - a - b x)^2];
+   lam = -b;
+   <|\"lam\" -> lam, \"slam\" -> sb, \"a\" -> a, \"sa\" -> sa, \"chi2\" -> chi2,
+    \"dof\" -> Length[x] - 2, \"mask\" -> mask, \"T\" -> ln2/lam, \"sT\" -> ln2/lam^2 sb|>];
+
+(* 2-us\:0131l: impulslar san\:0131n tol\:0131q model menen s\:0131z\:0131ql\:0131 emes approksimaciyalaw.
+   Erkin parametrler: R0, \[Lambda], R_f (fon da approksimaciyadan an\:0131qlanad\:0131). *)
+siziqliEmesApproks[t_, cnt_, dt_, p0_] := Module[
+   {sig, data, fit, rr0, ll, ff, tt, bf, er, chi2},
+   sig = Sqrt[N[Max[#, 1]] & /@ cnt];
+   data = Transpose[{t, cnt}];
+   fit = NonlinearModelFit[data, rr0/ll (Exp[-ll tt] - Exp[-ll (tt + dt)]) + ff dt,
+     {{rr0, p0[[1]]}, {ll, p0[[2]]}, {ff, p0[[3]]}}, tt,
+     Weights -> 1/sig^2, VarianceEstimatorFunction -> (1 &)];
+   bf = {rr0, ll, ff} /. fit[\"BestFitParameters\"];
+   er = fit[\"ParameterErrors\"];
+   chi2 = Total[((cnt - (fit /@ t))/sig)^2];
+   <|\"R0\" -> bf[[1]], \"sR0\" -> er[[1]], \"lam\" -> bf[[2]], \"slam\" -> er[[2]],
+    \"Rf\" -> bf[[3]], \"sRf\" -> er[[3]], \"chi2\" -> chi2, \"dof\" -> Length[cnt] - 3,
+    \"T\" -> ln2/bf[[2]], \"sT\" -> ln2/bf[[2]]^2 er[[2]], \"fit\" -> fit|>];
+
+(* 3-us\:0131l (Q\:00c1TE!): fon esapqa al\:0131nbayd\:0131 *)
+fonsizApproks[tm_, cnt_, dt_] := siziqliApproks[tm, cnt/dt, Sqrt[N[Max[#, 1]] & /@ cnt]/dt];", "Input"],
+
+Cell["5. Monte-Karlo: t\:00e1jiriybeni k\:00f3p ret qaytalaw", "Section"],
+
+Cell["monteKarlo[p_, m_Integer: 500, seed_: 12345] := Module[{res},
+   SeedRandom[seed];
+   res = Table[
+     Module[{nf, rfo, srf, t, cnt, tm, r, sr},
+      {nf, rfo, srf} = fonOlshew[p];
+      {t, cnt} = aktivlikOlshew[p];
+      {tm, r, sr} = tazaTezlik[t, cnt, p[\"dt\"], rfo, srf];
+      {siziqliApproks[tm, r, sr][\"T\"], fonsizApproks[tm, cnt, p[\"dt\"]][\"T\"]}],
+     {m}];
+   Transpose[res]];", "Input"],
+
+Cell["6. \:00cdd\:0131rawd\:0131\:0144 statistikal\:0131q t\:00e1biyat\:0131 (jeke yadrolar modeli)", "Section"],
+
+Cell["(* H\:00e1r qadamda h\:00e1r bir yadro p = 1 - exp(-\[Lambda] qadam) itimall\:0131q penen \:0131d\:0131rayd\:0131 *)
+jekeYadrolar[n0_Integer, lam_, tMax_, qadam_] := Module[{pid, steps, nt},
+   pid = 1 - Exp[-lam qadam];
+   steps = Ceiling[tMax/qadam];
+   nt = FoldList[If[#1 == 0, 0, #1 - RandomVariate[BinomialDistribution[#1, pid]]] &,
+     n0, Range[steps]];
+   Transpose[{Range[0, steps] qadam, nt}]];", "Input"],
+
+Cell["7. Tiykar\:01f5\:0131 programma: praktikum2[variant]", "Section"],
+
+Cell["Options[praktikum2] = {\"Izotop\" -> Automatic, \"MK\" -> 500, \"Eksport\" -> False};
+
+praktikum2[v_Integer: 1, OptionsPattern[]] := Module[
+   {p, nf, rfo, srf, t, cnt, tm, r, sr, lin, nlin, fon, k, a0L, a0NL, tH, mt, mn,
+    kf, birlik, tMax, g1, g2, g3, g4, g5, mask, bins, qal, natiyje, kesteM, salis, panel, papka},
+   p = variantParametrleri[v, OptionValue[\"Izotop\"]];
+   SeedRandom[p[\"seed\"]];
+   tH = p[\"T\"];
+
+   Print[Style[\"KOMPYUTERLIK PRAKTIKUM \[NumberSign] 2. RADIOAKTIV \:00cdD\:00cdRAW N\:00cdZAM\:00cd\", Bold, 14]];
+   Print[Grid[{
+      {\"Variant\", p[\"variant\"]},
+      {\"Izotop\", p[\"izotop\"] <> \"  (\" <> izotoplar[p[\"izotop\"]][\"idiraw\"] <> \", \" <>
+        izotoplar[p[\"izotop\"]][\"aliniw\"] <> \")\"},
+      {\"Bir intervald\:0131\:0144 uzaql\:0131\:01f5\:0131 \[CapitalDelta]t\", waqitFormat[p[\"dt\"]]},
+      {\"Intervallar san\:0131 n\", p[\"n\"]},
+      {\"Ul\:0131wma \:00f3lshew waqt\:0131\", waqitFormat[p[\"n\"] p[\"dt\"]]},
+      {\"Detektor effektivligi \[CurlyEpsilon]\", fmt[p[\"eps\"], 3]},
+      {\"Fond\:0131 \:00f3lshew waqt\:0131 t_f\", waqitFormat[p[\"tf\"]]}}, Frame -> All, Alignment -> Left]];
+   Print[\"(T\:00bd, \[Lambda], A0, R_f \:2014 \:00f3lshewler arqal\:0131 an\:0131qlan\:0131w\:0131 kerek!)\"];
+
+   (* ---- 1-q\:00e1dem: fond\:0131 \:00f3lshew ---- *)
+   {nf, rfo, srf} = fonOlshew[p];
+   Print[Style[\"1-Q\:00c1DEM. FOND\:00cd \:00d3LSHEW\", Bold]];
+   Print[\"N_f = \", nf, \" imp.,  t_f = \", fmt[p[\"tf\"], 1], \" s,  R_f = N_f/t_f = \",
+    fmt[rfo, 4], \" \[PlusMinus] \", fmt[srf, 4], \" imp/s\"];
+
+   (* ---- 2-q\:00e1dem: aktivlikti \:00f3lshew ---- *)
+   {t, cnt} = aktivlikOlshew[p];
+   {tm, r, sr} = tazaTezlik[t, cnt, p[\"dt\"], rfo, srf];
+   Print[Style[\"2-Q\:00c1DEM. PREPARATT\:00cd\:0143 AKTIVLIGIN \:00d3LSHEW\", Bold]];
+   kesteM = Prepend[
+     Table[{i, fmt[t[[i]], 2], cnt[[i]], fmt[cnt[[i]]/p[\"dt\"], 4], fmt[r[[i]], 4],
+       fmt[sr[[i]], 4]}, {i, p[\"n\"]}],
+     {\"\[NumberSign]\", \"t_bas, s\", \"N, imp\", \"N/\[CapitalDelta]t, imp/s\", \"r = N/\[CapitalDelta]t - R_f\", \"\[Sigma]_r\"}];
+   Print[Grid[kesteM, Frame -> All, Background -> {None, {LightBlue}}]];
+
+   (* ---- 3-q\:00e1dem: approksimaciya ---- *)
+   lin = siziqliApproks[tm, r, sr];
+   nlin = siziqliEmesApproks[t, cnt, p[\"dt\"], {Max[r[[1]], 10.^-6], lin[\"lam\"], Max[rfo, 10.^-6]}];
+   fon = fonsizApproks[tm, cnt, p[\"dt\"]];
+   k = (1 - Exp[-lin[\"lam\"] p[\"dt\"]])/(lin[\"lam\"] p[\"dt\"]) Exp[lin[\"lam\"] p[\"dt\"]/2];
+   a0L = Exp[lin[\"a\"]]/k/p[\"eps\"];
+   a0NL = nlin[\"R0\"]/p[\"eps\"];
+
+   Print[Style[\"3-Q\:00c1DEM. N\:00c1TIYJELER\", Bold]];
+   salis[x_] := fmt[100 (x[\"T\"] - tH)/tH, 2] <> \" %  (\" <> fmt[(x[\"T\"] - tH)/x[\"sT\"], 1] <> \" \[Sigma])\";
+   natiyje = {
+     {\"Us\:0131l\", \"\[Lambda], 1/s\", \"T\:00bd, s\", \"\[Chi]\:00b2/\[Nu]\", \"A0, Bq\", \"Aw\:0131tq\:0131w\"},
+     {\"1) ln r - t, EKKU (fon al\:0131p taslan\:01f5an)\",
+      sci[lin[\"lam\"], 4] <> \" \[PlusMinus] \" <> sci[lin[\"slam\"], 1],
+      fmt[lin[\"T\"], 3] <> \" \[PlusMinus] \" <> fmt[lin[\"sT\"], 3],
+      fmt[lin[\"chi2\"], 1] <> \"/\" <> ToString[lin[\"dof\"]], sci[a0L, 4], salis[lin]},
+     {\"2) N(t), s\:0131z\:0131ql\:0131 emes approks.\",
+      sci[nlin[\"lam\"], 4] <> \" \[PlusMinus] \" <> sci[nlin[\"slam\"], 1],
+      fmt[nlin[\"T\"], 3] <> \" \[PlusMinus] \" <> fmt[nlin[\"sT\"], 3],
+      fmt[nlin[\"chi2\"], 1] <> \"/\" <> ToString[nlin[\"dof\"]], sci[a0NL, 4], salis[nlin]},
+     {\"3) Fon esapqa al\:0131nba\:01f5an (Q\:00c1TE)\",
+      sci[fon[\"lam\"], 4] <> \" \[PlusMinus] \" <> sci[fon[\"slam\"], 1],
+      fmt[fon[\"T\"], 3] <> \" \[PlusMinus] \" <> fmt[fon[\"sT\"], 3],
+      fmt[fon[\"chi2\"], 1] <> \"/\" <> ToString[fon[\"dof\"]], \"\:2014\", salis[fon]},
+     {\"Haq\:0131yq\:0131y m\:00e1nisler\", sci[p[\"lam\"], 4], fmt[tH, 3], \"\:2014\", sci[p[\"A0\"], 4], \"\:2014\"}};
+   Print[Grid[natiyje, Frame -> All, Alignment -> Left, Background -> {None, {LightYellow}}]];
+   Print[\"2-us\:0131l boy\:0131nsha fon: R_f = \", fmt[nlin[\"Rf\"], 4], \" \[PlusMinus] \", fmt[nlin[\"sRf\"], 4], \" imp/s\"];
+   Print[\"Haq\:0131yq\:0131y m\:00e1nisler: T\:00bd = \", waqitFormat[tH], \",  N0 = \", sci[p[\"N0\"], 4], \" yadro,  R_f = \",
+    fmt[p[\"Rf\"], 4], \" imp/s\"];
+
+   (* ---- 4-q\:00e1dem: Monte-Karlo ---- *)
+   Print[Style[\"4-Q\:00c1DEM. MONTE-KARLO (\" <> ToString[OptionValue[\"MK\"]] <> \" t\:00e1jiriybe)\", Bold]];
+   {mt, mn} = monteKarlo[p, OptionValue[\"MK\"], p[\"seed\"] + 1];
+   Print[\"Fon esapqa al\:0131n\:01f5an :  <T\:00bd> = \", fmt[Mean[mt], 3], \" s,  standart aw\:0131tq\:0131w = \",
+    fmt[StandardDeviation[mt], 3], \" s\"];
+   Print[\"Fon esapqa al\:0131nba\:01f5an:  <T\:00bd> = \", fmt[Mean[mn], 3], \" s,  standart aw\:0131tq\:0131w = \",
+    fmt[StandardDeviation[mn], 3], \" s\"];
+   Print[\"Haq\:0131yq\:0131y m\:00e1nis:  T\:00bd = \", fmt[tH, 3], \" s\"];
+
+   (* ---- GRAFIKLER (legendalar grafik ishinde, o\:0144\:01f5a-joqar\:0131\:01f5a jaylast\:0131r\:0131l\:01f5an) ---- *)
+   {birlik, kf} = If[tH < 600, {\"s\", 1.}, {\"min\", 60.}];
+   tMax = p[\"n\"] p[\"dt\"];
+   mask = lin[\"mask\"];
+
+   g1 = Show[
+     ListPlot[Transpose[{t/kf, MapThread[Around, {cnt, Sqrt[N[cnt]]}]}], PlotStyle -> Blue],
+     Plot[nlin[\"fit\"][x kf], {x, 0, tMax/kf}, PlotStyle -> {Red, AbsoluteThickness[2]}],
+     Plot[rfo p[\"dt\"], {x, 0, tMax/kf}, PlotStyle -> {Darker[Green], AbsoluteDashing[{6, 4}]}],
+     grafikStili[\"a) Virtual \:00f3lshew n\:00e1tiyjeleri\",
+      {\"Waq\:0131t t, \" <> birlik, \"Intervalda\:01f5\:0131 impulslar san\:0131 N\"}],
+     Epilog -> legenda[{
+        {Blue, \"nuqta\", \"\:00d3lshengen N (preparat + fon)\"},
+        {Red, \"siziq\", \"Approksimaciya: T\:00bd = \" <> fmt[nlin[\"T\"], 2] <> \" \[PlusMinus] \" <> fmt[nlin[\"sT\"], 2] <> \" s\"},
+        {Darker[Green], \"punktir\", \"Fon: R_f \[CapitalDelta]t = \" <> fmt[rfo p[\"dt\"], 1]}}]];
+
+   g2 = Show[
+     ListPlot[Transpose[{Pick[tm, mask]/kf,
+        MapThread[Around[Log[#1], #2/#1] &, {Pick[r, mask], Pick[sr, mask]}]}], PlotStyle -> Blue],
+     Plot[lin[\"a\"] - lin[\"lam\"] x kf, {x, 0, tMax/kf}, PlotStyle -> {Red, AbsoluteThickness[2]}],
+     ListPlot[Transpose[{tm/kf, Log[N[Max[#, 1] & /@ cnt]/p[\"dt\"]]}], PlotStyle -> Orange,
+      PlotMarkers -> {\"\[EmptySquare]\", 9}],
+     Plot[fon[\"a\"] - fon[\"lam\"] x kf, {x, 0, tMax/kf}, PlotStyle -> {Orange, AbsoluteDashing[{6, 4}]}],
+     grafikStili[\"b) Yar\:0131m logarifmlik masshtab\", {\"Waq\:0131t t, \" <> birlik, \"ln r   [r \:2014 imp/s]\"}],
+     Epilog -> legenda[{
+        {Blue, \"nuqta\", \"ln r (fon al\:0131p taslan\:01f5an)\"},
+        {Red, \"siziq\", \"1-us\:0131l: T\:00bd = \" <> fmt[lin[\"T\"], 2] <> \" \[PlusMinus] \" <> fmt[lin[\"sT\"], 2] <> \" s\"},
+        {Orange, \"kvadrat\", \"ln(N/\[CapitalDelta]t) (fon al\:0131p taslanba\:01f5an)\"},
+        {Orange, \"punktir\", \"3-us\:0131l: T\:00bd = \" <> fmt[fon[\"T\"], 2] <> \" s (q\:00e1te)\"}}]];
+
+   bins = {Min[mt, mn], Max[mt, mn], (Max[mt, mn] - Min[mt, mn])/50};
+   g3 = Histogram[{mt, mn}, bins,
+     ChartStyle -> {Directive[Opacity[0.6], Blue], Directive[Opacity[0.6], Orange]},
+     GridLines -> {{{tH, Directive[Black, AbsoluteThickness[2]]}}, Automatic},
+     PlotRangePadding -> {Automatic, {0, Scaled[0.45]}},
+     Evaluate[grafikStili[\"c) Monte-Karlo: \" <> ToString[Length[mt]] <> \" virtual t\:00e1jiriybe\",
+       {\"T\:00bd bahas\:0131, s\", \"T\:00e1jiriybeler san\:0131\"}]],
+     Epilog -> legenda[{
+        {Directive[Opacity[0.6], Blue], \"blok\",
+         \"Fon esapqa al\:0131n\:01f5an: \" <> fmt[Mean[mt], 2] <> \" \[PlusMinus] \" <> fmt[StandardDeviation[mt], 2] <> \" s\"},
+        {Directive[Opacity[0.6], Orange], \"blok\",
+         \"Fon esapqa al\:0131nba\:01f5an: \" <> fmt[Mean[mn], 2] <> \" \[PlusMinus] \" <> fmt[StandardDeviation[mn], 2] <> \" s\"},
+        {Black, \"siziq\", \"Haq\:0131yq\:0131y T\:00bd = \" <> fmt[tH, 2] <> \" s\"}}]];
+
+   SeedRandom[p[\"seed\"] + 2];
+   g4 = Show[
+     ListStepPlot[
+      Table[{#1/tH, #2/n0} & @@@ jekeYadrolar[n0, p[\"lam\"], 5 tH, tH/20], {n0, {50, 500, 5000}}],
+      PlotStyle -> {Red, Darker[Green], Blue}],
+     Plot[2^-x, {x, 0, 5}, PlotStyle -> {Black, AbsoluteDashing[{6, 4}]}],
+     GridLines -> {Range[5], Automatic}, PlotRange -> {{0, 5}, {0, 1.05}},   (* bul opciyalar grafikStili den ald\:0131n tur\:0131w\:0131 kerek *)
+     grafikStili[\"d) \:00cdd\:0131rawd\:0131\:0144 statistikal\:0131q t\:00e1biyat\:0131\", {\"t / T\:00bd\", \"N(t) / N0\"}],
+     Epilog -> legenda[{
+        {Red, \"siziq\", \"N0 = 50\"}, {Darker[Green], \"siziq\", \"N0 = 500\"},
+        {Blue, \"siziq\", \"N0 = 5000\"}, {Black, \"punktir\", \"exp(-\[Lambda]t) = 2^(-t/T\:00bd)\"}}]];
+
+   qal = (cnt - (nlin[\"fit\"] /@ t))/Sqrt[N[Max[#, 1]] & /@ cnt];
+   g5 = ListPlot[Transpose[{t/kf, qal}], Filling -> Axis, PlotStyle -> Blue, Frame -> True,
+     GridLines -> {None, {-1, 1}}, FrameLabel -> {\"Waq\:0131t t, \" <> birlik, \"(N - N_model)/\[Sigma]\"},
+     PlotLabel -> Style[\"Normalan\:01f5an qald\:0131qlar (2-us\:0131l)\", 13], ImageSize -> 1000,
+     AspectRatio -> 1/4, PlotRange -> All];
+
+   panel = Grid[{{g1, g2}, {g3, g4}}, Spacings -> {2, 2}];
+
+   If[TrueQ[OptionValue[\"Eksport\"]],
+    papka = natiyjePapkasi[];
+    Quiet[Export[FileNameJoin[{papka, \"praktikum2_variant\" <> ToString[v] <> \"_\" <> p[\"izotop\"] <> \".png\"}],
+      Rasterize[panel, ImageResolution -> 120]]];
+    Quiet[Export[FileNameJoin[{papka, \"praktikum2_variant\" <> ToString[v] <> \"_qaldiqlar.png\"}],
+      Rasterize[g5, ImageResolution -> 120]]];
+    Export[FileNameJoin[{papka, \"praktikum2_variant\" <> ToString[v] <> \"_maglumat.csv\"}],
+     Prepend[Transpose[{Range[p[\"n\"]], t, cnt}], {\"nomer\", \"t_bas_s\", \"N_imp\"}]];
+    Print[\"Grafikler h\:00e1m ma\:01f5l\:0131wmatlar \", papka, \" papkas\:0131na saqland\:0131.\"]];
+
+   Column[{panel, g5}, Spacings -> 2]
+   ];", "Input"],
+
+Cell["8. Interaktiv virtual laboratoriya", "Section"],
+
+Cell["Izotopt\:0131, interval uzaql\:0131\:01f5\:0131n, intervallar san\:0131n h\:00e1m fon d\:00e1rejesin \:00f3zgertip, fond\:0131 esapqa al\:0131wd\:0131\:0144 T\:00bd bahas\:0131na t\:00e1sirin \:00fayreni\:0144.", "Text"],
+
+Cell["interaktivLab[] := Manipulate[
+   Module[{tY, lam, dt, r0, rf, tf, nf, rfo, srf, t, cnt, tm, r, sr, res, kf, birlik, msk},
+    SeedRandom[seed];
+    tY = izotoplar[iz][\"T\"]; lam = ln2/tY; dt = kdt tY;
+    r0 = 3000 lam/(1 - Exp[-lam dt]);      (* birinshi intervalda \[TildeTilde]3000 impuls *)
+    rf = fonUlesi 3000/dt; tf = 2 n dt;
+    nf = puasson[rf tf]; rfo = N[nf/tf]; srf = Sqrt[Max[nf, 1.]]/tf;
+    t = N[Range[0, n - 1] dt];
+    cnt = puasson /@ kutilgenSanaq[t, r0, lam, rf, dt];
+    {tm, r, sr} = If[fonAl, tazaTezlik[t, cnt, dt, rfo, srf],
+      {t + dt/2, cnt/dt, Sqrt[N[Max[#, 1]] & /@ cnt]/dt}];
+    res = siziqliApproks[tm, r, sr];
+    msk = res[\"mask\"];
+    {birlik, kf} = If[tY < 600, {\"s\", 1.}, {\"min\", 60.}];
+    Show[
+     ListPlot[Transpose[{Pick[tm, msk]/kf,
+        MapThread[Around[Log[#1], #2/#1] &, {Pick[r, msk], Pick[sr, msk]}]}], PlotStyle -> Blue],
+     Plot[res[\"a\"] - res[\"lam\"] x kf, {x, 0, n dt/kf}, PlotStyle -> Red],
+     Frame -> True, GridLines -> Automatic, ImageSize -> 560, PlotRange -> All,
+     FrameLabel -> {\"Waq\:0131t t, \" <> birlik, If[fonAl, \"ln(N/\[CapitalDelta]t - R_f)\", \"ln(N/\[CapitalDelta]t)\"]},
+     PlotLabel -> Column[{
+        Style[iz <> \":  T\:00bd (\:00f3lshengen) = \" <> fmt[res[\"T\"], 2] <> \" \[PlusMinus] \" <> fmt[res[\"sT\"], 2] <>
+          \" s\", 13, Bold],
+        \"T\:00bd (haq\:0131yq\:0131y) = \" <> fmt[tY, 2] <> \" s;   aw\:0131tq\:0131w = \" <>
+         fmt[100 (res[\"T\"] - tY)/tY, 1] <> \" %;   \[Chi]\:00b2/\[Nu] = \" <> fmt[res[\"chi2\"], 1] <> \"/\" <>
+         ToString[res[\"dof\"]]}, Alignment -> Center]]
+    ],
+   {{iz, \"Ba-137m\", \"Izotop\"}, izotopAtlari},
+   {{kdt, 0.1, \"\[CapitalDelta]t / T\:00bd\"}, 0.02, 0.5, Appearance -> \"Labeled\"},
+   {{n, 50, \"Intervallar san\:0131 n\"}, 10, 150, 1, Appearance -> \"Labeled\"},
+   {{fonUlesi, 0.04, \"Fon \:00falesi (R_f\[CapitalDelta]t / N_1)\"}, 0, 0.2, Appearance -> \"Labeled\"},
+   {{fonAl, True, \"Fond\:0131 esapqa al\:0131w\"}, {True, False}},
+   {{seed, 1, \"T\:00e1jiriybe nomeri\"}, 1, 1000, 1, Appearance -> \"Labeled\"},
+   SaveDefinitions -> True];", "Input"],
+
+Cell["9. Taps\:0131rmalar", "Section"],
+
+Cell["1. \:00d3z variant\:0131\:0144\:0131zd\:0131 kirgizip, praktikum2[variant] funkciyas\:0131n or\:0131nla\:0144. \:00d3lshew kestesin h\:00e1m fon \:00f3lshewini\:0144 n\:00e1tiyjesin d\:00e1pteri\:0144izge jaz\:0131\:0144.", "Text"],
+
+Cell["2. ln r \:2013 t grafigi boy\:0131nsha \[Lambda], T\:00bd, \[Tau] h\:00e1m A0 shamalar\:0131n q\:00e1telikleri menen an\:0131qla\:0144. N\:00e1tiyjeni keste ma\:01f5l\:0131wmat\:0131 menen sal\:0131st\:0131r\:0131\:0144.", "Text"],
+
+Cell["3. 1-, 2- h\:00e1m 3-us\:0131llar n\:00e1tiyjelerin sal\:0131st\:0131r\:0131\:0144. Fon esapqa al\:0131nbasa T\:00bd ne ush\:0131n \:00falkeyetu\:01f5\:0131n\:0131n t\:00fasindiri\:0144.", "Text"],
+
+Cell["4. Monte-Karlo gistogrammas\:0131 boy\:0131nsha \:00f3lshewdi\:0144 statistikal\:0131q q\:00e1teligin bahala\:0144 h\:00e1m on\:0131 bir t\:00e1jiriybeden al\:0131n\:01f5an \[Sigma](T\:00bd) penen sal\:0131st\:0131r\:0131\:0144.", "Text"],
+
+Cell["5. interaktivLab[] j\:00e1rdeminde \[CapitalDelta]t/T\:00bd, n h\:00e1m fon \:00falesini\:0144 T\:00bd d\:00e1lligine t\:00e1sirin izertle\:0144. Optimal \:00f3lshew rejimin us\:0131n\:0131s eti\:0144.", "Text"],
+
+Cell["10. Qada\:01f5alaw sorawlar\:0131", "Section"],
+
+Cell["1. Radioaktiv \:0131d\:0131raw n\:0131zam\:0131n keltirip sh\:0131\:01f5ar\:0131\:0144. \[Lambda], T\:00bd h\:00e1m \[Tau] aras\:0131nda\:01f5\:0131 baylan\:0131s qanday? 2. Ne ush\:0131n ln r \:2013 t grafigi tuwr\:0131 s\:0131z\:0131q bolad\:0131? On\:0131\:0144 q\:0131yal\:0131\:01f5\:0131 neni a\:0144latad\:0131? 3. Fon esapqa al\:0131nbasa T\:00bd bahas\:0131 \:00falkeyedi me yamasa kishireyedi me? Nege? 4. Impulslar san\:0131n\:0131\:0144 statistikal\:0131q q\:00e1teligi qalay bahalanad\:0131? 5. \[CapitalDelta]t h\:00e1m ul\:0131wma \:00f3lshew waqt\:0131 T\:00bd ge sal\:0131st\:0131r\:01f5anda qalay saylan\:0131w\:0131 kerek? 6. Ne ush\:0131n jeke yadron\:0131\:0144 qashan \:0131d\:0131raytu\:01f5\:0131n\:0131n ald\:0131n ala ayt\:0131w m\:00famkin emes? 7. Detektord\:0131\:0144 \:00ab\:00f3lik waqt\:0131\:00bb n\:00e1tiyjege qanday t\:00e1sir etedi?", "Text"],
+
+Cell["11. Iske t\:00fasiriw", "Section"],
+
+Cell["izotoplarKestesi[]", "Input"],
+
+Cell["variant = 1;    (* <-- \:00f3z variant nomeri\:0144izdi jaz\:0131\:0144 *)
+praktikum2[variant, \"Eksport\" -> True]", "Input"],
+
+Cell["interaktivLab[]", "Input"]
+},
+WindowSize->{1150, 850},
+WindowMargins->{{Automatic, 40}, {Automatic, 20}},
+StyleDefinitions->"Default.nb"
+]

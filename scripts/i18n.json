@@ -58,9 +58,9 @@
   "toc.heading": "Бөлимлер",
   "top": "Жоқарыға",
   "footer.classic": "Сайттың ески нусқасы",
-  "nav.certificates": "Сертификатлар ҳәм сыйлықлар",
   "nav.explore": "Басқа бөлимлер",
-  "nav.media": "Интервьюлер ҳәм медиа"
+  "nav.media": "Интервьюлер ҳәм медиа",
+  "nav.workshop": "Компьютерлик практикум"
  },
  "ru": {
   "html.lang": "ru",
@@ -121,9 +121,9 @@
   "toc.heading": "Разделы",
   "top": "Наверх",
   "footer.classic": "Старая версия сайта",
-  "nav.certificates": "Сертификаты и награды",
   "nav.explore": "Другие разделы",
-  "nav.media": "Интервью и медиа"
+  "nav.media": "Интервью и медиа",
+  "nav.workshop": "Компьютерный практикум"
  },
  "en": {
   "html.lang": "en",
@@ -184,8 +184,8 @@
   "toc.heading": "Sections",
   "top": "Back to top",
   "footer.classic": "Classic version of the site",
-  "nav.certificates": "Certificates & awards",
   "nav.explore": "Explore",
-  "nav.media": "Interviews & media"
+  "nav.media": "Interviews & media",
+  "nav.workshop": "Computer workshop"
  }
 }

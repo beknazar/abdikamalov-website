@@ -1,0 +1,318 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["Kompyuterlik praktikum \:211613", "Title"],
+
+Cell["Nurd\:0131\:0144 eki m\:00e1rte s\:0131n\:0131w\:0131 h\:00e1m polyarizaciya tegisligini\:0144 aylan\:0131w\:0131", "Subtitle"],
+
+Cell["\"Optika\" kurs\:0131 boy\:0131nsha kompyuterlik praktikum. Fayl UTF-8 kodlaw\:0131nda. Wolfram Mathematica 12 h\:00e1m onnan joqar\:0131 versiyalar ush\:0131n.", "Text"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+
+Cell["Bir k\:00f3sherli kristallarda \:00e1dettegi (o) h\:00e1m \:00e1dettegiden t\:0131s (e) nurlard\:0131\:0144 payda bol\:0131w\:0131n, fazal\:0131q plastinkalar (\[Lambda]/4, \[Lambda]/2) j\:00e1rdeminde jaqt\:0131l\:0131qt\:0131\:0144 polyarizaciya hal\:0131n \:00f3zgertiwdi, elliptik h\:00e1m d\:00f3\:0144gelek polyarizaciyan\:0131, sonday-aq eritpelerdi\:0144 optikal\:0131q aktivligin h\:00e1m polyarimetriya us\:0131l\:0131n (qant eritpesi) kompyuterlik modellestiriw arqal\:0131 \:00fayreniw.", "Text"],
+
+Cell["Q\:0131sqasha teoriya", "Section"],
+
+Cell["1. Bir k\:00f3sherli kristallda jaqt\:0131l\:0131q eki tolq\:0131n\:01f5a aj\:0131ralad\:0131. \:00c1dettegi tolq\:0131nn\:0131\:0144 s\:0131nd\:0131r\:0131w k\:00f3rsetkishi n_o barl\:0131q ba\:01f5\:0131tlarda birdey, \:00e1dettegiden t\:0131s tolq\:0131nn\:0131\:0144 k\:00f3rsetkishi tolq\:0131n vektor\:0131 menen optikal\:0131q k\:00f3sher aras\:0131nda\:01f5\:0131 \[Theta] m\:00fayeshke baylan\:0131sl\:0131: 1/n_e(\[Theta])^2 = cos^2\[Theta]/n_o^2 + sin^2\[Theta]/n_e^2. n_e < n_o \[LongDash] teris kristall (kalcit), n_e > n_o \[LongDash] o\:0144 kristall (kvarc). e-nurd\:0131\:0144 energiya a\:01f5\:0131m\:0131 tolq\:0131n vektor\:0131nan tg \[Rho] = (n_e(\[Theta])^2/2)(1/n_e^2 \[Minus] 1/n_o^2) sin 2\[Theta] m\:00fayeshke aw\:0131sad\:0131.", "Text"],
+
+Cell["2. Fazal\:0131q plastinka (optikal\:0131q k\:00f3sheri betine parallel, qal\:0131\:0144l\:0131\:01f5\:0131 d): \[CapitalGamma] = 2\[Pi](n_e \[Minus] n_o)d/\[Lambda]. \[Lambda]/4 plastinka (\[CapitalGamma] = \[Pi]/2) s\:0131z\:0131ql\:0131 polyarizaciyan\:0131 elliptik polyarizaciya\:01f5a (\[Alpha] = 45\[Degree] bol\:01f5anda \[LongDash] d\:00f3\:0144gelek) ayland\:0131rad\:0131; \[Lambda]/2 plastinka (\[CapitalGamma] = \[Pi]) polyarizaciya tegisligin 2\[Alpha] m\:00fayeshke burad\:0131.", "Text"],
+
+Cell["3. Djons us\:0131l\:0131: E_sh\:0131\:01f5\:0131w = M\[CenterDot]E_kiriw. Polyarizator P(a) = {{cos^2 a, cos a sin a},{cos a sin a, sin^2 a}}, plastinka W(\[CapitalGamma],a) = R(a)\[CenterDot]diag(e^(\[Minus]i\[CapitalGamma]/2), e^(i\[CapitalGamma]/2))\[CenterDot]R(\[Minus]a). Stoks parametrleri: S0 = |Ex|^2+|Ey|^2, S1 = |Ex|^2\[Minus]|Ey|^2, S2 = 2Re(Ex* Ey), S3 = 2Im(Ex* Ey); tg 2\[Psi] = S2/S1, sin 2\[Chi] = S3/S0. Bul jerde E(t) = Re[J e^(\[Minus]i\[Omega]t)]; S3 > 0 \[LongDash] nur\:01f5a qars\:0131 qara\:01f5anda saat strelkas\:0131na qars\:0131 aylan\:0131w.", "Text"],
+
+Cell["4. Kesilisken polyarizatorlar aras\:0131nda\:01f5\:0131 plastinka: I\[UpTee] = I0 sin^2 2\[Alpha] sin^2(\[CapitalGamma]/2), I\[DoubleVerticalBar] = I0 \[Minus] I\[UpTee]. Aq jaqt\:0131l\:0131qta \[LongDash] xromatikal\:0131q polyarizaciya (Mishel-Levi diagrammas\:0131).", "Text"],
+
+Cell["5. Optikal\:0131q aktivlik. Kristall: \[CurlyPhi] = \[Rho] d; eritpe (Bio n\:0131zam\:0131): \[CurlyPhi] = [\[Alpha]] l c (l \[LongDash] dm, c \[LongDash] g/ml). Frenel modeli: \[CurlyPhi] = \[Pi](n_L \[Minus] n_R)d/\[Lambda]. Bur\:0131w dispersiyas\:0131 (Drude): \[Rho](\[Lambda]) = A/(\[Lambda]^2 \[Minus] \[Lambda]0^2). Saxaroza: [\[Alpha]]_D^20 = +66.5 \[Degree]\[CenterDot]ml/(g\[CenterDot]dm).", "Text"],
+
+Cell["0. Materiallar h\:00e1m turaql\:0131lar (\[Lambda] = 589.3 nm, T = 20 \[Degree]C)", "Section"],
+
+Cell["ClearAll[\"Global`*\"];
+SetOptions[{Plot, ListPlot, ParametricPlot, ListLinePlot}, Frame -> True, GridLines -> Automatic, GridLinesStyle -> Directive[GrayLevel[0.85]], BaseStyle -> {FontSize -> 12}, ImageSize -> 420];
+lambdaD = 589.3; (* nm, natriydi\:0144 D-s\:0131z\:0131\:01f5\:0131 *)
+crystals = <|\"Kalcit\" -> {1.6584, 1.4864}, \"Kvarc\" -> {1.5443, 1.5534}, \"Muz\" -> {1.3090, 1.3104}, \"Rutil\" -> {2.6130, 2.9090}|>;
+(* kvarc\:0131\:0144 bur\:0131w q\:00e1bileti \[Rho] (grad/mm), t\:00e1jiriybelik ma\:01f5l\:0131wmatlar: {\[Lambda] nm, \[Rho]} *)
+quartzRot = {{404.7, 48.95}, {435.8, 41.55}, {486.1, 32.76}, {546.1, 25.54}, {589.3, 21.72}, {656.3, 17.32}};
+(* qantlard\:0131\:0144 sal\:0131st\:0131rmal\:0131 bur\:0131w\:0131 [\[Alpha]]_D^20, grad ml/(g dm) *)
+alphaSucrose = 66.5; alphaGlucose = 52.7; alphaFructose = -92.4;
+lambda0Sugar = 146.0; (* nm, Drude jaq\:0131nlas\:0131w\:0131 parametri *)", "Input"],
+
+Cell["1. \:00c1dettegi h\:00e1m \:00e1dettegiden t\:0131s nurlar", "Section"],
+
+Cell["n_e(\[Theta]) \[LongDash] \:00e1dettegiden t\:0131s tolq\:0131nn\:0131\:0144 s\:0131nd\:0131r\:0131w k\:00f3rsetkishi, walkoff \[LongDash] e-nurd\:0131\:0144 aw\:0131s\:0131w m\:00fayeshi \[Rho](\[Theta]) (radian).", "Text"],
+
+Cell["nExtra[th_, no_, ne_] := 1/Sqrt[Cos[th]^2/no^2 + Sin[th]^2/ne^2];
+walkoff[th_, no_, ne_] := ArcTan[nExtra[th, no, ne]^2/2 (1/ne^2 - 1/no^2) Sin[2 th]];
+crystalTable = KeyValueMap[Function[{name, n}, Module[{no = n[[1]], ne = n[[2]], rmax},
+     rmax = ArcTan[(no^2 - ne^2)/(2 no ne)];
+     {name, no, ne, ne - no, If[ne < no, \"teris\", \"o\:0144\"], rmax/Degree, ArcTan[ne/no]/Degree, 10 Tan[Abs[rmax]]}]], crystals];
+TableForm[crystalTable /. x_Real :> NumberForm[x, {6, 4}], TableHeadings -> {None, {\"Kristall\", \"n_o\", \"n_e\", \"\[CapitalDelta]n\", \"t\:00fari\", \"\[Rho]max, \[Degree]\", \"\[Theta](\[Rho]max), \[Degree]\", \"\[CapitalDelta]x (d=10 mm), mm\"}}]", "Input"],
+
+Cell["indexSurface[name_, k_: 1] := Module[{no, ne},
+   {no, ne} = crystals[name];
+   ParametricPlot[{{no Sin[t], no Cos[t]}, (no + k (nExtra[t, no, ne] - no)) {Sin[t], Cos[t]}}, {t, 0, 2 Pi},
+    PlotStyle -> {Directive[Blue, Thick], Directive[Red, Thick]}, AspectRatio -> Automatic,
+    PlotRange -> {{-2.1, 2.1}, {-2.1, 2.1}}, FrameLabel -> {\"n sin\[Theta]\", \"n cos\[Theta]\"},
+    PlotLabel -> If[k == 1, name, name <> \" (\[CapitalDelta]n \[Times] \" <> ToString[k] <> \")\"],
+    PlotLegends -> Placed[{\"o-tolq\:0131n: n_o\", \"e-tolq\:0131n: n_e(\[Theta])\"}, Below],
+    Epilog -> {Arrow[{{0, -2}, {0, 2}}], Text[\"optikal\:0131q k\:00f3sher\", {0.75, 1.85}]}, ImageSize -> 330]];
+walkoffPlot = Plot[Evaluate[Table[walkoff[t Degree, Sequence @@ crystals[c]]/Degree, {c, Keys[crystals]}]], {t, 0, 90},
+   PlotStyle -> Thick, PlotLegends -> Keys[crystals], FrameLabel -> {\"\[Theta], grad\", \"\[Rho], grad\"},
+   PlotLabel -> \"e-nurd\:0131\:0144 aw\:0131s\:0131w m\:00fayeshi \[Rho](\[Theta])\", ImageSize -> 400];
+Row[{indexSurface[\"Kalcit\"], indexSurface[\"Kvarc\", 30], walkoffPlot}, Spacer[10]]", "Input"],
+
+Cell["2. Djons us\:0131l\:0131. Fazalar ay\:0131rmas\:0131 \[CapitalGamma] h\:00e1m polyarizaciya ellipsi", "Section"],
+
+Cell["rot[a_] := {{Cos[a], -Sin[a]}, {Sin[a], Cos[a]}};
+polarizer[a_] := {{Cos[a]^2, Cos[a] Sin[a]}, {Cos[a] Sin[a], Sin[a]^2}};
+retarder[g_, a_] := rot[a] . DiagonalMatrix[{Exp[-I g/2], Exp[I g/2]}] . Transpose[rot[a]];
+qwp[a_] := retarder[Pi/2, a]; (* \[Lambda]/4 plastinka *)
+hwp[a_] := retarder[Pi, a];   (* \[Lambda]/2 plastinka *)
+stokes[{ex_, ey_}] := {Abs[ex]^2 + Abs[ey]^2, Abs[ex]^2 - Abs[ey]^2, 2 Re[Conjugate[ex] ey], 2 Im[Conjugate[ex] ey]};
+ellipseParams[j_] := Module[{s = N[stokes[N[j]]]},
+   {If[Abs[s[[2]]] + Abs[s[[3]]] < 10^-12, 0., ArcTan[s[[2]], s[[3]]]/2], ArcSin[Clip[s[[4]]/s[[1]], {-1, 1}]]/2}];
+intensity[j_] := Re[Conjugate[j] . j];
+polType[chi_] := Which[Abs[chi/Degree] < 0.5, \"s\:0131z\:0131ql\:0131\", Abs[chi/Degree] > 44.5, \"d\:00f3\:0144gelek\", True, \"elliptik\"];
+fieldTrace[j_, t_] := Re[j Exp[-I t]];
+ellipsePlot[j0_, label_, extra_: {}] := Module[{j = N[j0]},
+   Show[ParametricPlot[fieldTrace[j, t], {t, 0, 2 Pi}, PlotStyle -> Directive[Red, Thick],
+     PlotRange -> {{-1.1, 1.1}, {-1.1, 1.1}}, AspectRatio -> 1, Frame -> True, FrameTicks -> None, GridLines -> None,
+     Axes -> True, Ticks -> None, PlotLabel -> label, ImageSize -> 220],
+    Graphics[{Red, Arrowheads[0.1], Arrow[{fieldTrace[j, 0], fieldTrace[j, 0.25]}], extra}]]];", "Input"],
+
+Cell["Kiriwshi jaqt\:0131l\:0131q x k\:00f3sherine 45\[Degree] ast\:0131nda s\:0131z\:0131ql\:0131 polyarizaciyalan\:01f5an; plastinkan\:0131\:0144 tez k\:00f3sheri x boylap. \[CapitalGamma] = 0, \[Pi]/4, ..., 7\[Pi]/4.", "Text"],
+
+Cell["jin = {1, 1}/Sqrt[2];
+TableForm[Table[With[{p = ellipseParams[retarder[g, 0] . jin]}, {g/Pi, p[[1]]/Degree, p[[2]]/Degree, polType[p[[2]]]}], {g, 0, 7 Pi/4, Pi/4}],
+ TableHeadings -> {None, {\"\[CapitalGamma]/\[Pi]\", \"\[Psi], \[Degree]\", \"\[Chi], \[Degree]\", \"polyarizaciya\"}}]
+GraphicsGrid[Partition[Table[With[{j = retarder[g, 0] . jin, p = ellipseParams[retarder[g, 0] . jin]},
+     ellipsePlot[j, Column[{Row[{\"\[CapitalGamma] = \", g/Pi, \" \[Pi]\"}], Row[{\"\[Chi] = \", NumberForm[p[[2]]/Degree, {4, 1}], \"\[Degree] (\", polType[p[[2]]], \")\"}]}, Alignment -> Center]]],
+    {g, 0, 7 Pi/4, Pi/4}], 4], ImageSize -> 900]", "Input"],
+
+Cell["3. \[Lambda]/4 h\:00e1m \[Lambda]/2 fazal\:0131q plastinkalar", "Section"],
+
+Cell["Print[\"\[Lambda]/4 (45\[Degree]): \", MatrixForm[Simplify[qwp[Pi/4]]], \"    \[Lambda]/2 (22.5\[Degree]): \", MatrixForm[Chop[N[hwp[Pi/8]]]]];
+Print[\"Eki \[Lambda]/4 (45\[Degree]) = \[Lambda]/2 (45\[Degree]) ? \", Simplify[qwp[Pi/4] . qwp[Pi/4] == hwp[Pi/4]]];
+Print[\"x-polyarizaciya \[RightArrow] \[Lambda]/4(45\[Degree]): \[Chi] = \", ellipseParams[qwp[Pi/4] . {1, 0}][[2]]/Degree, \"\[Degree]\"];
+Print[\"d\:00f3\:0144gelek \[RightArrow] ekinshi \[Lambda]/4(45\[Degree]): {\[Psi], \[Chi]} = \", ellipseParams[qwp[Pi/4] . qwp[Pi/4] . {1, 0}]/Degree];", "Input"],
+
+Cell["Plastinkalard\:0131\:0144 qal\:0131\:0144l\:0131\:01f5\:0131 d = (m + 1/4)\[Lambda]/|\[CapitalDelta]n| h\:00e1m d = (m + 1/2)\[Lambda]/|\[CapitalDelta]n| (mkm).", "Text"],
+
+Cell["plateThickness[name_, frac_, lam_, m_] := Module[{no, ne}, {no, ne} = crystals[name]; (m + frac) lam 10^-3/Abs[ne - no]];
+TableForm[Flatten[Table[{name, m, plateThickness[name, 1/4, lambdaD, m], plateThickness[name, 1/2, lambdaD, m]}, {name, {\"Kvarc\", \"Kalcit\"}}, {m, 0, 3}], 1],
+ TableHeadings -> {None, {\"Kristall\", \"m\", \"\[Lambda]/4, mkm\", \"\[Lambda]/2, mkm\"}}]", "Input"],
+
+Cell["psiQ[a_?NumericQ] := ellipseParams[qwp[a Degree] . {1, 0}][[1]]/Degree;
+chiQ[a_?NumericQ] := ellipseParams[qwp[a Degree] . {1, 0}][[2]]/Degree;
+psiH[a_?NumericQ] := Mod[ellipseParams[hwp[a Degree] . {1, 0}][[1]]/Degree - 2 a + 90, 180] - 90 + 2 a;
+p31 = Plot[{chiQ[a], psiQ[a]}, {a, 0, 180}, PlotStyle -> {Directive[Red, Thick], Directive[Blue, Dashed]},
+   PlotLegends -> Placed[{\"\[Chi] \[LongDash] ellipslik m\:00fayeshi\", \"\[Psi] \[LongDash] ellips azimut\:0131\"}, Below],
+   FrameLabel -> {\"\[Alpha] (plastinka k\:00f3sheri), grad\", \"grad\"}, PlotLabel -> \"\[Lambda]/4: kiriwde x-polyarizaciya\", Exclusions -> None];
+p32 = Plot[{psiH[a], 2 a}, {a, 0, 180}, PlotStyle -> {Directive[Darker[Green], Thick], Directive[Black, Dotted]},
+   PlotLegends -> Placed[{\"\[Psi] (modellew)\", \"\[Psi] = 2\[Alpha] (teoriya)\"}, Below],
+   FrameLabel -> {\"\[Alpha] (plastinka k\:00f3sheri), grad\", \"\[Psi], grad\"}, PlotLabel -> \"\[Lambda]/2 tegislikti 2\[Alpha]-\:01f5a burad\:0131\"];
+p33 = Plot[Evaluate[Table[intensity[polarizer[b Degree] . qwp[a0 Degree] . {1, 0}], {a0, {0, 20, 30, 45}}]], {b, 0, 360},
+   PlotStyle -> Thick, PlotLegends -> Placed[{\"\[Alpha] = 0\[Degree]\", \"\[Alpha] = 20\[Degree]\", \"\[Alpha] = 30\[Degree]\", \"\[Alpha] = 45\[Degree]\"}, Below],
+   FrameLabel -> {\"\[Beta] (analizator), grad\", \"I/I0\"}, PlotLabel -> \"\[Lambda]/4-ten keyin analizator arqal\:0131\"];
+Row[{p31, p32, p33}, Spacer[5]]
+Row[Table[With[{j = qwp[a0 Degree] . {1, 0}, p = ellipseParams[qwp[a0 Degree] . {1, 0}]},
+   ellipsePlot[j, Row[{\"\[Lambda]/4, \[Alpha] = \", a0, \"\[Degree]: \[Chi] = \", NumberForm[p[[2]]/Degree, {3, 1}], \"\[Degree]\"}],
+    {Blue, Dashed, Line[{-1.05 {Cos[a0 Degree], Sin[a0 Degree]}, 1.05 {Cos[a0 Degree], Sin[a0 Degree]}}]}]], {a0, {0, 20, 45}}], Spacer[10]]", "Input"],
+
+Cell["4. Polyarizatorlar aras\:0131nda\:01f5\:0131 plastinka. Xromatikal\:0131q polyarizaciya", "Section"],
+
+Cell["Aq jaqt\:0131l\:0131qt\:0131\:0144 re\:0144in esaplaw ush\:0131n CIE 1931 qos\:0131w funkciyalar\:0131n\:0131\:0144 analitik jaq\:0131nlas\:0131w\:0131 (Wyman h\:00e1m b., 2013) h\:00e1m sRGB t\:00farlendiriwi qollan\:0131lad\:0131.", "Text"],
+
+Cell["gpw[x_, mu_, s1_, s2_] := Exp[-(x - mu)^2/(2 If[x < mu, s1, s2]^2)];
+xbar[l_] := 1.056 gpw[l, 599.8, 37.9, 31.0] + 0.362 gpw[l, 442.0, 16.0, 26.7] - 0.065 gpw[l, 501.1, 20.4, 26.2];
+ybar[l_] := 0.821 gpw[l, 568.8, 46.9, 40.5] + 0.286 gpw[l, 530.9, 16.3, 31.1];
+zbar[l_] := 1.217 gpw[l, 437.0, 11.8, 36.0] + 0.681 gpw[l, 459.0, 26.0, 13.8];
+lams = Range[380., 780., 4.];
+cmf = Transpose[{xbar /@ lams, ybar /@ lams, zbar /@ lams}];
+mXYZ2RGB = {{3.2406, -1.5372, -0.4986}, {-0.9689, 1.8758, 0.0415}, {0.0557, -0.2040, 1.0570}};
+rgbWhite = mXYZ2RGB . Total[cmf];
+gammaC[c_] := If[c <= 0.0031308, 12.92 c, 1.055 c^(1/2.4) - 0.055];
+spectrumToColor[tr_List] := RGBColor @@ (gammaC /@ Clip[(mXYZ2RGB . (tr . cmf))/rgbWhite, {0, 1}]);
+colorCrossed[r_] := spectrumToColor[Sin[Pi r/lams]^2];
+colorParallel[r_] := spectrumToColor[Cos[Pi r/lams]^2];
+dnQ = crystals[\"Kvarc\"][[2]] - crystals[\"Kvarc\"][[1]];
+TableForm[Table[{d, dnQ d 10^3, colorCrossed[dnQ d 10^3], colorParallel[dnQ d 10^3]}, {d, {10, 20, 30, 40, 60}}],
+ TableHeadings -> {None, {\"kvarc d, mkm\", \"R = \[CapitalDelta]n d, nm\", \"\[UpTee] re\:0144\", \"\[DoubleVerticalBar] re\:0144\"}}]", "Input"],
+
+Cell["p41 = Plot[Evaluate[Table[Sin[2 a Degree]^2 Sin[g/2]^2, {g, {Pi/4, Pi/2, 3 Pi/4, Pi}}]], {a, 0, 180}, PlotStyle -> Thick,
+   PlotLegends -> Placed[{\"\[CapitalGamma] = \[Pi]/4\", \"\[CapitalGamma] = \[Pi]/2 (\[Lambda]/4)\", \"\[CapitalGamma] = 3\[Pi]/4\", \"\[CapitalGamma] = \[Pi] (\[Lambda]/2)\"}, Below],
+   FrameLabel -> {\"\[Alpha] (plastinka k\:00f3sheri \[Dash] polyarizator), grad\", \"I\[UpTee]/I0\"}, PlotLabel -> \"I\[UpTee] = I0 sin\.b22\[Alpha] sin\.b2(\[CapitalGamma]/2)\", ImageSize -> 450];
+p42 = Plot[Evaluate[Table[Sin[Pi dnQ d 10^3/l]^2, {d, {20, 40, 80}}]], {l, 380, 780}, PlotStyle -> Thick,
+   PlotLegends -> Placed[{\"d = 20 mkm\", \"d = 40 mkm\", \"d = 80 mkm\"}, Below],
+   FrameLabel -> {\"\[Lambda], nm\", \"T\[UpTee](\[Lambda])\"}, PlotLabel -> \"Kvarc, kesilisken polyarizatorlar, \[Alpha] = 45\[Degree]\", ImageSize -> 450];
+Row[{p41, p42}, Spacer[10]]", "Input"],
+
+Cell["micheLevy[colorFun_, label_] := Graphics[Table[{colorFun[r], EdgeForm[], Rectangle[{r, 0}, {r + 5, 100}]}, {r, 0, 1995, 5}],
+   AspectRatio -> 0.1, Frame -> True, FrameTicks -> {{None, None}, {Automatic, None}}, PlotLabel -> label,
+   Epilog -> {Black, Dotted, Table[Line[{{550 m, 0}, {550 m, 100}}], {m, 3}]}, ImageSize -> 900];
+Column[{micheLevy[colorCrossed, \"Mishel-Levi diagrammas\:0131: kesilisken polyarizatorlar (\[UpTee])\"],
+  micheLevy[colorParallel, \"Mishel-Levi diagrammas\:0131: parallel polyarizatorlar (\[DoubleVerticalBar])\"],
+  \"J\:00faris ay\:0131rmas\:0131 R = \[CapitalDelta]n d, nm (punktir: 1-, 2-, 3-t\:00e1rtipler)\"}]", "Input"],
+
+Cell["5. Optikal\:0131q aktivlik. Kvarc\:0131\:0144 bur\:0131w dispersiyas\:0131", "Section"],
+
+Cell["Drude formulas\:0131 s\:0131z\:0131ql\:0131 t\:00farge keltiriledi: 1/\[Rho] = \[Lambda]^2/A \[Minus] \[Lambda]0^2/A (\[Lambda] \[LongDash] mkm).", "Text"],
+
+Cell["fitQ = Fit[{(#[[1]] 10^-3)^2, 1/#[[2]]} & /@ quartzRot, {1, x}, x];
+{q0, q1} = CoefficientList[fitQ, x];
+aDrude = 1/q1; lam0Q = Sqrt[-q0/q1];
+rhoQuartz[lam_] := aDrude/((lam 10^-3)^2 - lam0Q^2);
+bBiot = quartzRot[[5, 2]] (quartzRot[[5, 1]] 10^-3)^2;
+Print[\"Drude: A = \", aDrude, \" grad\[CenterDot]mkm\.b2/mm,  \[Lambda]0 = \", 1000 lam0Q, \" nm\"];
+TableForm[{#[[1]], #[[2]], rhoQuartz[#[[1]]], bBiot/(#[[1]] 10^-3)^2} & /@ quartzRot,
+ TableHeadings -> {None, {\"\[Lambda], nm\", \"\[Rho] t\:00e1jr\", \"\[Rho] Drude\", \"\[Rho] Bio (1/\[Lambda]\.b2)\"}}]
+Print[\"Frenel modeli: n_L \[Minus] n_R = \[Rho]\[Lambda]/\[Pi] = \", ScientificForm[(quartzRot[[5, 2]] Degree 10^3) (lambdaD 10^-9)/Pi, 3]];", "Input"],
+
+Cell["dQ = 4.0; rho0 = quartzRot[[5, 2]];
+p51 = Graphics3D[{Thickness[0.006], Table[{ColorData[\"Rainbow\"][z/dQ],
+      Line[{{z, -Cos[rho0 z Degree], -Sin[rho0 z Degree]}, {z, Cos[rho0 z Degree], Sin[rho0 z Degree]}}]}, {z, 0, dQ, dQ/16}]},
+   Axes -> True, AxesLabel -> {\"z, mm\", \"Ex\", \"Ey\"}, BoxRatios -> {2, 1, 1}, ImageSize -> 380,
+   PlotLabel -> Column[{\"Kvarcta tegislikti\:0144 aylan\:0131w\:0131\", Row[{\"\[Rho] = \", rho0, \" \[Degree]/mm, d = \", dQ, \" mm \[RightArrow] \[CurlyPhi] = \", rho0 dQ, \"\[Degree]\"}]}, Alignment -> Center]];
+p52 = Show[Plot[{rhoQuartz[l], bBiot/(l 10^-3)^2}, {l, 380, 780}, PlotStyle -> {Directive[Red, Thick], Directive[Blue, Dashed]},
+    PlotLegends -> Placed[{\"Drude: A/(\[Lambda]\.b2\[Minus]\[Lambda]0\.b2)\", \"Bio: B/\[Lambda]\.b2\"}, Below]],
+   ListPlot[quartzRot, PlotStyle -> Directive[Black, PointSize[0.02]]],
+   FrameLabel -> {\"\[Lambda], nm\", \"\[Rho], grad/mm\"}, PlotLabel -> \"Kvarc\:0131\:0144 bur\:0131w dispersiyas\:0131\", ImageSize -> 380];
+rhoL = rhoQuartz /@ lams;
+p53 = Graphics[Table[{spectrumToColor[Cos[(b - rhoL d) Degree]^2], EdgeForm[], Rectangle[{b, d}, {b + 3, d + 0.1}]}, {b, 0, 177, 3}, {d, 0, 5.9, 0.1}],
+   AspectRatio -> 1, Frame -> True, FrameLabel -> {\"\[Beta] (analizator), grad\", \"kvarc qal\:0131\:0144l\:0131\:01f5\:0131 d, mm\"},
+   PlotLabel -> \"Aq jaqt\:0131l\:0131q: bur\:0131w dispersiyas\:0131n\:0131\:0144 re\:0144leri\", ImageSize -> 330];
+Row[{p51, p52, p53}, Spacer[10]]", "Input"],
+
+Cell["6. Virtual polyarimetr: qant eritpesini\:0144 koncentraciyas\:0131", "Section"],
+
+Cell["Analizatord\:0131 0\[Ellipsis]177\[Degree] aral\:0131\:01f5\:0131nda 3\[Degree] q\:00e1dem menen bur\:0131p, I(\[Beta]) \:00f3lshenedi (tos\:0131nnan shawq\:0131m menen). I = a + b cos2\[Beta] + c sin2\[Beta] modeli boy\:0131nsha e\:0144 kishi kvadratlar us\:0131l\:0131 menen bur\:0131w m\:00fayeshi \[CurlyPhi] = (1/2) arctg(c/b) tab\:0131lad\:0131.", "Text"],
+
+Cell["alphaSugar[lam_, aD_: alphaSucrose] := aD (lambdaD^2 - lambda0Sugar^2)/(lam^2 - lambda0Sugar^2);
+measureRotation[phiTrue_, noise_: 0.01] := Module[{bs = Range[0., 177., 3.], iv, design, coef},
+   iv = Cos[(bs - phiTrue) Degree]^2 + RandomVariate[NormalDistribution[0, noise], Length[bs]];
+   design = Transpose[{ConstantArray[1., Length[bs]], Cos[2 bs Degree], Sin[2 bs Degree]}];
+   coef = LeastSquares[design, iv];
+   <|\"phi\" -> ArcTan[coef[[2]], coef[[3]]]/2/Degree, \"data\" -> Transpose[{bs, iv}], \"coef\" -> coef|>];
+SeedRandom[13];
+lTube = 2.0; (* dm *)
+concs = {0.02, 0.05, 0.08, 0.11, 0.14, 0.17, 0.20}; (* g/ml *)
+phis = measureRotation[alphaSucrose lTube #][\"phi\"] & /@ concs;
+TableForm[Transpose[{concs, alphaSucrose lTube concs, phis}], TableHeadings -> {None, {\"c, g/ml\", \"\[CurlyPhi] teor, \[Degree]\", \"\[CurlyPhi] \:00f3lsh, \[Degree]\"}}]
+lm = LinearModelFit[Transpose[{concs, phis}], x, x];
+{b0, kSlope} = lm[\"BestFitParameters\"];
+alphaExp = kSlope/lTube;
+cxTrue = 0.123;
+phiX = measureRotation[alphaSucrose lTube cxTrue][\"phi\"];
+cxEst = (phiX - b0)/kSlope;
+Print[\"Kalibrovka: \[CurlyPhi] = \", kSlope, \" c + \", b0, \";  [\[Alpha]]_t\:00e1jr = \", alphaExp, \" (keste: \", alphaSucrose, \"), q\:00e1telik \", 100 Abs[alphaExp - alphaSucrose]/alphaSucrose, \" %\"];
+Print[\"Belgisiz eritpe: \[CurlyPhi] = \", phiX, \"\[Degree] \[RightArrow] c = \", cxEst, \" g/ml (haq\:0131yq\:0131y: \", cxTrue, \"); massal\:0131q \:00fales \[TildeTilde] \", 100 cxEst/1.05, \" %\"];", "Input"],
+
+Cell["p61 = Show[Table[With[{m = measureRotation[alphaSucrose lTube c], col = ColorData[97][Position[{0., 0.08, 0.2}, c][[1, 1]]]},
+     Show[ListPlot[m[\"data\"], PlotStyle -> col],
+      Plot[m[\"coef\"] . {1, Cos[2 bb Degree], Sin[2 bb Degree]}, {bb, 0, 180}, PlotStyle -> col]]], {c, {0., 0.08, 0.2}}],
+   PlotRange -> All, FrameLabel -> {\"\[Beta] (analizator), grad\", \"I/I0\"}, PlotLabel -> \"\:00d3lshewler: c = 0; 0.08; 0.20 g/ml\", ImageSize -> 380];
+p62 = Show[ListPlot[Transpose[{concs, phis}], PlotStyle -> Directive[Black, PointSize[0.018]]],
+   Plot[lm[x], {x, 0, 0.22}, PlotStyle -> Red],
+   ListPlot[{{cxEst, phiX}}, PlotStyle -> Directive[Blue, PointSize[0.025]]],
+   FrameLabel -> {\"c, g/ml\", \"\[CurlyPhi], grad\"}, PlotRange -> {{0, 0.22}, All},
+   PlotLabel -> Row[{\"Kalibrovka (l = \", lTube, \" dm); belgisiz: c = \", NumberForm[cxEst, {4, 3}]}], ImageSize -> 380];
+p63 = Plot[{alphaSugar[l], alphaSugar[l, alphaGlucose], alphaSugar[l, alphaFructose]}, {l, 400, 700}, PlotStyle -> Thick,
+   PlotLegends -> Placed[{\"saxaroza\", \"glyukoza\", \"fruktoza\"}, Below], FrameLabel -> {\"\[Lambda], nm\", \"[\[Alpha]], \[Degree] ml/(g dm)\"},
+   PlotLabel -> \"Qantlard\:0131\:0144 sal\:0131st\:0131rmal\:0131 bur\:0131w\:0131\", ImageSize -> 380];
+Row[{p61, p62, p63}, Spacer[5]]", "Input"],
+
+Cell["7. Saxaroza inversiyas\:0131 (polyarimetriyal\:0131q kinetika)", "Section"],
+
+Cell["C12H22O11 + H2O \[RightArrow] C6H12O6 (glyukoza) + C6H12O6 (fruktoza). Bur\:0131w m\:00fayeshi \[CurlyPhi](t) = \[CurlyPhi]\[Infinity] + (\[CurlyPhi]0 \[Minus] \[CurlyPhi]\[Infinity]) e^(\[Minus]kt); ln(\[CurlyPhi] \[Minus] \[CurlyPhi]\[Infinity]) waq\:0131tt\:0131\:0144 s\:0131z\:0131ql\:0131 funkciyas\:0131.", "Text"],
+
+Cell["SeedRandom[7];
+c0 = 0.15; kTrue = 0.012; (* g/ml, 1/min *)
+phi0 = alphaSucrose lTube c0;
+phiInf = (alphaGlucose + alphaFructose)/2 (360./342.) lTube c0;
+obs = Table[{t, phiInf + (phi0 - phiInf) Exp[-kTrue t] + RandomVariate[NormalDistribution[0, 0.03]]}, {t, 0, 300, 15}];
+linK = LinearModelFit[{#[[1]], Log[#[[2]] - phiInf]} & /@ obs, x, x];
+kEst = -linK[\"BestFitParameters\"][[2]];
+Print[\"\[CurlyPhi](0) = \", phi0, \"\[Degree],  \[CurlyPhi](\[Infinity]) = \", phiInf, \"\[Degree];  k = \", kEst, \" 1/min (berilgen: \", kTrue, \"),  T\.bd = \", Log[2]/kEst, \" min\"];
+Row[{Show[ListPlot[obs, PlotStyle -> Black], Plot[{phiInf + (phi0 - phiInf) Exp[-kEst t], phiInf}, {t, 0, 300}, PlotStyle -> {Red, Directive[Blue, Dashed]}],
+   FrameLabel -> {\"t, min\", \"\[CurlyPhi], grad\"}, PlotLabel -> \"Bur\:0131w m\:00fayeshini\:0144 waq\:0131tqa baylan\:0131sl\:0131l\:0131\:01f5\:0131\", PlotRange -> All],
+  Show[ListPlot[{#[[1]], Log[#[[2]] - phiInf]} & /@ obs, PlotStyle -> Black], Plot[linK[x], {x, 0, 300}, PlotStyle -> Red],
+   FrameLabel -> {\"t, min\", \"ln(\[CurlyPhi] \[Minus] \[CurlyPhi]\[Infinity])\"}, PlotLabel -> Row[{\"k = \", NumberForm[kEst, {5, 4}], \" 1/min\"}]]}, Spacer[10]]", "Input"],
+
+Cell["8. Interaktiv modeller", "Section"],
+
+Cell["8.1. Polyarizator \[RightArrow] fazal\:0131q plastinka \[RightArrow] analizator; Puankare sferas\:0131", "Subsection"],
+
+Cell["Manipulate[Module[{jIn, j, p, s, iv},
+  jIn = {Cos[th Degree], Sin[th Degree]};
+  j = N[retarder[g Pi, a Degree] . jIn];
+  p = ellipseParams[j]; s = stokes[j]; s = Rest[s]/First[s];
+  iv = intensity[polarizer[b Degree] . j];
+  Row[{ellipsePlot[j, Column[{Row[{\"\[Psi] = \", NumberForm[p[[1]]/Degree, {4, 1}], \"\[Degree],  \[Chi] = \", NumberForm[p[[2]]/Degree, {4, 1}], \"\[Degree] (\", polType[p[[2]]], \")\"}],
+        Row[{\"I/I0 = \", NumberForm[iv, {4, 3}]}]}, Alignment -> Center],
+      {Blue, Dotted, Line[{-1.1 {Cos[a Degree], Sin[a Degree]}, 1.1 {Cos[a Degree], Sin[a Degree]}}],
+       Darker[Green], Dashed, Line[{-1.1 {Cos[b Degree], Sin[b Degree]}, 1.1 {Cos[b Degree], Sin[b Degree]}}]}] /. (ImageSize -> _) -> (ImageSize -> 330),
+    Graphics3D[{Opacity[0.15], Sphere[], Opacity[1], Gray, Line[{{-1.3, 0, 0}, {1.3, 0, 0}}], Line[{{0, -1.3, 0}, {0, 1.3, 0}}], Line[{{0, 0, -1.3}, {0, 0, 1.3}}],
+      Red, Thick, Line[{{0, 0, 0}, s}], PointSize[0.04], Point[s],
+      Black, Text[\"S1\", {1.45, 0, 0}], Text[\"S2\", {0, 1.45, 0}], Text[\"S3\", {0, 0, 1.45}]},
+     Boxed -> False, ImageSize -> 330, PlotLabel -> \"Puankare sferas\:0131\"]}, Spacer[10]]],
+ {{th, 0, \"\[Theta] kiriw, \[Degree]\"}, 0, 180, 1, Appearance -> \"Labeled\"},
+ {{g, 0.5, \"\[CapitalGamma]/\[Pi]\"}, 0, 2, 0.01, Appearance -> \"Labeled\"},
+ {{a, 45, \"\[Alpha] plastinka, \[Degree]\"}, 0, 180, 1, Appearance -> \"Labeled\"},
+ {{b, 0, \"\[Beta] analizator, \[Degree]\"}, 0, 180, 1, Appearance -> \"Labeled\"},
+ SaveDefinitions -> True]", "Input"],
+
+Cell["8.2. Kesilisken/parallel polyarizatorlar aras\:0131nda\:01f5\:0131 kristall plastinka (aq jaqt\:0131l\:0131q)", "Subsection"],
+
+Cell["Manipulate[Module[{r = Abs[dn] d 10^3, tr},
+  tr = Sin[2 al Degree]^2 Sin[Pi r/lams]^2;
+  If[par, tr = 1 - tr];
+  Row[{ListLinePlot[Transpose[{lams, tr}], PlotRange -> {0, 1}, PlotStyle -> Thick, FrameLabel -> {\"\[Lambda], nm\", \"T(\[Lambda])\"},
+     PlotLabel -> Row[{\"R = \[CapitalDelta]n d = \", NumberForm[r, {5, 1}], \" nm\"}], ImageSize -> 380],
+    Graphics[{spectrumToColor[tr], Disk[]}, ImageSize -> 160, PlotLabel -> \"K\:00f3ringen re\:0144\"]}, Spacer[15]]],
+ {{d, 30, \"d, mkm\"}, 0, 200, 0.5, Appearance -> \"Labeled\"},
+ {{dn, 0.0091, \"\[CapitalDelta]n\"}, {0.0091 -> \"kvarc\", 0.0042 -> \"slyuda\", 0.0014 -> \"muz\", 0.172 -> \"kalcit\"}},
+ {{al, 45, \"\[Alpha], \[Degree]\"}, 0, 90, 1, Appearance -> \"Labeled\"},
+ {{par, False, \"parallel polyarizatorlar\"}, {False, True}},
+ SaveDefinitions -> True]", "Input"],
+
+Cell["8.3. Polyarimetr: qant eritpesi", "Subsection"],
+
+Cell["Manipulate[Module[{phi = alphaSugar[lam, aD] l c},
+  Plot[{Cos[bb Degree]^2, Cos[(bb - phi) Degree]^2}, {bb, -90, 90}, PlotStyle -> {Directive[Gray, Dashed], Directive[Red, Thick]},
+   PlotLegends -> Placed[{\"eritpesiz\", \"eritpe menen\"}, Below], FrameLabel -> {\"\[Beta] (analizator), grad\", \"I/I0\"},
+   PlotLabel -> Row[{\"[\[Alpha]] = \", NumberForm[alphaSugar[lam, aD], {4, 1}], \",  \[CurlyPhi] = [\[Alpha]] l c = \", NumberForm[phi, {4, 2}], \"\[Degree]\"}],
+   Epilog -> {Red, Dashed, Line[{{phi, 0}, {phi, 1}}]}, ImageSize -> 500]],
+ {{aD, alphaSucrose, \"zat\"}, {alphaSucrose -> \"saxaroza\", alphaGlucose -> \"glyukoza\", alphaFructose -> \"fruktoza\"}},
+ {{c, 0.1, \"c, g/ml\"}, 0, 0.3, 0.005, Appearance -> \"Labeled\"},
+ {{l, 2, \"l, dm\"}, 0.5, 4, 0.5, Appearance -> \"Labeled\"},
+ {{lam, 589.3, \"\[Lambda], nm\"}, 400, 700, 1, Appearance -> \"Labeled\"},
+ SaveDefinitions -> True]", "Input"],
+
+Cell["Taps\:0131rmalar", "Section"],
+
+Cell["1. Kalcit h\:00e1m kvarc ush\:0131n n_e(\[Theta]) h\:00e1m \[Rho](\[Theta]) grafiklerin al\:0131\:0144; \[Rho]_max h\:00e1m o\:01f5an s\:00e1ykes \[Theta] m\:00fayeshin grafikten tab\:0131\:0144 h\:00e1m formula menen sal\:0131st\:0131r\:0131\:0144.", "Text"],
+
+Cell["2. Qal\:0131\:0144l\:0131\:01f5\:0131 d = 5 mm kalcit kristal\:0131nan \:00f3tken eki nurd\:0131\:0144 (eki suwretti\:0144) aras\:0131nda\:01f5\:0131 qash\:0131ql\:0131qt\:0131 esapla\:0144.", "Text"],
+
+Cell["3. \[Lambda] = 589.3 nm h\:00e1m \[Lambda] = 632.8 nm ush\:0131n kvarc \[Lambda]/4 h\:00e1m \[Lambda]/2 plastinkalar\:0131n\:0131\:0144 nolinshi h\:00e1m m-t\:00e1rtipli qal\:0131\:0144l\:0131qlar\:0131n esapla\:0144.", "Text"],
+
+Cell["4. \[CapitalGamma]-n\:0131 0-den 2\[Pi]-ge shekem \:00f3zgertip (8.1-model) ellipsti\:0144 \:00f3zgeriwin baqla\:0144. Qays\:0131 \[CapitalGamma] m\:00e1nislerinde s\:0131z\:0131ql\:0131, d\:00f3\:0144gelek polyarizaciya al\:0131nad\:0131? Aylan\:0131w ba\:01f5\:0131t\:0131 qashan \:00f3zgeredi?", "Text"],
+
+Cell["5. \[Lambda]/4 plastinkan\:0131 bur\:0131p \[Chi](\[Alpha]) baylan\:0131sl\:0131l\:0131\:01f5\:0131n al\:0131\:0144; tg|\[Chi]| = tg \[Alpha] (\[Alpha] \[LessEqual] 45\[Degree]) ekenin tekseri\:0144.", "Text"],
+
+Cell["6. \[Lambda]/2 plastinka tegislikti 2\[Alpha]-\:01f5a buratu\:01f5\:0131n\:0131n, eki \[Lambda]/4 plastinka bir \[Lambda]/2 plastinka\:01f5a te\:0144 ekenin Djons matricalar\:0131 arqal\:0131 k\:00f3rseti\:0144.", "Text"],
+
+Cell["7. Mishel-Levi diagrammas\:0131 (8.2-model) boy\:0131nsha d = 30 mkm kvarc plastinkas\:0131n\:0131\:0144 kesilisken h\:00e1m parallel polyarizatorlar aras\:0131nda\:01f5\:0131 re\:0144in an\:0131qla\:0144.", "Text"],
+
+Cell["8. Kvarc\:0131\:0144 bur\:0131w dispersiyas\:0131n Drude formulas\:0131 menen approksimaciyala\:0144; A h\:00e1m \[Lambda]0 tab\:0131\:0144, Bio n\:0131zam\:0131 (1/\[Lambda]^2) menen sal\:0131st\:0131r\:0131\:0144.", "Text"],
+
+Cell["9. Virtual polyarimetrde kalibrovka grafigin d\:00fazip, belgisiz eritpeni\:0144 koncentraciyas\:0131n an\:0131qla\:0144; [\[Alpha]] t\:00e1jiriybelik m\:00e1nisini\:0144 q\:00e1teligin bahala\:0144. measureRotation funkciyas\:0131nda\:01f5\:0131 shawq\:0131m d\:00e1rejesin 2\[Dash]5 ret artt\:0131r\:0131p, n\:00e1tiyjege t\:00e1sirin \:00fayreni\:0144.", "Text"],
+
+Cell["10. Saxaroza inversiyas\:0131n\:0131\:0144 tezlik turaql\:0131s\:0131 k h\:00e1m yar\:0131m \:0131d\:0131raw d\:00e1wirin T\.bd an\:0131qla\:0144.", "Text"],
+
+Cell["Qada\:01f5alaw sorawlar\:0131", "Section"],
+
+Cell["1. \:00c1dettegi h\:00e1m \:00e1dettegiden t\:0131s nurlar nesi menen ayr\:0131lad\:0131? 2. O\:0144 h\:00e1m teris kristallard\:0131\:0144 ay\:0131rmas\:0131 nede? 3. Ne ush\:0131n e-nurd\:0131\:0144 ba\:01f5\:0131t\:0131 tolq\:0131n vektor\:0131 menen s\:00e1ykes kelmeydi? 4. \[Lambda]/4 plastinka j\:00e1rdeminde d\:00f3\:0144gelek polyarizaciyan\:0131 qalay al\:0131w\:01f5a bolad\:0131? O\:0144 h\:00e1m shep d\:00f3\:0144gelek polyarizaciyan\:0131 qalay aj\:0131ratad\:0131? 5. Polyarizator + \[Lambda]/4 plastinka sistemas\:0131 nege \:00aboptikal\:0131q ventil\:00bb dep atalad\:0131? 6. Xromatikal\:0131q polyarizaciyan\:0131\:0144 payda bol\:0131w sebebi qanday? 7. Optikal\:0131q aktivlikti\:0144 Frenel boy\:0131nsha t\:00fasindiriliwi qanday? 8. Bio n\:0131zam\:0131n jaz\:0131\:0144. Polyarimetriyada qanday q\:00e1telik deregi bar? 9. Ne ush\:0131n saxaroza inversiyas\:0131 \:00abinversiya\:00bb dep atalad\:0131?", "Text"]
+},
+WindowSize->{1200, 900},
+WindowMargins->{{Automatic, 0}, {Automatic, 0}},
+StyleDefinitions->"Default.nb"
+]

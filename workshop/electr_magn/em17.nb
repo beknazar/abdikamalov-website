@@ -1,0 +1,196 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["17-kompyuterlik praktikum. Elektromagnit tolq\:0131nlar", "Title"],
+
+Cell["\:00abElektr h\:00e1m magnetizm\:00bb kurs\:0131 boy\:0131nsha kompyuterlik praktikumlar", "Subtitle"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+
+Cell["1) Maksvell te\:0144lemelerini\:0144 tolq\:0131nl\:0131q sheshimlerin simvoll\:0131q h\:00e1m sanl\:0131 t\:00farde tekseriw h\:00e1m olard\:0131 k\:00f3rsetpeli (3D, animaciya) s\:00fawretlew. 2) Maksvell te\:0144lemelerin shekli ay\:0131rmalar us\:0131l\:0131 (FDTD, Yee sxemas\:0131) menen sanl\:0131 sheshiw h\:00e1m elektromagnit impulsti\:0144 tarqal\:0131w\:0131n baqlaw. 3) Terbelmeli (Gerc) dipoldi\:0144 k\:00fash s\:0131z\:0131qlar\:0131n, ba\:01f5\:0131t diagrammas\:0131n h\:00e1m nurlan\:0131w quwat\:0131n \:00fayreniw. 4) Elektromagnit tolq\:0131nlard\:0131\:0144 eki ortal\:0131q shegaras\:0131nda sha\:01f5\:0131l\:0131s\:0131w\:0131n h\:00e1m s\:0131n\:0131w\:0131n (Frenel formulalar\:0131), turaql\:0131 tolq\:0131nlard\:0131\:0144 payda bol\:0131w\:0131n \:00fayreniw.", "Text"],
+
+Cell["Q\:0131sqasha teoriya", "Section"],
+
+Cell["Zaryadlar h\:00e1m toklar joq bol\:01f5an vakuumda Maksvell te\:0144lemeleri: div E = 0, div B = 0, rot E = -\[PartialD]B/\[PartialD]t, rot B = (1/c^2) \[PartialD]E/\[PartialD]t. Bulardan E h\:00e1m B ush\:0131n tolq\:0131n te\:0144lemesi kelip sh\:0131\:01f5ad\:0131: \[CapitalDelta]E - (1/c^2) \[PartialD]^2E/\[PartialD]t^2 = 0, bunda c = 1/Sqrt[\[Epsilon]0 \[Mu]0] - jaqt\:0131l\:0131q tezligi. Bir \:00f3lshemli ja\:01f5dayda ul\:0131wma sheshim (Dalamber sheshimi): f(x - c t) + g(x + c t).", "Text"],
+
+Cell["Tegis monoxromat tolq\:0131n: E = E0 cos(k x - \[Omega] t) e_y, B = (E0/c) cos(k x - \[Omega] t) e_z, \[Omega] = c k, k = 2\[Pi]/\[Lambda]. E, B h\:00e1m k vektorlar\:0131 \:00f3z-ara perpendikulyar (tolq\:0131n kese), E h\:00e1m B bir fazada terbeledi. Energiya a\:01f5\:0131m\:0131n\:0131\:0144 t\:0131\:01f5\:0131zl\:0131\:01f5\:0131 - Poynting vektor\:0131 S = (E\[Cross]B)/\[Mu]0.", "Text"],
+
+Cell["Terbelmeli dipol p(t) = p0 cos(\[Omega]t) e_z. Tolq\:0131n zonas\:0131nda (r >> \[Lambda]): E_\[Theta] = -(\[Mu]0 p0 \[Omega]^2/(4\[Pi])) (sin\[Theta]/r) cos(\[Omega]t - k r), B_\[CurlyPhi] = E_\[Theta]/c. Denelik m\:00fayesh birligine nurlanatu\:01f5\:0131n ortasha quwat: dP/d\[CapitalOmega] = \[Mu]0 p0^2 \[Omega]^4 sin^2\[Theta]/(32 \[Pi]^2 c) (ba\:01f5\:0131t diagrammas\:0131 sin^2\[Theta]), tol\:0131q quwat P = \[Mu]0 p0^2 \[Omega]^4/(12 \[Pi] c). E k\:00fash s\:0131z\:0131qlar\:0131 \[CapitalPsi](r,\[Theta],t) = sin^2\[Theta] [cos(k r - \[Omega]t)/(k r) + sin(k r - \[Omega]t)] = const te\:0144lemesi menen an\:0131qlanad\:0131.", "Text"],
+
+Cell["Normal t\:00fasiwde amplitudal\:0131q koefficientler: r = (n1 - n2)/(n1 + n2), t = 2 n1/(n1 + n2); energiyal\:0131q koefficientler R = r^2, T = (n2/n1) t^2, R + T = 1. Q\:0131ya t\:00fasiw ush\:0131n Frenel formulalar\:0131: r_s = (n1 cos\[Theta]i - n2 cos\[Theta]t)/(n1 cos\[Theta]i + n2 cos\[Theta]t), r_p = (n2 cos\[Theta]i - n1 cos\[Theta]t)/(n2 cos\[Theta]i + n1 cos\[Theta]t). Bryuster m\:00fayeshi: tg\[Theta]B = n2/n1; n1 > n2 bol\:01f5anda sin\[Theta]kr = n2/n1 m\:00fayeshinen baslap tol\:0131q ishki sha\:01f5\:0131l\:0131s\:0131w baqlanad\:0131.", "Text"],
+
+Cell["Ideal \:00f3tkizgishten sha\:01f5\:0131l\:0131s\:0131wda (r = -1) turaql\:0131 tolq\:0131n payda bolad\:0131: E = 2E0 sin(kx) sin(\[Omega]t), B = (2E0/c) cos(kx) cos(\[Omega]t). E t\:00fayinleri x = m\[Lambda]/2 noqatlar\:0131nda jaylasad\:0131 h\:00e1m B d\:00f3\:0144eslerine s\:00e1ykes keledi; qo\:0144s\:0131las t\:00fayinler aras\:0131nda\:01f5\:0131 aral\:0131q \[Lambda]/2. Jar\:0131m-jart\:0131 sha\:01f5\:0131l\:0131s\:0131wda turaql\:0131 tolq\:0131n koefficienti TTK = (1 + |r|)/(1 - |r|).", "Text"],
+
+Cell["Birlikler: k\:00f3p esaplawlarda \:00f3lshemsiz birlikler al\:0131nad\:0131: c = 1, \[Lambda] = 1, demek k = 2\[Pi], \[Omega] = 2\[Pi], d\:00e1wir T = 1.", "Text"],
+
+Cell["0. Baslan\:01f5\:0131sh sazlawlar", "Section"],
+
+Cell["ClearAll[\"Global`*\"];\nSetOptions[{Plot, ListLinePlot, ParametricPlot, ContourPlot}, BaseStyle -> {12}];\nlam = 1.; kN = 2 Pi/lam; wN = kN;   (* c = 1 *)", "Input"],
+
+Cell["1. Maksvell te\:0144lemelerini\:0144 tegis tolq\:0131n sheshimi", "Section"],
+
+Cell["1.1. Simvoll\:0131q tekseriw", "Subsection"],
+
+Cell["E = E0 cos(kx - ckt) e_y h\:00e1m B = (E0/c) cos(kx - ckt) e_z maydanlar\:0131n\:0131\:0144 t\:00f3rt Maksvell te\:0144lemesin qanaatland\:0131ratu\:01f5\:0131n\:0131n tekseremiz.", "Text"],
+
+Cell["Clear[x, y, z, t, e0, kk, cc, mu0, f, g];\nX3 = {x, y, z};\nEw = {0, e0 Cos[kk x - kk cc t], 0};\nBw = {0, 0, (e0/cc) Cos[kk x - kk cc t]};\nchecks = Simplify[{Div[Ew, X3], Div[Bw, X3], Curl[Ew, X3] + D[Bw, t], Curl[Bw, X3] - (1/cc^2) D[Ew, t]}];\nGrid[Transpose[{{\"div E\", \"div B\", \"rot E + \[PartialD]B/\[PartialD]t\", \"rot B - (1/c^2) \[PartialD]E/\[PartialD]t\"}, checks}], Frame -> All, Background -> {None, {LightYellow}}]", "Input"],
+
+Cell["Dalamber sheshimi f(x - ct) + g(x + ct) tolq\:0131n te\:0144lemesin qanaatland\:0131rad\:0131 (n\:00e1tiyje 0 bol\:0131w\:0131 kerek):", "Text"],
+
+Cell["u = f[x - cc t] + g[x + cc t];\nSimplify[D[u, {x, 2}] - (1/cc^2) D[u, {t, 2}]]", "Input"],
+
+Cell["Poynting vektor\:0131 - energiya +x ba\:01f5\:0131t\:0131nda, ya\:01f5n\:0131y tolq\:0131n tarqal\:0131w ba\:01f5\:0131t\:0131nda a\:01f5ad\:0131:", "Text"],
+
+Cell["Simplify[Cross[Ew, Bw]/mu0]", "Input"],
+
+Cell["1.2. Sanl\:0131 tekseriw (shekli ay\:0131rmalar)", "Subsection"],
+
+Cell["Module[{h = 10.^-4, xs = Range[0., 2., 0.05], t0 = 0.37, Ey, Bz, r1, r2},\n Ey[x_, t_] := Cos[kN x - wN t]; Bz[x_, t_] := Cos[kN x - wN t];\n r1 = Max@Abs[(Ey[xs + h, t0] - Ey[xs - h, t0])/(2 h) + (Bz[xs, t0 + h] - Bz[xs, t0 - h])/(2 h)];\n r2 = Max@Abs[-(Bz[xs + h, t0] - Bz[xs - h, t0])/(2 h) - (Ey[xs, t0 + h] - Ey[xs, t0 - h])/(2 h)];\n Column[{Row[{\"max|rot E + \[PartialD]B/\[PartialD]t| = \", ScientificForm[r1, 3]}], Row[{\"max|rot B - \[PartialD]E/\[PartialD]t| = \", ScientificForm[r2, 3]}]}]]", "Input"],
+
+Cell["1.3. Tegis tolq\:0131nn\:0131\:0144 3D vizualizaciyas\:0131 h\:00e1m animaciyas\:0131", "Subsection"],
+
+Cell["emWave3D[eF, bF, t, qos\:0131msha] funkciyas\:0131 Oy boy\:0131nsha E (q\:0131z\:0131l) h\:00e1m Oz boy\:0131nsha B (k\:00f3k) vektorlar\:0131n x k\:00f3sheri boy\:0131nsha s\:00fawretleydi. Bul funkciya 5-b\:00f3limde turaql\:0131 tolq\:0131n ush\:0131n da qollan\:0131lad\:0131.", "Text"],
+
+Cell["emWave3D[eF_, bF_, t_, extra_: {}, xmax_: 2.] := Graphics3D[{\n   extra,\n   {GrayLevel[0.4], Arrow[{{0, 0, 0}, {xmax + 0.35, 0, 0}}]},\n   {Red, Thickness[0.006], Line[Table[{xx, eF[xx, t], 0}, {xx, 0, xmax, xmax/300}]]},\n   {Red, Opacity[0.5], Line[Table[{{xx, 0, 0}, {xx, eF[xx, t], 0}}, {xx, 0, xmax, xmax/40}]]},\n   {Blue, Thickness[0.006], Line[Table[{xx, 0, bF[xx, t]}, {xx, 0, xmax, xmax/300}]]},\n   {Blue, Opacity[0.5], Line[Table[{{xx, 0, 0}, {xx, 0, bF[xx, t]}}, {xx, 0, xmax, xmax/40}]]},\n   {Red, Text[Style[\"E\", 16, Bold], {xmax + 0.2, 1.6, 0}]},\n   {Blue, Text[Style[\"B\", 16, Bold], {xmax + 0.2, 0, 1.6}]},\n   {Black, Text[Style[\"k\", 16, Bold], {xmax + 0.45, 0, 0}]}},\n  PlotRange -> {{-0.1, xmax + 0.5}, {-2.1, 2.1}, {-2.1, 2.1}}, Boxed -> False, Axes -> True,\n  AxesLabel -> {\"x/\[Lambda]\", \"y\", \"z\"}, ViewPoint -> {1.3, -2.6, 1.2}, ImageSize -> 520];", "Input"],
+
+Cell["eTrav = Function[{xx, tt}, Cos[kN xx - wN tt]];\nbTrav = Function[{xx, tt}, Cos[kN xx - wN tt]];  (* c = 1 birliklerde B = E/c *)\nAnimate[emWave3D[eTrav, bTrav, t], {{t, 0, \"t/T\"}, 0, 1, 0.025}, AnimationRunning -> False, SaveDefinitions -> True]", "Input"],
+
+Cell["1.4. H\:00e1r q\:0131yl\:0131 waq\:0131t momentlerindegi E(x) h\:00e1m B(x)", "Subsection"],
+
+Cell["GraphicsColumn[{\n  Plot[Evaluate@Table[eTrav[x, tt], {tt, {0, 0.125, 0.25}}], {x, 0, 2}, PlotLegends -> {\"t = 0\", \"t = T/8\", \"t = T/4\"}, Frame -> True, FrameLabel -> {None, \"\\!\\(\\*SubscriptBox[\\(E\\), \\(y\\)]\\)/\\!\\(\\*SubscriptBox[\\(E\\), \\(0\\)]\\)\"}, PlotLabel -> \"Tolq\:0131n +x ba\:01f5\:0131t\:0131nda v = c tezlik penen tarqalad\:0131\", GridLines -> Automatic],\n  Plot[Evaluate@Table[bTrav[x, tt], {tt, {0, 0.125, 0.25}}], {x, 0, 2}, PlotLegends -> {\"t = 0\", \"t = T/8\", \"t = T/4\"}, Frame -> True, FrameLabel -> {\"x/\[Lambda]\", \"c\\!\\(\\*SubscriptBox[\\(B\\), \\(z\\)]\\)/\\!\\(\\*SubscriptBox[\\(E\\), \\(0\\)]\\)\"}, GridLines -> Automatic]}, ImageSize -> 600]", "Input"],
+
+Cell["2. Maksvell te\:0144lemelerin sanl\:0131 sheshiw: 1D FDTD (Yee sxemas\:0131)", "Section"],
+
+Cell["Ez h\:00e1m Hy maydanlar\:0131 waq\:0131t h\:00e1m ke\:0144islik boy\:0131nsha jar\:0131m qadam\:01f5a j\:0131l\:0131sqan torlarda esaplanad\:0131 (H~ = \[Eta]0 H, S = c\[CapitalDelta]t/\[CapitalDelta]x - Kurant san\:0131): H~(i+1/2)^(n+1/2) = H~^(n-1/2) + S [E(i+1) - E(i)];  E(i)^(n+1) = E^n + (S/\[Epsilon]r)[H~(i+1/2) - H~(i-1/2)]. i >= 400 oblast\:0131nda s\:0131n\:0131w k\:00f3rsetkishi nd bol\:01f5an dielektrik (yamasa pec -> True bol\:01f5anda ideal \:00f3tkizgish) jaylasqan. Baslan\:01f5\:0131sh sh\:00e1rt: +x ba\:01f5\:0131t\:0131nda j\:00fariwshi Gauss impuls\:0131. Shegaralarda Mur jut\:0131wsh\:0131 sh\:00e1rti qollan\:0131lad\:0131.", "Text"],
+
+Cell["fdtdRun[nd_, pec_: False] := Module[{nx = 800, nt = 1000, S = 0.5, iface = 400, x0 = 200., sig = 20., every = 10,\n   epsr, ez, hy, snaps, mL, mR, e1, e2, eN, eN1, energy, wInc, wRef, wTr},\n  epsr = Table[If[i >= iface, nd^2, 1.], {i, nx}];\n  (* Gauss impuls\:0131: |argument| > 8 sig bol\:01f5anda 0. alam\:0131z (mashinal\:0131q \:00abunderflow\:00bb bolmaw\:0131 ush\:0131n) *)\n  ez = Table[If[Abs[i - x0] < 8 sig, Exp[-((i - x0)/sig)^2], 0.], {i, nx}];\n  hy = Table[If[Abs[i + 0.5 + S/2 - x0] < 8 sig, -Exp[-((i + 0.5 + S/2 - x0)/sig)^2], 0.], {i, nx - 1}];\n  energy[a_, b_] := Total[epsr[[a ;; b]] ez[[a ;; b]]^2] + Total[hy[[a ;; b - 1]]^2];\n  wInc = energy[1, iface - 1];\n  mL = (S - 1)/(S + 1); mR = (S/nd - 1)/(S/nd + 1);\n  snaps = {ez};\n  Do[\n   hy = hy + S Differences[ez];\n   e1 = ez[[1]]; e2 = ez[[2]]; eN = ez[[nx]]; eN1 = ez[[nx - 1]];\n   ez[[2 ;; nx - 1]] = ez[[2 ;; nx - 1]] + (S/epsr[[2 ;; nx - 1]]) Differences[hy];\n   ez[[1]] = e2 + mL (ez[[2]] - e1);        (* Mur sh\:00e1rti, shep shegara *)\n   ez[[nx]] = eN1 + mR (ez[[nx - 1]] - eN); (* Mur sh\:00e1rti, o\:0144 shegara *)\n   If[pec, ez[[iface ;; nx]] = 0.];\n   (* j\:00fad\:00e1 kishi m\:00e1nislerdi (< 10^-100) nolge te\:0144lew: General::munfl eskertiwi bolmayd\:0131 *)\n   ez = ez UnitStep[Abs[ez] - 10.^-100]; hy = hy UnitStep[Abs[hy] - 10.^-100];\n   If[Mod[n, every] == 0, AppendTo[snaps, ez]],\n   {n, nt}];\n  wRef = energy[1, iface - 1]; wTr = energy[iface, nx];\n  <|\"snaps\" -> snaps, \"R\" -> wRef/wInc, \"T\" -> wTr/wInc, \"iface\" -> iface, \"nx\" -> nx, \"nt\" -> nt, \"every\" -> every|>]", "Input"],
+
+Cell["2.1. Energiyal\:0131q koefficientlerdi teoriya menen sal\:0131st\:0131r\:0131w", "Subsection"],
+
+Cell["TableForm[Table[With[{res = fdtdRun[nd], Rth = ((1 - nd)/(1 + nd))^2},\n   {nd, res[\"R\"], Rth, res[\"T\"], 1 - Rth, res[\"R\"] + res[\"T\"]}], {nd, {1.5, 2., 3., 4.}}],\n TableHeadings -> {None, {\"n2\", \"R (FDTD)\", \"R (teoriya)\", \"T (FDTD)\", \"T (teoriya)\", \"R + T\"}}]", "Input"],
+
+Cell["Row[{\"Ideal \:00f3tkizgish: R (FDTD) = \", fdtdRun[2., True][\"R\"], \"  (teoriya: 1)\"}]", "Input"],
+
+Cell["2.2. Impulsti\:0144 tarqal\:0131w\:0131n vizualizaciyalaw", "Subsection"],
+
+Cell["res2 = fdtdRun[2.];\nfdtdFrame[j_] := ListLinePlot[res2[\"snaps\"][[j]], PlotRange -> {{1, res2[\"nx\"]}, {-1.1, 1.1}}, PlotStyle -> Red,\n   Prolog -> {LightBlue, Rectangle[{res2[\"iface\"], -1.1}, {res2[\"nx\"], 1.1}]}, Frame -> True,\n   FrameLabel -> {\"x (tor t\:00fayinleri)\", \"\\!\\(\\*SubscriptBox[\\(E\\), \\(z\\)]\\)\"},\n   PlotLabel -> Row[{\"FDTD: n = \", (j - 1) res2[\"every\"], \" qadam;  dielektrik n = 2\"}], ImageSize -> 600];\nManipulate[fdtdFrame[j], {{j, 1, \"kadr\"}, 1, Length[res2[\"snaps\"]], 1, Appearance -> \"Labeled\"}, SaveDefinitions -> True]", "Input"],
+
+Cell["ListDensityPlot[res2[\"snaps\"], DataRange -> {{1, res2[\"nx\"]}, {0, res2[\"nt\"]}}, PlotRange -> {All, All, {-0.6, 0.6}},\n ColorFunction -> (Blend[{Blue, White, Red}, #] &), ClippingStyle -> Automatic, PlotLegends -> Automatic,\n Epilog -> {Dashed, Black, Line[{{res2[\"iface\"], 0}, {res2[\"iface\"], res2[\"nt\"]}}]},\n FrameLabel -> {\"x (tor t\:00fayinleri)\", \"waq\:0131t qadam\:0131 n\"}, PlotLabel -> \"Ke\:0144islik-waq\:0131t diagrammas\:0131: q\:0131yal\:0131q = 1/v\", ImageSize -> 550]", "Input"],
+
+Cell["3. Terbelmeli dipoldi\:0144 nurlan\:0131w\:0131", "Section"],
+
+Cell["3.1. Elektr maydan\:0131n\:0131\:0144 k\:00fash s\:0131z\:0131qlar\:0131", "Subsection"],
+
+Cell["K\:00fash s\:0131z\:0131qlar\:0131 \[CapitalPsi] = const te\:0144lemesi menen beriledi. Jaq\:0131n zonada (kr << 1) \[CapitalPsi] ~ sin^2\[Theta]/r - statikal\:0131q dipol s\:0131z\:0131qlar\:0131; tolq\:0131n zonas\:0131nda \[CapitalPsi] ~ sin^2\[Theta] sin(kr - \[Omega]t) - dipoldan \:00ab\:00fazilip\:00bb sh\:0131qqan tuy\:0131q s\:0131z\:0131qlar c tezligi menen tarqalad\:0131.", "Text"],
+
+Cell["psiDip[xx_, zz_, wt_] := Module[{r = Sqrt[xx^2 + zz^2], kr},\n   kr = kN r; (xx^2/r^2) (Cos[kr - wt]/kr + Sin[kr - wt])];\ndipoleLines[wt_] := ContourPlot[psiDip[xx, zz, wt], {xx, -2, 2}, {zz, -2, 2},\n   Contours -> Range[-0.9, 0.9, 0.2], ContourShading -> None, ContourStyle -> Directive[Red, Thickness[0.003]],\n   PlotPoints -> 70, MaxRecursion -> 2, RegionFunction -> Function[{xx, zz}, xx^2 + zz^2 > 0.1^2],\n   Epilog -> {{Gray, Dotted, Circle[{0, 0}, 0.5], Circle[{0, 0}, 1], Circle[{0, 0}, 1.5]},\n     {Black, Thickness[0.008], Arrow[{{0, -0.15 Cos[wt]}, {0, 0.15 Cos[wt]}}]}},\n   FrameLabel -> {\"x/\[Lambda]\", \"z/\[Lambda]\"}, AspectRatio -> 1, ImageSize -> 420,\n   PlotLabel -> Row[{\"\[Omega]t = \", NumberForm[N[wt/Pi], {3, 2}], \"\[Pi]\"}]];", "Input"],
+
+Cell["GraphicsRow[dipoleLines /@ {0, Pi/4, Pi/2}, ImageSize -> 1000]", "Input"],
+
+Cell["dipFrames = Table[dipoleLines[wt], {wt, 0, 2 Pi - Pi/12, Pi/12}];\nListAnimate[dipFrames, AnimationRunning -> False]", "Input"],
+
+Cell["3.2. Ba\:01f5\:0131t diagrammas\:0131 (meridional tegislik)", "Subsection"],
+
+Cell["\[Theta] m\:00fayeshi dipol k\:00f3sheri (Oz, vertikal) boy\:0131nsha esaplanad\:0131. Tutas s\:0131z\:0131q - intensivlik F(\[Theta]) = sin^2\[Theta], punktir - maydan amplitudas\:0131 |sin\[Theta]|.", "Text"],
+
+Cell["GraphicsRow[{\n  (* PolarPlot m\:00fayeshti Ox tan esaplayd\:0131: \[CurlyPhi] = \[Pi]/2 - \[Theta], sin\[Theta] = cos\[CurlyPhi] *)\n  PolarPlot[{Cos[ph]^2, Abs[Cos[ph]]}, {ph, 0, 2 Pi},\n   PlotStyle -> {Directive[Thick, Blue], Directive[Dashed, Orange]}, PolarAxes -> True, PolarGridLines -> Automatic,\n   PolarTicks -> {\"Degrees\", Automatic}, Axes -> False, PlotRange -> 1.05, PlotLegends -> {\"dP/d\[CapitalOmega] \[Proportional] sin\.b2\[Theta]\", \"|E| \[Proportional] |sin\[Theta]|\"},\n   Epilog -> {Black, Thick, Arrow[{{0, -0.2}, {0, 0.2}}]}, PlotLabel -> \"Ba\:01f5\:0131t diagrammas\:0131\"],\n  Plot[Sin[th Degree]^2, {th, 0, 180}, Frame -> True, FrameLabel -> {\"\[Theta], gradus\", \"F(\[Theta]) = sin\.b2\[Theta]\"},\n   GridLines -> {{45, 135}, {0.5}}, PlotLabel -> \"Yar\:0131m quwat boy\:0131nsha diagramma ke\:0144ligi: 90\[Degree]\"]}, ImageSize -> 900]", "Input"],
+
+Cell["Diagramman\:0131\:0144 yar\:0131m quwat boy\:0131nsha ke\:0144ligi h\:00e1m ba\:01f5\:0131tl\:0131l\:0131q koefficienti D = 4\[Pi] Fmax/\[Integral]F d\[CapitalOmega]:", "Text"],
+
+Cell["Solve[Sin[th]^2 == 1/2 && 0 < th < Pi, th]\nintF = Integrate[Sin[th]^2 Sin[th], {th, 0, Pi}, {ph, 0, 2 Pi}]\nDcoef = 4 Pi/intF", "Input"],
+
+Cell["3.3. \:00dash \:00f3lshemli ba\:01f5\:0131t diagrammas\:0131", "Subsection"],
+
+Cell["SphericalPlot3D[Sin[th]^2, {th, 0, Pi}, {ph, 0, 2 Pi}, Mesh -> 15, PlotPoints -> 50,\n ColorFunction -> Function[{xx, yy, zz, th, ph, r}, ColorData[\"SunsetColors\"][r]], ColorFunctionScaling -> False,\n Boxed -> False, Axes -> True, AxesLabel -> {\"x\", \"y\", \"z\"},\n PlotLabel -> \"Dipoldi\:0144 3D ba\:01f5\:0131t diagrammas\:0131: \:00abtor\:00bb (k\:00f3sher boy\:0131nsha nurlan\:0131w joq)\", ImageSize -> 450]", "Input"],
+
+Cell["3.4. Nurlan\:0131w quwat\:0131 (SI birliklerinde)", "Subsection"],
+
+Cell["eps0 = 8.8541878128*^-12; mu0n = 1.25663706212*^-6; c0 = 299792458.;\nPrad[p0_, om_] := mu0n p0^2 om^4/(12 Pi c0);\nI0 = 1.; l = 0.1; fr = 100.*^6; om = 2 Pi fr; p0 = I0 l/om;\nGrid[{{\"p0 = I0 l/\[Omega], Kl\[CenterDot]m\", p0}, {\"\[Lambda], m\", c0/fr},\n  {\"P = \[Mu]0 p0\.b2 \[Omega]^4/(12\[Pi]c), Vt\", Prad[p0, om]},\n  {\"Nurlan\:0131w qars\:0131l\:0131\:01f5\:0131 R = 80\[Pi]\.b2(l/\[Lambda])\.b2, Om\", 80 Pi^2 (l/(c0/fr))^2},\n  {\"P = I0\.b2 R/2, Vt\", I0^2/2 80 Pi^2 (l/(c0/fr))^2},\n  {\"K\:00f3k (450 nm) / q\:0131z\:0131l (700 nm) shash\:0131raw qatnas\:0131\", N[(700/450)^4]}}, Frame -> All, Alignment -> Left]", "Input"],
+
+Cell["LogLogPlot[{Prad[I0 l/(2 Pi f), 2 Pi f], Prad[10^-10, 2 Pi f]}, {f, 10^5, 10^9}, Frame -> True,\n FrameLabel -> {\"f, Gc\", \"P, Vt\"}, GridLines -> Automatic, PlotStyle -> {Thick, Dashed},\n PlotLegends -> {\"p0 = I0 l/\[Omega] (berilgen tok)\", \"p0 = const (P \[Proportional] \[Omega]^4)\"},\n PlotLabel -> \"Dipol nurlan\:0131w\:0131 quwat\:0131n\:0131\:0144 jiyilikke baylan\:0131sl\:0131l\:0131\:01f5\:0131\", ImageSize -> 550]", "Input"],
+
+Cell["4. Elektromagnit tolq\:0131nlard\:0131\:0144 sha\:01f5\:0131l\:0131s\:0131w\:0131 h\:00e1m s\:0131n\:0131w\:0131", "Section"],
+
+Cell["4.1. Normal t\:00fasiw", "Subsection"],
+
+Cell["TableForm[Table[With[{r = (1 - n2)/(1 + n2), tt = 2/(1 + n2)}, {n2, r, tt, r^2, n2 tt^2, r^2 + n2 tt^2}],\n   {n2, {1.33, 1.5, 2., 2.42, 4.}}],\n TableHeadings -> {None, {\"n2\", \"r\", \"t\", \"R = r\.b2\", \"T = (n2/n1)t\.b2\", \"R + T\"}}]", "Input"],
+
+Cell["reflPlot[n1_, n2_, t_] := Module[{k1 = kN n1, k2 = kN n2, r = (n1 - n2)/(n1 + n2), tt = 2 n1/(n1 + n2)},\n  Plot[{Piecewise[{{Cos[k1 x - wN t] + r Cos[-k1 x - wN t], x < 0}}, tt Cos[k2 x - wN t]],\n    Piecewise[{{Cos[k1 x - wN t], x < 0}}, Indeterminate],\n    Piecewise[{{r Cos[-k1 x - wN t], x < 0}}, Indeterminate]}, {x, -2, 2},\n   PlotStyle -> {Directive[Red, Thick], Directive[Gray, Dotted], Directive[Darker@Green, Dashed]},\n   PlotRange -> {-2, 2}, PlotPoints -> 200, Frame -> True, FrameLabel -> {\"x/\\!\\(\\*SubscriptBox[\\(\[Lambda]\\), \\(0\\)]\\)\", \"E/\\!\\(\\*SubscriptBox[\\(E\\), \\(0\\)]\\)\"},\n   Prolog -> {LightBlue, Rectangle[{0, -2}, {2, 2}]},\n   PlotLegends -> {\"qos\:0131nd\:0131 / \:00f3tken\", \"t\:00fasiwshi\", \"sha\:01f5\:0131l\:0131sqan\"},\n   PlotLabel -> Row[{\"r = \", NumberForm[r, 3], \",  t = \", NumberForm[tt, 3], \",  R = \", NumberForm[r^2, 3], \",  T = \", NumberForm[n2/n1 tt^2, 3]}],\n   ImageSize -> 650]]", "Input"],
+
+Cell["Manipulate[reflPlot[n1, n2, t], {{n1, 1., \"n1\"}, 1, 4}, {{n2, 2., \"n2\"}, 1, 4}, {{t, 0, \"t/T\"}, 0, 2, Appearance -> \"Labeled\"}, SaveDefinitions -> True]", "Input"],
+
+Cell["4.2. Q\:0131ya t\:00fasiw: Frenel formulalar\:0131, Bryuster m\:00fayeshi, tol\:0131q ishki sha\:01f5\:0131l\:0131s\:0131w", "Subsection"],
+
+Cell["fresnel[n1_, n2_, th_] := Module[{ci = Cos[th], ct = Sqrt[1 - (n1/n2 Sin[th])^2 + 0. I]},\n  {(n1 ci - n2 ct)/(n1 ci + n2 ct), (n2 ci - n1 ct)/(n2 ci + n1 ct)}];\nfresnelPlot[n1_, n2_] := Module[{thB = ArcTan[n2/n1]/Degree, thc},\n  thc = If[n1 > n2, ArcSin[n2/n1]/Degree, None];\n  Plot[Evaluate[Abs[fresnel[n1, n2, th Degree]]^2], {th, 0, 89.99}, PlotRange -> {0, 1.02}, Frame -> True,\n   PlotStyle -> {Thick, Thick}, PlotLegends -> {\"\\!\\(\\*SubscriptBox[\\(R\\), \\(s\\)]\\) (E \[UpTee] t\:00fasiw tegisligi)\", \"\\!\\(\\*SubscriptBox[\\(R\\), \\(p\\)]\\) (E \[DoubleVerticalBar] t\:00fasiw tegisligi)\"},\n   FrameLabel -> {\"t\:00fasiw m\:00fayeshi \[Theta], gradus\", \"R\"}, GridLines -> Automatic,\n   Epilog -> {{Dashed, Gray, Line[{{thB, 0}, {thB, 1}}], Text[Row[{\"\\!\\(\\*SubscriptBox[\\(\[Theta]\\), \\(B\\)]\\) = \", NumberForm[thB, {3, 1}], \"\[Degree]\"}], {thB, 0.9}, {-1.1, 0}]},\n     If[thc === None, {}, {Dotted, Black, Line[{{thc, 0}, {thc, 1}}], Text[Row[{\"\\!\\(\\*SubscriptBox[\\(\[Theta]\\), \\(kr\\)]\\) = \", NumberForm[thc, {3, 1}], \"\[Degree]\"}], {thc, 0.6}, {-1.1, 0}]}]},\n   PlotLabel -> Row[{\"Frenel formulalar\:0131: n1 = \", n1, \", n2 = \", n2}], ImageSize -> 480]];\nGraphicsRow[{fresnelPlot[1., 1.5], fresnelPlot[1.5, 1.]}, ImageSize -> 1000]", "Input"],
+
+Cell["{\"Bryuster m\:00fayeshi (hawa \[Rule] shiyshe)\" -> ArcTan[1.5]/Degree, \"Shegaral\:0131q m\:00fayesh (shiyshe \[Rule] hawa)\" -> ArcSin[1/1.5]/Degree}", "Input"],
+
+Cell["Manipulate[fresnelPlot[n1, n2], {{n1, 1., \"n1\"}, 1, 3}, {{n2, 1.5, \"n2\"}, 1, 3}, SaveDefinitions -> True]", "Input"],
+
+Cell["5. Turaql\:0131 tolq\:0131nlar", "Section"],
+
+Cell["5.1. Ideal \:00f3tkizgish ald\:0131nda\:01f5\:0131 turaql\:0131 tolq\:0131n (3D)", "Subsection"],
+
+Cell["eSt = Function[{xx, tt}, 2 Sin[kN xx] Sin[wN tt]];  (* E = 2E0 sin kx sin \[Omega]t *)\nbSt = Function[{xx, tt}, 2 Cos[kN xx] Cos[wN tt]];  (* cB = 2E0 cos kx cos \[Omega]t *)\nwall = {Opacity[0.3], GrayLevel[0.5], Polygon[{{0, -2, -2}, {0, 2, -2}, {0, 2, 2}, {0, -2, 2}}]};\nAnimate[emWave3D[eSt, bSt, t, wall], {{t, 0.1, \"t/T\"}, 0, 1, 0.025}, AnimationRunning -> False, SaveDefinitions -> True]", "Input"],
+
+Cell["5.2. Qarama-qars\:0131 eki tolq\:0131nn\:0131\:0144 qos\:0131l\:0131w\:0131", "Subsection"],
+
+Cell["Manipulate[Plot[{Cos[kN x + wN t], -Cos[kN x - wN t], Cos[kN x + wN t] - Cos[kN x - wN t]}, {x, 0, 2},\n  PlotStyle -> {Directive[Blue, Dotted], Directive[Darker@Green, Dotted], Directive[Red, Thick]}, PlotRange -> {-2.2, 2.2},\n  Frame -> True, FrameLabel -> {\"x/\[Lambda]  (x = 0 - \:00f3tkizgish bet\:0131)\", \"E/\\!\\(\\*SubscriptBox[\\(E\\), \\(0\\)]\\)\"},\n  GridLines -> {Range[0, 2, 0.5], None}, PlotLegends -> {\"t\:00fasiwshi (-x)\", \"sha\:01f5\:0131l\:0131sqan (+x)\", \"qos\:0131nd\:0131 - turaql\:0131 tolq\:0131n\"}, ImageSize -> 650],\n {{t, 0, \"t/T\"}, 0, 2, Appearance -> \"Labeled\"}, SaveDefinitions -> True]", "Input"],
+
+Cell["5.3. E h\:00e1m B ush\:0131n t\:00fayinler h\:00e1m d\:00f3\:0144esler", "Subsection"],
+
+Cell["GraphicsColumn[{\n  Plot[Evaluate@Append[Table[eSt[x, tt], {tt, 0, 0.25, 0.05}], 2 Abs[Sin[kN x]]], {x, 0, 2}, Frame -> True,\n   PlotStyle -> Append[Table[ColorData[\"Rainbow\"][s], {s, 0, 1, 0.2}], Directive[Black, Dashed]],\n   GridLines -> {Range[0, 2, 0.5], None}, FrameLabel -> {None, \"E/\\!\\(\\*SubscriptBox[\\(E\\), \\(0\\)]\\)\"},\n   PlotLabel -> \"E t\:00fayinleri (x = m\[Lambda]/2) B d\:00f3\:0144eslerine s\:00e1ykes keledi; waq\:0131t boy\:0131nsha faza ay\:0131rmas\:0131 \[Pi]/2\"],\n  Plot[Evaluate@Append[Table[bSt[x, tt], {tt, 0, 0.25, 0.05}], 2 Abs[Cos[kN x]]], {x, 0, 2}, Frame -> True,\n   PlotStyle -> Append[Table[ColorData[\"Rainbow\"][s], {s, 0, 1, 0.2}], Directive[Black, Dashed]],\n   GridLines -> {Range[0, 2, 0.5], None}, FrameLabel -> {\"x/\[Lambda]\", \"cB/\\!\\(\\*SubscriptBox[\\(E\\), \\(0\\)]\\)\"}]}, ImageSize -> 650]", "Input"],
+
+Cell["5.4. Ortasha energiya t\:0131\:01f5\:0131zl\:0131\:01f5\:0131", "Subsection"],
+
+Cell["Plot[{Sin[kN x]^2, Cos[kN x]^2, 1}, {x, 0, 2}, Frame -> True, PlotStyle -> {Thick, Thick, Directive[Black, Dashed]},\n PlotLegends -> {\"<\\!\\(\\*SubscriptBox[\\(w\\), \\(E\\)]\\)> \[Proportional] sin\.b2kx\", \"<\\!\\(\\*SubscriptBox[\\(w\\), \\(B\\)]\\)> \[Proportional] cos\.b2kx\", \"qos\:0131nd\:0131 = const\"},\n FrameLabel -> {\"x/\[Lambda]\", \"ortasha energiya t\:0131\:01f5\:0131zl\:0131\:01f5\:0131\"}, PlotLabel -> \"Turaql\:0131 tolq\:0131nda ortasha energiya a\:01f5\:0131m\:0131 nolge te\:0144\", ImageSize -> 600]", "Input"],
+
+Cell["5.5. Jar\:0131m-jart\:0131 sha\:01f5\:0131l\:0131s\:0131w: turaql\:0131 tolq\:0131n koefficienti", "Subsection"],
+
+Cell["Sha\:01f5\:0131l\:0131s\:0131w koefficienti r < 1 bol\:01f5anda amplituda konvert\:0131 |E| = E0 Sqrt[1 + r^2 + 2 r cos 2kx], TTK = Emax/Emin = (1 + |r|)/(1 - |r|).", "Text"],
+
+Cell["Plot[Evaluate@Table[Sqrt[1 + r^2 + 2 r Cos[2 kN x]], {r, {0, 0.2, 0.5, 0.8, 1}}], {x, 0, 2}, Frame -> True,\n PlotLegends -> Table[Row[{\"|r| = \", r}], {r, {0, 0.2, 0.5, 0.8, 1}}], PlotRange -> {0, 2.1},\n FrameLabel -> {\"x/\[Lambda]\", \"\\!\\(\\*SubscriptBox[\\(|E|\\), \\(max\\)]\\)(x)/\\!\\(\\*SubscriptBox[\\(E\\), \\(0\\)]\\)\"},\n PlotLabel -> \"Amplituda konvert\:0131 h\:00e1m TTK = (1+|r|)/(1-|r|)\", ImageSize -> 600]", "Input"],
+
+Cell["TableForm[Table[{r, 1 + r, 1 - r, If[r < 1, (1 + r)/(1 - r), Infinity]}, {r, {0, 0.2, 0.5, 0.8, 1}}],\n TableHeadings -> {None, {\"|r|\", \"Emax/E0\", \"Emin/E0\", \"TTK\"}}]", "Input"],
+
+Cell["6. \:00d3zbetinshe or\:0131nlaw ush\:0131n taps\:0131rmalar", "Section"],
+
+Cell["1. 1-b\:00f3limde E = E0 cos(kx - \[Omega]t) e_y + E0 sin(kx - \[Omega]t) e_z maydan\:0131n al\:0131\:0144. S\:00e1ykes B maydan\:0131n tab\:0131\:0144, Maksvell te\:0144lemelerin simvoll\:0131q tekseri\:0144 h\:00e1m aylanbal\:0131 (cirkulyar) polyarizaciyalan\:01f5an tolq\:0131nn\:0131\:0144 3D animaciyas\:0131n d\:00fazi\:0144.", "Text"],
+
+Cell["2. Eki tegis tolq\:0131nn\:0131\:0144 superpoziciyas\:0131n (tolq\:0131n vektorlar\:0131 k1 = k(cos\[Alpha], sin\[Alpha]), k2 = k(cos\[Alpha], -sin\[Alpha])) DensityPlot j\:00e1rdeminde xy tegisliginde s\:00fawretle\:0144. Interferenciya jolaqlar\:0131 aras\:0131nda\:01f5\:0131 aral\:0131qt\:0131 \[Alpha] arqal\:0131 an\:0131qla\:0144.", "Text"],
+
+Cell["3. FDTD programmas\:0131nda Kurant san\:0131 S ni 0.5, 0.9, 1.0 h\:00e1m 1.05 etip al\:0131\:0144. S > 1 bol\:01f5anda ne baqlanad\:0131? Sanl\:0131 sheshimni\:0144 turaql\:0131l\:0131q sh\:00e1rtin t\:00fasindiri\:0144.", "Text"],
+
+Cell["4. FDTD programmas\:0131nda qal\:0131\:0144l\:0131\:01f5\:0131 d bol\:01f5an dielektrik plastinka (n = 1.5) payda eti\:0144. d = \[Lambda]/(4n) bol\:01f5anda \:00aba\:01f5art\:0131wsh\:0131 qatlam\:00bb effektin monoxromat derek j\:00e1rdeminde tekseri\:0144.", "Text"],
+
+Cell["5. Bir-birinen d = \[Lambda]/2 aral\:0131qta jaylasqan h\:00e1m bir fazada terbeletu\:01f5\:0131n eki parallel dipold\:0131\:0144 ba\:01f5\:0131t diagrammas\:0131n d\:00fazi\:0144 (F = sin^2\[Theta] cos^2((kd/2) sin\[Theta] cos\[CurlyPhi])). Fazalar ay\:0131rmas\:0131 \[Pi] bol\:01f5anda diagramma qalay \:00f3zgeredi?", "Text"],
+
+Cell["6. Frenel formulalar\:0131 j\:00e1rdeminde R_s + T_s = 1 h\:00e1m R_p + T_p = 1 ekenin sanl\:0131 tekseri\:0144 (T ush\:0131n n2 cos\[Theta]t/(n1 cos\[Theta]i) k\:00f3beytiwshisin esapqa al\:0131\:0144). Suw (n = 1.33) h\:00e1m almaz (n = 2.42) ush\:0131n Bryuster h\:00e1m shegaral\:0131q m\:00fayeshlerin esapla\:0144.", "Text"],
+
+Cell["7. Mikrotolq\:0131nl\:0131 generatord\:0131\:0144 (f = 10 GGc) metall plastinkadan sha\:01f5\:0131l\:0131s\:0131w\:0131nda payda bol\:01f5an turaql\:0131 tolq\:0131nda\:01f5\:0131 qo\:0144s\:0131las t\:00fayinler aras\:0131nda\:01f5\:0131 aral\:0131qt\:0131 esapla\:0144. \:00d3lshengen TTK = 3 bolsa, sha\:01f5\:0131l\:0131s\:0131w koefficienti |r| neshege te\:0144?", "Text"],
+
+Cell["7. Qada\:01f5alaw sorawlar\:0131", "Section"],
+
+Cell["1. Maksvell te\:0144lemelerinen tolq\:0131n te\:0144lemesi qalay al\:0131nad\:0131? Elektromagnit tolq\:0131nn\:0131\:0144 tezligi qanday turaql\:0131lar arqal\:0131 an\:0131qlanad\:0131?", "Text"],
+
+Cell["2. Ne ush\:0131n elektromagnit tolq\:0131n kese tolq\:0131n bolad\:0131? Tegis tolq\:0131nda E h\:00e1m B vektorlar\:0131n\:0131\:0144 fazalar\:0131 h\:00e1m amplitudalar\:0131 qalay baylan\:0131sqan?", "Text"],
+
+Cell["3. Poynting vektor\:0131 neni a\:0144latad\:0131? Tegis tolq\:0131n h\:00e1m turaql\:0131 tolq\:0131n ush\:0131n on\:0131\:0144 waq\:0131t boy\:0131nsha ortasha m\:00e1nisi nege te\:0144?", "Text"],
+
+Cell["4. FDTD (Yee) sxemas\:0131n\:0131\:0144 m\:00e1nisi nede? Kurant sh\:00e1rti ne ush\:0131n kerek?", "Text"],
+
+Cell["5. Terbelmeli dipoldi\:0144 jaq\:0131n h\:00e1m tolq\:0131n zonalar\:0131n\:0131\:0144 ay\:0131rmash\:0131l\:0131\:01f5\:0131 nede? K\:00fash s\:0131z\:0131qlar\:0131 qashan dipoldan \:00ab\:00faziledi\:00bb?", "Text"],
+
+Cell["6. Dipoldi\:0144 ba\:01f5\:0131t diagrammas\:0131 qanday formada? Dipol k\:00f3sheri ba\:01f5\:0131t\:0131nda ne ush\:0131n nurlan\:0131w joq? Ba\:01f5\:0131tl\:0131l\:0131q koefficienti nege te\:0144?", "Text"],
+
+Cell["7. Nurlan\:0131w quwat\:0131 jiyilikke qalay baylan\:0131sl\:0131? Aspann\:0131\:0144 k\:00f3k re\:0144i bul n\:0131zam menen qalay t\:00fasindiriledi?", "Text"],
+
+Cell["8. Optikal\:0131q t\:0131\:01f5\:0131z\:0131raq ortal\:0131qtan sha\:01f5\:0131l\:0131sqanda tolq\:0131nn\:0131\:0144 fazas\:0131 qalay \:00f3zgeredi? Bryuster m\:00fayeshinde sha\:01f5\:0131l\:0131sqan nur qanday polyarizaciya\:01f5a iye?", "Text"],
+
+Cell["9. Turaql\:0131 tolq\:0131nda E h\:00e1m B maydanlar\:0131n\:0131\:0144 t\:00fayinleri h\:00e1m d\:00f3\:0144esleri qalay jaylasqan? Turaql\:0131 tolq\:0131n energiya tas\:0131y ma?", "Text"],
+
+Cell["10. Turaql\:0131 tolq\:0131n koefficienti qalay an\:0131qlanad\:0131 h\:00e1m ol sha\:01f5\:0131l\:0131s\:0131w koefficienti menen qalay baylan\:0131sqan?", "Text"]
+},
+WindowSize->{1100, 800},
+StyleDefinitions->"Default.nb"
+]

@@ -1,0 +1,255 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+Notebook[{
+Cell["Mexanika boy\:0131nsha kompyuter praktikum\:0131", "Title"],
+
+Cell["13-jum\:0131s. Mexanikal\:0131q tolq\:0131nlar. Doppler effekti", "Subtitle"],
+
+Cell["Teman\:0131\:0144 mazmun\:0131: k\:00f3ldene\:0144 h\:00e1m boyl\:0131q tolq\:0131nlard\:0131\:0144 tarqal\:0131w\:0131; interferenciya h\:00e1m tarda\:01f5\:0131 tur\:01f5\:0131n tolq\:0131nlar; gruppal\:0131q h\:00e1m fazal\:0131q tezlikler; qoz\:01f5al\:0131wsh\:0131 derek h\:00e1m qab\:0131llawsh\:0131 ush\:0131n Doppler effekti.", "Text"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+
+Cell["k\:00f3ldene\:0144 h\:00e1m boyl\:0131q tolq\:0131nlard\:0131\:0144 tarqal\:0131w\:0131n modellestiriw, b\:00f3lekshelerdi\:0144 qoz\:01f5al\:0131s\:0131 menen tolq\:0131nn\:0131\:0144 tarqal\:0131w\:0131n aj\:0131rata biliw;", "Item"],
+
+Cell["tolq\:0131nlar superpoziciyas\:0131n, interferenciyas\:0131n h\:00e1m ushlar\:0131 bekitilgen tarda\:01f5\:0131 tur\:01f5\:0131n tolq\:0131nlard\:0131 (menshikli jiyilikler, shertilgen tar, ushlardan sha\:01f5\:0131l\:0131s\:0131w) \:00fayreniw;", "Item"],
+
+Cell["dispersiyal\:0131q ortal\:0131qta fazal\:0131q h\:00e1m gruppal\:0131q tezliklerdi esaplaw h\:00e1m sal\:0131st\:0131r\:0131w;", "Item"],
+
+Cell["qoz\:01f5al\:0131wsh\:0131 derek h\:00e1m qoz\:01f5al\:0131wsh\:0131 qab\:0131llawsh\:0131 ush\:0131n Doppler effektin izertlew; Max konus\:0131n k\:00f3riw; qas\:0131nan \:00f3tip barat\:0131r\:01f5an derekti\:0144 sesin modellestiriw.", "Item"],
+
+Cell["Jum\:0131st\:0131 or\:0131nlaw t\:00e1rtibi: kletkalard\:0131 izbe-iz or\:0131nla\:0144 (Shift+Enter) yamasa menyudan Evaluation \:2192 Evaluate Notebook. Interaktiv modellerde (Manipulate) slayderlerdi qoz\:01f5alt\:0131p, n\:00e1tiyjelerdi baqla\:0144 h\:00e1m taps\:0131rmalard\:0131 or\:0131nla\:0144.", "Text"],
+
+Cell["0. Ul\:0131wma sazlawlar", "Section"],
+
+Cell["ClearAll[\"Global`*\"];\nScan[SetOptions[#, BaseStyle -> {FontSize -> 12}] &,\n  {Plot, ListPlot, ListLinePlot, ParametricPlot, DensityPlot, Graphics, BarChart}];", "Input"],
+
+Cell["1. K\:00f3ldene\:0144 h\:00e1m boyl\:0131q tolq\:0131nlard\:0131\:0144 tarqal\:0131w\:0131", "Section"],
+
+Cell["1.1. Q\:0131sqasha teoriya", "Subsection"],
+
+Cell["Mexanikal\:0131q tolq\:0131n \:2014 serpimli ortal\:0131qta terbelislerdi\:0144 tarqal\:0131w procesi. Tolq\:0131n tarqal\:01f5anda zat tas\:0131lmayd\:0131: ortal\:0131q b\:00f3leksheleri \:00f3z te\:0144 salmaql\:0131q orn\:0131 \:00e1tirap\:0131nda terbeledi, al energiya h\:00e1m impuls tolq\:0131n menen birge tas\:0131lad\:0131.", "Text"],
+
+Cell["K\:00f3ldene\:0144 tolq\:0131nlarda b\:00f3leksheler tolq\:0131nn\:0131\:0144 tarqal\:0131w ba\:01f5\:0131t\:0131na perpendikulyar, boyl\:0131q tolq\:0131nlarda \:2014 tarqal\:0131w ba\:01f5\:0131t\:0131 boy\:0131nsha terbeledi. K\:00f3ldene\:0144 tolq\:0131nlar tek j\:0131lj\:0131w serpimliligi bar ortal\:0131qlarda (qatt\:0131 deneler, kerilgen tar, suy\:0131ql\:0131q beti) tarqalad\:0131; boyl\:0131q tolq\:0131nlar (q\:0131s\:0131l\:0131w h\:00e1m siyreklesiw) qatt\:0131, suy\:0131q h\:00e1m gaz t\:00e1rizli ortal\:0131qlarda tarqalad\:0131.", "Text"],
+
+Cell["Juw\:0131r\:0131wsh\:0131 garmonikal\:0131q tolq\:0131n:   y(x, t) = A sin(kx \:2212 \:03c9t),   k = 2\:03c0/\:03bb,   \:03c9 = 2\:03c0/T,   v = \:03c9/k = \:03bb/T", "DisplayFormula", FontFamily->"Times New Roman", FontSize->15, Background->RGBColor[0.95, 0.97, 1.]],
+
+Cell["Bir \:00f3lshemli tolq\:0131n te\:0144lemesi:   \:2202\:00b2y/\:2202t\:00b2 = v\:00b2 \:2202\:00b2y/\:2202x\:00b2", "DisplayFormula", FontFamily->"Times New Roman", FontSize->15, Background->RGBColor[0.95, 0.97, 1.]],
+
+Cell["Tezlikler:  tarda v = \:221a(F/\:03bc);   qatt\:0131 denede (boyl\:0131q) v = \:221a(E/\:03c1);   gazda (ses) v = \:221a(\:03b3RT/M)", "DisplayFormula", FontFamily->"Times New Roman", FontSize->15, Background->RGBColor[0.95, 0.97, 1.]],
+
+Cell["Boyl\:0131q tolq\:0131nda t\:0131\:01f5\:0131zl\:0131qt\:0131\:0144 sal\:0131st\:0131rmal\:0131 \:00f3zgerisi:   \:0394\:03c1/\:03c10 = \:2212\:2202s/\:2202x", "DisplayFormula", FontFamily->"Times New Roman", FontSize->15, Background->RGBColor[0.95, 0.97, 1.]],
+
+Cell["1.2. Parametrler", "Subsection"],
+
+Cell["amp1 = 0.5;        (* amplituda A, m *)\nlambda1 = 4.0;     (* tolq\:0131n uz\:0131nl\:0131\:01f5\:0131 \:03bb, m *)\nper1 = 2.0;        (* d\:00e1wir T, s *)\nk1 = 2 Pi/lambda1;             (* tolq\:0131n san\:0131, 1/m *)\nomega1 = 2 Pi/per1;            (* d\:00f3\:0144gelek jiyilik, 1/s *)\nvph1 = omega1/k1;              (* fazal\:0131q tezlik, m/s *)\nxs1 = Range[0., 12., 0.25];    (* b\:00f3lekshelerdi\:0144 te\:0144 salmaql\:0131q orn\:0131 *)\niBelgi = 17;                   (* belgilengen b\:00f3lekshe (x = 4 m) *)\nPrint[\"k = 2\:03c0/\:03bb = \", k1, \" 1/m;   \:03c9 = 2\:03c0/T = \", omega1, \" 1/s\"];\nPrint[\"Fazal\:0131q tezlik v = \:03c9/k = \:03bb/T = \", vph1, \" m/s\"];\nPrint[\"B\:00f3leksheni\:0144 maksimal tezligi A\:03c9 = \", amp1 omega1, \" m/s (tolq\:0131n tezligi menen shatast\:0131rma\:0144!)\"];\nPrint[\"Boyl\:0131q tolq\:0131n ush\:0131n Ak = \", amp1 k1, \" < 1: b\:00f3leksheler bir-birin bas\:0131p \:00f3tpeydi\"];", "Input"],
+
+Cell["1.3. K\:00f3ldene\:0144 h\:00e1m boyl\:0131q tolq\:0131nn\:0131\:0144 kadrlar\:0131", "Subsection"],
+
+Cell["(* k\:00f3ldene\:0144 tolq\:0131n: b\:00f3leksheler y ba\:01f5\:0131t\:0131nda aw\:0131sad\:0131 *)\nkoldenenKadr[t_] := Module[{ys = amp1 Sin[k1 xs1 - omega1 t]},\n  Graphics[{\n    {GrayLevel[0.7], Line[Transpose[{xs1, ys}]]},\n    {Blue, PointSize[0.012], Point[Transpose[{xs1, ys}]]},\n    {Red, PointSize[0.022], Point[{xs1[[iBelgi]], ys[[iBelgi]]}]},\n    {Red, Dashed, Line[{{xs1[[iBelgi]], -1}, {xs1[[iBelgi]], 1}}]}},\n   PlotRange -> {{-0.3, 12.3}, {-1, 1}}, Axes -> True, AspectRatio -> 1/3,\n   AxesLabel -> {\"x, m\", \"y, m\"}, ImageSize -> 600,\n   PlotLabel -> Row[{\"K\:00f3ldene\:0144 tolq\:0131n,  t = \", NumberForm[t, {3, 2}], \" s\"}]]];\n\n(* boyl\:0131q tolq\:0131n: b\:00f3leksheler x ba\:01f5\:0131t\:0131nda aw\:0131sad\:0131 *)\nboylikKadr[t_] := Module[{xd = xs1 + amp1 Sin[k1 xs1 - omega1 t]},\n  Graphics[{\n    Table[{GrayLevel[0.3], PointSize[0.01],\n      Point[Transpose[{xd, ConstantArray[0.15 j, Length[xd]]}]]}, {j, 0, 4}],\n    {Red, PointSize[0.022], Point[{xd[[iBelgi]], 0.3}]},\n    {Red, Dashed, Line[{{xs1[[iBelgi]], -0.1}, {xs1[[iBelgi]], 0.7}}]}},\n   PlotRange -> {{-0.3, 12.3}, {-0.2, 0.8}}, Axes -> {True, False}, AspectRatio -> 1/4,\n   AxesLabel -> {\"x, m\", None}, ImageSize -> 600,\n   PlotLabel -> Row[{\"Boyl\:0131q tolq\:0131n,  t = \", NumberForm[t, {3, 2}], \" s\"}]]];\n\n(* boyl\:0131q tolq\:0131nda aw\:0131s\:0131w h\:00e1m t\:0131\:01f5\:0131zl\:0131qt\:0131\:0144 \:00f3zgerisi *)\nboylikGrafik[t_] := Plot[{amp1 Sin[k1 x - omega1 t], -amp1 k1 Cos[k1 x - omega1 t]}, {x, 0, 12},\n   PlotRange -> {{-0.3, 12.3}, {-1, 1}}, AspectRatio -> 1/4, ImageSize -> 600,\n   PlotStyle -> {Blue, Directive[Red, Dashed]}, AxesLabel -> {\"x, m\", None},\n   PlotLegends -> {\"aw\:0131s\:0131w s(x,t)\", \"sal\:0131st\:0131rmal\:0131 t\:0131\:01f5\:0131zl\:0131q \:0394\:03c1/\:03c10 = \:2212\:2202s/\:2202x\"}];\n\ninteraktivTolqinlar[] := Manipulate[\n   Column[{koldenenKadr[t], boylikKadr[t], boylikGrafik[t]}],\n   {{t, 0, \"waq\:0131t t, s\"}, 0, 2 per1, Appearance -> \"Labeled\"},\n   SaveDefinitions -> True];", "Input"],
+
+Cell["interaktivTolqinlar[]", "Input"],
+
+Cell["1.4. Ke\:0144islik-waq\:0131t diagrammas\:0131 h\:00e1m tolq\:0131n profilleri", "Subsection"],
+
+Cell["fig11 = DensityPlot[amp1 Sin[k1 x - omega1 t], {x, 0, 12}, {t, 0, 2 per1},\n   ColorFunction -> \"TemperatureMap\", PlotPoints -> 60, FrameLabel -> {\"x, m\", \"t, s\"},\n   PlotLegends -> Automatic, ImageSize -> 450,\n   PlotLabel -> \"Ke\:0144islik-waq\:0131t diagrammas\:0131 y(x,t)\",\n   Epilog -> {Black, Thick, Line[{{0, 0}, {2 per1 vph1, 2 per1}}],\n     Text[Style[\"x = v t\", 14, Bold], {5, 2.0}, {0, -1}]}];\nfig12 = Plot[Evaluate[Table[amp1 Sin[k1 x - omega1 t], {t, {0, per1/4, per1/2}}]], {x, 0, 12},\n   PlotLegends -> {\"t = 0\", \"t = T/4\", \"t = T/2\"}, AxesLabel -> {\"x, m\", \"y, m\"},\n   PlotLabel -> \"Tolq\:0131n profilini\:0144 j\:0131lj\:0131w\:0131\", ImageSize -> 450];", "Input"],
+
+Cell["GraphicsRow[{fig11, fig12}, ImageSize -> 950]", "Input"],
+
+Cell["2. Interferenciya h\:00e1m tarda\:01f5\:0131 tur\:01f5\:0131n tolq\:0131nlar", "Section"],
+
+Cell["2.1. Q\:0131sqasha teoriya", "Subsection"],
+
+Cell["Superpoziciya principi: bir neshe tolq\:0131n ush\:0131rasqanda ortal\:0131qt\:0131\:0144 aw\:0131s\:0131w\:0131 h\:00e1r bir tolq\:0131n beretu\:01f5\:0131n aw\:0131s\:0131wlard\:0131\:0144 qos\:0131nd\:0131s\:0131na te\:0144. Jiyilikleri birdey h\:00e1m fazalar ay\:0131rmas\:0131 turaql\:0131 (kogerent) tolq\:0131nlar qos\:0131l\:01f5anda ke\:0144islikte k\:00fasheyiw h\:00e1m h\:00e1lsirew oblastlar\:0131 payda bolad\:0131 \:2014 bul interferenciya.", "Text"],
+
+Cell["Eki noqatl\:0131 kogerent derek:  maksimum \:0394r = m\:03bb,   minimum \:0394r = (m + 1/2)\:03bb,   m = 0, \:00b11, \:00b12, ...", "DisplayFormula", FontFamily->"Times New Roman", FontSize->15, Background->RGBColor[0.95, 0.97, 1.]],
+
+Cell["Amplitudalar\:0131 birdey, qarama-qars\:0131 ba\:01f5\:0131tta j\:00fariwshi eki tolq\:0131nn\:0131\:0144 qos\:0131nd\:0131s\:0131 tur\:01f5\:0131n tolq\:0131n beredi. Tur\:01f5\:0131n tolq\:0131nda energiya tas\:0131lmayd\:0131; t\:00fayinlerde b\:00f3leksheler h\:00e1mme waq\:0131t t\:0131n\:0131sh turad\:0131.", "Text"],
+
+Cell["y = A sin(kx \:2212 \:03c9t) + A sin(kx + \:03c9t) = 2A sin(kx) cos(\:03c9t);   t\:00fayinler x = n\:03bb/2,   d\:00f3\:0144eslikler x = (2n + 1)\:03bb/4", "DisplayFormula", FontFamily->"Times New Roman", FontSize->15, Background->RGBColor[0.95, 0.97, 1.]],
+
+Cell["Ushlar\:0131 bekitilgen tar:   L = n \:03bbn/2,   fn = n v/(2L) = (n/2L) \:221a(F/\:03bc),   n = 1, 2, 3, ...", "DisplayFormula", FontFamily->"Times New Roman", FontSize->15, Background->RGBColor[0.95, 0.97, 1.]],
+
+Cell["Shertilgen tard\:0131\:0144 terbelisi menshikli modalard\:0131\:0144 qos\:0131nd\:0131s\:0131 (Fure qatar\:0131) t\:00farinde jaz\:0131lad\:0131. Tolq\:0131n te\:0144lemesin sanl\:0131 sheshiw ush\:0131n shekli ay\:0131rmalar us\:0131l\:0131n qollanam\:0131z:", "Text"],
+
+Cell["y_i^(n+1) = 2y_i^n \:2212 y_i^(n\:22121) + C\:00b2 (y_(i+1)^n \:2212 2y_i^n + y_(i\:22121)^n),   C = v\:0394t/\:0394x \:2264 1  (Kurant sh\:00e1rti)", "DisplayFormula", FontFamily->"Times New Roman", FontSize->15, Background->RGBColor[0.95, 0.97, 1.]],
+
+Cell["Bekitilgen ushtan (y = 0) sha\:01f5\:0131l\:0131sqanda tolq\:0131nn\:0131\:0144 fazas\:0131 \:03c0-ge \:00f3zgeredi (impuls aynalad\:0131), erkin ushtan (\:2202y/\:2202x = 0) sha\:01f5\:0131l\:0131sqanda faza \:00f3zgermeydi.", "Text"],
+
+Cell["2.2. Tur\:01f5\:0131n tolq\:0131nn\:0131\:0144 payda bol\:0131w\:0131", "Subsection"],
+
+Cell["amp2 = 0.5; lambda2 = 4.0; per2 = 2.0;\nk2 = 2 Pi/lambda2; omega2 = 2 Pi/per2;\nyAlga[x_, t_] := amp2 Sin[k2 x - omega2 t];            (* al\:01f5a j\:00fariwshi tolq\:0131n *)\nyArtqa[x_, t_, phi_] := amp2 Sin[k2 x + omega2 t + phi]; (* keri j\:00fariwshi tolq\:0131n *)\n\ninteraktivTurgin[] := Manipulate[\n   Plot[{yAlga[x, t], yArtqa[x, t, phi], yAlga[x, t] + yArtqa[x, t, phi]}, {x, 0, 12},\n    PlotRange -> {-1.1, 1.1}, ImageSize -> 600,\n    PlotStyle -> {Directive[Blue, Dashed], Directive[Darker[Green], Dashed], Directive[Red, Thick]},\n    PlotLegends -> {\"al\:01f5a j\:00fariwshi tolq\:0131n\", \"keri j\:00fariwshi tolq\:0131n\", \"qos\:0131nd\:0131\"},\n    AxesLabel -> {\"x, m\", \"y, m\"}],\n   {{t, 0, \"waq\:0131t t, s\"}, 0, 2 per2, Appearance -> \"Labeled\"},\n   {{phi, 0, \"fazalar ay\:0131rmas\:0131 \:03c6\"}, 0, 2 Pi, Appearance -> \"Labeled\"},\n   SaveDefinitions -> True];\n\nfig21 = Show[\n   Plot[Evaluate[Table[yAlga[x, t] + yArtqa[x, t, 0], {t, 0, per2/2, per2/16}]], {x, 0, 12},\n    PlotStyle -> Directive[Blue, Opacity[0.5]], PlotRange -> {-1.1, 1.1}],\n   Plot[{2 amp2 Abs[Sin[k2 x]], -2 amp2 Abs[Sin[k2 x]]}, {x, 0, 12},\n    PlotStyle -> Directive[Red, Dashed]],\n   Graphics[{PointSize[0.015], Black, Point[Table[{n lambda2/2, 0}, {n, 0, 6}]],\n     Darker[Green], Point[Table[{(2 n + 1) lambda2/4, 0}, {n, 0, 5}]]}],\n   AxesLabel -> {\"x, m\", \"y, m\"}, ImageSize -> 600,\n   PlotLabel -> \"Tur\:01f5\:0131n tolq\:0131n: qara noqatlar \:2014 t\:00fayinler, jas\:0131l \:2014 d\:00f3\:0144eslikler\"];", "Input"],
+
+Cell["interaktivTurgin[]", "Input"],
+
+Cell["fig21", "Input"],
+
+Cell["2.3. Eki noqatl\:0131 derekten interferenciya (tegislikte)", "Subsection"],
+
+Cell["interferenciyaKadr[d_, lam_, t_] := DensityPlot[\n   Sin[2 Pi (Sqrt[(x - d/2)^2 + y^2]/lam - t)] + Sin[2 Pi (Sqrt[(x + d/2)^2 + y^2]/lam - t)],\n   {x, -10, 10}, {y, 0, 15}, PlotPoints -> 70, MaxRecursion -> 0,\n   ColorFunction -> \"TemperatureMap\", AspectRatio -> Automatic, FrameLabel -> {\"x\", \"y\"},\n   Epilog -> {Green, PointSize[0.02], Point[{{-d/2, 0}, {d/2, 0}}]}, ImageSize -> 420];\n\nintensivlik[d_, lam_] := DensityPlot[\n   Cos[Pi (Sqrt[(x - d/2)^2 + y^2] - Sqrt[(x + d/2)^2 + y^2])/lam]^2,\n   {x, -10, 10}, {y, 0, 15}, PlotPoints -> 90, ColorFunction -> \"SunsetColors\",\n   AspectRatio -> Automatic, FrameLabel -> {\"x\", \"y\"}, PlotLegends -> Automatic,\n   PlotLabel -> \"Ortasha intensivlik: maksimumlar \:0394r = m\:03bb\", ImageSize -> 420];\n\ninteraktivInterferenciya[] := Manipulate[\n   interferenciyaKadr[d, lam, t],\n   {{d, 6, \"derekler aras\:0131 d\"}, 1, 10, Appearance -> \"Labeled\"},\n   {{lam, 2, \"tolq\:0131n uz\:0131nl\:0131\:01f5\:0131 \:03bb\"}, 0.5, 4, Appearance -> \"Labeled\"},\n   {{t, 0, \"waq\:0131t t/T\"}, 0, 2, Appearance -> \"Labeled\"},\n   SaveDefinitions -> True];\n\nfig22 = GraphicsRow[{interferenciyaKadr[6, 2, 0], intensivlik[6, 2]}, ImageSize -> 900];\nPrint[\"d = 6, \:03bb = 2: maksimumlar san\:0131 2 Floor[d/\:03bb] + 1 = \", 2 Floor[6/2] + 1];", "Input"],
+
+Cell["fig22", "Input"],
+
+Cell["interaktivInterferenciya[]", "Input"],
+
+Cell["2.4. Ushlar\:0131 bekitilgen tard\:0131\:0144 menshikli jiyilikleri", "Subsection"],
+
+Cell["lStr = 0.65;        (* tard\:0131\:0144 uz\:0131nl\:0131\:01f5\:0131, m (gitaran\:0131\:0144 E4 tar\:0131) *)\ntension = 70.0;     (* keriliw k\:00fashi F, N *)\nmu = 3.84*^-4;      (* s\:0131z\:0131ql\:0131 t\:0131\:01f5\:0131zl\:0131q \:03bc, kg/m *)\nvStr = Sqrt[tension/mu];\nfMode[n_] := n vStr/(2 lStr);\nPrint[\"Tarda tolq\:0131nn\:0131\:0144 tezligi v = \:221a(F/\:03bc) = \", vStr, \" m/s\"];\nPrint[TableForm[Table[{n, 2 lStr/n, fMode[n]}, {n, 1, 6}],\n   TableHeadings -> {None, {\"n\", \"\:03bbn, m\", \"fn, Hz\"}}]];\n\nfig23 = Plot[Evaluate[Flatten[Table[{-3 n + Sin[n Pi x/lStr], -3 n - Sin[n Pi x/lStr]}, {n, 1, 4}]]],\n   {x, 0, lStr},\n   PlotStyle -> Flatten[Table[{Directive[ColorData[97][n], Thick], Directive[ColorData[97][n], Dashed]}, {n, 1, 4}]],\n   Axes -> {True, False}, AxesLabel -> {\"x, m\", None}, AspectRatio -> 1, PlotRange -> All,\n   Epilog -> Table[Text[Row[{\"n = \", n, \",   f = \", NumberForm[fMode[n], {5, 1}], \" Hz\"}],\n      {lStr/2, -3 n + 1.5}], {n, 1, 4}],\n   PlotLabel -> \"Bekitilgen ushl\:0131 tard\:0131\:0144 menshikli terbelisleri (modalar\:0131)\", ImageSize -> 500];\n\ninteraktivModalar[] := Manipulate[\n   Plot[Sin[n Pi x/lStr] Cos[2 Pi tau], {x, 0, lStr}, PlotRange -> {-1.1, 1.1},\n    PlotStyle -> Thick, AxesLabel -> {\"x, m\", \"y\"}, ImageSize -> 550,\n    PlotLabel -> Row[{\"n = \", n, \",   \:03bb = \", NumberForm[2 lStr/n, 3], \" m,   f = \",\n       NumberForm[fMode[n], {5, 1}], \" Hz\"}],\n    Epilog -> {Red, PointSize[0.015], Point[Table[{j lStr/n, 0}, {j, 0, n}]]}],\n   {{n, 1, \"moda nomeri n\"}, 1, 8, 1, Appearance -> \"Labeled\"},\n   {{tau, 0, \"waq\:0131t t/Tn\"}, 0, 1, Appearance -> \"Labeled\"},\n   SaveDefinitions -> True];", "Input"],
+
+Cell["fig23", "Input"],
+
+Cell["interaktivModalar[]", "Input"],
+
+Cell["2.5. Shertilgen tar: Fure qatar\:0131 h\:00e1m sanl\:0131 sheshim", "Subsection"],
+
+Cell["x0 = lStr/5;        (* shertiw noqat\:0131 *)\nh0 = 3.0;           (* baslan\:01f5\:0131sh aw\:0131s\:0131w, mm *)\nbn[n_] := 2 h0 lStr^2/(n^2 Pi^2 x0 (lStr - x0)) Sin[n Pi x0/lStr];\nyFure[x_, t_, nmax_: 40] := Sum[bn[n] Sin[n Pi x/lStr] Cos[2 Pi fMode[n] t], {n, 1, nmax}];\n\n(* shekli ay\:0131rmalar sxemas\:0131n\:0131\:0144 bir qadam\:0131; shep ush\:0131 bekitilgen,\n   o\:0144 ush\:0131 \"bekitilgen\" (y = 0) yamasa \"erkin\" (dy/dx = 0) *)\nfdQadam[uPrev_, u_, cr2_, shegara_] := Module[{uN = u, nn = Length[u]},\n   uN[[2 ;; nn - 1]] = 2 u[[2 ;; nn - 1]] - uPrev[[2 ;; nn - 1]] +\n     cr2 (u[[3 ;; nn]] - 2 u[[2 ;; nn - 1]] + u[[1 ;; nn - 2]]);\n   uN[[1]] = 0.;\n   uN[[nn]] = If[shegara === \"erkin\",\n     2 u[[nn]] - uPrev[[nn]] + 2 cr2 (u[[nn - 1]] - u[[nn]]), 0.];\n   uN];\n\n(* baslan\:01f5\:0131sh tezligi nolge te\:0144 tolq\:0131n te\:0144lemesin sheshiw; h\:00e1r everyK qadamda kadr saqlanad\:0131 *)\ntolqinFD[u0_List, cr_, nsteps_, everyK_, shegara_: \"bekitilgen\"] :=\n  Module[{cr2 = cr^2, uP, u, uN},\n   uP = u0;\n   u = fdQadam[u0, u0, cr2/2, shegara];     (* birinshi qadam *)\n   Reap[\n     Sow[u0];\n     Do[uN = fdQadam[uP, u, cr2, shegara]; uP = u; u = uN;\n      If[Mod[s, everyK] == 0, Sow[u]], {s, 2, nsteps}]][[2, 1]]];\n\nnxStr = 200;\nxsStr = Subdivide[0., lStr, nxStr];\nu0Str = Map[If[# <= x0, h0 #/x0, h0 (lStr - #)/(lStr - x0)] &, xsStr];\ndtStr = (lStr/nxStr)/vStr;                   (* Kurant san\:0131 C = 1 *)\nframesStr = tolqinFD[u0Str, 1.0, 2 nxStr, 10]; (* bir tol\:0131q d\:00e1wir T1 = 2L/v *)\nPrint[\"Tiykar\:01f5\:0131 d\:00e1wir T1 = 2L/v = \", 1000. 2 lStr/vStr, \" ms;  kadrlar san\:0131: \", Length[framesStr]];\n\ninteraktivShertilgen[] := Manipulate[\n   Show[\n    ListLinePlot[Transpose[{xsStr, framesStr[[j]]}], PlotStyle -> Directive[Blue, Thickness[0.006]]],\n    Plot[yFure[x, (j - 1) 10 dtStr], {x, 0, lStr}, PlotStyle -> Directive[Red, Dashed]],\n    PlotRange -> {{0, lStr}, {-1.15 h0, 1.15 h0}}, AxesLabel -> {\"x, m\", \"y, mm\"}, ImageSize -> 600,\n    PlotLabel -> Row[{\"t = \", NumberForm[1000. (j - 1) 10 dtStr, {4, 3}],\n       \" ms    (k\:00f3k \:2014 sanl\:0131 sheshim, q\:0131z\:0131l punktir \:2014 Fure qatar\:0131)\"}]],\n   {{j, 1, \"kadr nomeri\"}, 1, Length[framesStr], 1, Appearance -> \"Labeled\"},\n   SaveDefinitions -> True];\n\nfig24 = ListLinePlot[Table[Transpose[{xsStr, framesStr[[j]]}], {j, {1, 6, 11, 21}}],\n   PlotLegends -> {\"t = 0\", \"t = T1/8\", \"t = T1/4\", \"t = T1/2\"}, AxesLabel -> {\"x, m\", \"y, mm\"},\n   PlotLabel -> \"Shertilgen tard\:0131\:0144 formas\:0131n\:0131\:0144 \:00f3zgeriwi (sanl\:0131 sheshim)\", ImageSize -> 500];\nfig25 = BarChart[Table[Abs[bn[n]], {n, 1, 15}], ChartLabels -> Range[15], ChartStyle -> Orange,\n   AxesLabel -> {\"n\", \"|bn|, mm\"}, ImageSize -> 500,\n   PlotLabel -> \"Garmonikalar spektri (x0 = L/5: n = 5, 10, 15 joq)\"];", "Input"],
+
+Cell["interaktivShertilgen[]", "Input"],
+
+Cell["GraphicsRow[{fig24, fig25}, ImageSize -> 1000]", "Input"],
+
+Cell["2.6. Impulst\:0131\:0144 bekitilgen h\:00e1m erkin ushtan sha\:01f5\:0131l\:0131s\:0131w\:0131", "Subsection"],
+
+Cell["Tard\:0131\:0144 ortas\:0131nda baslan\:01f5\:0131sh tezligi nolge te\:0144 Gauss impuls\:0131 beriledi. Ol eki birdey impulsqa b\:00f3linip, qarama-qars\:0131 t\:00e1repke tarqalad\:0131. Shep ush\:0131 h\:00e1mme waq\:0131t bekitilgen, o\:0144 ush\:0131n bekitilgen yamasa erkin etip al\:0131p, sha\:01f5\:0131l\:0131sqan impulslard\:0131 sal\:0131st\:0131r\:0131\:0144.", "Text"],
+
+Cell["xsImp = Subdivide[0., 1., 300];\nu0Imp = Exp[-((xsImp - 0.5)/0.04)^2];\nframesFix = tolqinFD[u0Imp, 1.0, 600, 6, \"bekitilgen\"];\nframesErk = tolqinFD[u0Imp, 1.0, 600, 6, \"erkin\"];\n\ninteraktivShagilisiw[] := Manipulate[\n   Column[{\n     ListLinePlot[Transpose[{xsImp, framesFix[[j]]}], PlotRange -> {{0, 1}, {-1.1, 1.1}},\n      PlotStyle -> Blue, PlotLabel -> \"O\:0144 ush\:0131 BEKITILGEN\", ImageSize -> 550, AspectRatio -> 0.3],\n     ListLinePlot[Transpose[{xsImp, framesErk[[j]]}], PlotRange -> {{0, 1}, {-1.1, 1.1}},\n      PlotStyle -> Darker[Green], PlotLabel -> \"O\:0144 ush\:0131 ERKIN\", ImageSize -> 550, AspectRatio -> 0.3]}],\n   {{j, 1, \"kadr (qadam/6)\"}, 1, Length[framesFix], 1, Appearance -> \"Labeled\"},\n   SaveDefinitions -> True];", "Input"],
+
+Cell["interaktivShagilisiw[]", "Input"],
+
+Cell["3. Gruppal\:0131q h\:00e1m fazal\:0131q tezlikler", "Section"],
+
+Cell["3.1. Q\:0131sqasha teoriya", "Subsection"],
+
+Cell["Monoxromatik tolq\:0131nn\:0131\:0144 turaql\:0131 fazal\:0131 noqat\:0131 fazal\:0131q tezlik penen qoz\:01f5alad\:0131. Real signal \:2014 jiyilikleri jaq\:0131n tolq\:0131nlard\:0131\:0144 toplam\:0131 (tolq\:0131n paketi). Eger tolq\:0131nn\:0131\:0144 tezligi jiyilikke baylan\:0131sl\:0131 bolsa (dispersiya), paket oraw\:0131sh\:0131 fazal\:0131q tezlikten \:00f3zgeshe \:2014 gruppal\:0131q tezlik penen qoz\:01f5alad\:0131. Energiya h\:00e1m informaciya gruppal\:0131q tezlik penen tas\:0131lad\:0131.", "Text"],
+
+Cell["vf = \:03c9/k,      vg = d\:03c9/dk = vf \:2212 \:03bb dvf/d\:03bb   (Rele formulas\:0131)", "DisplayFormula", FontFamily->"Times New Roman", FontSize->15, Background->RGBColor[0.95, 0.97, 1.]],
+
+Cell["Eki tolq\:0131n (soqq\:0131lar):  y = 2A cos(\:0394k x/2 \:2212 \:0394\:03c9 t/2) \:00b7 cos(k\:0304 x \:2212 \:03c9\:0304 t),   vf = \:03c9\:0304/k\:0304,   vg = \:0394\:03c9/\:0394k", "DisplayFormula", FontFamily->"Times New Roman", FontSize->15, Background->RGBColor[0.95, 0.97, 1.]],
+
+Cell["\:00d3lshemsiz birliklerde (k0 = 5, paket oray\:0131) t\:00f3rt dispersiya n\:0131zam\:0131n sal\:0131st\:0131ram\:0131z:", "Text"],
+
+Cell["dispersiyas\:0131z ortal\:0131q \:03c9 = k:  vf = vg = 1;", "Item"],
+
+Cell["tere\:0144 suw tolq\:0131nlar\:0131 t\:00fari \:03c9 = \:221a(k0\:00b7k)  (\:03c9 = \:221a(gk)):  vg = vf/2;", "Item"],
+
+Cell["kapillyar tolq\:0131nlar t\:00fari \:03c9 = \:221a(k\:00b3/k0)  (\:03c9 = \:221a(\:03c3k\:00b3/\:03c1)):  vg = 3vf/2;", "Item"],
+
+Cell["Klein\:2013Gordon t\:00fari \:03c9 = \:221a(k\:00b2 + \:03c90\:00b2)  (serpimli tiykarda\:01f5\:0131 tar, plazma):  vf\:00b7vg = 1.", "Item"],
+
+Cell["3.2. Soqq\:0131lar (tere\:0144 suw tolq\:0131nlar\:0131)", "Subsection"],
+
+Cell["gg = 9.81;\nomegaW[k_] := Sqrt[gg k];        (* tere\:0144 suw: \:03c9 = \:221a(gk) *)\nkA = 10.0; kB = 11.0;            (* tolq\:0131n sanlar\:0131, 1/m *)\ndkB = kB - kA; dwB = omegaW[kB] - omegaW[kA];\nvfBiy = (omegaW[kA] + omegaW[kB])/(kA + kB);  (* fazal\:0131q tezlik *)\nvgBiy = dwB/dkB;                              (* gruppal\:0131q tezlik *)\nPrint[\"Fazal\:0131q tezlik vf = \", vfBiy, \" m/s;   gruppal\:0131q tezlik vg = \", vgBiy, \" m/s;   vg/vf = \", vgBiy/vfBiy];\nyBiy[x_, t_] := Cos[kA x - omegaW[kA] t] + Cos[kB x - omegaW[kB] t];\nxC0 = 2 Pi 10/((kA + kB)/2);   (* tas\:0131wsh\:0131 tolq\:0131nn\:0131\:0144 bir \:00f3rkeshi *)\nxG0 = 2 Pi/dkB;                (* oraw\:0131sht\:0131\:0144 maksimum\:0131 *)\n\nbiyeniyaKadr[t_] := Plot[{yBiy[x, t], 2 Cos[dkB x/2 - dwB t/2], -2 Cos[dkB x/2 - dwB t/2]}, {x, 0, 25},\n   PlotPoints -> 400, PlotRange -> {-2.5, 2.6}, ImageSize -> 650, AspectRatio -> 0.3,\n   PlotStyle -> {Blue, Directive[Gray, Dashed], Directive[Gray, Dashed]}, AxesLabel -> {\"x, m\", \"y\"},\n   Epilog -> {PointSize[0.018],\n     Red, Point[{xC0 + vfBiy t, yBiy[xC0 + vfBiy t, t]}],\n     Darker[Green], Point[{xG0 + vgBiy t, 2.3}]},\n   PlotLabel -> Row[{\"t = \", NumberForm[t, {3, 1}], \" s;   q\:0131z\:0131l \:2014 faza (vf = \",\n      NumberForm[vfBiy, 3], \" m/s),  jas\:0131l \:2014 gruppa (vg = \", NumberForm[vgBiy, 3], \" m/s)\"}]];\n\ninteraktivBiyeniya[] := Manipulate[biyeniyaKadr[t],\n   {{t, 0, \"waq\:0131t t, s\"}, 0, 12, Appearance -> \"Labeled\"}, SaveDefinitions -> True];\nfig31 = Column[{biyeniyaKadr[0], biyeniyaKadr[5], biyeniyaKadr[10]}];", "Input"],
+
+Cell["interaktivBiyeniya[]", "Input"],
+
+Cell["fig31", "Input"],
+
+Cell["3.3. Gauss tolq\:0131n paketi h\:00e1r t\:00farli dispersiyada", "Subsection"],
+
+Cell["k0P = 5.0; sigK = 0.5;\ndispersiyalar = <|\n   \"Dispersiyas\:0131z: \:03c9 = k\" -> Function[k, 1.0 k],\n   \"Tere\:0144 suw t\:00fari: \:03c9 = \:221a(k0\:00b7k)\" -> Function[k, Sqrt[k0P k]],\n   \"Kapillyar t\:00fari: \:03c9 = \:221a(k\:00b3/k0)\" -> Function[k, Sqrt[k^3/k0P]],\n   \"Klein\:2013Gordon: \:03c9 = \:221a(k\:00b2 + 9)\" -> Function[k, Sqrt[k^2 + 9.0]]|>;\nkkP = Range[k0P - 4 sigK, k0P + 4 sigK, 0.02];\nwP = Exp[-(kkP - k0P)^2/(2 sigK^2)]; wP = wP/Total[wP];\nxsP = Subdivide[-10., 40., 1000];\npaket[omf_, t_] := wP . Cos[Outer[Times, kkP, xsP] - omf[kkP] t];   (* tolq\:0131nlar qos\:0131nd\:0131s\:0131 *)\nvfaza[omf_] := omf[k0P]/k0P;\nvgruppa[omf_] := omf'[k0P];\nPrint[TableForm[Map[{#, vfaza[dispersiyalar[#]], vgruppa[dispersiyalar[#]],\n      vfaza[dispersiyalar[#]] vgruppa[dispersiyalar[#]]} &, Keys[dispersiyalar]],\n   TableHeadings -> {None, {\"Dispersiya n\:0131zam\:0131\", \"vf = \:03c9/k\", \"vg = d\:03c9/dk\", \"vf\:00b7vg\"}}]];\n\nfig32 = GraphicsRow[{\n    Plot[Evaluate[Through[Values[dispersiyalar][k]]], {k, 0.01, 10}, PlotRange -> {0, 15},\n     PlotLegends -> Placed[Keys[dispersiyalar], Above], AxesLabel -> {\"k\", \"\:03c9\"},\n     PlotLabel -> \"\:03c9(k)\"],\n    Plot[Evaluate[Map[#[k]/k &, Values[dispersiyalar]]], {k, 0.05, 10}, PlotRange -> {0, 3},\n     AxesLabel -> {\"k\", \"vf\"}, PlotLabel -> \"vf = \:03c9/k\"],\n    Plot[Evaluate[Map[D[#[k], k] &, Values[dispersiyalar]]], {k, 0.05, 10}, PlotRange -> {0, 3},\n     AxesLabel -> {\"k\", \"vg\"}, PlotLabel -> \"vg = d\:03c9/dk\"]}, ImageSize -> 1000];\n\ninteraktivPaket[] := Manipulate[\n   With[{omf = dispersiyalar[tur]},\n    ListLinePlot[Transpose[{xsP, paket[omf, t]}], PlotRange -> {{-10, 40}, {-1.05, 1.05}},\n     PlotStyle -> Blue, ImageSize -> 650, AspectRatio -> 0.35, AxesLabel -> {\"x\", \"y\"},\n     Epilog -> {{Red, Dashed, Line[{{vfaza[omf] t, -1}, {vfaza[omf] t, 1}}]},\n       {Darker[Green], Thick, Line[{{vgruppa[omf] t, -1}, {vgruppa[omf] t, 1}}]}},\n     PlotLabel -> Column[{tur, Row[{\"q\:0131z\:0131l: x = vf t,  vf = \", NumberForm[vfaza[omf], 4],\n          \";    jas\:0131l: x = vg t,  vg = \", NumberForm[vgruppa[omf], 4]}]}, Alignment -> Center]]],\n   {{tur, First[Keys[dispersiyalar]], \"dispersiya n\:0131zam\:0131\"}, Keys[dispersiyalar], ControlType -> PopupMenu},\n   {{t, 0, \"waq\:0131t t\"}, 0, 25, Appearance -> \"Labeled\"},\n   SaveDefinitions -> True];\n\nfig33 = GraphicsGrid[Partition[Table[\n     ListLinePlot[Table[Transpose[{xsP, paket[dispersiyalar[key], t]}], {t, {0, 10, 20}}],\n      PlotRange -> {{-10, 40}, {-1.05, 1.05}}, PlotLabel -> Column[{key, \"t = 0, 10, 20\"}, Alignment -> Center]],\n     {key, Keys[dispersiyalar]}], 2], ImageSize -> 950];", "Input"],
+
+Cell["fig32", "Input"],
+
+Cell["interaktivPaket[]", "Input"],
+
+Cell["fig33", "Input"],
+
+Cell["4. Doppler effekti", "Section"],
+
+Cell["4.1. Q\:0131sqasha teoriya", "Subsection"],
+
+Cell["Doppler effekti \:2014 derek yamasa qab\:0131llawsh\:0131 ortal\:0131qqa sal\:0131st\:0131r\:01f5anda qoz\:01f5al\:01f5anda qab\:0131llanatu\:01f5\:0131n jiyilikti\:0144 \:00f3zgeriwi. Derek qoz\:01f5al\:01f5anda ortal\:0131qta\:01f5\:0131 tolq\:0131n uz\:0131nl\:0131\:01f5\:0131 \:00f3zgeredi: ald\:0131nda tolq\:0131nlar q\:0131s\:0131lad\:0131, art\:0131nda soz\:0131lad\:0131. Qab\:0131llawsh\:0131 qoz\:01f5al\:01f5anda tolq\:0131n uz\:0131nl\:0131\:01f5\:0131 \:00f3zgermeydi, biraq tolq\:0131nn\:0131\:0144 qab\:0131llawsh\:0131\:01f5a sal\:0131st\:0131rmal\:0131 tezligi \:00f3zgeredi.", "Text"],
+
+Cell["f' = f0 (v + uq)/(v \:2212 ud);   uq \:2014 qab\:0131llawsh\:0131 tezligi (derekke qaray o\:0144),   ud \:2014 derek tezligi (qab\:0131llawsh\:0131\:01f5a qaray o\:0144)", "DisplayFormula", FontFamily->"Times New Roman", FontSize->15, Background->RGBColor[0.95, 0.97, 1.]],
+
+Cell["Derek qoz\:01f5al\:0131s\:0131:  \:03bb' = (v \:2212 ud)/f0;    ses tezliginen \:00falken tezlikte (M = u/v > 1) Max konus\:0131:  sin \:03b1 = 1/M", "DisplayFormula", FontFamily->"Times New Roman", FontSize->15, Background->RGBColor[0.95, 0.97, 1.]],
+
+Cell["Qas\:0131nan \:00f3tip barat\:0131r\:01f5an derek:  f = f0/(1 \:2212 (u/v) cos \:03b8);    jaqt\:0131l\:0131q ush\:0131n (relyativistlik):  f' = f0 \:221a((1 + \:03b2)/(1 \:2212 \:03b2))", "DisplayFormula", FontFamily->"Times New Roman", FontSize->15, Background->RGBColor[0.95, 0.97, 1.]],
+
+Cell["4.2. Doppler formulas\:0131 boy\:0131nsha esaplawlar", "Subsection"],
+
+Cell["vSes = 340.0;       (* hawada\:01f5\:0131 ses tezligi, m/s *)\nf0D = 440.0;        (* derekti\:0144 jiyiligi (La notas\:0131), Hz *)\ndopler[f0_, uQ_, uD_, v_: vSes] := f0 (v + uQ)/(v - uD);\nPrint[TableForm[{\n    {\"Derek jaq\:0131nlasad\:0131 (30 m/s)\", dopler[f0D, 0, 30]},\n    {\"Derek uzaqlasad\:0131 (30 m/s)\", dopler[f0D, 0, -30]},\n    {\"Qab\:0131llawsh\:0131 jaq\:0131nlasad\:0131 (30 m/s)\", dopler[f0D, 30, 0]},\n    {\"Qab\:0131llawsh\:0131 uzaqlasad\:0131 (30 m/s)\", dopler[f0D, -30, 0]},\n    {\"Ekewi de bir-birine qaray (30 m/s)\", dopler[f0D, 30, 30]}},\n   TableHeadings -> {None, {\"Ja\:01f5day\", \"f', Hz\"}}]];\n\nfig41 = Plot[{1/(1 - b), 1 + b, Sqrt[(1 + b)/(1 - b)]}, {b, 0, 0.9}, PlotRange -> {0, 5},\n   PlotStyle -> {Automatic, Automatic, Directive[Black, Dashed]},\n   PlotLegends -> {\"qoz\:01f5al\:0131wsh\:0131 derek: 1/(1\:2212\:03b2)\", \"qoz\:01f5al\:0131wsh\:0131 qab\:0131llawsh\:0131: 1+\:03b2\",\n     \"jaqt\:0131l\:0131q: \:221a((1+\:03b2)/(1\:2212\:03b2))\"},\n   AxesLabel -> {\"\:03b2 = u/v\", \"f'/f0\"}, ImageSize -> 550,\n   PlotLabel -> \"Jaq\:0131nlas\:0131wda jiyilikti\:0144 art\:0131w\:0131: ses ush\:0131n asimmetriya\"];\n\ninteraktivDopplerFormula[] := Manipulate[\n   Column[{\n     Style[Row[{\"f' = f0 (v + uq)/(v \:2212 ud) = \", NumberForm[dopler[f0, uq, ud], {6, 1}], \" Hz\"}], 16],\n     Style[Row[{\"f'/f0 = \", NumberForm[dopler[1., uq, ud], {5, 4}]}], 14]}],\n   {{f0, 440, \"f0, Hz\"}, 100, 1000, 10, Appearance -> \"Labeled\"},\n   {{uq, 0, \"qab\:0131llawsh\:0131 tezligi uq, m/s\"}, -150, 150, 1, Appearance -> \"Labeled\"},\n   {{ud, 0, \"derek tezligi ud, m/s\"}, -150, 150, 1, Appearance -> \"Labeled\"},\n   SaveDefinitions -> True];", "Input"],
+
+Cell["fig41", "Input"],
+
+Cell["interaktivDopplerFormula[]", "Input"],
+
+Cell["4.3. Qoz\:01f5al\:0131wsh\:0131 derekti\:0144 tolq\:0131n frontlar\:0131 h\:00e1m Max konus\:0131", "Subsection"],
+
+Cell["(* v = 1 \:00f3lshemsiz birliklerde; t0 \:2014 derekti\:0144 d\:00e1wiri (frontlar aras\:0131nda\:01f5\:0131 waq\:0131t) *)\ndopplerFrontlar[mach_, t_, t0_: 0.5] := Module[{v = 1.0, u = 1.0 mach, tes, alfa, len},\n   tes = Range[0., t, t0];\n   Graphics[{\n     {Blue, Table[Circle[{u te, 0}, v (t - te)], {te, tes}]},\n     If[mach > 1,\n      len = t Sqrt[u^2 - v^2]; alfa = ArcSin[1/mach];\n      {Orange, Thick, Line[{{u t - len Cos[alfa], len Sin[alfa]}, {u t, 0},\n         {u t - len Cos[alfa], -len Sin[alfa]}}]},\n      {}],\n     {Red, PointSize[0.03], Point[{u t, 0}]},\n     {Gray, Dashed, Line[{{-7, 0}, {13, 0}}]}},\n    PlotRange -> {{-7, 13}, {-7, 7}}, Frame -> True, ImageSize -> 480,\n    PlotLabel -> Column[{\n       Row[{\"M = u/v = \", NumberForm[1.0 mach, {3, 2}], \",   t = \", NumberForm[1.0 t, {3, 2}]}],\n       Which[\n        mach < 1, Row[{\"ald\:0131nda \:03bb' = (v\:2212u)T0 = \", NumberForm[(v - u) t0, 3],\n          \",   art\:0131nda \:03bb'' = (v+u)T0 = \", NumberForm[(v + u) t0, 3]}],\n        mach == 1, \"M = 1: frontlar derek ald\:0131nda toplanad\:0131 (ses tosq\:0131nl\:0131\:01f5\:0131)\",\n        True, Row[{\"Max konus\:0131: sin \:03b1 = 1/M,  \:03b1 = \", NumberForm[ArcSin[1/mach]/Degree, 3], \"\:00b0\"}]]},\n      Alignment -> Center]]];\n\ninteraktivDoppler[] := Manipulate[dopplerFrontlar[mach, t],\n   {{mach, 0.5, \"Max san\:0131 M = u/v\"}, 0, 2, 0.05, Appearance -> \"Labeled\"},\n   {{t, 5, \"waq\:0131t t\"}, 0.01, 6, Appearance -> \"Labeled\"},\n   SaveDefinitions -> True];\n\nfig42 = GraphicsGrid[{{dopplerFrontlar[0., 6.], dopplerFrontlar[0.5, 6.]},\n    {dopplerFrontlar[1., 6.], dopplerFrontlar[1.5, 6.]}}, ImageSize -> 950];\nDo[Print[\"M = \", m, \":  Max konus\:0131n\:0131\:0144 yar\:0131m m\:00fayeshi \:03b1 = \", ArcSin[1/m]/Degree, \"\:00b0\"], {m, {1.2, 1.5, 2., 3.}}];", "Input"],
+
+Cell["interaktivDoppler[]", "Input"],
+
+Cell["fig42", "Input"],
+
+Cell["4.4. Qas\:0131nan \:00f3tip barat\:0131r\:01f5an derek (ses signal\:0131)", "Subsection"],
+
+Cell["Derek x k\:00f3sheri boy\:0131nsha u tezlik penen qoz\:01f5alad\:0131, baqlawsh\:0131 traektoriyadan d aral\:0131qta tur. te waq\:0131tta sh\:0131\:01f5ar\:0131l\:01f5an signal baqlawsh\:0131\:01f5a tr = te + r/v waq\:0131tta jetedi, sonl\:0131qtan qab\:0131llanatu\:01f5\:0131n jiyilik f = f0/(dtr/dte).", "Text"],
+
+Cell["dd = 10.0;          (* traektoriyadan baqlawsh\:0131\:01f5a shekemgi aral\:0131q, m *)\nfig43 = ParametricPlot[Evaluate[Table[{te + Sqrt[(u te)^2 + dd^2]/vSes,\n      f0D/(1 + u^2 te/(vSes Sqrt[(u te)^2 + dd^2]))}, {u, {20., 40., 80.}}]], {te, -3, 3},\n   AspectRatio -> 0.6, Frame -> True, Axes -> False, PlotRange -> All,\n   FrameLabel -> {\"qab\:0131llaw waqt\:0131 t, s\", \"f, Hz\"}, ImageSize -> 550,\n   PlotLegends -> {\"u = 20 m/s\", \"u = 40 m/s\", \"u = 80 m/s\"},\n   PlotLabel -> \"Qas\:0131nan \:00f3tip barat\:0131r\:01f5an derekti\:0144 jiyiligi (d = 10 m, f0 = 440 Hz)\"];\n\n(* qas\:0131nan \:00f3tip barat\:0131r\:01f5an derekti\:0144 sesi *)\ndopplerSes[u_, d_: 10.0, f0_: 440.0] := Module[{sr = 22050, tes, trs, teOf, tgrid, teg, sig},\n   tes = Subdivide[-3.0, 3.0, 6000];\n   trs = tes + Sqrt[(u tes)^2 + d^2]/vSes;\n   teOf = Interpolation[Transpose[{trs, tes}]];     (* te(tr) \:2014 keri funkciya *)\n   tgrid = Range[Min[trs] + 0.01, Max[trs] - 0.01, 1./sr];\n   teg = teOf[tgrid];\n   sig = Sin[2 Pi f0 teg] d/Sqrt[(u teg)^2 + d^2];   (* amplituda ~ 1/r *)\n   ListPlay[sig, SampleRate -> sr]];", "Input"],
+
+Cell["fig43", "Input"],
+
+Cell["dopplerSes[40.]", "Input"],
+
+Cell["5. \:00d3z betinshe or\:0131nlaw ush\:0131n taps\:0131rmalar", "Section"],
+
+Cell["K\:00f3ldene\:0144 tolq\:0131n modelinde \:03bb h\:00e1m T n\:0131 \:00f3zgertip, v = \:03bb/T qatnas\:0131n tekseri\:0144. B\:00f3leksheni\:0144 maksimal tezligi A\:03c9 menen tolq\:0131nn\:0131\:0144 tarqal\:0131w tezligin sal\:0131st\:0131r\:0131\:0144.", "Item"],
+
+Cell["Boyl\:0131q tolq\:0131nda Ak > 1 bol\:01f5anda (m\:0131sal\:0131, A = 0.8 m) ne j\:00faz beredi? Nege bul ja\:01f5day fizikal\:0131q emes?", "Item"],
+
+Cell["Tur\:01f5\:0131n tolq\:0131n modelinde \:03c6 fazalar ay\:0131rmas\:0131n \:00f3zgertip, t\:00fayinlerdi\:0144 qalay j\:0131lj\:0131ytu\:01f5\:0131n\:0131n an\:0131qla\:0144. T\:00fayinler aras\:0131nda\:01f5\:0131 aral\:0131q \:03c6 \:01f5a baylan\:0131sl\:0131 ma?", "Item"],
+
+Cell["Gitara tar\:0131n\:0131\:0144 keriliw k\:00fashin 4 ese artt\:0131rsaq, tiykar\:01f5\:0131 jiyilik qalay \:00f3zgeredi? Tard\:0131\:0144 uz\:0131nl\:0131\:01f5\:0131n qanday etip \:00f3zgertsek, jiyilik bir oktava\:01f5a (2 ese) artad\:0131? Esapla\:0144 h\:00e1m modelde tekseri\:0144.", "Item"],
+
+Cell["Shertiw noqat\:0131n x0 = L/2, L/3, L/4 etip \:00f3zgertip, garmonikalar spektrin sal\:0131st\:0131r\:0131\:0144. Qays\:0131 garmonikalar jo\:01f5alad\:0131 h\:00e1m ne ush\:0131n?", "Item"],
+
+Cell["Sanl\:0131 sheshimde Kurant san\:0131n C = 0.5 h\:00e1m C = 1.05 etip al\:0131\:0144 (tolqinFD funkciyas\:0131n\:0131\:0144 ekinshi argumenti). N\:00e1tiyjelerdi sal\:0131st\:0131r\:0131p, turaql\:0131l\:0131q sh\:00e1rtin (C \:2264 1) t\:00fasindiri\:0144.", "Item"],
+
+Cell["Bekitilgen h\:00e1m erkin ushtan sha\:01f5\:0131l\:0131sqanda impulst\:0131\:0144 fazas\:0131 qalay \:00f3zgeredi? N\:00e1tiyjeni shegaral\:0131q sh\:00e1rtler arqal\:0131 t\:00fasindiri\:0144.", "Item"],
+
+Cell["Tere\:0144 suw tolq\:0131nlar\:0131 ush\:0131n vg = vf/2, kapillyar tolq\:0131nlar ush\:0131n vg = 3vf/2 ekenin analitikal\:0131q k\:00f3rseti\:0144 h\:00e1m modelde tekseri\:0144.", "Item"],
+
+Cell["Klein\:2013Gordon dispersiyas\:0131 ush\:0131n vf\:00b7vg = 1 (\:00f3lshemli t\:00farde vf\:00b7vg = c\:00b2) ekenin tekseri\:0144. Paket qays\:0131 dispersiya n\:0131zam\:0131nda e\:0144 tez ke\:0144eyedi?", "Item"],
+
+Cell["Avtomobil 72 km/saat tezlik penen 500 Hz signal berip barat\:0131r. Jaq\:0131nlasqanda h\:00e1m uzaqlasqanda qab\:0131llanatu\:01f5\:0131n jiyiliklerdi esapla\:0144 (v = 340 m/s).", "Item"],
+
+Cell["u = 0.5v bol\:01f5anda qoz\:01f5al\:0131wsh\:0131 derek h\:00e1m qoz\:01f5al\:0131wsh\:0131 qab\:0131llawsh\:0131 ush\:0131n f'/f0 n\:0131 sal\:0131st\:0131r\:0131\:0144. Asimmetriyan\:0131\:0144 sebebi nede?", "Item"],
+
+Cell["Ses tezliginen tez ush\:0131p barat\:0131r\:01f5an samolyot ush\:0131n Max konus\:0131n\:0131\:0144 m\:00fayeshin M = 1.5, 2, 3 ush\:0131n esapla\:0144 h\:00e1m modelde tekseri\:0144.", "Item"],
+
+Cell["Qas\:0131nan \:00f3tip barat\:0131r\:01f5an derek ush\:0131n f(t) grafigini\:0144 ortada\:01f5\:0131 q\:0131yal\:0131\:01f5\:0131 d aral\:0131qqa qalay baylan\:0131sl\:0131? d = 2, 10, 50 m ush\:0131n grafiklerdi sal\:0131st\:0131r\:0131\:0144 h\:00e1m sesti t\:0131\:0144la\:0144.", "Item"],
+
+Cell["6. Qada\:01f5alaw sorawlar\:0131", "Section"],
+
+Cell["Mexanikal\:0131q tolq\:0131n degen ne? K\:00f3ldene\:0144 h\:00e1m boyl\:0131q tolq\:0131nlard\:0131\:0144 ay\:0131rmash\:0131l\:0131\:01f5\:0131 nede? Gazlerde k\:00f3ldene\:0144 tolq\:0131nlar nege tarqalmayd\:0131?", "Item"],
+
+Cell["Tolq\:0131n te\:0144lemesin jaz\:0131\:0144. Tarda\:01f5\:0131 k\:00f3ldene\:0144 tolq\:0131nn\:0131\:0144 tezligi qanday shamalar\:01f5a baylan\:0131sl\:0131?", "Item"],
+
+Cell["Kogerent tolq\:0131nlar degen ne? Interferenciya maksimum\:0131 h\:00e1m minimum\:0131n\:0131\:0144 sh\:00e1rtlerin jaz\:0131\:0144.", "Item"],
+
+Cell["Tur\:01f5\:0131n tolq\:0131n qalay payda bolad\:0131? Qo\:0144s\:0131las t\:00fayinler aras\:0131nda\:01f5\:0131 aral\:0131q neshege te\:0144? Tur\:01f5\:0131n tolq\:0131n energiya tas\:0131y ma?", "Item"],
+
+Cell["Ushlar\:0131 bekitilgen tard\:0131\:0144 menshikli jiyilikleri qalay an\:0131qlanad\:0131? Tiykar\:01f5\:0131 ton h\:00e1m obertonlar degen ne?", "Item"],
+
+Cell["Fazal\:0131q h\:00e1m gruppal\:0131q tezlikler qalay an\:0131qlanad\:0131? Normal h\:00e1m anomal dispersiya degen ne?", "Item"],
+
+Cell["Gruppal\:0131q tezlik fazal\:0131q tezlikten \:00falken bola ala ma? M\:0131sallar keltiri\:0144.", "Item"],
+
+Cell["Doppler effekti degen ne? Derek qoz\:01f5al\:01f5anda h\:00e1m qab\:0131llawsh\:0131 qoz\:01f5al\:01f5anda jiyilik \:00f3zgerisini\:0144 fizikal\:0131q sebepleri nede?", "Item"],
+
+Cell["Ses ush\:0131n Doppler formulas\:0131 nege asimmetriyal\:0131, al jaqt\:0131l\:0131q ush\:0131n simmetriyal\:0131?", "Item"],
+
+Cell["Max konus\:0131 qanday ja\:01f5dayda payda bolad\:0131? On\:0131\:0144 m\:00fayeshi neden \:01f5\:00e1rezli?", "Item"],
+
+Cell["7. Esabatqa qoy\:0131latu\:01f5\:0131n talaplar", "Section"],
+
+Cell["Esabatta jum\:0131st\:0131\:0144 at\:0131 h\:00e1m maqseti, q\:0131sqasha teoriya (tiykar\:01f5\:0131 formulalar), or\:0131nlan\:01f5an taps\:0131rmalard\:0131\:0144 n\:00e1tiyjeleri (grafikler, kesteler, esaplawlar), qada\:01f5alaw sorawlar\:0131na juwaplar h\:00e1m juwmaqlar bol\:0131w\:0131 kerek.", "Text"]
+},
+WindowSize->{1150, 850},
+WindowMargins->{{Automatic, 20}, {Automatic, 20}},
+WindowTitle->"13-jum\:0131s. Mexanikal\:0131q tolq\:0131nlar. Doppler effekti",
+StyleDefinitions->"Default.nb"
+]

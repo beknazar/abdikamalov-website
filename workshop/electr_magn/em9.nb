@@ -1,0 +1,154 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["Kompyuterlik praktikum \:21169", "Title"],
+
+Cell["Toqlard\:0131\:0144 magnit maydan\:0131. Bio\:2013Savar\:2013Laplas n\:0131zam\:0131", "Subtitle"],
+
+Cell["\:00abElektr h\:00e1m magnetizm\:00bb kurs\:0131 boy\:0131nsha kompyuterlik praktikum. Programma Wolfram Mathematica 12 h\:00e1m onnan joqar\:0131 versiyalarda isleydi. Kletkalard\:0131 izbe-iz or\:0131nla\:0144 (Shift+Enter).", "Text"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+
+Cell["\:2022 Bio\:2013Savar\:2013Laplas n\:0131zam\:0131n sanl\:0131 integrallaw us\:0131l\:0131n \:00fayreniw;\n\:2022 tuwr\:0131 s\:0131mn\:0131\:0144, d\:00f3\:0144gelek toql\:0131 oramn\:0131\:0144, solenoidt\:0131\:0144 h\:00e1m Gelmgolc katushkalar\:0131n\:0131\:0144 magnit maydan\:0131n esaplaw h\:00e1m k\:00f3rgizbeli s\:00fawretlew;\n\:2022 sanl\:0131 n\:00e1tiyjelerdi analitikal\:0131q formulalar menen sal\:0131st\:0131r\:0131w;\n\:2022 tol\:0131q toq n\:0131zam\:0131n (Amper teoremas\:0131n) sanl\:0131 tekseriw.", "Text"],
+
+Cell["Q\:0131sqasha teoriya", "Section"],
+
+Cell["Bio\:2013Savar\:2013Laplas n\:0131zam\:0131:   dB = (\:03bc0/4\:03c0) \:00b7 I \:00b7 [dl \:00d7 r] / r\:00b3,   \:03bc0 = 4\:03c0\:00b710\:207b\:2077 Gn/m.\nTol\:0131q maydan \:2013 barl\:0131q toq elementlerini\:0144 qos\:0131nd\:0131s\:0131 (superpoziciya principi):   B(r) = (\:03bc0 I/4\:03c0) \:222e [dl \:00d7 (r \:2212 r')] / |r \:2212 r'|\:00b3.", "Text"],
+
+Cell["1) Uz\:0131nl\:0131\:01f5\:0131 L bol\:01f5an tuwr\:0131 s\:0131m (s\:0131mnan a aral\:0131qta):  B = \:03bc0 I/(4\:03c0 a) \:00b7 (cos \:03b81 \:2212 cos \:03b82);  L \:2192 \:221e bol\:01f5anda  B = \:03bc0 I/(2\:03c0 a).\n2) Radius\:0131 R d\:00f3\:0144gelek oram, k\:00f3sher boy\:0131nsha:  Bz(z) = \:03bc0 I R\:00b2 / [2 (R\:00b2 + z\:00b2)^(3/2)];  oray\:0131nda B = \:03bc0 I/(2R). K\:00f3sherden t\:0131sqar\:0131da maydan tol\:0131q elliptikal\:0131q integrallar K(m), E(m) arqal\:0131 an\:0131q a\:0144lat\:0131lad\:0131.\n3) Solenoid (N oram, uz\:0131nl\:0131\:01f5\:0131 L, n = N/L), k\:00f3sher boy\:0131nsha:  Bz = (\:03bc0 n I/2)(cos \:03b11 \:2212 cos \:03b12);  sheksiz solenoid ush\:0131n B = \:03bc0 n I.\n4) Gelmgolc katushkalar\:0131 (aral\:0131\:01f5\:0131 d = R):  B0 = (4/5)^(3/2) \:03bc0 N I / R, orayda maydan e\:0144 bir tekli.\n5) Tol\:0131q toq n\:0131zam\:0131:  \:222e B\:00b7dl = \:03bc0 \:03a3 I_qamt\:0131l\:01f5an.", "Text"],
+
+Cell["0. Ul\:0131wma qurallar", "Section"],
+
+Cell["Turaql\:0131lar h\:00e1m sazlawlar", "Subsection"],
+
+Cell["ClearAll[\"Global`*\"];\nmu0 = 4. Pi*10^-7;   (* magnit turaql\:0131s\:0131, Gn/m *)\nSetOptions[{Plot, ListPlot, LogPlot, ListLogPlot, ListLogLogPlot},\n  Frame -> True, GridLines -> Automatic,\n  GridLinesStyle -> Directive[GrayLevel[0.85]], ImageSize -> 420];", "Input"],
+
+Cell["Bio\:2013Savar\:2013Laplas n\:0131zam\:0131n sanl\:0131 integrallaw", "Subsection"],
+
+Cell["Toq jol\:0131 noqatlar dizimi (s\:0131n\:0131q s\:0131z\:0131q) menen beriledi. H\:00e1r bir dl b\:00f3legi ush\:0131n on\:0131\:0144 ortas\:0131nan baqlaw noqat\:0131na shekemgi R vektor\:0131 al\:0131n\:0131p, B = \:03bc0 I/(4\:03c0) \:03a3 [dl \:00d7 R]/|R|\:00b3 qos\:0131nd\:0131s\:0131 esaplanad\:0131 (orta noqatlar us\:0131l\:0131).", "Text"],
+
+Cell["biotSavart[path_, cur_, p_] := Module[{dl, mid, r, rn3, cx, cy, cz},\n  dl = Rest[path] - Most[path];           (* toq elementleri dl *)\n  mid = (Rest[path] + Most[path])/2;      (* elementlerdi\:0144 ortas\:0131 *)\n  r = ConstantArray[p, Length[mid]] - mid;\n  rn3 = Total[r^2, {2}]^(3/2);\n  cx = dl[[All, 2]] r[[All, 3]] - dl[[All, 3]] r[[All, 2]];\n  cy = dl[[All, 3]] r[[All, 1]] - dl[[All, 1]] r[[All, 3]];\n  cz = dl[[All, 1]] r[[All, 2]] - dl[[All, 2]] r[[All, 1]];\n  mu0 cur/(4 Pi) {Total[cx/rn3], Total[cy/rn3], Total[cz/rn3]}];\n\n(* z k\:00f3sheri boy\:0131nsha -L/2 den L/2 ge shekem tuwr\:0131 s\:0131m, n b\:00f3lek *)\nwirePath[len_, n_] := N@Table[{0, 0, -len/2 + k len/n}, {k, 0, n}];\n(* z = z0 tegisligindegi radius\:0131 a d\:00f3\:0144gelek oram, n b\:00f3lek *)\nloopPath[a_, z0_, n_] := N@Table[{a Cos[2 Pi k/n], a Sin[2 Pi k/n], z0}, {k, 0, n}];", "Input"],
+
+Cell["Analitikal\:0131q formulalar", "Subsection"],
+
+Cell["bWireFinite[cur_, a_, z_, len_] := mu0 cur/(4 Pi a) ((z + len/2)/Sqrt[a^2 + (z + len/2)^2] -\n    (z - len/2)/Sqrt[a^2 + (z - len/2)^2]);\nbWireInf[cur_, a_] := mu0 cur/(2 Pi a);\nbLoopAxis[cur_, a_, z_] := mu0 cur a^2/(2 (a^2 + z^2)^(3/2));\nbSolAxis[cur_, nt_, a_, len_, z_] := mu0 nt/len cur/2 ((z + len/2)/Sqrt[a^2 + (z + len/2)^2] -\n    (z - len/2)/Sqrt[a^2 + (z - len/2)^2]);", "Input"],
+
+Cell["D\:00f3\:0144gelek oramn\:0131\:0144 (radius a, z = 0 tegisliginde) ke\:0144isliktegi an\:0131q maydan\:0131:\n\:03b1\:00b2 = a\:00b2+\:03c1\:00b2+z\:00b2\:22122a\:03c1,  \:03b2\:00b2 = a\:00b2+\:03c1\:00b2+z\:00b2+2a\:03c1,  m = 1 \:2212 \:03b1\:00b2/\:03b2\:00b2,  C = \:03bc0 I/\:03c0,\nB\:03c1 = C z/(2\:03b1\:00b2\:03b2\:03c1) \:00b7 [(a\:00b2+\:03c1\:00b2+z\:00b2) E(m) \:2212 \:03b1\:00b2 K(m)],   Bz = C/(2\:03b1\:00b2\:03b2) \:00b7 [(a\:00b2\:2212\:03c1\:00b2\:2212z\:00b2) E(m) + \:03b1\:00b2 K(m)].", "Text"],
+
+Cell["bLoopRZ[cur_, a_, rho_?NumericQ, z_?NumericQ] :=\n Module[{s2, al2, be2, be, m, ek, ee, cc, br, bz},\n  s2 = a^2 + rho^2 + z^2; al2 = s2 - 2 a rho; be2 = s2 + 2 a rho; be = Sqrt[be2];\n  m = 1 - al2/be2; ek = EllipticK[m]; ee = EllipticE[m]; cc = mu0 cur/Pi;\n  bz = cc/(2 al2 be) ((a^2 - rho^2 - z^2) ee + al2 ek);\n  br = If[rho < 10^-12, 0., cc z/(2 al2 be rho) (s2 ee - al2 ek)];\n  {br, bz}];\n\n(* Koaksial oramlar sistemas\:0131: coils = {{a, z0, I}, ...} *)\nbCoilsXZ[coils_, x_?NumericQ, z_?NumericQ] := Module[{b},\n  b = Total[bLoopRZ[#[[3]], #[[1]], Abs[x], z - #[[2]]] & /@ coils];\n  {Sign[x] b[[1]], b[[2]]}];\nbCoilsXYZ[coils_, {x_?NumericQ, y_?NumericQ, z_?NumericQ}] := Module[{rho = Sqrt[x^2 + y^2], b},\n  b = Total[bLoopRZ[#[[3]], #[[1]], rho, z - #[[2]]] & /@ coils];\n  If[rho < 10^-12, {0., 0., b[[2]]}, {b[[1]] x/rho, b[[1]] y/rho, b[[2]]}]];\nbAxis[coils_, z_?NumericQ] := bCoilsXZ[coils, 0., z][[2]];\n\nsolenoidCoils[a_, len_, nt_, cur_] := Table[{a, -len/2 + len/(2 nt) + k len/nt, cur}, {k, 0, nt - 1}];\nhelmholtz[a_, d_, nt_, cur_, anti_: False] := {{a, -d/2, nt cur}, {a, d/2, If[anti, -1, 1] nt cur}};", "Input"],
+
+Cell["Maydan kartas\:0131n s\:0131z\:0131w funkciyas\:0131", "Subsection"],
+
+Cell["Re\:0144li fon \:2013 lg|B| (mTl), aq s\:0131z\:0131qlar \:2013 k\:00fash s\:0131z\:0131qlar\:0131. Oramlard\:0131\:0144 kesimleri q\:0131z\:0131l she\:0144berler menen belgilenedi. Koordinatalar santimetrde.", "Text"],
+
+Cell["coilMarks[coils_, rr_: 0.5] := Graphics[{Red, Thickness[0.004],\n   Table[{Circle[{100 c[[1]], 100 c[[2]]}, rr],\n     Line[{{100 c[[1]] - 0.7 rr, 100 c[[2]] - 0.7 rr}, {100 c[[1]] + 0.7 rr, 100 c[[2]] + 0.7 rr}}],\n     Line[{{100 c[[1]] - 0.7 rr, 100 c[[2]] + 0.7 rr}, {100 c[[1]] + 0.7 rr, 100 c[[2]] - 0.7 rr}}],\n     Circle[{-100 c[[1]], 100 c[[2]]}, rr], Disk[{-100 c[[1]], 100 c[[2]]}, 0.3 rr]}, {c, coils}]}];\n\nfieldMap[coils_, {x1_, x2_}, {z1_, z2_}, title_, rr_: 0.5] :=\n Module[{f, fx, fz, fl, samp, lo, hi, dens, str},\n  f[x_?NumericQ, z_?NumericQ] := f[x, z] = bCoilsXZ[coils, x/100. + 10^-7, z/100.];\n  fx[x_?NumericQ, z_?NumericQ] := f[x, z][[1]];\n  fz[x_?NumericQ, z_?NumericQ] := f[x, z][[2]];\n  fl[x_?NumericQ, z_?NumericQ] := Log10[1000 Norm[f[x, z]] + 10^-12];\n  samp = Flatten@Table[fl[x, z], {x, x1, x2, (x2 - x1)/30.}, {z, z1, z2, (z2 - z1)/30.}];\n  {lo, hi} = Quantile[samp, {0.03, 0.98}];\n  dens = DensityPlot[Clip[fl[x, z], {lo, hi}], {x, x1, x2}, {z, z1, z2},\n    PlotPoints -> 50, MaxRecursion -> 1, ColorFunction -> \"SunsetColors\", PlotRange -> All];\n  str = StreamPlot[{fx[x, z], fz[x, z]}, {x, x1, x2}, {z, z1, z2},\n    StreamPoints -> Fine, StreamStyle -> Directive[White, Thin]];\n  Legended[Show[dens, str, coilMarks[coils, rr], Frame -> True,\n    FrameLabel -> {\"x, sm\", \"z, sm\"}, PlotLabel -> title, AspectRatio -> Automatic,\n    ImageSize -> 420, PlotRange -> {{x1, x2}, {z1, z2}}],\n   BarLegend[{\"SunsetColors\", {lo, hi}}, LegendLabel -> \"lg(|B| / mTl)\"]]];", "Input"],
+
+Cell["1. Tuwr\:0131 s\:0131mn\:0131\:0144 magnit maydan\:0131", "Section"],
+
+Cell["1a. B(a) \:2013 s\:0131mn\:0131\:0144 ortas\:0131nan perpendikulyar ba\:01f5\:0131t boy\:0131nsha", "Subsection"],
+
+Cell["cur = 10.; len = 1.;                 (* I = 10 A, L = 1 m *)\npath1 = wirePath[len, 2000];\nrs = Range[0.005, 0.6, 0.01];\nbNum1 = Table[biotSavart[path1, cur, {r, 0., 0.}][[2]], {r, rs}];  (* toq +z \:2192 B ba\:01f5\:0131t\:0131 +y *)\n\nGrid[Prepend[\n  Table[With[{bs = biotSavart[path1, cur, {r, 0., 0.}][[2]], bf = bWireFinite[cur, r, 0., len]},\n    {100 r, 10^6 bs, 10^6 bf, 10^6 bWireInf[cur, r], ScientificForm[Abs[bs - bf]/bf, 3]}],\n   {r, {0.01, 0.05, 0.1, 0.2, 0.5}}],\n  {\"a, sm\", \"B sanl\:0131, mkTl\", \"B formula, mkTl\", \"B sheksiz, mkTl\", \"sal\:0131st. q\:00e1telik\"}],\n Frame -> All, Background -> {None, {LightBlue}}]", "Input"],
+
+Cell["Show[\n LogPlot[{10^6 bWireInf[cur, r/100], 10^6 bWireFinite[cur, r/100, 0, len]}, {r, 0.5, 60},\n  PlotStyle -> {Directive[Black, Dashed], Directive[Blue, Thick]},\n  PlotLegends -> {\"sheksiz s\:0131m: \:03bc0I/(2\:03c0a)\", \"shekli s\:0131m (formula)\"}],\n ListLogPlot[Transpose[{100 rs, 10^6 bNum1}][[;; ;; 4]], PlotStyle -> Red,\n  PlotLegends -> {\"Bio\:2013Savar\:2013Laplas (sanl\:0131)\"}],\n FrameLabel -> {\"a, sm\", \"B, mkTl\"}, PlotLabel -> \"Tuwr\:0131 s\:0131m: L = 1 m, I = 10 A\"]", "Input"],
+
+Cell["1b. B(z) \:2013 s\:0131m\:01f5a parallel s\:0131z\:0131q boy\:0131nsha (a = 5 sm)", "Subsection"],
+
+Cell["r0 = 0.05;\nbNum1z = Table[{100 z, 10^6 biotSavart[path1, cur, {r0, 0., z}][[2]]}, {z, -1., 1., 0.05}];\nShow[\n Plot[10^6 bWireFinite[cur, r0, z/100, len], {z, -100, 100}, PlotStyle -> Directive[Blue, Thick],\n  PlotLegends -> {\"formula\"}, PlotRange -> All],\n ListPlot[bNum1z, PlotStyle -> Red, PlotLegends -> {\"sanl\:0131\"}],\n Plot[10^6 bWireInf[cur, r0], {z, -100, 100}, PlotStyle -> Directive[Black, Dashed],\n  PlotLegends -> {\"sheksiz s\:0131m\"}],\n Graphics[{Orange, Opacity[0.15], Rectangle[{-50, 0}, {50, 45}]}],\n FrameLabel -> {\"z, sm\", \"B, mkTl\"}, PlotLabel -> \"S\:0131m\:01f5a parallel s\:0131z\:0131q boy\:0131nsha, a = 5 sm\"]", "Input"],
+
+Cell["1c. K\:00fash s\:0131z\:0131qlar\:0131 \:2013 s\:0131mlar\:01f5a perpendikulyar tegislikte", "Subsection"],
+
+Cell["Sheksiz s\:0131mlar xy-tegislikke perpendikulyar; wires = {{x0, y0, I}, ...}. Toq betten bizge qaray (I > 0) \:2013 noqat, betke qaray (I < 0) \:2013 krest.", "Text"],
+
+Cell["bWires2D[wires_, {x_, y_}] := Total[Table[mu0 w[[3]]/(2 Pi) {-(y - w[[2]]), x - w[[1]]}/\n     ((x - w[[1]])^2 + (y - w[[2]])^2), {w, wires}]];\n\nwiresPlot[wires_, title_] := Show[\n  DensityPlot[Clip[Log10[10^6 Norm[bWires2D[wires, {x/100, y/100}]]], {1, 2.7}],\n   {x, -10.01, 10}, {y, -10.01, 10}, PlotPoints -> 60, ColorFunction -> \"SunsetColors\"],\n  StreamPlot[Evaluate[bWires2D[wires, {x/100, y/100}]], {x, -10, 10}, {y, -10, 10},\n   StreamPoints -> Fine, StreamStyle -> Directive[White, Thin]],\n  Graphics[Table[{Red, If[w[[3]] > 0, Disk[100 w[[;; 2]], 0.5],\n      {Thickness[0.01], Line[{100 w[[;; 2]] - 0.5, 100 w[[;; 2]] + 0.5}],\n       Line[{100 w[[;; 2]] + {-0.5, 0.5}, 100 w[[;; 2]] + {0.5, -0.5}}]}]}, {w, wires}]],\n  Frame -> True, FrameLabel -> {\"x, sm\", \"y, sm\"}, PlotLabel -> title, ImageSize -> 300];\n\nGraphicsRow[{\n  wiresPlot[{{0., 0., 10.}}, \"Bir s\:0131m\"],\n  wiresPlot[{{-0.03, 0., 10.}, {0.03, 0., 10.}}, \"Toqlar bir ba\:01f5\:0131tta\"],\n  wiresPlot[{{-0.03, 0., 10.}, {0.03, 0., -10.}}, \"Toqlar qarama-qars\:0131\"]}, ImageSize -> 950]", "Input"],
+
+Cell["2. D\:00f3\:0144gelek toql\:0131 oramn\:0131\:0144 magnit maydan\:0131", "Section"],
+
+Cell["2a. K\:00f3sher boy\:0131nsha maydan", "Subsection"],
+
+Cell["cur = 5.; a = 0.1;                   (* I = 5 A, R = 10 sm *)\nPrint[\"Orayda B = \:03bc0 I/(2R) = \", 10^6 mu0 cur/(2 a), \" mkTl\"];\npath2 = loopPath[a, 0., 64];\nbNum2 = Table[{100 z, 10^6 biotSavart[path2, cur, {0., 0., z}][[3]]}, {z, -0.3, 0.3, 0.015}];\nShow[\n Plot[10^6 bLoopAxis[cur, a, z/100], {z, -30, 30}, PlotStyle -> Directive[Blue, Thick],\n  PlotLegends -> {\"\:03bc0IR\:00b2/[2(R\:00b2+z\:00b2)^(3/2)]\"}, PlotRange -> All],\n ListPlot[bNum2, PlotStyle -> Red, PlotLegends -> {\"sanl\:0131, N = 64\"}],\n FrameLabel -> {\"z, sm\", \"Bz, mkTl\"}, PlotLabel -> \"D\:00f3\:0144gelek oram: k\:00f3sher boy\:0131nsha maydan\"]", "Input"],
+
+Cell["2b. Sanl\:0131 us\:0131ld\:0131\:0144 jaq\:0131nlas\:0131w\:0131", "Subsection"],
+
+Cell["nList = {4, 8, 16, 32, 64, 128, 256, 512, 1024};\nbExact2 = Insert[bLoopRZ[cur, a, 0.05, 0.05], 0., 2];      (* {Bx, By, Bz} \:03c1 = z = R/2 noqat\:0131nda *)\nb0c = mu0 cur/(2 a);\nerr2 = Table[{nn,\n    Abs[biotSavart[loopPath[a, 0., nn], cur, {0., 0., 0.}][[3]] - b0c]/b0c,\n    Norm[biotSavart[loopPath[a, 0., nn], cur, {0.05, 0., 0.05}] - bExact2]/Norm[bExact2]}, {nn, nList}];\nGrid[Prepend[Map[ScientificForm[#, 3] &, err2, {2}], {\"N\", \"q\:00e1telik (oray)\", \"q\:00e1telik (\:03c1=z=R/2)\"}],\n Frame -> All, Background -> {None, {LightBlue}}]", "Input"],
+
+Cell["ListLogLogPlot[{err2[[All, {1, 2}]], err2[[All, {1, 3}]], Table[{nn, 2./nn^2}, {nn, nList}]},\n Joined -> {True, True, True}, PlotMarkers -> {Automatic, Automatic, None},\n PlotStyle -> {Automatic, Automatic, Directive[Black, Dashed]},\n PlotLegends -> {\"oray noqat\:0131\", \"\:03c1 = z = R/2 noqat\:0131\", \"~ 1/N\:00b2\"},\n FrameLabel -> {\"Oram b\:00f3lekleri san\:0131 N\", \"Sal\:0131st\:0131rmal\:0131 q\:00e1telik\"},\n PlotLabel -> \"Sanl\:0131 integrallawd\:0131\:0144 jaq\:0131nlas\:0131w\:0131\"]", "Input"],
+
+Cell["2c. K\:00f3sherden t\:0131sqar\:0131da: sanl\:0131 h\:00e1m an\:0131q (elliptikal\:0131q) formula", "Subsection"],
+
+Cell["path256 = loopPath[a, 0., 256];\nGrid[Prepend[Table[With[{bs = biotSavart[path256, cur, {pt[[1]], 0., pt[[2]]}],\n     be = bLoopRZ[cur, a, pt[[1]], pt[[2]]]},\n    {100 pt[[1]], 100 pt[[2]], 10^6 bs[[1]], 10^6 be[[1]], 10^6 bs[[3]], 10^6 be[[2]]}],\n   {pt, {{0., 0.}, {0.05, 0.}, {0.05, 0.05}, {0.15, 0.}, {0.12, 0.08}}}],\n  {\"\:03c1, sm\", \"z, sm\", \"B\:03c1 sanl\:0131\", \"B\:03c1 an\:0131q\", \"Bz sanl\:0131\", \"Bz an\:0131q\"}],\n Frame -> All, Background -> {None, {LightBlue}}]", "Input"],
+
+Cell["2d. Maydan kartas\:0131 (xz-tegislik)", "Subsection"],
+
+Cell["fieldMap[{{a, 0., cur}}, {-25, 25}, {-25, 25}, \"D\:00f3\:0144gelek oramn\:0131\:0144 magnit maydan\:0131\"]", "Input"],
+
+Cell["3. Solenoidt\:0131\:0144 magnit maydan\:0131", "Section"],
+
+Cell["Solenoid N d\:00f3\:0144gelek oramn\:0131\:0144 j\:0131y\:0131nd\:0131s\:0131 t\:00farinde modellenedi (superpoziciya principi) h\:00e1m n\:00e1tiyje \:00fazliksiz oral\:01f5an solenoid formulas\:0131 menen sal\:0131st\:0131r\:0131lad\:0131.", "Text"],
+
+Cell["cur = 1.; a = 0.02; len = 0.2; nt = 100;     (* R = 2 sm, L = 20 sm, N = 100 *)\ncoils3 = solenoidCoils[a, len, nt, cur];\nbIdeal = mu0 nt/len cur;\nPrint[\"Sheksiz solenoid: \:03bc0 n I = \", 1000 bIdeal, \" mTl\"];\nPrint[\"Orayda (oramlar j\:0131y\:0131nd\:0131s\:0131): \", 1000 bAxis[coils3, 0.], \" mTl\"];\nPrint[\"Orayda (\:00fazliksiz formula):  \", 1000 bSolAxis[cur, nt, a, len, 0.], \" mTl\"];\nPrint[\"B(L/2)/B(0) = \", bSolAxis[cur, nt, a, len, len/2]/bSolAxis[cur, nt, a, len, 0.], \"  \:2248 1/2\"];", "Input"],
+
+Cell["Show[\n Plot[1000 bSolAxis[cur, nt, a, len, z/100], {z, -20, 20}, PlotStyle -> Directive[Blue, Thick],\n  PlotLegends -> {\"\:00fazliksiz formula\"}, PlotRange -> {0, 0.7}],\n ListPlot[Table[{100 z, 1000 bAxis[coils3, z]}, {z, -0.2, 0.2, 0.01}], PlotStyle -> Red,\n  PlotLegends -> {\"100 oramn\:0131\:0144 j\:0131y\:0131nd\:0131s\:0131\"}],\n Plot[1000 bIdeal, {z, -20, 20}, PlotStyle -> Directive[Black, Dashed], PlotLegends -> {\"\:03bc0 n I\"}],\n FrameLabel -> {\"z, sm\", \"Bz, mTl\"}, PlotLabel -> \"Solenoid k\:00f3sheri: L/R = 10\"]", "Input"],
+
+Cell["Plot[Evaluate@Table[bSolAxis[1, 1, 1/q, 1, z]/mu0, {q, {1, 2, 5, 10, 20}}], {z, -1.5, 1.5},\n PlotLegends -> Table[\"L/R = \" <> ToString[q], {q, {1, 2, 5, 10, 20}}],\n GridLines -> {{-0.5, 0.5}, Automatic}, PlotRange -> {0, 1.05},\n FrameLabel -> {\"z / L\", \"B / (\:03bc0 n I)\"}, PlotLabel -> \"Solenoid uz\:0131nl\:0131\:01f5\:0131n\:0131\:0144 t\:00e1siri\"]", "Input"],
+
+Cell["fieldMap[solenoidCoils[0.04, 0.2, 30, 1.], {-12, 12}, {-20, 20},\n \"Solenoid maydan\:0131 (N = 30, L/R = 5)\", 0.25]", "Input"],
+
+Cell["4. Gelmgolc katushkalar\:0131", "Section"],
+
+Cell["a = 0.1; nt = 50; cur = 1.;          (* R = 10 sm, h\:00e1r katushkada 50 oram *)\nb0 = (4/5)^(3/2) mu0 nt cur/a;\ncoils4 = helmholtz[a, a, nt, cur];\nPrint[\"Teoriya: B0 = \", 1000 b0, \" mTl;   esaplaw: B(0) = \", 1000 bAxis[coils4, 0.], \" mTl\"];\nGrid[Prepend[Table[{q, NumberForm[bAxis[coils4, q a]/b0, 9], NumberForm[1 - 144/125 q^4, 9]},\n   {q, {0.1, 0.2, 0.3}}], {\"z/R\", \"B/B0 sanl\:0131\", \"1 \:2212 (144/125)(z/R)\:2074\"}],\n Frame -> All, Background -> {None, {LightBlue}}]", "Input"],
+
+Cell["Plot[Evaluate@Table[bAxis[helmholtz[a, q a, nt, cur], z a]/b0, {q, {0.5, 1., 1.5}}], {z, -2, 2},\n PlotLegends -> {\"d = 0.5 R\", \"d = R\", \"d = 1.5 R\"}, PlotRange -> All,\n FrameLabel -> {\"z / R\", \"Bz / B0\"}, PlotLabel -> \"Katushkalar aral\:0131\:01f5\:0131n\:0131\:0144 t\:00e1siri\"]", "Input"],
+
+Cell["Anti-Gelmgolc (Maksvell) katushkalar\:0131 \:2013 gradient maydan\:0131", "Subsection"],
+
+Cell["dAG = Sqrt[3.] a;\ncoilsAG = helmholtz[a, dAG, nt, cur, True];\ngTeor = -3 mu0 nt cur a^2 dAG/(2 (a^2 + dAG^2/4)^(5/2));  (* t\:00f3mengi +I, joqar\:01f5\:0131 \:2212I *)\ngNum = (bAxis[coilsAG, 10^-6] - bAxis[coilsAG, -10^-6])/(2 10^-6);\nPrint[\"dBz/dz: sanl\:0131 = \", 1000 gNum, \" mTl/m;   formula = \", 1000 gTeor, \" mTl/m\"];\nPlot[{1000 bAxis[coilsAG, z a], 1000 gTeor z a}, {z, -2, 2},\n PlotStyle -> {Directive[Magenta, Thick], Directive[Black, Dashed]},\n PlotLegends -> {\"toqlar qarama-qars\:0131, d = \:221a3 R\", \"G\:00b7z\"},\n FrameLabel -> {\"z / R\", \"Bz, mTl\"}, PlotLabel -> \"Anti-Gelmgolc katushkalar\:0131\"]", "Input"],
+
+Cell["Maydan kartas\:0131 h\:00e1m bir teklilik oblast\:0131", "Subsection"],
+
+Cell["fieldMap[coils4, {-20, 20}, {-20, 20}, \"Gelmgolc katushkalar\:0131: k\:00fash s\:0131z\:0131qlar\:0131\"]", "Input"],
+
+Cell["T\:00f3mendegi s\:00fawrette lg(|B \:2212 B0|/B0) k\:00f3rsetilgen: \:22123 s\:0131z\:0131\:01f5\:0131 0.1%, \:22122 s\:0131z\:0131\:01f5\:0131 1%, \:22121 s\:0131z\:0131\:01f5\:0131 10% aw\:0131tq\:0131w\:01f5a s\:00e1ykes keledi.", "Text"],
+
+Cell["f4[x_?NumericQ, z_?NumericQ] := f4[x, z] = Norm[bCoilsXZ[coils4, x/100. + 10^-7, z/100.]];\nShow[ContourPlot[Clip[Log10[Abs[f4[x, z] - b0]/b0 + 10^-12], {-5, 0}], {x, -20, 20}, {z, -20, 20},\n  Contours -> {-3, -2, -1}, ContourLabels -> Automatic, PlotPoints -> 50, MaxRecursion -> 2,\n  ColorFunction -> \"TemperatureMap\", PlotLegends -> Automatic],\n coilMarks[coils4], FrameLabel -> {\"x, sm\", \"z, sm\"},\n PlotLabel -> \"lg(|B \:2212 B0| / B0)\", ImageSize -> 420]", "Input"],
+
+Cell["Interaktiv model: d/R ni \:00f3zgerti\:0144", "Subsection"],
+
+Cell["Manipulate[\n Plot[bAxis[helmholtz[a, q a, nt, cur], z a]/b0, {z, -2, 2}, PlotRange -> {0, 1.6},\n  FrameLabel -> {\"z / R\", \"Bz / B0\"}, PlotLabel -> \"d/R = \" <> ToString[q]],\n {{q, 1., \"d / R\"}, 0.2, 2.5, 0.05, Appearance -> \"Labeled\"}]", "Input"],
+
+Cell["5. Tol\:0131q toq n\:0131zam\:0131n tekseriw: \:222e B\:00b7dl = \:03bc0 \:03a3 I", "Section"],
+
+Cell["Kontur boy\:0131nsha cirkulyaciya NIntegrate penen esaplanad\:0131. Tegis kontur ush\:0131n kontur funkciyas\:0131 r(t) h\:00e1m on\:0131\:0144 tuw\:0131nd\:0131s\:0131 r'(t) beriledi; k\:00f3pm\:00fayeshlik ush\:0131n t\:00f3beleri.", "Text"],
+
+Cell["circulationCurve[bfun_, curve_, dcurve_] := Module[{fn, s},\n  fn[s_?NumericQ] := bfun[curve[s]] . dcurve[s];\n  NIntegrate[fn[s], {s, 0, 2 Pi}, MaxRecursion -> 20, AccuracyGoal -> 13, PrecisionGoal -> 8]];\n\ncirculationPolygon[bfun_, verts_, splits_: {}] := Module[{v = Append[verts, First[verts]], seg},\n  seg[p_, q_] := Module[{fn, s},\n    fn[s_?NumericQ] := bfun[p + s (q - p)] . (q - p);\n    NIntegrate[fn[s], Evaluate@Flatten[{s, 0, splits, 1}], MaxRecursion -> 20,\n     AccuracyGoal -> 13, PrecisionGoal -> 8]];\n  Total[seg @@@ Partition[v, 2, 1]]];\n\ncircle[cx_, cy_, r_] := {Function[t, {cx + r Cos[t], cy + r Sin[t]}], Function[t, {-r Sin[t], r Cos[t]}]};\nellipse[cx_, cy_, p_, q_] := {Function[t, {cx + p Cos[t], cy + q Sin[t]}], Function[t, {-p Sin[t], q Cos[t]}]};", "Input"],
+
+Cell["5a. \:00dash parallel sheksiz s\:0131m", "Subsection"],
+
+Cell["wires5 = {{-0.05, 0., 5.}, {0.05, 0.02, -3.}, {0., -0.08, 8.}};   (* {x0, y0, I} *)\nbW5[{x_?NumericQ, y_?NumericQ}] := bWires2D[wires5, {x, y}];\nsquare5 = {{-0.025, -0.105}, {0.025, -0.105}, {0.025, -0.055}, {-0.025, -0.055}};\nres5 = {\n   {\"She\:0144ber R = 15 sm (barl\:0131q s\:0131mlar)\", circulationCurve[bW5, Sequence @@ circle[0, 0, 0.15]]/mu0, 10},\n   {\"Ellips (1- h\:00e1m 2-s\:0131mlar)\", circulationCurve[bW5, Sequence @@ ellipse[0, 0.01, 0.1, 0.04]]/mu0, 2},\n   {\"Kvadrat (3-s\:0131m)\", circulationPolygon[bW5, square5]/mu0, 8},\n   {\"She\:0144ber (s\:0131m joq)\", circulationCurve[bW5, Sequence @@ circle[0.1, -0.06, 0.03]]/mu0, 0}};\nGrid[Prepend[{#[[1]], NumberForm[Chop[#[[2]], 10^-9], 10], #[[3]]} & /@ res5,\n  {\"Kontur\", \"\:222eB\:00b7dl / \:03bc0, A\", \"\:03a3 I qamt\:0131l\:01f5an, A\"}], Frame -> All, Background -> {None, {LightBlue}}]", "Input"],
+
+Cell["Show[\n StreamPlot[Evaluate[bWires2D[wires5, {x/100, y/100}]], {x, -20, 20}, {y, -20, 20},\n  StreamStyle -> GrayLevel[0.75], StreamPoints -> Fine],\n ParametricPlot[Evaluate[{100 circle[0, 0, 0.15][[1]][t], 100 ellipse[0, 0.01, 0.1, 0.04][[1]][t],\n    100 circle[0.1, -0.06, 0.03][[1]][t]}], {t, 0, 2 Pi},\n  PlotStyle -> {Directive[Blue, Thick], Directive[Orange, Thick], Directive[Purple, Thick]}],\n Graphics[{Darker[Green], Thick, Line[100 Append[square5, First[square5]]],\n   Red, PointSize[0.025], Point[100 wires5[[All, ;; 2]]],\n   Table[Text[Style[ToString[w[[3]]] <> \" A\", Red, 12], 100 w[[;; 2]] + {2, 1.5}], {w, wires5}]}],\n Frame -> True, FrameLabel -> {\"x, sm\", \"y, sm\"}, PlotLabel -> \"\:00dash s\:0131m h\:00e1m integrallaw konturlar\:0131\",\n ImageSize -> 420]", "Input"],
+
+Cell["5b. D\:00f3\:0144gelek oramd\:0131 qamt\:0131ytu\:01f5\:0131n she\:0144ber kontur", "Subsection"],
+
+Cell["Kontur xz-tegislikte jatad\:0131, oray\:0131 s\:0131mn\:0131\:0144 \:00fastinde (x = R). r0 < 2R bol\:01f5anda kontur oramd\:0131 bir ret kesip \:00f3tedi (\:222e = \:03bc0 I), r0 > 2R bol\:01f5anda \:2013 eki ret qarama-qars\:0131 ba\:01f5\:0131tta (\:222e = 0).", "Text"],
+
+Cell["a = 0.1; cur = 5.;\ncoils5 = {{a, 0., cur}};\nbL5[pt_] := bCoilsXYZ[coils5, pt];\nlink[r0_] := {Function[t, {a + r0 Sin[t], 0., r0 Cos[t]}], Function[t, {r0 Cos[t], 0., -r0 Sin[t]}]};\nscan5 = Table[{q, circulationCurve[bL5, Sequence @@ link[q a]]/(mu0 cur)}, {q, Range[0.15, 2.95, 0.2]}];\nShow[\n ListPlot[scan5, PlotStyle -> Directive[Blue, PointSize[0.02]], PlotLegends -> {\"sanl\:0131 \:222eB\:00b7dl/(\:03bc0 I)\"}],\n Plot[UnitStep[2 - q], {q, 0, 3}, PlotStyle -> Directive[Black, Dashed], Exclusions -> {2},\n  PlotLegends -> {\"teoriya\"}],\n PlotRange -> {-0.2, 1.3}, FrameLabel -> {\"r0 / R\", \"\:222e B\:00b7dl / (\:03bc0 I)\"},\n PlotLabel -> \"D\:00f3\:0144gelek oram: qamt\:0131l\:01f5an toq\"]", "Input"],
+
+Cell["5c. Solenoid: tuwr\:0131 t\:00f3rtm\:00fayeshlik kontur", "Subsection"],
+
+Cell["T\:00f3rtm\:00fayeshlik xz-tegislikte: x \:2208 [0, 3R], z \:2208 [\:2212h, h]; h oramlar aras\:0131nda ta\:0144lanad\:0131. K\:00fatilgen n\:00e1tiyje: \:222eB\:00b7dl = \:03bc0 N_qamt I. (Esaplaw bir neshe minut dawam etiwi m\:00famkin.)", "Text"],
+
+Cell["coils5s = solenoidCoils[0.02, 0.2, 40, 1.]; pitch = 0.2/40; xo = 0.06;\nbS5[pt_] := bCoilsXYZ[coils5s, pt];\nstair5 = Table[{100 m pitch,\n    circulationPolygon[bS5, {{0., 0., -m pitch}, {0., 0., m pitch}, {xo, 0., m pitch}, {xo, 0., -m pitch}},\n      {1/3, 2/3}]/mu0}, {m, 2, 24, 2}];\nGrid[Prepend[{#[[1]], NumberForm[#[[2]], 8], Min[Round[#[[1]]/(100 pitch)]*2, 40]} & /@ stair5,\n  {\"h, sm\", \"\:222eB\:00b7dl/(\:03bc0 I)\", \"N qamt\:0131l\:01f5an\"}], Frame -> All, Background -> {None, {LightBlue}}]", "Input"],
+
+Cell["Show[\n ListPlot[stair5, PlotStyle -> Directive[Red, PointSize[0.02]], PlotLegends -> {\"sanl\:0131\"}],\n Plot[Min[2 Floor[h/(100 pitch)], 40], {h, 0.5, 12.5}, PlotStyle -> Directive[Black, Dashed],\n  PlotLegends -> {\"qamt\:0131l\:01f5an oramlar san\:0131\"}],\n FrameLabel -> {\"Konturd\:0131\:0144 yar\:0131m biyikligi h, sm\", \"\:222e B\:00b7dl / (\:03bc0 I)\"},\n PlotLabel -> \"Solenoid: \:222eB\:00b7dl = \:03bc0 N_qamt I\"]", "Input"],
+
+Cell["\:00d3z betinshe or\:0131nlaw ush\:0131n taps\:0131rmalar", "Section"],
+
+Cell["1. T\:00e1repi a bol\:01f5an kvadrat toql\:0131 ramkan\:0131\:0144 oray\:0131nda\:01f5\:0131 maydand\:0131 biotSavart funkciyas\:0131 j\:00e1rdeminde esapla\:0144 h\:00e1m B = 2\:221a2 \:03bc0 I/(\:03c0 a) formulas\:0131 menen sal\:0131st\:0131r\:0131\:0144.\n2. Tuwr\:0131 s\:0131mn\:0131\:0144 oray\:0131nda\:01f5\:0131 maydan qanday L/a qatnas\:0131nda sheksiz s\:0131m formulas\:0131nan 1% ten kem par\:0131qlanatu\:01f5\:0131n\:0131n an\:0131qla\:0144.\n3. D\:00f3\:0144gelek oram ush\:0131n Bz(z) funkciyas\:0131n\:0131\:0144 bur\:0131l\:0131s noqatlar\:0131n (d\:00b2Bz/dz\:00b2 = 0) tab\:0131\:0144 h\:00e1m z = \:00b1R/2 ekenin k\:00f3rseti\:0144. Bul Gelmgolc sh\:00e1rti menen qalay baylan\:0131sl\:0131?\n4. Solenoid ishindegi maydan \:03bc0 n I dan 1% ten kem par\:0131qlanatu\:01f5\:0131n oblastt\:0131\:0144 uz\:0131nl\:0131\:01f5\:0131n L/R = 5, 10, 20 ush\:0131n an\:0131qla\:0144.\n5. Gelmgolc katushkalar\:0131 ush\:0131n |B \:2212 B0|/B0 < 1% bol\:01f5an oblastt\:0131\:0144 k\:00f3lemin d/R = 0.8; 1.0; 1.2 ush\:0131n bahala\:0144.\n6. Spiral (vint s\:0131z\:0131\:01f5\:0131) t\:00farindegi toq jol\:0131n d\:00fazip (x = R cos t, y = R sin t, z = h t/2\:03c0), on\:0131\:0144 maydan\:0131n biotSavart penen esapla\:0144 h\:00e1m ideal solenoid maydan\:0131 menen sal\:0131st\:0131r\:0131\:0144.\n7. Tol\:0131q toq n\:0131zam\:0131n kvadrat ramka h\:00e1m o\:01f5an baylan\:0131sl\:0131 (qamt\:0131ytu\:01f5\:0131n) she\:0144ber kontur ush\:0131n tekseri\:0144.\n8. Toql\:0131 oram ush\:0131n \:222eB\:00b7dl integral\:0131n kontur noqatlar san\:0131 n ge baylan\:0131sl\:0131 (trapeciya us\:0131l\:0131) esaplap, q\:00e1telikti\:0144 n ge baylan\:0131sl\:0131l\:0131\:01f5\:0131n grafikte k\:00f3rseti\:0144.", "Text"],
+
+Cell["Qada\:01f5alaw sorawlar\:0131", "Section"],
+
+Cell["1. Bio\:2013Savar\:2013Laplas n\:0131zam\:0131n jaz\:0131\:0144 h\:00e1m onda\:01f5\:0131 h\:00e1r bir shaman\:0131\:0144 m\:00e1nisin t\:00fasindiri\:0144.\n2. Nege sheksiz tuwr\:0131 s\:0131mn\:0131\:0144 maydan\:0131 1/a n\:0131zam\:0131 boy\:0131nsha kemeyedi?\n3. D\:00f3\:0144gelek oramnan \:00falken aral\:0131qlarda (z \:226b R) maydan qalay \:00f3zgeredi? Magnit dipol momenti degen ne?\n4. Nege solenoid shetinde maydan oray\:0131nda\:01f5\:0131dan eki ese kem?\n5. Gelmgolc katushkalar\:0131nda nege d = R bol\:01f5anda maydan e\:0144 bir tekli bolad\:0131?\n6. Tol\:0131q toq n\:0131zam\:0131 qanday ja\:01f5daylarda maydand\:0131 esaplaw\:01f5a qolayl\:0131?\n7. Nege kontur oramd\:0131 eki ret qarama-qars\:0131 ba\:01f5\:0131tta kesip \:00f3tse, cirkulyaciya nolge te\:0144?\n8. Sanl\:0131 integrallaw q\:00e1teligi b\:00f3lekler san\:0131na qalay baylan\:0131sl\:0131 h\:00e1m nege?", "Text"]
+},
+WindowSize->{1100, 800},
+StyleDefinitions->"Default.nb"
+]

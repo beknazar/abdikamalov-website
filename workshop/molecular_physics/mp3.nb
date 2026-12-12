@@ -1,0 +1,161 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["Kompyuterlik praktikum \:2116 3. Bolcman b\:00f3listiriliwi. Barometrlik formula", "Title"],
+
+Cell["\:00abMolekulyar fizika h\:00e1m termodinamika\:00bb kurs\:0131 boy\:0131nsha", "Subtitle"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+
+Cell["1. S\:0131rtq\:0131 potencial maydanda\:01f5\:0131 b\:00f3leksheler ush\:0131n Bolcman b\:00f3listiriliwin \:00fayreniw h\:00e1m on\:0131\:0144 n\:00e1tiyjelerin kompyuterde modellestiriw.\n2. Atmosfera bas\:0131m\:0131n\:0131\:0144 biyiklikke baylan\:0131sl\:0131l\:0131\:01f5\:0131n (barometrlik formulan\:0131) izotermal\:0131q h\:00e1m standart atmosfera modelleri menen sal\:0131st\:0131r\:0131p izertlew.\n3. Monte-Karlo (Metropolis) h\:00e1m Broun dinamikas\:0131 (Lanjeven te\:0144lemesi) us\:0131llar\:0131 menen \:00abmolekulyar atmosfera\:00bb modelin d\:00faziw h\:00e1m on\:0131\:0144 j\:00e1rdeminde Bolcman turaql\:0131s\:0131n h\:00e1m Avogadro san\:0131n bahalaw.", "Text"],
+
+Cell["Q\:0131sqasha teoriya", "Section"],
+
+Cell["T temperatural\:0131 termodinamikal\:0131q te\:0144 salmaql\:0131q hal\:0131nda s\:0131rtq\:0131 potencial maydanda tur\:01f5an b\:00f3lekshelerdi\:0144 konsentraciyas\:0131 Bolcman b\:00f3listiriliwine ba\:01f5\:0131nad\:0131:\n        n(r) = n\:2080 exp(\:2212U(r)/kT).", "Text"],
+
+Cell["Bir tekli aw\:0131rl\:0131q k\:00fashi maydan\:0131nda U = mgh, sonl\:0131qtan\n        n(h) = n\:2080 exp(\:2212mgh/kT) = n\:2080 exp(\:2212h/H),     H = kT/(mg) = RT/(Mg),\nbunda H \:2014 biyiklik masshtab\:0131: konsentraciya e ese kemeyetu\:01f5\:0131n biyiklik. Molekulalard\:0131\:0144 ortasha biyikligi \:27e8h\:27e9 = H.", "Text"],
+
+Cell["p = nkT bol\:01f5anl\:0131qtan izotermal\:0131q atmosfera ush\:0131n barometrlik formula:\n        p(h) = p\:2080 exp(\:2212Mgh/RT).\nReal atmosferada temperatura biyiklikke baylan\:0131sl\:0131. Troposferada (0\:201311 km) T(h) = T\:2080 \:2212 \:0393h, \:0393 \:2248 6,5 K/km, h\:00e1m\n        p(h) = p\:2080 (1 \:2212 \:0393h/T\:2080)^(Mg/R\:0393).", "Text"],
+
+Cell["Aylan\:0131wsh\:0131 centrifugada U(r) = \:2212m\:03c9\:00b2r\:00b2/2, sonl\:0131qtan n(r) = n(0) exp(m\:03c9\:00b2r\:00b2/2kT). Bul izotoplard\:0131 ay\:0131r\:0131wd\:0131\:0144 tiykar\:0131.", "Text"],
+
+Cell["Perren t\:00e1jiriybesi (1908\:20131909): suwda\:01f5\:0131 gummigut b\:00f3leksheleri \:00abminiatyural\:0131q atmosfera\:00bb payda etedi. B\:00f3leksheni\:0144 effektiv massas\:0131 (Arximed k\:00fashi esapqa al\:0131n\:01f5an)\n        m* = (4/3)\:03c0r\:00b3(\:03c1 \:2212 \:03c1\:209b).\nBiyiklik masshtab\:0131 H \:00f3lshense, k = m*gH/T h\:00e1m N_A = R/k.", "Text"],
+
+Cell["Broun b\:00f3lekshelerini\:0144 qoz\:01f5al\:0131s\:0131 (k\:00fashli s\:00f3niw ja\:01f5day\:0131nda\:01f5\:0131 Lanjeven te\:0144lemesi):\n        dz = \:2212v\:209b dt + \:221a(2D dt) \:03be,\nbunda v\:209b = m*g/(6\:03c0\:03b7r) \:2014 Stoks boy\:0131nsha sh\:00f3giw tezligi, D = kT/(6\:03c0\:03b7r) \:2014 Eynshteyn\:2013Stoks diffuziya koefficienti, \:03be \:2014 normal b\:00f3listirilgen tos\:0131narl\:0131 san. Te\:0144 salmaql\:0131qta H = D/v\:209b = kT/(m*g), ya\:01f5n\:0131y Bolcman b\:00f3listiriliwi dinamikadan \:00f3zinen-\:00f3zi payda bolad\:0131.", "Text"],
+
+Cell["0. Baslan\:01f5\:0131sh sazlawlar h\:00e1m fizikal\:0131q turaql\:0131lar", "Section"],
+
+Cell["ClearAll[\"Global`*\"];\nkB = 1.380649*^-23;   (* Bolcman turaql\:0131s\:0131, J/K *)\nNA = 6.02214076*^23;  (* Avogadro san\:0131, 1/mol *)\nR = kB NA;            (* universal gaz turaql\:0131s\:0131, J/(mol K) *)\ng = 9.80665;          (* erkin t\:00fasiw tezleniwi, m/s^2 *)\nSeedRandom[2026];", "Input"],
+
+Cell["Funkciya: n(z) = A exp(\:2212z/H) funkciyas\:0131n ma\:01f5l\:0131wmatlar\:01f5a jaq\:0131nlast\:0131r\:0131w (salmaqlar Puasson statistikas\:0131 boy\:0131nsha, \:03c3\:00b2 \:221d n). Ol 4- h\:00e1m 5-taps\:0131rmalarda paydalan\:0131lad\:0131.", "Text"],
+
+Cell["ekspFit[z_List, n_List] := Module[{dat, aa, hh, xx, fit},\n  dat = Select[Transpose[{N[z], N[n]}], #[[2]] > 0 &];\n  fit = NonlinearModelFit[dat, aa Exp[-xx/hh],\n    {{aa, Max[dat[[All, 2]]]}, {hh, (Max[dat[[All, 1]]] - Min[dat[[All, 1]]])/3}},\n    xx, Weights -> 1/dat[[All, 2]]];\n  <|\"H\" -> (hh /. fit[\"BestFitParameters\"]), \"dH\" -> fit[\"ParameterErrors\"][[2]],\n    \"A\" -> (aa /. fit[\"BestFitParameters\"]), \"fit\" -> fit|>];", "Input"],
+
+Cell["1-taps\:0131rma. Aw\:0131rl\:0131q k\:00fashi maydan\:0131nda\:01f5\:0131 Bolcman b\:00f3listiriliwi", "Section"],
+
+Cell["T\:00farli gazlar ush\:0131n biyiklik masshtab\:0131n, konsentraciya eki ese kemeyetu\:01f5\:0131n biyiklikti h\:00bd = H ln2 h\:00e1m molekulalard\:0131\:0144 10 km den t\:00f3mende jaylasqan \:00falesin esaplaym\:0131z.", "Text"],
+
+Cell["gazlar = <|\"H2\" -> 2.016*^-3, \"He\" -> 4.0026*^-3, \"N2\" -> 28.014*^-3,\n   \"O2\" -> 31.998*^-3, \"Ar\" -> 39.948*^-3, \"CO2\" -> 44.010*^-3|>;  (* kg/mol *)\nmasshtabH[M_, T_] := R T/(M g);           (* biyiklik masshtab\:0131, m *)\nnQatnas[h_, M_, T_] := Exp[-M g h/(R T)];  (* n(h)/n0 *)\nT0 = 288.15;\nqatar[gaz_, M_] := {gaz, NumberForm[1000 M, {6, 3}], ScientificForm[M/NA, 4],\n   NumberForm[masshtabH[M, T0]/1000., {5, 2}],\n   NumberForm[Log[2.] masshtabH[M, T0]/1000., {5, 2}],\n   NumberForm[100 (1 - nQatnas[10.^4, M, T0]), {4, 1}]};\nGrid[Prepend[KeyValueMap[qatar, gazlar],\n  {\"Gaz\", \"M, g/mol\", \"m, kg\", \"H, km\", \"h1/2, km\", \"h<10 km, %\"}],\n Frame -> All, Background -> {None, {1 -> LightBlue}}]", "Input"],
+
+Cell["Ortasha biyiklik \:27e8h\:27e9 = H ekenin sanl\:0131 integrallaw menen tekseremiz (N\:2082 ush\:0131n):", "Text"],
+
+Cell["With[{M = gazlar[\"N2\"]},\n {\"<h>, km\" -> NIntegrate[h nQatnas[h, M, T0], {h, 0, Infinity}]/\n     NIntegrate[nQatnas[h, M, T0], {h, 0, Infinity}]/1000.,\n  \"H, km\" -> masshtabH[M, T0]/1000.}]", "Input"],
+
+Cell["GraphicsRow[{\n  Plot[Evaluate[Table[nQatnas[1000 h, gazlar[k], T0], {k, Keys[gazlar]}]], {h, 0, 100},\n   PlotRange -> {0, 1}, Frame -> True, GridLines -> Automatic,\n   FrameLabel -> {\"h, km\", \"n(h)/n0\"}, PlotLegends -> Keys[gazlar],\n   PlotLabel -> \"Bolcman b\:00f3listiriliwi, T = 288 K\"],\n  LogPlot[Evaluate[Table[nQatnas[1000 h, gazlar[k], T0], {k, Keys[gazlar]}]], {h, 0, 100},\n   PlotRange -> {10^-7, 1.5}, Frame -> True, GridLines -> Automatic,\n   FrameLabel -> {\"h, km\", \"n(h)/n0\"}, PlotLegends -> Keys[gazlar],\n   PlotLabel -> \"Logarifmlik shkalada \\[LongDash] tuwr\:0131 s\:0131z\:0131qlar\"]}, ImageSize -> 950]", "Input"],
+
+Cell["Plot[Evaluate[Table[nQatnas[1000 h, gazlar[\"N2\"], T], {T, {200, 250, 300, 350}}]], {h, 0, 60},\n PlotRange -> {0, 1}, Frame -> True, GridLines -> Automatic,\n FrameLabel -> {\"h, km\", \"n(h)/n0\"},\n PlotLegends -> {\"T = 200 K\", \"T = 250 K\", \"T = 300 K\", \"T = 350 K\"},\n PlotLabel -> \"Temperaturan\:0131\:0144 t\:00e1siri (N2)\", ImageSize -> 500]", "Input"],
+
+Cell["Interaktiv model: temperatura h\:00e1m molyar massan\:0131 \:00f3zgertip, b\:00f3listiriliwdi\:0144 qalay \:00f3zgeretu\:01f5\:0131n\:0131n baqla\:0144.", "Text"],
+
+Cell["Manipulate[\n Plot[nQatnas[1000 h, M/1000, T], {h, 0, 50}, PlotRange -> {0, 1}, Frame -> True,\n  FrameLabel -> {\"h, km\", \"n(h)/n0\"}, GridLines -> Automatic,\n  PlotLabel -> Row[{\"H = \", NumberForm[masshtabH[M/1000, T]/1000, 3], \" km\"}],\n  ImageSize -> 450],\n {{T, 288, \"T, K\"}, 150, 500}, {{M, 29, \"M, g/mol\"}, 2, 50}]", "Input"],
+
+Cell["2-taps\:0131rma. Barometrlik formula h\:00e1m standart atmosfera", "Section"],
+
+Cell["Izotermal\:0131q modeldi standart atmosfera modeli h\:00e1m on\:0131\:0144 keste ma\:01f5l\:0131wmatlar\:0131 menen sal\:0131st\:0131ram\:0131z. Standart atmosfera qatlamlar\:0131: {qatlam bas\:0131nda\:01f5\:0131 biyiklik h_b (m), temperatura T_b (K), gradient L = dT/dh (K/m)}.", "Text"],
+
+Cell["Mhawa = 0.0289644;  (* hawan\:0131\:0144 molyar massas\:0131, kg/mol *)\np0 = 101325.;       (* te\:0144iz q\:00e1ddindegi normal bas\:0131m, Pa *)\npIzo[h_, T_] := p0 Exp[-Mhawa g h/(R T)];\nqatlamlar = {{0., 288.15, -0.0065}, {11000., 216.65, 0.}, {20000., 216.65, 0.001},\n   {32000., 228.65, 0.0028}, {47000., 270.65, 0.}};\npQatlam[{hb_, Tb_, L_}, pb_, h_] := If[L == 0.,\n   pb Exp[-Mhawa g (h - hb)/(R Tb)],\n   pb (1 + L (h - hb)/Tb)^(-Mhawa g/(R L))];\npBaza = FoldList[pQatlam[qatlamlar[[#2]], #1, qatlamlar[[#2 + 1, 1]]] &, p0,\n   Range[Length[qatlamlar] - 1]];\nqatlamIndeks[h_] := Last[Select[Range[Length[qatlamlar]], qatlamlar[[#, 1]] <= h &]];\npISA[h_?NumericQ] := With[{i = qatlamIndeks[h]}, pQatlam[qatlamlar[[i]], pBaza[[i]], h]];\nTISA[h_?NumericQ] := With[{i = qatlamIndeks[h]},\n   qatlamlar[[i, 2]] + qatlamlar[[i, 3]] (h - qatlamlar[[i, 1]])];\n(* Standart atmosferan\:0131\:0144 keste ma\:01f5l\:0131wmatlar\:0131: {h, km; p, Pa} *)\nstandart = {{0, 101325}, {1, 89875}, {2, 79495}, {3, 70108}, {4, 61640}, {5, 54020},\n   {6, 47181}, {8, 35600}, {10, 26436}, {12, 19330}, {15, 12045}, {20, 5475},\n   {25, 2511}, {30, 1172}, {40, 277.5}, {50, 75.9}};", "Input"],
+
+Cell["Grid[Prepend[\n  Table[{s[[1]], s[[2]], NumberForm[pISA[1000. s[[1]]], {7, 1}],\n    NumberForm[pIzo[1000. s[[1]], 288.15], {7, 1}],\n    NumberForm[100 (pIzo[1000. s[[1]], 288.15] - s[[2]])/s[[2]], {4, 1}]}, {s, standart}],\n  {\"h, km\", \"p_keste, Pa\", \"p_model, Pa\", \"p_izo(288 K), Pa\", \"\\[Delta]_izo, %\"}],\n Frame -> All, Background -> {None, {1 -> LightBlue}}]", "Input"],
+
+Cell["GraphicsRow[{\n  Show[LogPlot[{pIzo[1000 h, 288.15], pIzo[1000 h, 250.], pISA[1000. h]}, {h, 0, 50},\n     Frame -> True, GridLines -> Automatic, FrameLabel -> {\"h, km\", \"p, Pa\"},\n     PlotStyle -> {Automatic, Dashed, Automatic},\n     PlotLegends -> {\"Izotermal\:0131q, T = 288 K\", \"Izotermal\:0131q, T = 250 K\",\n       \"Standart atmosfera modeli\"}, PlotLabel -> \"Atmosfera bas\:0131m\:0131\"],\n   ListLogPlot[standart, PlotStyle -> {Black, PointSize[0.015]}]],\n  ParametricPlot[{TISA[1000. h], h}, {h, 0, 50}, AspectRatio -> 1, Frame -> True,\n   FrameLabel -> {\"T, K\", \"h, km\"}, GridLines -> Automatic,\n   PlotLabel -> \"Standart atmosferada\:01f5\:0131 temperatura\"],\n  ListLinePlot[{\n    Table[{s[[1]], 100 (pIzo[1000. s[[1]], 288.15] - s[[2]])/s[[2]]}, {s, standart}],\n    Table[{s[[1]], 100 (pIzo[1000. s[[1]], 250.] - s[[2]])/s[[2]]}, {s, standart}]},\n   Mesh -> All, Frame -> True, GridLines -> Automatic,\n   FrameLabel -> {\"h, km\", \"\\[Delta], %\"}, PlotLegends -> {\"T = 288 K\", \"T = 250 K\"},\n   PlotLabel -> \"Izotermal\:0131q modeldi\:0144 q\:00e1teligi\"]}, ImageSize -> 1100]", "Input"],
+
+Cell["Effektiv temperatura: ln p = ln p\:2080 \:2212 h/H tuwr\:0131 s\:0131z\:0131\:01f5\:0131n keste ma\:01f5l\:0131wmatlar\:0131na jaq\:0131nlast\:0131r\:0131p, T_ef = MgH/R tabam\:0131z.", "Text"],
+
+Cell["Table[Module[{dat, lm, Hef},\n  dat = {1000. #[[1]], Log[#[[2]]]} & /@ Select[standart, #[[1]] <= hmax &];\n  lm = LinearModelFit[dat, x, x];\n  Hef = -1/lm[\"BestFitParameters\"][[2]];\n  {\"0\\[Dash]\" <> ToString[hmax] <> \" km\", \"H, km\" -> Hef/1000., \"T_ef, K\" -> Mhawa g Hef/R}],\n {hmax, {10, 30}}] // TableForm", "Input"],
+
+Cell["T\:00farli biyikliktegi or\:0131nlarda\:01f5\:0131 atmosfera bas\:0131m\:0131:", "Text"],
+
+Cell["orinlar = {{\"N\:00f3kis\", 75}, {\"Tashkent\", 455}, {\"Samarqand\", 702}, {\"Pik Lenin\", 7134},\n   {\"Everest (Jomolungma)\", 8849}, {\"Samoletti\:0144 ush\:0131w biyikligi\", 11000}};\nGrid[Prepend[\n  Table[{o[[1]], o[[2]], NumberForm[pIzo[o[[2]], 288.15]/1000., {5, 2}],\n    NumberForm[pISA[N[o[[2]]]]/1000., {5, 2}], Round[pISA[N[o[[2]]]]/133.322]}, {o, orinlar}],\n  {\"Or\:0131n\", \"h, m\", \"p_izo, kPa\", \"p_model, kPa\", \"mm s\:0131n. bag.\"}],\n Frame -> All, Background -> {None, {1 -> LightBlue}}]", "Input"],
+
+Cell["Barometrlik altimetr: h = (RT/Mg) ln(p\:2080/p). \:00d3lshengen bas\:0131m p = 70 kPa bol\:01f5anda biyiklikti t\:00farli temperaturalarda h\:00e1m standart atmosfera modeli boy\:0131nsha esaplaym\:0131z:", "Text"],
+
+Cell["hAltimetr[p_, T_] := R T/(Mhawa g) Log[p0/p];\nJoin[Table[\"T = \" <> ToString[T] <> \" K\" -> Round[hAltimetr[70000., T]], {T, {250., 270., 288.15}}],\n {\"Standart atmosfera\" -> Round[h /. FindRoot[pISA[h] == 70000., {h, 2500., 3500.}]]}] // TableForm", "Input"],
+
+Cell["3-taps\:0131rma. Basqa potencial maydanlar: centrifuga h\:00e1m gazlard\:0131\:0144 ayr\:0131l\:0131w\:0131", "Section"],
+
+Cell["3a. Gaz centrifugas\:0131: \:00b2\:00b3\:2075UF\:2086 h\:00e1m \:00b2\:00b3\:2078UF\:2086 izotoplar\:0131n\:0131\:0144 ayr\:0131l\:0131w\:0131", "Subsection"],
+
+Cell["M235 = 349.034*^-3; M238 = 352.041*^-3;  (* UF6 molyar massalar\:0131, kg/mol *)\nTc = 300.; rmax = 0.10; vmax = 600.;     (* K, m, m/s *)\nomega = vmax/rmax;\nnCentr[r_, M_] := Exp[M omega^2 r^2/(2 R Tc)];\nalfa[v_] := Exp[(M238 - M235) v^2/(2 R Tc)];   (* bir basq\:0131sht\:0131\:0144 ay\:0131r\:0131w koefficienti *)\nbasqishlar[x0_, x1_, a_] := Log[(x1/(1 - x1))/(x0/(1 - x0))]/Log[a];\n{\"\\[Omega], ayl/min\" -> Round[omega/(2 Pi) 60], \"n(rmax)/n(0)\" -> ScientificForm[nCentr[rmax, M238], 4],\n \"\\[Alpha]\" -> alfa[vmax], \"0.711% \\[Rule] 4% basq\:0131shlar\" -> basqishlar[0.00711, 0.04, alfa[vmax]]} // Column", "Input"],
+
+Cell["GraphicsRow[{\n  LogPlot[{nCentr[r/100, M235], nCentr[r/100, M238]}, {r, 0, 10}, Frame -> True,\n   PlotStyle -> {Automatic, Dashed}, FrameLabel -> {\"r, sm\", \"n(r)/n(0)\"},\n   PlotLegends -> {\"235UF6\", \"238UF6\"}, PlotLabel -> \"Centrifugada\:01f5\:0131 b\:00f3listiriliw\"],\n  Plot[nCentr[r/100, M238]/nCentr[r/100, M235], {r, 0, 10}, Frame -> True,\n   FrameLabel -> {\"r, sm\", \"sal\:0131st\:0131rmal\:0131 bay\:0131w\"}, PlotLabel -> \"Izotoplard\:0131\:0144 qatnas\:0131\"],\n  Plot[alfa[v], {v, 100, 900}, Frame -> True, FrameLabel -> {\"v = \\[Omega]r, m/s\", \"\\[Alpha]\"},\n   PlotLabel -> \"Ay\:0131r\:0131w koefficienti\"]}, ImageSize -> 1100]", "Input"],
+
+Cell["3b. Aralaspaytu\:01f5\:0131n izotermal\:0131q atmosferada gazlard\:0131\:0144 ayr\:0131l\:0131w\:0131", "Subsection"],
+
+Cell["quram = <|\"N2\" -> {0.7808, 28.014*^-3}, \"O2\" -> {0.2095, 31.998*^-3},\n   \"Ar\" -> {0.0093, 39.948*^-3}, \"He\" -> {5.24*^-6, 4.0026*^-3}|>;\nulesler[h_, T_] := Module[{w = Map[#[[1]] Exp[-#[[2]] g h/(R T)] &, quram]}, w/Total[w]];\nLogPlot[Evaluate[Values[ulesler[1000 h, 288.15]]], {h, 0, 200}, PlotRange -> {10^-7, 2},\n Frame -> True, GridLines -> Automatic, FrameLabel -> {\"h, km\", \"k\:00f3lemlik \:00fales\"},\n PlotLegends -> Keys[quram], PlotLabel -> \"Aralaspaytu\:01f5\:0131n izotermal\:0131q atmosferan\:0131\:0144 quram\:0131\",\n ImageSize -> 500]", "Input"],
+
+Cell["\"He \:00falesi N2 \:00falesinen asatu\:01f5\:0131n biyiklik, km\" ->\n (h /. FindRoot[quram[\"He\"][[1]] Exp[-quram[\"He\"][[2]] g h/(R 288.15)] ==\n      quram[\"N2\"][[1]] Exp[-quram[\"N2\"][[2]] g h/(R 288.15)], {h, 100000.}])/1000.", "Input"],
+
+Cell["4-taps\:0131rma. \:00abMolekulyar atmosfera\:00bb modelleri", "Section"],
+
+Cell["4a. Metropolis us\:0131l\:0131 (keltirilgen birlikler: U = h, mg = 1, \:03b8 = kT/mg)", "Subsection"],
+
+Cell["B\:00f3leksheni\:0144 ja\:0144a or\:0131n\:0131 h\:2032 = h + \:03b4 (\:03b4 \:2208 [\:2212d, d]) qab\:0131l etiledi, eger h\:2032 \:2265 0 h\:00e1m \:03be < exp(\:2212(h\:2032 \:2212 h)/\:03b8), bunda \:03be \:2014 [0, 1] aral\:0131\:01f5\:0131nda\:01f5\:0131 tos\:0131narl\:0131 san. Baslan\:01f5\:0131sh waq\:0131tta barl\:0131q b\:00f3leksheler \:00abjerde\:00bb (h = 0).", "Text"],
+
+Cell["metropolisQadam[h_List, d_, theta_] := Module[{hn = h + RandomReal[{-d, d}, Length[h]], qabil},\n   qabil = UnitStep[hn] UnitStep[Exp[-(hn - h)/theta] - RandomReal[1, Length[h]]];\n   h + qabil (hn - h)];\nNb = 20000; theta = 1.0; dM = 0.6;\nhTek = ConstantArray[0., Nb];\nortasha = Table[hTek = metropolisQadam[hTek, dM, theta]; Mean[hTek], {1500}];\n{\"<h>\" -> Mean[hTek], \"<h^2>/2\" -> Mean[hTek^2]/2, \"teoriya \\[Theta]\" -> theta}", "Input"],
+
+Cell["{binsM, countsM} = HistogramList[hTek, {0, 6, 0.2}];\nfitM = ekspFit[MovingAverage[binsM, 2], countsM];\n\"Gistogrammadan H\" -> Row[{fitM[\"H\"], \" \\[PlusMinus] \", fitM[\"dH\"]}]", "Input"],
+
+Cell["GraphicsRow[{\n  ListLinePlot[ortasha, Frame -> True, FrameLabel -> {\"Metropolis qadamlar\:0131\", \"<h>\"},\n   GridLines -> {None, {theta}}, PlotLabel -> \"Te\:0144 salmaql\:0131qqa jetiw\"],\n  Show[Histogram[hTek, {0.1}, \"PDF\", PlotRange -> {{0, 8}, All}],\n   Plot[Exp[-x/theta]/theta, {x, 0, 8}, PlotStyle -> {Red, Thick}], Frame -> True,\n   FrameLabel -> {\"h\", \"b\:00f3listiriliw t\:0131\:01f5\:0131zl\:0131\:01f5\:0131\"},\n   PlotLabel -> \"Metropolis: Bolcman b\:00f3listiriliwi\"]}, ImageSize -> 900]", "Input"],
+
+Cell["4b. Broun dinamikas\:0131: Perren \:00abminiatyural\:0131q atmosferas\:0131\:00bb", "Subsection"],
+
+Cell["Perren t\:00e1jiriybesindegi gummigut b\:00f3lekshelerini\:0144 parametrleri. Uz\:0131nl\:0131q birligi \:2014 mikrometr (\:03bcm), waq\:0131t birligi \:2014 sekund.", "Text"],
+
+Cell["rB = 0.212*^-6;   (* b\:00f3lekshe radius\:0131, m *)\nrhoB = 1194.;     (* gummigut t\:0131\:01f5\:0131zl\:0131\:01f5\:0131, kg/m^3 *)\nrhoS = 998.2;     (* suw t\:0131\:01f5\:0131zl\:0131\:01f5\:0131 (20 C), kg/m^3 *)\neta = 1.002*^-3;  (* suwd\:0131\:0144 jab\:0131sqaql\:0131\:01f5\:0131, Pa s *)\nTB = 293.15;      (* temperatura, K *)\nmEff = 4/3 Pi rB^3 (rhoB - rhoS);   (* effektiv massa, kg *)\ngammaB = 6 Pi eta rB;               (* Stoks s\:00faykelis koefficienti *)\nDB = 10.^12 kB TB/gammaB;           (* diffuziya koefficienti, mkm^2/s *)\nvS = 10.^6 mEff g/gammaB;           (* sh\:00f3giw tezligi, mkm/s *)\nHteor = DB/vS;                      (* biyiklik masshtab\:0131, mkm *)\n{\"m*, kg\" -> mEff, \"D, mkm^2/s\" -> DB, \"v_s, mkm/s\" -> vS, \"H = D/v_s, mkm\" -> Hteor} // Column", "Input"],
+
+Cell["Lanjeven te\:0144lemesin Eyler\:2013Maruyama sxemas\:0131 menen sheshemiz. B\:00f3leksheler \:0131d\:0131st\:0131\:0144 t\:00fabinen (z = 0) h\:00e1m joqar\:01f5\:0131 diywal\:0131nan (z = L) serpimli sha\:01f5\:0131l\:0131sad\:0131. Baslan\:01f5\:0131sh waq\:0131tta suspenziya jaqs\:0131 aralast\:0131r\:0131l\:01f5an (b\:00f3leksheler bir tekli b\:00f3listirilgen).", "Text"],
+
+Cell["langevinQadam[z_List, dt_] := Module[{zn},\n   zn = z - vS dt + Sqrt[2 DB dt] RandomVariate[NormalDistribution[], Length[z]];\n   zn = Abs[zn];          (* t\:00fabinen sha\:01f5\:0131l\:0131s\:0131w *)\n   Lw - Abs[Lw - zn]];    (* joqar\:01f5\:0131 diywaldan sha\:01f5\:0131l\:0131s\:0131w *)\nLw = 250.; Nl = 4000; dtL = 5; tJami = 40000;\nvaqtlar = {1000, 3000, 10000, 40000};\nz = RandomReal[{0, Lw}, Nl];\nkadrlar = {{0, z}}; animKadrlar = {z}; zOrt = {{0, Mean[z]}}; jiynaq = {};\nDo[\n  z = langevinQadam[z, dtL];\n  If[MemberQ[vaqtlar, i dtL], AppendTo[kadrlar, {i dtL, z}]];\n  If[Mod[i, 20] == 0, AppendTo[zOrt, {i dtL, Mean[z]}]];\n  If[Mod[i, 100] == 0, AppendTo[animKadrlar, z]];\n  If[i dtL > 30000 && Mod[i, 20] == 0, AppendTo[jiynaq, z]],\n  {i, tJami/dtL}];\nzOrtTeor = Hteor - Lw/(Exp[Lw/Hteor] - 1);   (* te\:0144 salmaql\:0131qta\:01f5\:0131 <z> *)", "Input"],
+
+Cell["normB = Hteor (1 - Exp[-Lw/Hteor]);\nGraphicsRow[{\n  Show[ListLinePlot[Table[With[{hl = HistogramList[kd[[2]], {0, Lw, 10}, \"PDF\"]},\n      Transpose[{MovingAverage[hl[[1]], 2], hl[[2]]}]], {kd, kadrlar}],\n    Mesh -> All, PlotRange -> {{0, Lw}, {0, 0.021}},\n    PlotLegends -> (\"t = \" <> ToString[#] <> \" s\" & /@ kadrlar[[All, 1]])],\n   Plot[Exp[-x/Hteor]/normB, {x, 0, Lw}, PlotStyle -> {Black, Dashed, Thick}],\n   Frame -> True, FrameLabel -> {\"z, mkm\", \"b\:00f3listiriliw t\:0131\:01f5\:0131zl\:0131\:01f5\:0131\"},\n   PlotLabel -> \"Gummigut b\:00f3lekshelerini\:0144 sh\:00f3giwi\"],\n  ListLinePlot[{#[[1]]/1000., #[[2]]} & /@ zOrt, Frame -> True,\n   FrameLabel -> {\"t, 10^3 s\", \"<z>, mkm\"}, GridLines -> {None, {zOrtTeor}},\n   PlotLabel -> \"Ortasha biyiklikti\:0144 waq\:0131t boy\:0131nsha \:00f3zgeriwi\"]}, ImageSize -> 1000]", "Input"],
+
+Cell["Sh\:00f3giw processini\:0144 animaciyas\:0131 (h\:00e1r kadr aras\:0131nda 500 s):", "Text"],
+
+Cell["ListAnimate[Table[\n  Show[Histogram[animKadrlar[[j]], {0, Lw, 10}, \"PDF\", PlotRange -> {{0, Lw}, {0, 0.03}}],\n   Plot[Exp[-x/Hteor]/normB, {x, 0, Lw}, PlotStyle -> {Black, Dashed}],\n   Frame -> True, FrameLabel -> {\"z, mkm\", \"t\:0131\:01f5\:0131zl\:0131q\"},\n   PlotLabel -> \"t = \" <> ToString[(j - 1) 100 dtL] <> \" s\", ImageSize -> 450],\n  {j, Length[animKadrlar]}]]", "Input"],
+
+Cell["5-taps\:0131rma. Bolcman turaql\:0131s\:0131n h\:00e1m Avogadro san\:0131n bahalaw", "Section"],
+
+Cell["5a. \:00abMolekulyar atmosfera\:00bb modelinen", "Subsection"],
+
+Cell["Model \:00abt\:00e1biyat\:00bb rolin atqarad\:0131: ol k n\:0131\:0144 haq\:0131yq\:0131y m\:00e1nisin \:00abbiledi\:00bb, al biz on\:0131 tek b\:00f3lekshelerdi\:0144 biyiklik boy\:0131nsha b\:00f3listiriliwin \:00f3lshew arqal\:0131 tabam\:0131z: k = m*gH/T.", "Text"],
+
+Cell["{binsL, countsL} = HistogramList[Flatten[jiynaq], {0, Lw, 10}];\ncentersL = MovingAverage[binsL, 2];\nfitL = ekspFit[centersL, countsL];\nkBaha = mEff g fitL[\"H\"] 10^-6/TB;\ndkBaha = kBaha fitL[\"dH\"]/fitL[\"H\"];\n{\"H, mkm\" -> Row[{fitL[\"H\"], \" \\[PlusMinus] \", fitL[\"dH\"]}], \"modeldegi H, mkm\" -> Hteor,\n \"k, J/K\" -> Row[{kBaha, \" \\[PlusMinus] \", dkBaha}],\n \"sal\:0131st\:0131rmal\:0131 q\:00e1telik, %\" -> 100 (kBaha - kB)/kB, \"N_A = R/k\" -> R/kBaha} // Column", "Input"],
+
+Cell["Show[ListLogPlot[Transpose[{centersL, countsL}], PlotStyle -> PointSize[0.015]],\n LogPlot[fitL[\"fit\"][x], {x, 0, Lw}, PlotStyle -> Red], Frame -> True,\n FrameLabel -> {\"z, mkm\", \"b\:00f3leksheler san\:0131\"},\n PlotLabel -> \"Te\:0144 salmaql\:0131q b\:00f3listiriliwi h\:00e1m jaq\:0131nlast\:0131r\:0131w\", ImageSize -> 500]", "Input"],
+
+Cell["Eskertiw: izbe-iz kadrlar bir-biri menen korrelyaciyalan\:01f5an, sonl\:0131qtan \:03c3 kemirek bahalan\:01f5an.", "Text"],
+
+Cell["5b. Perren t\:00e1jiriybesine jaq\:0131n ma\:01f5l\:0131wmatlar (\:00e1debiyattan, shama menen)", "Subsection"],
+
+Cell["zP = {5., 35., 65., 95.};      (* mkm *)\nnP = {100., 47., 22.6, 12.};   (* sal\:0131st\:0131rmal\:0131 sanlar *)\nfitP = ekspFit[zP, nP];\nkP = mEff g fitP[\"H\"] 10^-6/TB;\n{\"H, mkm\" -> Row[{fitP[\"H\"], \" \\[PlusMinus] \", fitP[\"dH\"]}], \"k, J/K\" -> kP, \"N_A, 1/mol\" -> R/kP} // Column", "Input"],
+
+Cell["Show[ListPlot[Transpose[{zP, nP}], PlotStyle -> {Black, PointSize[0.02]}],\n Plot[fitP[\"fit\"][x], {x, 0, 100}, PlotStyle -> Red], Frame -> True,\n FrameLabel -> {\"z, mkm\", \"n (sal\:0131st\:0131rmal\:0131)\"}, PlotRange -> {0, 115},\n PlotLabel -> \"Perren t\:00e1jiriybesi\", ImageSize -> 450]", "Input"],
+
+Cell["Radius r d\:0131\:0144 q\:00e1teligini\:0144 t\:00e1siri (k \:221d r\:00b3):", "Text"],
+
+Cell["Grid[Prepend[Table[With[{kk = 4/3 Pi (rr 10^-6)^3 (rhoB - rhoS) g fitP[\"H\"] 10^-6/TB},\n    {rr, ScientificForm[kk, 4], ScientificForm[R/kk, 4]}], {rr, {0.200, 0.212, 0.220, 0.230, 0.240}}],\n  {\"r, mkm\", \"k, J/K\", \"N_A, 1/mol\"}], Frame -> All, Background -> {None, {1 -> LightBlue}}]", "Input"],
+
+Cell["5c. Virtual t\:00e1jiriybeler seriyas\:0131: statistikal\:0131q q\:00e1telik", "Subsection"],
+
+Cell["Virtual \:00abmikroskop\:00bb t\:00f3mengi q\:00e1ddde ortasha N\:2080 b\:00f3lekshe sanayd\:0131; h\:00e1r q\:00e1ddegi sanaq Puasson n\:0131zam\:0131 boy\:0131nsha tos\:0131narl\:0131. ln n = a \:2212 z/H tuwr\:0131 s\:0131z\:0131\:01f5\:0131 salmaql\:0131 e\:0144 kishi kvadratlar us\:0131l\:0131 menen jaq\:0131nlast\:0131r\:0131lad\:0131. H\:00e1r N\:2080 ush\:0131n M = 1000 t\:00e1jiriybe or\:0131nlanad\:0131.", "Text"],
+
+Cell["Hsiziqli[z_List, n_List] := Module[{d = Select[Transpose[{N[z], N[n]}], #[[2]] > 0 &], x, y, w, xm, ym},\n   x = d[[All, 1]]; y = Log[d[[All, 2]]]; w = d[[All, 2]];\n   xm = w.x/Total[w]; ym = w.y/Total[w];\n   -(w.((x - xm)^2))/(w.((x - xm) (y - ym)))];\nzLev = {5., 35., 65., 95.}; Mser = 1000;\nseriya[n0_] := Table[With[{nObs = RandomVariate[PoissonDistribution[#]] & /@\n       (n0 Exp[-(zLev - zLev[[1]])/Hteor])}, mEff g Hsiziqli[zLev, nObs] 10^-6/TB], {Mser}];\nN0list = {25, 100, 400, 1600, 6400};\nseriyalar = AssociationMap[seriya, N0list];\nGrid[Prepend[Table[{n0, ScientificForm[Mean[seriyalar[n0]], 5],\n    NumberForm[100 StandardDeviation[seriyalar[n0]]/Mean[seriyalar[n0]], {4, 2}]}, {n0, N0list}],\n  {\"N0\", \"<k>, J/K\", \"\\[Sigma]_k/k, %\"}], Frame -> All, Background -> {None, {1 -> LightBlue}}]", "Input"],
+
+Cell["qat = Table[{n0, 100 StandardDeviation[seriyalar[n0]]/Mean[seriyalar[n0]]}, {n0, N0list}];\nGraphicsRow[{\n  Show[Histogram[seriyalar[100], 40], Graphics[{Red, Thick, Line[{{kB, 0}, {kB, 120}}]}],\n   Frame -> True, FrameLabel -> {\"k, J/K\", \"t\:00e1jiriybeler san\:0131\"},\n   PlotLabel -> \"N0 = 100: k bahalar\:0131n\:0131\:0144 b\:00f3listiriliwi\"],\n  Show[ListLogLogPlot[qat, Joined -> True, Mesh -> All],\n   LogLogPlot[qat[[1, 2]] Sqrt[qat[[1, 1]]/n], {n, 25, 6400}, PlotStyle -> {Black, Dashed}],\n   Frame -> True, FrameLabel -> {\"N0\", \"\\[Sigma]_k/k, %\"},\n   PlotLabel -> \"Statistikal\:0131q q\:00e1telik \\[Proportional] 1/\\[Sqrt]N0\"]}, ImageSize -> 900]", "Input"],
+
+Cell["\:00d3z betinshe or\:0131nlaw ush\:0131n taps\:0131rmalar", "Section"],
+
+Cell["1. Mars (CO\:2082, T \:2248 210 K, g = 3,71 m/s\:00b2) h\:00e1m Venera (CO\:2082, T \:2248 737 K, g = 8,87 m/s\:00b2) atmosferalar\:0131 ush\:0131n biyiklik masshtab\:0131n esapla\:0144 h\:00e1m Jer menen sal\:0131st\:0131r\:0131\:0144.\n2. Klapeyron\:2013Klauzius te\:0144lemesin (L = 40,7 kJ/mol) paydalan\:0131p, N\:00f3kiste h\:00e1m Everest sh\:0131\:0144\:0131nda suwd\:0131\:0144 qaynaw temperaturas\:0131n bahala\:0144.\n3. Metropolis modelinde qadam uz\:0131nl\:0131\:01f5\:0131 d n\:0131\:0144 (0,1; 0,6; 3; 10) te\:0144 salmaql\:0131qqa jetiw tezligine h\:00e1m qab\:0131l etiw \:00falesine t\:00e1sirin izertle\:0144.\n4. Lanjeven modelinde dt qadam\:0131n\:0131\:0144 (1, 5, 20, 50 s) H bahas\:0131na t\:00e1sirin tekseri\:0144. Qanday sh\:00e1rtte modeldi\:0144 q\:00e1teligi sezilerli bolad\:0131?\n5. Perren ma\:01f5l\:0131wmatlar\:0131nda r radius\:0131n \:00b15 % \:00f3zgertkende k h\:00e1m N_A bahalar\:0131 qalay \:00f3zgeredi? Nege k \:221d r\:00b3?\n6. Albumin molekulas\:0131 (M = 66 kg/mol) ush\:0131n ultracentrifugada\:01f5\:0131 b\:00f3listiriliwdi esapla\:0144: \:03c9 = 50 000 ayl/min, r = 6\:20137 sm, T = 293 K. Belok eritpede bol\:01f5anda Arximed k\:00fashin qalay esapqa al\:0131w\:01f5a bolad\:0131?\n7. Jer betindegi 1 m\:00b3 hawada\:01f5\:0131 molekulalar san\:0131n h\:00e1m kesimi 1 m\:00b2 bol\:01f5an p\:00fatkil atmosfera ba\:01f5anas\:0131n\:0131\:0144 massas\:0131n esapla\:0144 (p\:2080 = mg/S).", "Text"],
+
+Cell["Qada\:01f5alaw sorawlar\:0131", "Section"],
+
+Cell["1. Bolcman b\:00f3listiriliwi qanday sh\:00e1rtlerde or\:0131nlanad\:0131?\n2. Biyiklik masshtab\:0131n\:0131\:0144 fizikal\:0131q m\:00e1nisi neden ibarat? Nege ol gaz molekulas\:0131n\:0131\:0144 massas\:0131na keri proporcional?\n3. Nege real atmosferada barometrlik formula tek shama menen or\:0131nlanad\:0131?\n4. Nege atmosferan\:0131\:0144 t\:00f3mengi qatlamlar\:0131nda hawan\:0131\:0144 quram\:0131 derlik \:00f3zgermeydi, al 100 km den joqar\:0131da je\:0144il gazlard\:0131\:0144 \:00falesi artad\:0131?\n5. Nege Perren t\:00e1jiriybesinde makroskopiyal\:0131q b\:00f3leksheler paydalan\:0131ld\:0131? Nege tek hawa bas\:0131m\:0131n \:00f3lshew arqal\:0131 k n\:0131 tab\:0131w\:01f5a bolmayd\:0131?\n6. Nege Metropolis algoritmi Bolcman b\:00f3listiriliwine al\:0131p keledi (detall\:0131q te\:0144 salmaql\:0131q principi)?\n7. Lanjeven modelindegi H = D/v\:209b qatnas\:0131 qanday fizikal\:0131q n\:0131zamd\:0131 (Eynshteyn qatnas\:0131n) a\:0144latad\:0131?\n8. Centrifuga j\:00e1rdeminde izotoplard\:0131 ay\:0131r\:0131w nege k\:00f3p basq\:0131shl\:0131 kaskadt\:0131 talap etedi?", "Text"],
+
+Cell["Esabatqa qoy\:0131latu\:01f5\:0131n talaplar", "Section"],
+
+Cell["Esabatta: jum\:0131st\:0131\:0144 maqseti; q\:0131sqasha teoriya; h\:00e1r taps\:0131rma boy\:0131nsha kesteler h\:00e1m grafikler; Bolcman turaql\:0131s\:0131 h\:00e1m Avogadro san\:0131n\:0131\:0144 al\:0131n\:01f5an bahalar\:0131 q\:00e1telikleri menen; n\:00e1tiyjelerdi talq\:0131law h\:00e1m juwmaqlar bol\:0131w\:0131 kerek.", "Text"]
+},
+WindowSize->{1150, 850},
+WindowTitle->"Praktikum 3: Bolcman b\:00f3listiriliwi",
+StyleDefinitions->"Default.nb"
+]

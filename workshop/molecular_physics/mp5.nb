@@ -1,0 +1,169 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["Jum\:0131s \:2116 5. Ideal gazda\:01f5\:0131 izoprocessler", "Title"],
+
+Cell["\:00abMolekulal\:0131q fizika h\:00e1m termodinamika\:00bb kurs\:0131 boy\:0131nsha kompyuterlik praktikum", "Subtitle"],
+
+Cell["Notebookt\:0131 iske t\:00fasiriw: Evaluation \:2192 Evaluate Notebook (yamasa kletkalard\:0131 izbe-iz Shift+Enter). \:00d3z variant\:0131\:0144\:0131zd\:0131 1-b\:00f3limdegi variant \:00f3zgeriwshisine kiriti\:0144.", "Text"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+
+Cell["Boyl\:2013Mariott, Gey-Lyussak h\:00e1m Sharl n\:0131zamlar\:0131n virtual t\:00e1jiriybede tekseriw.", "Item"],
+
+Cell["Izoterma, izobara h\:00e1m izoxoralard\:0131 h\:00e1r q\:0131yl\:0131 koordinatalarda (p\:2013V, p\:2013T, V\:2013T, p\:20131/V, lg p \:2013 lg V) d\:00faziw.", "Item"],
+
+Cell["V(t) h\:00e1m p(t) tuwr\:0131 s\:0131z\:0131qlar\:0131n ekstrapolyaciyalaw arqal\:0131 temperaturan\:0131\:0144 absolyut nolin an\:0131qlaw h\:00e1m on\:0131\:0144 q\:00e1teligin bahalaw.", "Item"],
+
+Cell["Q\:0131sqasha teoriya", "Section"],
+
+Cell["Ideal gazd\:0131\:0144 hal te\:0144lemesi (Mendeleev\:2013Klapeyron te\:0144lemesi):", "Text"],
+
+Cell["p V = \:03bd R T,      \:03bd = m / M,      R = 8,314 J/(mol\:00b7K)", "DisplayFormula"],
+
+Cell["Izoprocess \:2013 gazd\:0131\:0144 massas\:0131 h\:00e1m bir hal parametri \:00f3zgermey qalatu\:01f5\:0131n process. \:00dash tiykar\:01f5\:0131 izoprocess bar:", "Text"],
+
+Cell["Izotermiyal\:0131q process (T = const) \:2013 Boyl\:2013Mariott n\:0131zam\:0131: pV = const. p(1/V) \:01f5\:00e1rezliligi koordinata bas\:0131nan \:00f3tetu\:01f5\:0131n tuwr\:0131 s\:0131z\:0131q, on\:0131\:0144 q\:0131yal\:0131\:01f5\:0131 \:03bdRT \:01f5a te\:0144. lg p \:2013 lg V koordinatalar\:0131nda izoterman\:0131\:0144 q\:0131yal\:0131\:01f5\:0131 \:20131.", "Item"],
+
+Cell["Izobaral\:0131q process (p = const) \:2013 Gey-Lyussak n\:0131zam\:0131: V = V\:2080(1 + \:03b1 t), yamasa V/T = const; \:03b1 = 1/273,15 K\:207b\:00b9 \:2013 k\:00f3lemlik ke\:0144eyiwdi\:0144 termiyal\:0131q koefficienti.", "Item"],
+
+Cell["Izoxoral\:0131q process (V = const) \:2013 Sharl n\:0131zam\:0131: p = p\:2080(1 + \:03b2 t), yamasa p/T = const; \:03b2 = 1/273,15 K\:207b\:00b9 \:2013 bas\:0131mn\:0131\:0144 termiyal\:0131q koefficienti.", "Item"],
+
+Cell["Eger V(t) yamasa p(t) tuwr\:0131 s\:0131z\:0131\:01f5\:0131n V = 0 (p = 0) m\:00e1nisine shekem dawam ettirsek (ekstrapolyaciya), ol temperatura k\:00f3sherin t\:00f3mendegi noqatta kesip \:00f3tedi:", "Text"],
+
+Cell["t\:2080 = \:20131/\:03b1 \:2248 \:2013273,15 \:00b0C", "DisplayFormula"],
+
+Cell["Bul temperatura absolyut nol dep atalad\:0131. \:00c1melde haq\:0131yq\:0131y gazlar t\:00f3men temperaturalarda suy\:0131ql\:0131qqa aylanad\:0131, sonl\:0131qtan absolyut noldi tuwr\:0131dan-tuwr\:0131 \:00f3lshewge bolmayd\:0131 \:2013 ol tek ekstrapolyaciya arqal\:0131 an\:0131qlanad\:0131.", "Text"],
+
+Cell["Virtual qur\:0131lma h\:00e1m \:00f3lshew q\:00e1telikleri", "Section"],
+
+Cell["Virtual qur\:0131lma: porshenli cilindr, manometr, termometr h\:00e1m termostat (suw vannas\:0131). \:00d3lshew q\:00e1telikleri tos\:0131nnan (normal b\:00f3listiriw boy\:0131nsha) modellestiriledi: manometr \:00b10,5 %, k\:00f3lem shkalas\:0131 \:00b10,3 %, termometr \:00b10,2 K. H\:00e1r bir variant \:00f3zini\:0144 \:00ab\:00f3lshew\:00bb n\:00e1tiyjelerin alad\:0131.", "Text"],
+
+Cell["Birlikler: V \:2013 litr (L), p \:2013 kilopaskal (kPa), T \:2013 kelvin (K), t \:2013 Celsiy gradus\:0131 (\:00b0C). Bul birliklerde p[kPa]\:00b7V[L] = J.", "Text"],
+
+Cell["1. Baslan\:01f5\:0131sh ma\:01f5l\:0131wmatlar h\:00e1m variant parametrleri", "Section"],
+
+Cell["ClearAll[\"Global`*\"];\nR = 8.314462618;     (* universal gaz turaql\:0131s\:0131, J/(mol K) *)\nT0 = 273.15;         (* 0 \:00b0C \:01f5a s\:00e1ykes absolyut temperatura, K *)\n\n(* \:00d3lshew q\:00e1telikleri *)\nqateP = 0.005;       (* manometrdi\:0144 sal\:0131st\:0131rmal\:0131 q\:00e1teligi (0,5 %) *)\nqateV = 0.003;       (* k\:00f3lem shkalas\:0131n\:0131\:0144 sal\:0131st\:0131rmal\:0131 q\:00e1teligi (0,3 %) *)\nqateT = 0.2;         (* termometrdi\:0144 absolyut q\:00e1teligi, K *)\nqateTur = 0.001;     (* \"turaql\:0131\" parametrdi\:0144 aw\:0131tq\:0131w\:0131 (0,1 %) *)\n\n(* >>>>>  \:00d3Z VARIANT\:00cd\:0143\:00cdZD\:00cd KIRITI\:0143 (1 ... 30)  <<<<< *)\nvariant = 7;\n\n(* N\:00e1tiyjelerdi k\:00f3rsetiw: notebookta \:2013 ekran\:01f5a, wolframscript rejiminde \:2013 fayl\:01f5a *)\npapka = FileNameJoin[{Directory[], \"natiyjeler_variant_\" <> IntegerString[variant, 10, 2]}];\nIf[$FrontEnd === Null, Quiet[CreateDirectory[papka]]];\nkor[g_, fayl_String] := (If[$FrontEnd === Null,\n     Export[FileNameJoin[{papka, fayl}], g, ImageResolution -> 150];\n     Print[\"   grafik saqland\:0131: \", fayl]]; g);\nkor[e_] := (If[$FrontEnd === Null, Print[e]]; e);\nnf[x_, d_Integer] := ToString[NumberForm[x, {12, d}]];", "Input"],
+
+Cell["gazlar = {{\"Geliy (He)\", 4.0026}, {\"Neon (Ne)\", 20.180}, {\"Azot (N2)\", 28.014},\n   {\"Hawa\", 28.97}, {\"Kislorod (O2)\", 31.998}, {\"Argon (Ar)\", 39.948},\n   {\"K\:00f3mirq\:0131shq\:0131l gaz (CO2)\", 44.010}};\nkv = variant - 1;\n{gaz, Mmol} = gazlar[[Mod[kv, Length[gazlar]] + 1]];\nnu = 0.030 + 0.001 kv;          (* zat mu\:01f5dar\:0131, mol *)\nmassa = nu Mmol;                (* gazd\:0131\:0144 massas\:0131, g *)\nTiso = 283.15 + 5 Mod[kv, 7];   (* izoterma temperaturas\:0131, K *)\npIzo = 100. + 10 Mod[kv, 5];    (* izobara bas\:0131m\:0131, kPa *)\nvIzo = 1.0 + 0.1 Mod[kv, 5];    (* izoxora k\:00f3lemi, L *)\nSeedRandom[1000 + variant];     (* h\:00e1r variantqa \:00f3z \"\:00f3lshewleri\" *)\n\nkor[Grid[{{Style[\"Parametr\", Bold], Style[\"M\:00e1nisi\", Bold]},\n   {\"Variant\", variant}, {\"Gaz\", gaz},\n   {\"Molyar massa M, g/mol\", Mmol}, {\"Massa m, g\", nf[massa, 3]},\n   {\"Zat mu\:01f5dar\:0131 \:03bd = m/M, mol\", nf[nu, 3]},\n   {\"Izoterma temperaturas\:0131 T, K\", Tiso},\n   {\"Izobara bas\:0131m\:0131 p, kPa\", Round[pIzo]},\n   {\"Izoxora k\:00f3lemi V, L\", nf[vIzo, 1]}},\n  Frame -> All, Alignment -> Left, Background -> {None, {LightBlue}}, Spacings -> {2, 0.7}]]", "Input"],
+
+Cell["2. J\:00e1rdemshi funkciyalar", "Section"],
+
+Cell["Virtual t\:00e1jiriybeler: \:00abhaq\:0131yq\:0131y\:00bb hal parametrlerine tos\:0131nnan q\:00e1telikler qos\:0131lad\:0131, keyin hal te\:0144lemesi boy\:0131nsha \:00f3lshenetu\:01f5\:0131n shama esaplanad\:0131.", "Text"],
+
+Cell["normal[s_] := If[s > 0, RandomVariate[NormalDistribution[0, s]], 0.];\n\n(* T = const: porshendi j\:0131lj\:0131t\:0131p k\:00f3lemdi \:00f3zgertemiz, bas\:0131md\:0131 \:00f3lsheymiz *)\nboylTajiriybe[vList_] := Table[\n   With[{vh = v (1 + normal[qateV]), th = Tiso + normal[qateT]},\n    {v, nu R th/vh (1 + normal[qateP])}], {v, vList}];\n\n(* p = const: gazd\:0131 q\:0131zd\:0131r\:0131p, k\:00f3lemdi \:00f3lsheymiz *)\nglTajiriybe[tList_] := Table[\n   With[{th = t + T0 + normal[qateT], ph = pIzo (1 + normal[qateTur])},\n    {t, nu R th/ph (1 + normal[qateV])}], {t, tList}];\n\n(* V = const: gazd\:0131 q\:0131zd\:0131r\:0131p, bas\:0131md\:0131 \:00f3lsheymiz *)\nsharlTajiriybe[tList_] := Table[\n   With[{th = t + T0 + normal[qateT], vh = vIzo (1 + normal[qateTur])},\n    {t, nu R th/vh (1 + normal[qateP])}], {t, tList}];\n\n(* \:00d3lshew kestesin k\:00f3rsetiw *)\nkesteKorset[bas_List, qatarlar_List, dal_List] := Module[{fm},\n   fm = Table[NumberForm[qatarlar[[i, j]], {10, dal[[j]]}], {i, Length[qatarlar]}, {j, Length[bas]}];\n   fm = MapIndexed[Prepend[#1, First[#2]] &, fm];\n   kor[Grid[Prepend[fm, Style[#, Bold] & /@ Prepend[bas, \"\:2116\"]],\n     Frame -> All, Alignment -> Center, Background -> {None, {LightBlue}}, Spacings -> {1.5, 0.6}]]];\n\n(* y = a + b t tuwr\:0131s\:0131n\:0131\:0144 t k\:00f3sheri menen kesilisiwi t0 = -a/b h\:00e1m on\:0131\:0144 q\:00e1teligi\n   (parametrler aras\:0131nda\:01f5\:0131 kovariaciyan\:0131 esapqa al\:0131p) *)\nabsolyutNol[fit_] := Module[{a, b, sa, sb, cv},\n   {a, b} = fit[\"BestFitParameters\"];\n   {sa, sb} = fit[\"ParameterErrors\"];\n   cv = fit[\"CovarianceMatrix\"][[1, 2]];\n   {-a/b, Sqrt[sa^2/b^2 + a^2 sb^2/b^4 - 2 a cv/b^3]}];\n\n(* Student koefficienti (isenimlilik itimall\:0131\:01f5\:0131 P = 0,95) *)\ntSt[n_] := Quantile[StudentTDistribution[n - 2], 0.975];\n(* grafiklerdi\:0144 ul\:0131wma stili *)\nstilGrafik = {Frame -> True, GridLines -> Automatic, GridLinesStyle -> LightGray,\n   ImageSize -> 360, BaseStyle -> {FontSize -> 11}};", "Input"],
+
+Cell["3. T\:00e1jiriybe 1. Boyl\:2013Mariott n\:0131zam\:0131n tekseriw (T = const)", "Section"],
+
+Cell["Termostatta\:01f5\:0131 cilindrde gaz k\:00f3lemin 2,0 L den 0,6 L ge shekem 11 noqatta \:00f3zgertip, h\:00e1r bir halda bas\:0131md\:0131 \:00f3lsheymiz.", "Text"],
+
+Cell["3.1. \:00d3lshew n\:00e1tiyjeleri", "Subsection"],
+
+Cell["vNom = Table[2.0 - 0.14 i, {i, 0, 10}];     (* k\:00f3lem, L *)\ndataB = boylTajiriybe[vNom];                (* {V, p} juplar\:0131 *)\nvB = dataB[[All, 1]]; pB = dataB[[All, 2]];\nPrint[\"Keste 1. Izoterma temperaturas\:0131 T = \", Tiso, \" K (t = \", nf[Tiso - T0, 1], \" \:00b0C)\"];\nkesteKorset[{\"V, L\", \"p, kPa\", \"1/V, 1/L\", \"pV, J\"}, Transpose[{vB, pB, 1/vB, vB pB}], {3, 3, 4, 3}]", "Input"],
+
+Cell["3.2. Ma\:01f5l\:0131wmatlard\:0131 qayta islew", "Subsection"],
+
+Cell["p = a + b\:00b7(1/V) approksimaciyas\:0131 e\:0144 kishi kvadratlar us\:0131l\:0131 menen tab\:0131lad\:0131; b = \:03bdRT bol\:01f5anl\:0131qtan universal gaz turaql\:0131s\:0131 R = b/(\:03bdT). Sonday-aq lg p \:2013 lg V tuwr\:0131s\:0131n\:0131\:0144 q\:0131yal\:0131\:01f5\:0131 \:20131 ge jaq\:0131n bol\:0131w\:0131 kerek.", "Text"],
+
+Cell["fitB = LinearModelFit[Transpose[{1/vB, pB}], x, x];   (* p = a + b (1/V) *)\n{aB, bB} = fitB[\"BestFitParameters\"];\n{saB, sbB} = fitB[\"ParameterErrors\"];\ntsB = tSt[Length[vB]];\nRtaj = bB/(nu Tiso); sRtaj = tsB sbB/(nu Tiso);\npvB = vB pB; pvOrt = Mean[pvB]; pvSig = StandardDeviation[pvB];\npvTeor = nu R Tiso;\nfitLog = LinearModelFit[Transpose[{Log10[vB], Log10[pB]}], x, x];\n{cL, kL} = fitLog[\"BestFitParameters\"]; skL = fitLog[\"ParameterErrors\"][[2]];\n\nPrint[\"pV ortasha m\:00e1nisi = \", nf[pvOrt, 3], \" \:00b1 \", nf[tsB pvSig/Sqrt[Length[pvB]], 3],\n  \" J   (teoriya: \:03bdRT = \", nf[pvTeor, 3], \" J)\"];\nPrint[\"pV sal\:0131st\:0131rmal\:0131 shash\:0131raw\:0131 = \", nf[100 pvSig/pvOrt, 2], \" %\"];\nPrint[\"Approksimaciya p = a + b/V:  a = \", nf[aB, 3], \" \:00b1 \", nf[tsB saB, 3],\n  \" kPa (0 ge jaq\:0131n),   b = \", nf[bB, 3], \" \:00b1 \", nf[tsB sbB, 3], \" J,   R\:00b2 = \", nf[fitB[\"RSquared\"], 6]];\nPrint[\"Gaz turaql\:0131s\:0131 R = b/(\:03bdT) = \", nf[Rtaj, 3], \" \:00b1 \", nf[sRtaj, 3], \" J/(mol\:00b7K)   (keste: \",\n  nf[R, 3], \";  q\:00e1telik \", nf[100 Abs[Rtaj - R]/R, 2], \" %)\"];\nPrint[\"lg p \:2013 lg V q\:0131yal\:0131\:01f5\:0131 k = \", nf[kL, 4], \" \:00b1 \", nf[tsB skL, 4], \"   (teoriya: \:20131)\"];", "Input"],
+
+Cell["3.3. Grafikler: izoterma t\:00f3rt t\:00farli koordinatada", "Subsection"],
+
+Cell["grB1 = Show[\n   Plot[{pvTeor/V, aB + bB/V}, {V, 0.5, 2.1},\n    PlotStyle -> {Directive[Thick, Blue], Directive[Black, Dashed]},\n    PlotLegends -> Placed[{\"teoriyal\:0131q izoterma p = \:03bdRT/V\", \"approksimaciya\"}, {0.6, 0.8}]],\n   ListPlot[dataB, PlotStyle -> Directive[Red, PointSize[0.02]]],\n   FrameLabel -> {\"V, L\", \"p, kPa\"}, PlotLabel -> \"a) p\:2013V koordinatalar\:0131 (giperbola)\",\n   PlotRange -> All, Sequence @@ stilGrafik];\n\ngrB2 = Show[\n   Plot[aB + bB u, {u, 0, 1.8}, PlotStyle -> Directive[Thick, Blue]],\n   ListPlot[Transpose[{1/vB, pB}], PlotStyle -> Directive[Red, PointSize[0.02]]],\n   FrameLabel -> {\"1/V, 1/L\", \"p, kPa\"}, PlotLabel -> \"b) p\:20131/V koordinatalar\:0131 (tuwr\:0131 s\:0131z\:0131q)\",\n   PlotRange -> {{0, 1.8}, {0, 1.1 (aB + 1.8 bB)}}, Sequence @@ stilGrafik];\n\ngrB3 = Show[\n   Graphics[{Opacity[0.3], Yellow, Rectangle[{0.5, pvOrt - pvSig}, {2.1, pvOrt + pvSig}]}],\n   ListPlot[Transpose[{vB, pvB}], PlotStyle -> Directive[Red, PointSize[0.02]]],\n   Graphics[{Blue, Thick, Line[{{0.5, pvTeor}, {2.1, pvTeor}}],\n     Black, Dashed, Line[{{0.5, pvOrt}, {2.1, pvOrt}}]}],\n   FrameLabel -> {\"V, L\", \"pV, J\"}, Axes -> False, AspectRatio -> 1/GoldenRatio,\n   PlotLabel -> \"c) pV \:2013 V:  pV = const (sar\:0131 jolaq \:2013 \:00b1\:03c3)\",\n   PlotRange -> {{0.5, 2.1}, {0.9 pvTeor, 1.1 pvTeor}}, Sequence @@ stilGrafik];\n\ngrB4 = Show[\n   Plot[cL + kL w, {w, -0.3, 0.33}, PlotStyle -> Directive[Thick, Blue]],\n   ListPlot[Transpose[{Log10[vB], Log10[pB]}], PlotStyle -> Directive[Red, PointSize[0.02]]],\n   FrameLabel -> {\"lg V\", \"lg p\"}, PlotLabel -> \"d) lg p \:2013 lg V (q\:0131yal\:0131q k = \" <> nf[kL, 3] <> \")\",\n   PlotRange -> All, Sequence @@ stilGrafik];\n\nkor[Grid[{{grB1, grB2}, {grB3, grB4}}, Spacings -> {2, 2}], \"1_Boyl_Mariott.png\"]", "Input"],
+
+Cell["4. T\:00e1jiriybe 2. Gey-Lyussak n\:0131zam\:0131n tekseriw (p = const)", "Section"],
+
+Cell["Porshen ast\:0131nda\:01f5\:0131 bas\:0131m turaql\:0131. Termostat temperaturas\:0131n 0 \:00b0C den 100 \:00b0C ge shekem 10 \:00b0C q\:00e1dem menen \:00f3zgertip, gazd\:0131\:0144 k\:00f3lemin \:00f3lsheymiz.", "Text"],
+
+Cell["tNom = Table[10. i, {i, 0, 10}];            (* temperatura, \:00b0C *)\ndataG = glTajiriybe[tNom];                  (* {t, V} juplar\:0131 *)\nvG = dataG[[All, 2]];\nPrint[\"Keste 2. Izobara bas\:0131m\:0131 p = \", Round[pIzo], \" kPa\"];\nkesteKorset[{\"t, \:00b0C\", \"T, K\", \"V, L\", \"V/T, L/K\"},\n Transpose[{tNom, tNom + T0, vG, vG/(tNom + T0)}], {1, 2, 4, 6}]", "Input"],
+
+Cell["fitG = LinearModelFit[dataG, x, x];         (* V = a + b t = V0 (1 + \:03b1 t) *)\n{aG, bG} = fitG[\"BestFitParameters\"];\n{saG, sbG} = fitG[\"ParameterErrors\"];\n{t0G, st0G} = absolyutNol[fitG];\ntsG = tSt[Length[dataG]];\nalfa = bG/aG; sAlfa = tsG Abs[alfa] Sqrt[(sbG/bG)^2 + (saG/aG)^2];\n\nPrint[\"Approksimaciya V = a + b t:  a = V0 = \", nf[aG, 4], \" \:00b1 \", nf[tsG saG, 4],\n  \" L  (teoriya: \", nf[nu R T0/pIzo, 4], \" L),   b = \", nf[bG, 6], \" \:00b1 \", nf[tsG sbG, 6], \" L/\:00b0C\"];\nPrint[\"K\:00f3lemlik ke\:0144eyiw koefficienti \:03b1 = b/a = (\", nf[1000 alfa, 4], \" \:00b1 \", nf[1000 sAlfa, 4],\n  \")\:00b710\:207b\:00b3 K\:207b\:00b9   (teoriya: \", nf[1000/T0, 4], \"\:00b710\:207b\:00b3 K\:207b\:00b9)\"];\nPrint[Style[\"ABSOLYUT NOL:  t\:2080 = \:2013a/b = \" <> nf[t0G, 2] <> \" \:00b1 \" <> nf[tsG st0G, 2] <> \" \:00b0C   (P = 0,95)\", Bold]];", "Input"],
+
+Cell["Ekstrapolyaciya grafigin d\:00faziw funkciyas\:0131 (Sharl t\:00e1jiriybesinde de qollan\:0131lad\:0131):", "Text"],
+
+Cell["ekstrapolyaciyaGrafigi[data_, fit_, {t0_, st0_}, ts_, yLab_, ren_, bas_] :=\n  Module[{a, b, ymax, gr1, gr2, dataT, fitT, aT, bT},\n   {a, b} = fit[\"BestFitParameters\"];\n   ymax = 1.1 Max[data[[All, 2]]];\n   gr1 = Show[\n     Plot[a + b tt, {tt, -300, 110}, PlotStyle -> Directive[Gray, Dashed]],\n     Plot[a + b tt, {tt, 0, 100}, PlotStyle -> Directive[ren, Thickness[0.007]]],\n     ListPlot[data, PlotStyle -> Directive[Black, PointSize[0.015]]],\n     Graphics[{Purple, Dotted, Thick, Line[{{-T0, 0}, {-T0, ymax}}],\n       Black, Thin, Line[{{-300, 0}, {110, 0}}],\n       Orange, PointSize[0.03], Point[{t0, 0}],\n       Black, Text[Style[\"t\:2080 = \" <> nf[t0, 1] <> \" \:00b1 \" <> nf[ts st0, 1] <> \" \:00b0C\", 12, Bold],\n        {t0 + 10, 0.1 ymax}, {-1, 0}]}],\n     FrameLabel -> {\"t, \:00b0C\", yLab}, PlotRange -> {{-300, 110}, {-0.05 ymax, ymax}},\n     PlotLabel -> \"Celsiy shkalas\:0131nda: ekstrapolyaciya t \:2192 t\:2080\", ImageSize -> 400, Sequence @@ stilGrafik];\n   dataT = {#[[1]] + T0, #[[2]]} & /@ data;\n   fitT = LinearModelFit[dataT, x, x];\n   {aT, bT} = fitT[\"BestFitParameters\"];\n   gr2 = Show[\n     Plot[aT + bT tk, {tk, 0, 400}, PlotStyle -> Directive[ren, Thickness[0.007]]],\n     ListPlot[dataT, PlotStyle -> Directive[Black, PointSize[0.015]]],\n     FrameLabel -> {\"T, K\", yLab}, PlotRange -> {{0, 400}, {0, ymax}},\n     PlotLabel -> \"Kelvin shkalas\:0131nda: y = \" <> nf[aT, 3] <> \" + \" <> nf[bT, 5] <> \"\:00b7T\",\n     ImageSize -> 400, Sequence @@ stilGrafik];\n   Column[{Style[bas, Bold, 14], Row[{gr1, gr2}, \"    \"]}, Alignment -> Center]];\n\nkor[ekstrapolyaciyaGrafigi[dataG, fitG, {t0G, st0G}, tsG, \"V, L\", Red,\n  \"Gey-Lyussak n\:0131zam\:0131 (p = \" <> ToString[Round[pIzo]] <> \" kPa)\"], \"2_Gey_Lyussak.png\"]", "Input"],
+
+Cell["5. T\:00e1jiriybe 3. Sharl n\:0131zam\:0131n tekseriw (V = const)", "Section"],
+
+Cell["Porshen bekitilgen (k\:00f3lem turaql\:0131). Temperaturan\:0131 0 \:00b0C den 100 \:00b0C ge shekem \:00f3zgertip, bas\:0131md\:0131 \:00f3lsheymiz.", "Text"],
+
+Cell["dataS = sharlTajiriybe[tNom];               (* {t, p} juplar\:0131 *)\npS = dataS[[All, 2]];\nPrint[\"Keste 3. Izoxora k\:00f3lemi V = \", nf[vIzo, 1], \" L\"];\nkesteKorset[{\"t, \:00b0C\", \"T, K\", \"p, kPa\", \"p/T, kPa/K\"},\n Transpose[{tNom, tNom + T0, pS, pS/(tNom + T0)}], {1, 2, 3, 5}]", "Input"],
+
+Cell["fitS = LinearModelFit[dataS, x, x];         (* p = a + b t = p0 (1 + \:03b2 t) *)\n{aS, bS} = fitS[\"BestFitParameters\"];\n{saS, sbS} = fitS[\"ParameterErrors\"];\n{t0S, st0S} = absolyutNol[fitS];\ntsS = tSt[Length[dataS]];\nbeta = bS/aS; sBeta = tsS Abs[beta] Sqrt[(sbS/bS)^2 + (saS/aS)^2];\n\nPrint[\"Approksimaciya p = a + b t:  a = p0 = \", nf[aS, 3], \" \:00b1 \", nf[tsS saS, 3],\n  \" kPa  (teoriya: \", nf[nu R T0/vIzo, 3], \" kPa),   b = \", nf[bS, 5], \" \:00b1 \", nf[tsS sbS, 5], \" kPa/\:00b0C\"];\nPrint[\"Bas\:0131mn\:0131\:0144 termiyal\:0131q koefficienti \:03b2 = b/a = (\", nf[1000 beta, 4], \" \:00b1 \", nf[1000 sBeta, 4],\n  \")\:00b710\:207b\:00b3 K\:207b\:00b9   (teoriya: \", nf[1000/T0, 4], \"\:00b710\:207b\:00b3 K\:207b\:00b9)\"];\nPrint[Style[\"ABSOLYUT NOL:  t\:2080 = \:2013a/b = \" <> nf[t0S, 2] <> \" \:00b1 \" <> nf[tsS st0S, 2] <> \" \:00b0C   (P = 0,95)\", Bold]];\n\nkor[ekstrapolyaciyaGrafigi[dataS, fitS, {t0S, st0S}, tsS, \"p, kPa\", Darker[Green],\n  \"Sharl n\:0131zam\:0131 (V = \" <> nf[vIzo, 1] <> \" L)\"], \"3_Sharl.png\"]", "Input"],
+
+Cell["6. Absolyut nol temperaturas\:0131 (juwmaqlawsh\:0131 baha)", "Section"],
+
+Cell["Eki t\:00e1jiriybe n\:00e1tiyjeleri salmaql\:0131 ortasha arqal\:0131 biriktiriledi: salmaq w\:1d62 = 1/\:03c3\:1d62\:00b2.", "Text"],
+
+Cell["salmaq = {1/st0G^2, 1/st0S^2};\nt0Ort = salmaq.{t0G, t0S}/Total[salmaq];\nst0Ort = 1/Sqrt[Total[salmaq]];\nkor[Grid[{\n   Style[#, Bold] & /@ {\"Us\:0131l\", \"t\:2080, \:00b0C\", \"\:0394t\:2080 (P = 0,95), \:00b0C\"},\n   {\"Gey-Lyussak t\:00e1jiriybesi (p = const)\", nf[t0G, 2], nf[tsG st0G, 2]},\n   {\"Sharl t\:00e1jiriybesi (V = const)\", nf[t0S, 2], nf[tsS st0S, 2]},\n   {Style[\"Salmaql\:0131 ortasha\", Bold], Style[nf[t0Ort, 2], Bold], nf[tsG st0Ort, 2]},\n   {\"Keste m\:00e1nisi\", \"-273.15\", \"\:2014\"}},\n  Frame -> All, Alignment -> Center, Background -> {None, {LightBlue}}, Spacings -> {2, 0.8}]]\nPrint[\"Keste m\:00e1nisinen aw\:0131tq\:0131w: \", nf[Abs[t0Ort + T0], 2], \" \:00b0C  (\", nf[100 Abs[t0Ort + T0]/T0, 2], \" %)\"];", "Input"],
+
+Cell["7. \:00d3lshew aral\:0131\:01f5\:0131n\:0131\:0144 t\:00e1siri: Monte-Karlo tallaw\:0131", "Section"],
+
+Cell["Gey-Lyussak t\:00e1jiriybesin h\:00e1r q\:0131yl\:0131 temperatura aral\:0131qlar\:0131nda k\:00f3p ret qaytalap, t\:2080 bahalar\:0131n\:0131\:0144 b\:00f3listiriwin d\:00fazemiz. \:00d3lshew aral\:0131\:01f5\:0131 ne\:01f5url\:0131m ke\:0144 bolsa, ekstrapolyaciya \:00abiyini\:00bb q\:0131sqarad\:0131 h\:00e1m absolyut nol d\:00e1llirek an\:0131qlanad\:0131.", "Text"],
+
+Cell["nTak = 1000;   (* t\:00e1kirarlawlar san\:0131 *)\nsizikliKoef[d_] := Module[{xs = d[[All, 1]], ys = d[[All, 2]], b},\n   b = Covariance[xs, ys]/Variance[xs]; {Mean[ys] - b Mean[xs], b}];\nmcT0[tList_, n_] := Table[With[{ab = sizikliKoef[glTajiriybe[tList]]}, -ab[[1]]/ab[[2]]], {n}];\n\naraliqlar = {{0, 30}, {0, 100}, {0, 300}};\nmcNatiyje = Table[mcT0[Subdivide[N[ar[[1]]], N[ar[[2]]], 10], nTak], {ar, araliqlar}];\nlegMC = MapThread[ToString[#1[[1]]] <> \"\:2026\" <> ToString[#1[[2]]] <> \" \:00b0C:  \:27e8t\:2080\:27e9 = \" <> nf[Mean[#2], 1] <>\n     \",  \:03c3 = \" <> nf[StandardDeviation[#2], 1] <> \" \:00b0C\" &, {araliqlar, mcNatiyje}];\nScan[Print, legMC];\n\nkor[Histogram[mcNatiyje, {-305, -240, 1},\n  ChartStyle -> {Directive[Opacity[0.5], Orange], Directive[Opacity[0.5], Red], Directive[Opacity[0.5], Purple]},\n  ChartLegends -> Placed[legMC, {0.78, 0.8}],\n  GridLines -> {{{-T0, Directive[Black, Dashed, Thick]}}, Automatic}, GridLinesStyle -> LightGray,\n  Frame -> True, FrameLabel -> {\"t\:2080, \:00b0C\", \"T\:00e1jiriybeler san\:0131\"},\n  PlotLabel -> \"Absolyut nol bahalar\:0131n\:0131\:0144 b\:00f3listiriwi (punktir \:2013 \:2013273,15 \:00b0C)\",\n  ImageSize -> 650, BaseStyle -> {FontSize -> 11}], \"6_Monte_Karlo_absolyut_nol.png\"]", "Input"],
+
+Cell["8. Izoprocessler h\:00e1r q\:0131yl\:0131 koordinatalarda", "Section"],
+
+Cell["Hal noqat\:0131 (V, p, T) process parametri s arqal\:0131 beriledi: izoterma ush\:0131n s = V, izobara h\:00e1m izoxora ush\:0131n s = T. Us\:0131 noqatt\:0131 p\:2013V, p\:2013T h\:00e1m V\:2013T tegisliklerine proekciyalap, h\:00e1r bir izoprocessti\:0144 \:00fash koordinatada\:01f5\:0131 k\:00f3rinisin alam\:0131z. Re\:0144ler: izotermalar \:2013 k\:00f3k, izobaralar \:2013 q\:0131z\:0131l, izoxoralar \:2013 jas\:0131l.", "Text"],
+
+Cell["izoterma[n_, temp_][s_] := {s, n R temp/s, temp};   (* s = V, L *)\nizobara[n_, p_][s_] := {n R s/p, p, s};             (* s = T, K *)\nizoxora[n_, vol_][s_] := {vol, n R s/vol, s};       (* s = T, K *)\n\nproj = <|\"pV\" -> ({#[[1]], #[[2]]} &), \"pT\" -> ({#[[3]], #[[2]]} &), \"VT\" -> ({#[[3]], #[[1]]} &)|>;\noqAtlari = <|\"pV\" -> {\"V, L\", \"p, kPa\"}, \"pT\" -> {\"T, K\", \"p, kPa\"}, \"VT\" -> {\"T, K\", \"V, L\"}|>;\nVmax = 3.; Tmax = 550.; pmax = 300.;\nshekler = <|\"pV\" -> {{0, Vmax}, {0, pmax}}, \"pT\" -> {{0, Tmax}, {0, pmax}}, \"VT\" -> {{0, Tmax}, {0, Vmax}}|>;\n\ntoparGrafik[f_, vals_, {s1_, s2_}, pl_, renler_, leg_] := ParametricPlot[\n   Evaluate[Table[proj[pl][f[nu, val][s]], {val, vals}]], {s, s1, s2},\n   PlotRange -> shekler[pl], PlotStyle -> (Directive[Thickness[0.008], #] & /@ renler),\n   Frame -> True, FrameLabel -> oqAtlari[pl], AspectRatio -> 0.85, PlotPoints -> 60,\n   GridLines -> Automatic, GridLinesStyle -> LightGray, ImageSize -> 250, PlotLegends -> leg];\n\nrenT = Table[Blend[{Lighter[Blue, 0.6], Darker[Blue, 0.3]}, i/3], {i, 0, 3}];\nrenP = Table[Blend[{Lighter[Red, 0.6], Darker[Red, 0.3]}, i/3], {i, 0, 3}];\nrenV = Table[Blend[{Lighter[Green, 0.5], Darker[Green, 0.5]}, i/3], {i, 0, 3}];\nTvals = {200, 300, 400, 500}; pvals = {50, 100, 150, 200}; Vvals = {0.5, 1.0, 1.5, 2.0};\nqatarlar = {\n   {\"Izotermalar (T = const)\", izoterma, Tvals, {0.25, Vmax}, renT, (\"T = \" <> ToString[#] <> \" K\") & /@ Tvals},\n   {\"Izobaralar (p = const)\", izobara, pvals, {0.5, Tmax}, renP, (\"p = \" <> ToString[#] <> \" kPa\") & /@ pvals},\n   {\"Izoxoralar (V = const)\", izoxora, Vvals, {0.5, Tmax}, renV, (\"V = \" <> nf[#, 1] <> \" L\") & /@ Vvals}};\n\nkor[Grid[Prepend[\n    Table[Prepend[\n      Table[toparGrafik[q[[2]], q[[3]], q[[4]], pl, q[[5]], If[pl === \"VT\", q[[6]], None]], {pl, {\"pV\", \"pT\", \"VT\"}}],\n      Rotate[Style[q[[1]], Bold, 13, q[[5, 4]]], Pi/2]], {q, qatarlar}],\n    Style[#, Bold, 13] & /@ {\"\", \"p\:2013V koordinatalar\:0131\", \"p\:2013T koordinatalar\:0131\", \"V\:2013T koordinatalar\:0131\"}],\n   Spacings -> {1, 1.5}], \"4_Izoprocessler_koordinatalarda.png\"]", "Input"],
+
+Cell["9. Ideal gazd\:0131\:0144 p\:2013V\:2013T hal betligi", "Section"],
+
+Cell["Ideal gazd\:0131\:0144 barl\:0131q tep-te\:0144 hallar\:0131 p = \:03bdRT/V betligin payda etedi. Izoprocessler \:2013 bul betlikti\:0144 koordinata tegislikleri menen kesilisiw s\:0131z\:0131qlar\:0131.", "Text"],
+
+Cell["hal3D = Plot3D[nu R temp/vol, {vol, 0.3, 3}, {temp, 50, 500},\n   MeshFunctions -> {#2 &, #3 &, #1 &},\n   Mesh -> {Range[100, 500, 100], Range[50, 300, 50], Range[0.5, 3, 0.5]},\n   MeshStyle -> {Directive[Thick, Blue], Directive[Thick, Red], Directive[Thick, Darker[Green]]},\n   PlotRange -> {0, pmax}, ClippingStyle -> None, PlotPoints -> 50,\n   PlotStyle -> Directive[Opacity[0.65], LightYellow], Lighting -> \"Neutral\",\n   AxesLabel -> {\"V, L\", \"T, K\", \"p, kPa\"}, BoxRatios -> {1, 1, 0.8},\n   ViewPoint -> {2.2, -2.4, 1.6}, ImageSize -> 520,\n   PlotLabel -> Column[{Style[\"Ideal gazd\:0131\:0144 p\:2013V\:2013T hal betligi\", Bold, 13],\n      \"k\:00f3k \:2013 izotermalar, q\:0131z\:0131l \:2013 izobaralar, jas\:0131l \:2013 izoxoralar\"}, Alignment -> Center]];\nkor[hal3D, \"5_Hal_betligi_3D.png\"]", "Input"],
+
+Cell["10. Interaktiv model", "Section"],
+
+Cell["Processti sayla\:0144 h\:00e1m parametrlerdi \:00f3zgerti\:0144. Hal noqat\:0131 \:00fash diagrammada bir waq\:0131tta qoz\:01f5alad\:0131; p\:2013V diagrammada gazd\:0131\:0144 atqar\:01f5an jum\:0131s\:0131 (iymeklik ast\:0131nda\:01f5\:0131 maydan) boyalad\:0131: izotermiyal\:0131q processte A = \:03bdRT ln(V\:2082/V\:2081), izobaral\:0131q processte A = p(V\:2082 \:2013 V\:2081), izoxoral\:0131q processte A = 0.", "Text"],
+
+Cell["If[$FrontEnd === Null,\n Print[\"Interaktiv model tek Mathematica notebook ortal\:0131\:01f5\:0131nda isleydi.\"],\n Manipulate[\n  Module[{f, s1, s2, sc, st, st1, A, poly, ren},\n   {f, s1, s2} = Switch[proc,\n     1, {izoterma[n, Tc], 0.5, 2.5},\n     2, {izobara[n, pc], 100., 500.},\n     3, {izoxora[n, vc], 100., 500.}];\n   ren = {Blue, Red, Darker[Green]}[[proc]];\n   sc = s1 + u (s2 - s1);\n   st = f[sc]; st1 = f[s1];\n   A = Switch[proc, 1, n R Tc Log[sc/s1], 2, pc (st[[1]] - st1[[1]]), 3, 0.];\n   poly = Switch[proc,\n     1, If[u > 0.001, Polygon[Join[{{s1, 0}}, Table[{v, n R Tc/v}, {v, s1, sc, (sc - s1)/40}], {{sc, 0}}]], {}],\n     2, If[u > 0.001, Rectangle[{st1[[1]], 0}, {st[[1]], pc}], {}],\n     3, {}];\n   Column[{\n     Row[Table[\n       Show[\n        ParametricPlot[Evaluate[proj[pl][f[s]]], {s, s1, s2},\n         PlotStyle -> Directive[Thickness[0.009], ren], PlotRange -> shekler[pl],\n         Frame -> True, FrameLabel -> oqAtlari[pl], AspectRatio -> 0.85,\n         GridLines -> Automatic, GridLinesStyle -> LightGray, ImageSize -> 270],\n        Graphics[{If[pl === \"pV\", {Opacity[0.25], ren, poly}, {}],\n          Red, PointSize[0.04], Point[proj[pl][st]]}]],\n       {pl, {\"pV\", \"pT\", \"VT\"}}], \"  \"],\n     Style[Row[{\"Hal noqat\:0131:   V = \", nf[st[[1]], 3], \" L,   p = \", nf[st[[2]], 2], \" kPa,   T = \",\n        nf[st[[3]], 1], \" K  (t = \", nf[st[[3]] - T0, 1], \" \:00b0C)\"}], 13],\n     Style[Row[{\"pV/(\:03bdT) = \", nf[st[[1]] st[[2]]/(n st[[3]]), 4], \" J/(mol\:00b7K) = R;      \",\n        \"Gazd\:0131\:0144 atqar\:01f5an jum\:0131s\:0131 1\:21922:   A = \", nf[A, 2], \" J\"}], 13, Bold]}, Alignment -> Center]],\n  {{proc, 1, \"Process\"}, {1 -> \"Izotermiyal\:0131q (T = const)\", 2 -> \"Izobaral\:0131q (p = const)\",\n    3 -> \"Izoxoral\:0131q (V = const)\"}, ControlType -> SetterBar},\n  {{n, 0.04, \"\:03bd, mol\"}, 0.01, 0.1, 0.001, Appearance -> \"Labeled\"},\n  {{Tc, 300., \"T, K (izoterma)\"}, 100., 500., Appearance -> \"Labeled\"},\n  {{pc, 120., \"p, kPa (izobara)\"}, 20., 300., Appearance -> \"Labeled\"},\n  {{vc, 1.2, \"V, L (izoxora)\"}, 0.3, 3., Appearance -> \"Labeled\"},\n  {{u, 0.5, \"Process bar\:0131s\:0131\"}, 0., 1., Appearance -> \"Labeled\"},\n  TrackedSymbols :> {proc, n, Tc, pc, vc, u}, SaveDefinitions -> True]]", "Input"],
+
+Cell["11. Juwmaqlar", "Section"],
+
+Cell["Print[Style[\"JUWMAQLAR (variant \" <> ToString[variant] <> \")\", Bold, 14]];\nPrint[\"1) Izotermiyal\:0131q processte pV = const or\:0131nlanad\:0131: pV shash\:0131raw\:0131 \", nf[100 pvSig/pvOrt, 2],\n  \" %; lg p \:2013 lg V q\:0131yal\:0131\:01f5\:0131 k = \", nf[kL, 3], \" \:2248 \:20131.\"];\nPrint[\"2) T\:00e1jiriybeden universal gaz turaql\:0131s\:0131 R = \", nf[Rtaj, 3], \" \:00b1 \", nf[sRtaj, 3], \" J/(mol\:00b7K).\"];\nPrint[\"3) Termiyal\:0131q koefficientler: \:03b1 = \", nf[1000 alfa, 4], \"\:00b710\:207b\:00b3 K\:207b\:00b9,  \:03b2 = \", nf[1000 beta, 4],\n  \"\:00b710\:207b\:00b3 K\:207b\:00b9  (teoriya \", nf[1000/T0, 4], \"\:00b710\:207b\:00b3 K\:207b\:00b9).\"];\nPrint[\"4) Absolyut nol: t\:2080 = \", nf[t0Ort, 1], \" \:00b1 \", nf[tsG st0Ort, 1], \" \:00b0C  (keste m\:00e1nisi \:2013273,15 \:00b0C).\"];\nPrint[\"5) Temperatura aral\:0131\:01f5\:0131 ke\:0144eygen say\:0131n t\:2080 bahas\:0131n\:0131\:0144 shash\:0131raw\:0131 kemeyedi (Monte-Karlo tallaw\:0131).\"];", "Input"],
+
+Cell["\:00d3z betinshe or\:0131nlaw ush\:0131n taps\:0131rmalar", "Section"],
+
+Cell["\:00d3z variant\:0131\:0144\:0131z ush\:0131n \:00fash t\:00e1jiriybeni or\:0131nla\:0144, \:00f3lshew kestelerin h\:00e1m grafiklerdi esabatqa kirgizi\:0144.", "ItemNumbered"],
+
+Cell["Boyl\:2013Mariott t\:00e1jiriybesi boy\:0131nsha universal gaz turaql\:0131s\:0131 R di an\:0131qla\:0144 h\:00e1m on\:0131 keste m\:00e1nisi menen sal\:0131st\:0131r\:0131\:0144.", "ItemNumbered"],
+
+Cell["\:03b1 h\:00e1m \:03b2 termiyal\:0131q koefficientlerin an\:0131qla\:0144, 1/273,15 K\:207b\:00b9 menen sal\:0131st\:0131r\:0131\:0144.", "ItemNumbered"],
+
+Cell["qateP, qateV, qateT q\:00e1teliklerin 2\:20135 ese \:00falkeytip, absolyut nol bahas\:0131n\:0131\:0144 q\:00e1teligi qalay \:00f3zgeretu\:01f5\:0131n\:0131n izertle\:0144.", "ItemNumbered"],
+
+Cell["Temperatura aral\:0131\:01f5\:0131n 0\:202650 \:00b0C h\:00e1m 0\:2026300 \:00b0C etip \:00f3zgerti\:0144 (tNom dizimi). N\:00e1tiyjelerdi Monte-Karlo grafigi menen sal\:0131st\:0131r\:0131p t\:00fasindiri\:0144.", "ItemNumbered"],
+
+Cell["Interaktiv modelde \:03bd n\:0131 eki ese \:00falkeytkende izotermalar, izobaralar h\:00e1m izoxoralar qalay \:00f3zgeretu\:01f5\:0131n\:0131n t\:00fasindiri\:0144.", "ItemNumbered"],
+
+Cell["Izotermiyal\:0131q h\:00e1m izobaral\:0131q processlerde V\:2081 = 0,5 L den V\:2082 = 2,5 L ge shekem ke\:0144eygende gazd\:0131\:0144 atqar\:01f5an jum\:0131s\:0131n analitikal\:0131q esapla\:0144 h\:00e1m interaktiv modeldegi m\:00e1nis penen sal\:0131st\:0131r\:0131\:0144.", "ItemNumbered"],
+
+Cell["Qada\:01f5alaw sorawlar\:0131", "Section"],
+
+Cell["Qanday processler izoprocessler dep atalad\:0131? Olard\:0131 sanap \:00f3ti\:0144.", "ItemNumbered"],
+
+Cell["Boyl\:2013Mariott, Gey-Lyussak h\:00e1m Sharl n\:0131zamlar\:0131n jaz\:0131\:0144. Olar qanday sh\:00e1rtlerde or\:0131nlanad\:0131?", "ItemNumbered"],
+
+Cell["Nege p(1/V) \:01f5\:00e1rezliligi tuwr\:0131 s\:0131z\:0131q bolad\:0131? On\:0131\:0144 q\:0131yal\:0131\:01f5\:0131 neni a\:0144latad\:0131?", "ItemNumbered"],
+
+Cell["H\:00e1r q\:0131yl\:0131 temperaturalarda\:01f5\:0131 izotermalar p\:2013V diagrammada qalay jaylasad\:0131? Nege?", "ItemNumbered"],
+
+Cell["V\:2013T diagrammada\:01f5\:0131 izobaran\:0131\:0144 q\:0131yal\:0131\:01f5\:0131 bas\:0131m\:01f5a qalay baylan\:0131sl\:0131?", "ItemNumbered"],
+
+Cell["Absolyut nol degen ne? On\:0131 ekstrapolyaciya arqal\:0131 an\:0131qlawd\:0131\:0144 m\:00e1nisi nede?", "ItemNumbered"],
+
+Cell["Nege temperatura aral\:0131\:01f5\:0131 ke\:0144eygende t\:2080 bahas\:0131n\:0131\:0144 q\:00e1teligi kemeyedi?", "ItemNumbered"],
+
+Cell["Haq\:0131yq\:0131y gazlar t\:00f3men temperaturalarda ideal gaz n\:0131zamlar\:0131nan nege aw\:0131tq\:0131yd\:0131? Absolyut nolge shekem \:00f3lshew j\:00fargiziw m\:00famkin be?", "ItemNumbered"],
+
+Cell["lg p \:2013 lg V koordinatalar\:0131nda\:01f5\:0131 izoterman\:0131\:0144 q\:0131yal\:0131\:01f5\:0131 nege te\:0144?", "ItemNumbered"],
+
+Cell["Izotermiyal\:0131q, izobaral\:0131q h\:00e1m izoxoral\:0131q processlerde gaz qanday jum\:0131s atqarad\:0131? Olard\:0131 p\:2013V diagrammada k\:00f3rseti\:0144.", "ItemNumbered"]
+},
+WindowSize->{1150, 850},
+WindowMargins->{{Automatic, 40}, {Automatic, 20}},
+StyleDefinitions->"Default.nb"
+]

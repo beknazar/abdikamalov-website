@@ -1,0 +1,559 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["Mexanika boy\:0131nsha kompyuterlik praktikum", "Title"],
+
+Cell["12-jum\:0131s. Terbelislerdi qos\:0131w. Baylan\:0131sqan mayatnikler", "Subtitle"],
+
+Cell["Bir ba\:01f5\:0131tta\:01f5\:0131 terbelislerdi qos\:0131w (biyeniyalar) h\:00e1m \:00f3z-ara perpendikulyar terbelislerdi qos\:0131w (Lissaju figuralar\:0131); eki baylan\:0131sqan mayatnik sistemas\:0131nda\:01f5\:0131 normal modalar h\:00e1m energiyan\:0131\:0144 aw\:0131s\:0131w\:0131 (perekachkas\:0131).", "Text"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+
+Cell["Bir ba\:01f5\:0131tta\:01f5\:0131 garmonikal\:0131q terbelislerdi qos\:0131wd\:0131 \:00fayreniw, biyeniya (soqq\:0131) qub\:0131l\:0131s\:0131n modellestiriw h\:00e1m on\:0131\:0144 d\:00e1wirin \:00f3lshew.", "Item"],
+
+Cell["\:00d3z-ara perpendikulyar terbelislerdi qos\:0131w n\:00e1tiyjesinde payda bolatu\:01f5\:0131n Lissaju figuralar\:0131n izertlew h\:00e1m olar boy\:0131nsha jiyilikler qatnas\:0131n an\:0131qlaw.", "Item"],
+
+Cell["Eki baylan\:0131sqan mayatnik sistemas\:0131n\:0131\:0144 normal modalar\:0131n h\:00e1m normal jiyiliklerin tab\:0131w, mayatnikler aras\:0131nda energiyan\:0131\:0144 aw\:0131s\:0131w\:0131n izertlew.", "Item"],
+
+Cell["Q\:0131sqasha teoriyal\:0131q ma\:01f5l\:0131wmatlar", "Section"],
+
+Cell["1. Bir ba\:01f5\:0131tta\:01f5\:0131 terbelislerdi qos\:0131w. Biyeniyalar", "Subsection"],
+
+Cell["Bir tuwr\:0131 s\:0131z\:0131q boylap ba\:01f5\:0131tlan\:01f5an eki garmonikal\:0131q terbelis berilgen bols\:0131n:", "Text"],
+
+Cell["x\:2081 = A\:2081 cos(\:03c9\:2081t + \:03c6\:2081),    x\:2082 = A\:2082 cos(\:03c9\:2082t + \:03c6\:2082).", "DisplayFormula"],
+
+Cell["Eger \:03c9\:2081 = \:03c9\:2082 = \:03c9 bolsa, qos\:0131nd\:0131 terbelis te sol jiyilikli garmonikal\:0131q terbelis bolad\:0131. On\:0131\:0144 amplitudas\:0131 vektorl\:0131q diagramma j\:00e1rdeminde tab\:0131lad\:0131:", "Text"],
+
+Cell["A\:00b2 = A\:2081\:00b2 + A\:2082\:00b2 + 2A\:2081A\:2082 cos(\:03c6\:2082 \:2212 \:03c6\:2081).", "DisplayFormula"],
+
+Cell["Eger jiyilikler bir-birine jaq\:0131n bolsa (|\:03c9\:2082 \:2212 \:03c9\:2081| \:226a \:03c9\:2081) h\:00e1m A\:2081 = A\:2082 = A, \:03c6\:2081 = \:03c6\:2082 = 0 bolsa, qos\:0131nd\:0131 terbelis t\:00f3mendegishe jaz\:0131lad\:0131:", "Text"],
+
+Cell["x = 2A cos(\:0394\:03c9\:00b7t/2)\:00b7cos(\:03a9\:00b7t),    \:0394\:03c9 = \:03c9\:2082 \:2212 \:03c9\:2081,    \:03a9 = (\:03c9\:2081 + \:03c9\:2082)/2.", "DisplayFormula"],
+
+Cell["Bul - amplitudas\:0131 2A|cos(\:0394\:03c9\:00b7t/2)| n\:0131zam\:0131 boy\:0131nsha \:00e1ste \:00f3zgeretu\:01f5\:0131n, jiyiligi \:03a9 bol\:01f5an terbelis. Amplitudan\:0131\:0144 us\:0131nday d\:00e1wirli \:00f3zgeriwi BIYENIYA (soqq\:0131) dep atalad\:0131. Biyeniya d\:00e1wiri:", "Text"],
+
+Cell["T_b = 2\:03c0/|\:03c9\:2082 \:2212 \:03c9\:2081| = 1/|\:03bd\:2082 \:2212 \:03bd\:2081|.", "DisplayFormula"],
+
+Cell["Amplitudalar te\:0144 bolmasa, qos\:0131nd\:0131 terbelisti\:0144 amplitudas\:0131 A_max = A\:2081 + A\:2082 h\:00e1m A_min = |A\:2081 \:2212 A\:2082| aral\:0131\:01f5\:0131nda \:00f3zgeredi. Modulyaciya tere\:0144ligi m = (A_max \:2212 A_min)/(A_max + A_min) = A\:2082/A\:2081 (A\:2082 \:2264 A\:2081).", "Text"],
+
+Cell["2. \:00d3z-ara perpendikulyar terbelislerdi qos\:0131w. Lissaju figuralar\:0131", "Subsection"],
+
+Cell["Noqat bir waq\:0131tta x h\:00e1m y k\:00f3sherleri boylap terbelis jasas\:0131n:", "Text"],
+
+Cell["x = A cos(\:03c9_xt),    y = B cos(\:03c9_y t + \:03b4).", "DisplayFormula"],
+
+Cell["Eger \:03c9_x = \:03c9_y bolsa, noqatt\:0131\:0144 traektoriyas\:0131 ellips bolad\:0131:", "Text"],
+
+Cell["x\:00b2/A\:00b2 + y\:00b2/B\:00b2 \:2212 2xy\:00b7cos \:03b4/(AB) = sin\:00b2\:03b4.", "DisplayFormula"],
+
+Cell["\:03b4 = 0 yamasa \:03b4 = \:03c0 bol\:01f5anda ellips tuwr\:0131 s\:0131z\:0131qqa, \:03b4 = \:03c0/2 h\:00e1m A = B bol\:01f5anda she\:0144berge aylanad\:0131. Eger \:03c9_x/\:03c9_y = p/q racional san bolsa, traektoriya tuy\:0131q iymek s\:0131z\:0131q bolad\:0131 - on\:0131 LISSAJU FIGURAS\:00cd dep atayd\:0131. Figura t\:00e1repleri 2A h\:00e1m 2B bol\:01f5an tuwr\:0131 m\:00fayeshlik ishinde jatad\:0131. Eger figuran\:0131\:0144 vertikal t\:00e1repke tiyiw noqatlar\:0131n\:0131\:0144 san\:0131 n_v, gorizontal t\:00e1repke tiyiw noqatlar\:0131n\:0131\:0144 san\:0131 n_g bolsa, onda", "Text"],
+
+Cell["\:03c9_x/\:03c9_y = n_v/n_g.", "DisplayFormula"],
+
+Cell["Jiyilikler qatnas\:0131 racional san\:01f5a jaq\:0131n, biraq o\:01f5an te\:0144 bolmasa, figura \:00e1ste \:00f3zgeredi (aylanad\:0131), sebebi effektiv faza ay\:0131rmas\:0131 \:03b4_eff = (\:03c9_y \:2212 \:03c9_x)t waq\:0131t boy\:0131nsha \:00e1ste \:00f3sedi.", "Text"],
+
+Cell["3. Baylan\:0131sqan mayatnikler. Normal modalar", "Subsection"],
+
+Cell["Massas\:0131 m h\:00e1m uz\:0131nl\:0131\:01f5\:0131 l bol\:01f5an eki birdey matematikal\:0131q mayatnik as\:0131l\:0131w noqat\:0131nan a qash\:0131ql\:0131qta qatt\:0131l\:0131\:01f5\:0131 k bol\:01f5an je\:0144il prujina menen baylan\:0131st\:0131r\:0131l\:01f5an. Kishi terbelisler ush\:0131n qoz\:01f5al\:0131s te\:0144lemeleri:", "Text"],
+
+Cell["\:03b8\:2081'' = \:2212\:03c9\:2080\:00b2\:03b8\:2081 \:2212 \:03ba(\:03b8\:2081 \:2212 \:03b8\:2082),    \:03b8\:2082'' = \:2212\:03c9\:2080\:00b2\:03b8\:2082 + \:03ba(\:03b8\:2081 \:2212 \:03b8\:2082),    \:03c9\:2080\:00b2 = g/l,  \:03ba = k a\:00b2/(m l\:00b2).", "DisplayFormula"],
+
+Cell["Ja\:0144a (normal) koordinatalar \:03be\:2081 = (\:03b8\:2081 + \:03b8\:2082)/2 h\:00e1m \:03be\:2082 = (\:03b8\:2081 \:2212 \:03b8\:2082)/2 kirgizilse, te\:0144lemeler bir-birinen \:01f5\:00e1rezsiz eki garmonikal\:0131q ossillyator\:01f5a b\:00f3linedi:", "Text"],
+
+Cell["\:03be\:2081'' + \:03c9\:2081\:00b2\:03be\:2081 = 0,  \:03c9\:2081 = \:03c9\:2080;        \:03be\:2082'' + \:03c9\:2082\:00b2\:03be\:2082 = 0,  \:03c9\:2082 = \:221a(\:03c9\:2080\:00b2 + 2\:03ba).", "DisplayFormula"],
+
+Cell["Birinshi normal modada (\:03be\:2082 = 0) mayatnikler birdey fazada terbeledi, prujina soz\:0131lmayd\:0131. Ekinshi normal modada (\:03be\:2081 = 0) mayatnikler qarama-qars\:0131 fazada terbeledi. Eger baslan\:01f5\:0131sh waq\:0131tta tek birinshi mayatnik aw\:0131tq\:0131l\:01f5an bolsa (\:03b8\:2081(0) = \:03b8\:2080, \:03b8\:2082(0) = 0, tezlikler nolge te\:0144), onda:", "Text"],
+
+Cell["\:03b8\:2081 = \:03b8\:2080 cos(\:0394\:03c9\:00b7t/2)\:00b7cos(\:03a9\:00b7t),    \:03b8\:2082 = \:03b8\:2080 sin(\:0394\:03c9\:00b7t/2)\:00b7sin(\:03a9\:00b7t),    \:0394\:03c9 = \:03c9\:2082 \:2212 \:03c9\:2081.", "DisplayFormula"],
+
+Cell["Demek, mayatnikler biyeniya rejiminde terbeledi h\:00e1m energiya d\:00e1wirli t\:00farde bir mayatnikten ekinshisine aw\:0131sad\:0131. Energiyan\:0131\:0144 tol\:0131q aw\:0131s\:0131w waqt\:0131 h\:00e1m energiya almas\:0131w d\:00e1wiri:", "Text"],
+
+Cell["\:03c4 = \:03c0/(\:03c9\:2082 \:2212 \:03c9\:2081),    T_E = 2\:03c0/(\:03c9\:2082 \:2212 \:03c9\:2081).", "DisplayFormula"],
+
+Cell["\:00c1lsiz baylan\:0131sta (\:03ba \:226a \:03c9\:2080\:00b2): \:03c9\:2082 \:2212 \:03c9\:2081 \:2248 \:03ba/\:03c9\:2080, sonl\:0131qtan \:03c4 \:2248 \:03c0\:03c9\:2080/\:03ba. H\:00e1r bir mayatnikti\:0144 energiyas\:0131 E_i = m l\:00b2(\:03b8_i')\:00b2/2 + m g l \:03b8_i\:00b2/2, prujina energiyas\:0131 U = k a\:00b2(\:03b8\:2081 \:2212 \:03b8\:2082)\:00b2/2.", "Text"],
+
+Cell["0. Baslan\:01f5\:0131sh sazlawlar", "Section"],
+
+Cell["Grafikler ush\:0131n ul\:0131wma sazlawlar h\:00e1m n\:00e1tiyjelerdi saqlaw ush\:0131n papka. Barl\:0131q grafikler fayl tur\:01f5an papka ishindegi \"natiyjeler\" papkas\:0131na PNG format\:0131nda saqlanad\:0131.", "Text"],
+
+Cell["ClearAll[\"Global`*\"];
+SetOptions[{Plot, ListPlot, ListLinePlot, ParametricPlot, LogPlot, ListLogPlot},
+  BaseStyle -> {FontFamily -> \"Arial\", FontSize -> 12}];
+(* N\:00e1tiyjeler papkas\:0131 *)
+baseDir = Which[
+   $InputFileName =!= \"\", DirectoryName[$InputFileName],
+   $FrontEnd =!= Null && StringQ[Quiet[NotebookDirectory[]]], Quiet[NotebookDirectory[]],
+   True, Directory[]];
+natiyjeDir = FileNameJoin[{baseDir, \"natiyjeler\"}];
+If[! DirectoryQ[natiyjeDir], CreateDirectory[natiyjeDir]];
+(* Grafikti PNG fayl\:01f5a saqlaw h\:00e1m qaytar\:0131w *)
+saqla[ati_String, gr_] := (Export[FileNameJoin[{natiyjeDir, ati <> \".png\"}], gr,
+     ImageResolution -> 120]; gr);
+Print[\"N\:00e1tiyjeler papkas\:0131: \", natiyjeDir];", "Input"],
+
+Cell["1-b\:00f3lim. Bir ba\:01f5\:0131tta\:01f5\:0131 terbelislerdi qos\:0131w. Biyeniyalar", "Section"],
+
+Cell["1.1. Jiyilikleri birdey terbelislerdi qos\:0131w", "Subsection"],
+
+Cell["Faza ay\:0131rmas\:0131 \:0394\:03c6 ti\:0144 h\:00e1r q\:0131yl\:0131 m\:00e1nisleri ush\:0131n qos\:0131nd\:0131 terbelisti\:0144 grafigin d\:00fazemiz h\:00e1m on\:0131\:0144 amplitudas\:0131n formula menen sal\:0131st\:0131ram\:0131z.", "Text"],
+
+Cell["A1 = 1.0; A2 = 0.7; w = 2 Pi;      (* amplitudalar h\:00e1m cikllik jiyilik, \[Nu] = 1 Hz *)
+ampTeor[dphi_] := Sqrt[A1^2 + A2^2 + 2 A1 A2 Cos[dphi]];
+fazalar = {0, Pi/3, 2 Pi/3, Pi};
+g11 = Grid[Partition[Table[
+     Plot[{A1 Cos[w t], A2 Cos[w t + dphi], A1 Cos[w t] + A2 Cos[w t + dphi]}, {t, 0, 2},
+      PlotStyle -> {Dashed, Dashed, Directive[Black, Thick]}, PlotRange -> {-1.9, 1.9},
+      PlotLegends -> If[dphi == 0, {\"x1\", \"x2\", \"x = x1 + x2\"}, None],
+      PlotLabel -> Row[{\"\[CapitalDelta]\[CurlyPhi] = \", dphi, \",  A = \", NumberForm[ampTeor[dphi], {4, 3}]}],
+      AxesLabel -> {\"t, s\", \"x\"}, ImageSize -> 330], {dphi, fazalar}], 2]];
+saqla[\"1_1_ten_jiyilikler\", g11]", "Input"],
+
+Cell["tab11 = Table[{dphi, ampTeor[dphi],
+    Max[Table[A1 Cos[w t] + A2 Cos[w t + dphi], {t, 0., 1., 0.0005}]]}, {dphi, fazalar}];
+Print[TableForm[tab11, TableHeadings -> {None, {\"\[CapitalDelta]\[CurlyPhi]\", \"A (formula)\", \"A (sanl\:0131)\"}}]];", "Input"],
+
+Cell["1.2. Biyeniyalar (soqq\:0131lar)", "Subsection"],
+
+Cell["Jiyilikleri \:03bd\:2081 = 5 Hz h\:00e1m \:03bd\:2082 = 5,5 Hz bol\:01f5an, amplitudalar\:0131 birdey terbelislerdi qosam\:0131z. Teoriyal\:0131q oram \:00b12A|cos(\:0394\:03c9\:00b7t/2)| q\:0131z\:0131l \:00fazik s\:0131z\:0131q penen k\:00f3rsetilgen.", "Text"],
+
+Cell["Ab = 1.0; nu1 = 5.0; nu2 = 5.5;
+w1b = 2 Pi nu1; w2b = 2 Pi nu2;
+xb[t_] := Ab Cos[w1b t] + Ab Cos[w2b t];
+oram[t_] := 2 Ab Abs[Cos[(w2b - w1b) t/2]];
+TbTeor = 2 Pi/Abs[w2b - w1b];
+g12 = Plot[{xb[t], oram[t], -oram[t]}, {t, 0, 6}, PlotPoints -> 600,
+   PlotStyle -> {Directive[Blue, Thin], Directive[Red, Dashed], Directive[Red, Dashed]},
+   AxesLabel -> {\"t, s\", \"x\"}, ImageSize -> 650,
+   PlotLabel -> Row[{\"Biyeniyalar: \[Nu]1 = \", nu1, \" Hz,  \[Nu]2 = \", nu2, \" Hz,  T_b = \", TbTeor, \" s\"}]];
+saqla[\"1_2_biyeniya\", g12]", "Input"],
+
+Cell["Biyeniya d\:00e1wirin sanl\:0131 \:00f3lshew: |x(t)| funkciyas\:0131n\:0131\:0144 lokal maksimumlar\:0131 oramd\:0131 beredi, oramn\:0131\:0144 qo\:0144s\:0131las maksimumlar\:0131 aras\:0131nda\:01f5\:0131 ortasha waq\:0131t - biyeniya d\:00e1wiri.", "Text"],
+
+Cell["dt = 0.001; tlist = Range[0., 20. - dt, dt]; xlist = xb[tlist];
+pk = FindPeaks[Abs[xlist]];                 (* |x| ti\:0144 lokal maksimumlar\:0131: {nomer, m\:00e1nis} *)
+tp = tlist[[pk[[All, 1]]]]; vp = pk[[All, 2]];
+em = Select[FindPeaks[vp], #[[2]] > 1.8 Ab &];      (* oramn\:0131\:0144 maksimumlar\:0131 *)
+tEnv = Mean /@ Split[tp[[em[[All, 1]]]], #2 - #1 < TbTeor/4 &];
+TbSanli = Mean[Differences[tEnv]];
+Print[\"T_b (teoriya) = \", TbTeor, \" s;   T_b (sanl\:0131) = \", TbSanli,
+  \" s;   sal\:0131st\:0131rmal\:0131 q\:00e1telik = \", 100 Abs[TbSanli - TbTeor]/TbTeor, \" %\"];", "Input"],
+
+Cell["1.3. Amplitudalar\:0131 te\:0144 emes terbelislerdi\:0144 biyeniyas\:0131", "Subsection"],
+
+Cell["A\:2081 \:2260 A\:2082 bol\:01f5anda oram A(t) = \:221a(A\:2081\:00b2 + A\:2082\:00b2 + 2A\:2081A\:2082 cos \:0394\:03c9 t) n\:0131zam\:0131 boy\:0131nsha \:00f3zgeredi h\:00e1m nolge shekem kemeymeydi.", "Text"],
+
+Cell["A2list = {1.0, 0.6, 0.3};
+oramA[a2_, t_] := Sqrt[1 + a2^2 + 2 a2 Cos[(w2b - w1b) t]];
+g13 = Column[Table[
+    Plot[{Cos[w1b t] + a2 Cos[w2b t], oramA[a2, t], -oramA[a2, t]}, {t, 0, 6}, PlotPoints -> 500,
+     PlotStyle -> {Directive[Blue, Thin], Directive[Red, Dashed], Directive[Red, Dashed]},
+     PlotRange -> {-2.1, 2.1}, AxesLabel -> {\"t, s\", \"x\"}, ImageSize -> 650,
+     PlotLabel -> Row[{\"A2/A1 = \", a2, \";   A_max = \", 1 + a2, \",  A_min = \", 1 - a2}]], {a2, A2list}]];
+saqla[\"1_3_modulyaciya_terenligi\", g13]", "Input"],
+
+Cell["Do[Module[{xl, pv, amax, amin},
+   xl = Cos[w1b tlist] + a2 Cos[w2b tlist];
+   pv = FindPeaks[Abs[xl]][[All, 2]]; amax = Max[pv]; amin = Min[pv];
+   Print[\"A2/A1 = \", a2, \":   m (teoriya) = \", a2, \",   m (sanl\:0131) = \", (amax - amin)/(amax + amin)]],
+  {a2, A2list}];", "Input"],
+
+Cell["1.4. Biyeniya signal\:0131n\:0131\:0144 spektri", "Subsection"],
+
+Cell["Fure t\:00farlendiriwi biyeniya signal\:0131n\:0131\:0144 eki jaq\:0131n jiyilikli garmonikal\:0131q terbelisten turatu\:01f5\:0131n\:0131n k\:00f3rsetedi.", "Text"],
+
+Cell["n = Length[xlist];
+spec = 2 Abs[Fourier[xlist, FourierParameters -> {-1, -1}]][[1 ;; Floor[n/2]]];
+freqs = (Range[Floor[n/2]] - 1)/(n dt);
+pks = Select[FindPeaks[spec], #[[2]] > 0.5 &];
+Print[\"Spektrdegi sh\:0131\:0144lar: \[Nu] = \", freqs[[pks[[All, 1]]]], \" Hz\"];
+g14 = ListLinePlot[Transpose[{freqs, spec}], PlotRange -> {{3, 8}, All},
+   AxesLabel -> {\"\[Nu], Hz\", \"Amplituda\"}, PlotLabel -> \"Biyeniya signal\:0131n\:0131\:0144 amplitudal\:0131q spektri\",
+   ImageSize -> 600];
+saqla[\"1_4_biyeniya_spektri\", g14]", "Input"],
+
+Cell["1.5. Interaktiv model: vektorl\:0131q diagramma", "Subsection"],
+
+Cell["H\:00e1r bir terbelis aylan\:0131wsh\:0131 vektor menen s\:00fawretlenedi; qos\:0131nd\:0131 vektord\:0131\:0144 x k\:00f3sherine proekciyas\:0131 qos\:0131nd\:0131 terbelisti beredi. Parametrlerdi \:00f3zgertip, biyeniyan\:0131\:0144 payda bol\:0131w\:0131n baqla\:0144.", "Text"],
+
+Cell["Manipulate[
+ Module[{z1, z2},
+  z1 = a1 Exp[I w1 tt]; z2 = a2 Exp[I (w2 tt + ph)];
+  GraphicsRow[{
+    Graphics[{LightGray, Circle[{0, 0}, a1 + a2], Blue, Thick, Arrow[{{0, 0}, ReIm[z1]}],
+      Red, Arrow[{ReIm[z1], ReIm[z1 + z2]}], Darker[Green], Arrow[{{0, 0}, ReIm[z1 + z2]}],
+      Black, Dashed, Line[{ReIm[z1 + z2], {Re[z1 + z2], 0}}]},
+     PlotRange -> 2.1, Axes -> True, PlotLabel -> \"Vektorl\:0131q diagramma\"],
+    Plot[a1 Cos[w1 t] + a2 Cos[w2 t + ph], {t, 0, 20}, PlotRange -> {-2.1, 2.1},
+     PlotPoints -> 300, AxesLabel -> {\"t\", \"x\"},
+     Epilog -> {Red, PointSize[0.02], Point[{tt, Re[z1 + z2]}]}]}, ImageSize -> 850]],
+ {{a1, 1, \"A1\"}, 0, 1, 0.05}, {{a2, 0.8, \"A2\"}, 0, 1, 0.05},
+ {{w1, 5, \"\[Omega]1\"}, 1, 10}, {{w2, 5.5, \"\[Omega]2\"}, 1, 10},
+ {{ph, 0, \"\[CapitalDelta]\[CurlyPhi]\"}, 0, 2 Pi},
+ {{tt, 0, \"t\"}, 0, 20, ControlType -> Animator, AnimationRate -> 1, AnimationRunning -> False}]", "Input"],
+
+Cell["2-b\:00f3lim. \:00d3z-ara perpendikulyar terbelislerdi qos\:0131w. Lissaju figuralar\:0131", "Section"],
+
+Cell["2.1. Jiyilikleri birdey perpendikulyar terbelisler: ellipsler", "Subsection"],
+
+Cell["Ae = 1.0; Be = 0.7;
+deltalar = {0, Pi/4, Pi/2, 3 Pi/4, Pi};
+g21 = GraphicsRow[Table[
+    ParametricPlot[{Ae Cos[t], Be Cos[t + d]}, {t, 0, 2 Pi}, PlotStyle -> Thick,
+     PlotRange -> {{-1.15, 1.15}, {-1.15, 1.15}}, Ticks -> None,
+     PlotLabel -> Row[{\"\[Delta] = \", d}], ImageSize -> 170], {d, deltalar}], ImageSize -> 900];
+saqla[\"2_1_ellipsler\", g21]", "Input"],
+
+Cell["Ellips te\:0144lemesin sanl\:0131 tekseriw: x\:00b2/A\:00b2 + y\:00b2/B\:00b2 \:2212 2xy cos \:03b4/(AB) \:2212 sin\:00b2\:03b4 shamas\:0131 nolge te\:0144 bol\:0131w\:0131 kerek.", "Text"],
+
+Cell["Do[Print[\"\[Delta] = \", d, \":   te\:0144lemeden max aw\:0131tq\:0131w = \",
+   Max[Abs[Table[With[{x = Ae Cos[t], y = Be Cos[t + d]},
+       x^2/Ae^2 + y^2/Be^2 - 2 x y Cos[d]/(Ae Be) - Sin[d]^2], {t, 0., 2 Pi, 0.01}]]]], {d, deltalar}];", "Input"],
+
+Cell["2.2. Lissaju figuralar\:0131n\:0131\:0144 kestesi", "Subsection"],
+
+Cell["x = cos(\:03c9_xt), y = cos(\:03c9_y t + \:03b4) terbelisleri ush\:0131n h\:00e1r q\:0131yl\:0131 jiyilikler qatnas\:0131 h\:00e1m faza ay\:0131rmalar\:0131.", "Text"],
+
+Cell["lis[p_, q_, d_] := ParametricPlot[{Cos[p t], Cos[q t + d]}, {t, 0, 2 Pi/GCD[p, q]},
+   PlotRange -> {{-1.1, 1.1}, {-1.1, 1.1}}, Axes -> False, Frame -> True, FrameTicks -> None,
+   PlotPoints -> 200, ImageSize -> 130];
+qatnaslar = {{1, 1}, {1, 2}, {1, 3}, {2, 3}, {3, 4}, {3, 5}};
+fazalar2 = {0, Pi/4, Pi/2};
+g22 = Grid[Prepend[
+    Table[Prepend[Table[lis[pq[[1]], pq[[2]], d], {d, fazalar2}],
+      Style[Row[{\"\[Omega]x:\[Omega]y = \", pq[[1]], \":\", pq[[2]]}], 12, Bold]], {pq, qatnaslar}],
+    Prepend[Style[Row[{\"\[Delta] = \", #}], 12, Bold] & /@ fazalar2, \"\"]],
+   Frame -> All, Alignment -> Center];
+saqla[\"2_2_lissaju_kestesi\", g22]", "Input"],
+
+Cell["2.3. Figura boy\:0131nsha jiyilikler qatnas\:0131n an\:0131qlaw", "Subsection"],
+
+Cell["Figuran\:0131\:0144 x = A (vertikal t\:00e1rep) h\:00e1m y = B (gorizontal t\:00e1rep) s\:0131z\:0131qlar\:0131na tiyiw noqatlar\:0131n tabam\:0131z. Q\:0131z\:0131l noqatlar - vertikal t\:00e1repke, jas\:0131l noqatlar - gorizontal t\:00e1repke tiyiw noqatlar\:0131.", "Text"],
+
+Cell["tiyiwler[p_, q_, d_] := Module[{gc = GCD[p, q], vert, hor},
+   vert = Table[{1., Cos[q 2 Pi j/p + d]}, {j, 0, p/gc - 1}];     (* x = cos(p t) = 1 *)
+   hor = Table[{Cos[p (2 Pi j - d)/q], 1.}, {j, 0, q/gc - 1}];    (* y = cos(q t + d) = 1 *)
+   {DeleteDuplicates[N[vert], Norm[#1 - #2] < 10^-6 &],
+    DeleteDuplicates[N[hor], Norm[#1 - #2] < 10^-6 &]}];
+dT = Pi/5; juplar = {{1, 2}, {2, 3}, {3, 4}, {3, 5}};
+g23 = GraphicsRow[Table[Module[{p = pq[[1]], q = pq[[2]], v, h},
+     {v, h} = tiyiwler[p, q, dT];
+     Show[lis[p, q, dT],
+      Graphics[{Red, Line[{{1, -1.1}, {1, 1.1}}], PointSize[0.04], Point[v],
+        Darker[Green], Line[{{-1.1, 1}, {1.1, 1}}], Point[h]}],
+      PlotLabel -> Row[{\"n_v = \", Length[v], \", n_g = \", Length[h]}], ImageSize -> 220]],
+    {pq, juplar}], ImageSize -> 950];
+saqla[\"2_3_tiyiw_noqatlari\", g23]", "Input"],
+
+Cell["Print[TableForm[Table[With[{r = tiyiwler[pq[[1]], pq[[2]], dT]},
+    {Row[pq, \":\"], Length[r[[1]]], Length[r[[2]]], Length[r[[1]]]/Length[r[[2]]], pq[[1]]/pq[[2]]}],
+   {pq, juplar}],
+  TableHeadings -> {None, {\"\[Omega]x:\[Omega]y\", \"n_v\", \"n_g\", \"n_v/n_g\", \"\[Omega]x/\[Omega]y\"}}]];", "Input"],
+
+Cell["2.4. Jiyilikleri jaq\:0131n perpendikulyar terbelisler", "Subsection"],
+
+Cell["\:03c9_x = 1, \:03c9_y = 1,02 bol\:01f5anda figura ellipsten tuwr\:0131 s\:0131z\:0131qqa h\:00e1m qaytadan ellipske \:00e1ste \:00f3zgeredi. Tol\:0131q \:00f3zgeriw d\:00e1wiri 2\:03c0/|\:03c9_y \:2212 \:03c9_x|.", "Text"],
+
+Cell["wx = 1.0; wy = 1.02; Taste = 2 Pi/Abs[wy - wx];
+Print[\"Figuran\:0131\:0144 tol\:0131q \:00f3zgeriw d\:00e1wiri: T = \", Taste];
+g24 = GraphicsRow[Table[
+    ParametricPlot[{Cos[wx t], Cos[wy t]}, {t, t0, t0 + 2 Pi}, PlotStyle -> Thick,
+     PlotRange -> {{-1.1, 1.1}, {-1.1, 1.1}}, Ticks -> None, ImageSize -> 150,
+     PlotLabel -> Row[{\"t0 = \", Round[t0], \"\\n\[Delta] \[TildeTilde] \", NumberForm[(wy - wx) t0/Pi, {3, 2}], \"\[Pi]\"}]],
+    {t0, Range[0, 5] Taste/8}], ImageSize -> 950];
+saqla[\"2_4_jaqin_jiyilikler\", g24]", "Input"],
+
+Cell["2.5. Interaktiv model: Lissaju figuralar\:0131", "Subsection"],
+
+Cell["Manipulate[
+ ParametricPlot[{Cos[p t], Cos[q t + d]}, {t, 0, tt}, PlotRange -> {{-1.1, 1.1}, {-1.1, 1.1}},
+  PlotPoints -> 300, ImageSize -> 400,
+  Epilog -> {Red, PointSize[0.03], Point[{Cos[p tt], Cos[q tt + d]}]},
+  PlotLabel -> Row[{\"\[Omega]x:\[Omega]y = \", p, \":\", q, \",   \[Delta] = \", NumberForm[d/Pi, 3], \"\[Pi]\"}]],
+ {{p, 1, \"\[Omega]x\"}, 1, 6, 1}, {{q, 2, \"\[Omega]y\"}, 1, 6, 1}, {{d, Pi/4, \"\[Delta]\"}, 0, 2 Pi},
+ {{tt, 2 Pi, \"t\"}, 0.01, 2 Pi, ControlType -> Animator, AnimationRunning -> False}]", "Input"],
+
+Cell["3-b\:00f3lim. Baylan\:0131sqan mayatnikler. Normal modalar h\:00e1m energiyan\:0131\:0144 aw\:0131s\:0131w\:0131", "Section"],
+
+Cell["3.1. Sisteman\:0131\:0144 parametrleri h\:00e1m normal jiyilikler", "Subsection"],
+
+Cell["Normal jiyiliklerdi eki us\:0131l menen tabam\:0131z: analitikal\:0131q formula boy\:0131nsha h\:00e1m \:03b8'' = \:2212K\:00b7\:03b8 te\:0144lemesini\:0144 K matricas\:0131n\:0131\:0144 menshikli m\:00e1nisleri arqal\:0131.", "Text"],
+
+Cell["g0 = 9.81; m = 0.2; l = 0.5; a = 0.25; kp = 1.0;     (* SI birliklerinde *)
+w0 = Sqrt[g0/l];
+kappa[kk_] := kk a^2/(m l^2);
+omega1 = w0; omega2[kk_] := Sqrt[w0^2 + 2 kappa[kk]];
+tauTeor[kk_] := Pi/(omega2[kk] - omega1);
+Print[\"\[Omega]0 = \", w0, \" rad/s;   \[Kappa] = k a^2/(m l^2) = \", kappa[kp], \" 1/s^2\"];
+Print[\"Analitikal\:0131q: \[Omega]1 = \", omega1, \" rad/s;   \[Omega]2 = \", omega2[kp], \" rad/s\"];
+Kmat = {{w0^2 + kappa[kp], -kappa[kp]}, {-kappa[kp], w0^2 + kappa[kp]}};
+{lam, vec} = Eigensystem[Kmat];
+Print[\"Menshikli m\:00e1nisler arqal\:0131: \[Omega] = \", Sqrt[lam], \";   modalar (menshikli vektorlar): \", vec];
+Print[\"\[Tau] = \[Pi]/(\[Omega]2 - \[Omega]1) = \", tauTeor[kp], \" s;   T_E = \", 2 tauTeor[kp], \" s\"];", "Input"],
+
+Cell["Qoz\:01f5al\:0131s te\:0144lemelerin sanl\:0131 sheshiw funkciyas\:0131 (s\:0131z\:0131ql\:0131 h\:00e1m s\:0131z\:0131ql\:0131 emes modeller), energiyalar, nolden \:00f3tiwler boy\:0131nsha jiyilikti \:00f3lshew h\:00e1m \:03c4 waqt\:0131n \:00f3lshew funkciyalar\:0131.", "Text"],
+
+Cell["(* ic = {\:03b81(0), \:03b82(0), \:03b81'(0), \:03b82'(0)};  nonlin = True - sin \:03b8 esapqa al\:0131n\:01f5an model *)
+sheshim[kk_, {th10_, th20_, v10_, v20_}, tm_, nonlin_: False] :=
+  Module[{x1, x2, t, kap = kappa[kk], eqs},
+   eqs = If[TrueQ[nonlin],
+     {x1''[t] == -w0^2 Sin[x1[t]] - kap (Sin[x1[t]] - Sin[x2[t]]) Cos[x1[t]],
+      x2''[t] == -w0^2 Sin[x2[t]] + kap (Sin[x1[t]] - Sin[x2[t]]) Cos[x2[t]]},
+     {x1''[t] == -w0^2 x1[t] - kap (x1[t] - x2[t]),
+      x2''[t] == -w0^2 x2[t] + kap (x1[t] - x2[t])}];
+   {x1, x2} /. First@NDSolve[Join[eqs,
+       {x1[0] == th10, x2[0] == th20, x1'[0] == v10, x2'[0] == v20}],
+      {x1, x2}, {t, 0, tm}, MaxSteps -> Infinity, PrecisionGoal -> 10, AccuracyGoal -> 12]];
+
+(* {E1, E2, U_prujina} *)
+energiyalar[{f1_, f2_}, kk_, nonlin_: False][t_] := If[TrueQ[nonlin],
+   {m l^2 f1'[t]^2/2 + m g0 l (1 - Cos[f1[t]]), m l^2 f2'[t]^2/2 + m g0 l (1 - Cos[f2[t]]),
+    kk a^2 (Sin[f1[t]] - Sin[f2[t]])^2/2},
+   {m l^2 f1'[t]^2/2 + m g0 l f1[t]^2/2, m l^2 f2'[t]^2/2 + m g0 l f2[t]^2/2,
+    kk a^2 (f1[t] - f2[t])^2/2}];
+
+(* nolden \:00f3tiw noqatlar\:0131 boy\:0131nsha cikllik jiyilik *)
+nolOtiw[ts_List, ys_List] := Module[{idx, tz},
+   idx = Flatten@Position[Sign[Most[ys]] Sign[Rest[ys]], -1];
+   tz = ts[[idx]] - ys[[idx]] (ts[[idx + 1]] - ts[[idx]])/(ys[[idx + 1]] - ys[[idx]]);
+   Pi (Length[tz] - 1)/(Last[tz] - First[tz])];
+
+(* E2(t) di\:0144 birinshi maksimum\:0131na shekemgi waq\:0131t; E2 bir orta d\:00e1wir 2\:03c0/\:03a9 boy\:0131nsha ortashalanad\:0131 *)
+tauOlshew[ts_List, e2_List, th1_List] := Module[{dtt = ts[[2]] - ts[[1]], wor, nw, e2s, tss, idx, run1},
+   wor = nolOtiw[ts, th1];
+   nw = Max[1, Round[2 Pi/wor/dtt]];
+   e2s = MovingAverage[e2, nw]; tss = MovingAverage[ts, nw];
+   idx = Flatten@Position[UnitStep[e2s - 0.9 Max[e2s]], 1];
+   run1 = First@Split[idx, #2 == #1 + 1 &];
+   tss[[run1[[First@Ordering[e2s[[run1]], -1]]]]]];", "Input"],
+
+Cell["3.2. Normal modalar", "Subsection"],
+
+Cell["Baslan\:01f5\:0131sh sh\:00e1rtlerdi saylap, sisteman\:0131\:0144 tek bir normal modas\:0131n qozd\:0131ram\:0131z. Bunday ja\:01f5dayda energiya almas\:0131w\:0131 bolmayd\:0131, h\:00e1r bir mayatnik turaql\:0131 amplituda menen garmonikal\:0131q terbeledi.", "Text"],
+
+Cell["th0 = 0.1;
+{f1a, f2a} = sheshim[kp, {th0, th0, 0, 0}, 20];       (* 1-moda: birdey fazal\:0131 *)
+{f1b, f2b} = sheshim[kp, {th0, -th0, 0, 0}, 20];      (* 2-moda: qarama-qars\:0131 fazal\:0131 *)
+ts20 = Range[0., 20., 0.001];
+Print[\"1-moda: \[Omega] (teoriya) = \", omega1, \",   \[Omega] (sanl\:0131) = \", nolOtiw[ts20, f1a[ts20]]];
+Print[\"2-moda: \[Omega] (teoriya) = \", omega2[kp], \",   \[Omega] (sanl\:0131) = \", nolOtiw[ts20, f1b[ts20]]];
+g32 = Column[{
+    Plot[{f1a[t], f2a[t]}, {t, 0, 20}, PlotPoints -> 300, PlotStyle -> {Blue, Directive[Red, Dashed]},
+     PlotLegends -> {\"\[Theta]1\", \"\[Theta]2\"}, AxesLabel -> {\"t, s\", \"\[Theta], rad\"}, ImageSize -> 650,
+     PlotLabel -> \"1-moda (birdey fazal\:0131): \[Theta]1(0) = \[Theta]2(0) = \[Theta]0\"],
+    Plot[{f1b[t], f2b[t]}, {t, 0, 20}, PlotPoints -> 300, PlotStyle -> {Blue, Directive[Red, Dashed]},
+     PlotLegends -> {\"\[Theta]1\", \"\[Theta]2\"}, AxesLabel -> {\"t, s\", \"\[Theta], rad\"}, ImageSize -> 650,
+     PlotLabel -> \"2-moda (qarama-qars\:0131 fazal\:0131): \[Theta]1(0) = -\[Theta]2(0) = \[Theta]0\"]}];
+saqla[\"3_2_normal_modalar\", g32]", "Input"],
+
+Cell["3.3. Mayatnikler biyeniyas\:0131 h\:00e1m energiyan\:0131\:0144 aw\:0131s\:0131w\:0131", "Subsection"],
+
+Cell["Baslan\:01f5\:0131sh waq\:0131tta tek birinshi mayatnik aw\:0131tq\:0131l\:01f5an: \:03b8\:2081(0) = \:03b8\:2080, \:03b8\:2082(0) = 0. Sanl\:0131 sheshimdi analitikal\:0131q sheshim menen sal\:0131st\:0131ram\:0131z.", "Text"],
+
+Cell["tm = 60;
+{th1, th2} = sheshim[kp, {th0, 0, 0, 0}, tm];
+dw = omega2[kp] - omega1;
+th1an[t_] := th0/2 (Cos[omega1 t] + Cos[omega2[kp] t]);
+th2an[t_] := th0/2 (Cos[omega1 t] - Cos[omega2[kp] t]);
+ts60 = Range[0., tm, 0.005];
+Print[\"Sanl\:0131 h\:00e1m analitikal\:0131q sheshimler aras\:0131nda\:01f5\:0131 max ay\:0131rma: \",
+  Max[Abs[th1[ts60] - th1an[ts60]], Abs[th2[ts60] - th2an[ts60]]], \" rad\"];
+g33 = Column[{
+    Plot[{th1[t], th0 Abs[Cos[dw t/2]], -th0 Abs[Cos[dw t/2]]}, {t, 0, tm}, PlotPoints -> 1500,
+     PlotStyle -> {Directive[Blue, Thin], Directive[Red, Dashed], Directive[Red, Dashed]},
+     AxesLabel -> {\"t, s\", \"\[Theta]1, rad\"}, PlotLabel -> \"Birinshi mayatnik\", ImageSize -> 700],
+    Plot[{th2[t], th0 Abs[Sin[dw t/2]], -th0 Abs[Sin[dw t/2]]}, {t, 0, tm}, PlotPoints -> 1500,
+     PlotStyle -> {Directive[Orange, Thin], Directive[Red, Dashed], Directive[Red, Dashed]},
+     AxesLabel -> {\"t, s\", \"\[Theta]2, rad\"}, PlotLabel -> \"Ekinshi mayatnik\", ImageSize -> 700]}];
+saqla[\"3_3_biyeniya\", g33]", "Input"],
+
+Cell["H\:00e1r bir mayatnikti\:0144 energiyas\:0131, prujina energiyas\:0131 h\:00e1m tol\:0131q energiya. Tol\:0131q energiya saqlan\:0131w\:0131 kerek - bul sanl\:0131 sheshimni\:0144 d\:00e1lligin tekseriw us\:0131l\:0131.", "Text"],
+
+Cell["{e1, e2, ub} = energiyalar[{th1, th2}, kp][ts60];
+etot = e1 + e2 + ub;
+tauS = tauOlshew[ts60, e2, th1[ts60]];
+Print[\"\[Tau] (teoriya) = \", tauTeor[kp], \" s;   \[Tau] (sanl\:0131) = \", tauS, \" s\"];
+Print[\"Tol\:0131q energiyan\:0131\:0144 sal\:0131st\:0131rmal\:0131 \:00f3zgeriwi: \", (Max[etot] - Min[etot])/First[etot]];
+g33e = ListLinePlot[{Transpose[{ts60, 1000 e1}], Transpose[{ts60, 1000 e2}],
+    Transpose[{ts60, 1000 ub}], Transpose[{ts60, 1000 etot}]},
+   PlotStyle -> {Blue, Orange, Darker[Green], Directive[Black, Thick]},
+   PlotLegends -> {\"E1\", \"E2\", \"U prujina\", \"E tol\:0131q\"}, AxesLabel -> {\"t, s\", \"E, mJ\"},
+   PlotRange -> {0, 1300 First[etot]}, GridLines -> {{tauS}, None}, ImageSize -> 700,
+   PlotLabel -> Row[{\"Energiyan\:0131\:0144 aw\:0131s\:0131w\:0131:  \[Tau] (teor) = \", NumberForm[tauTeor[kp], 4],
+      \" s,   \[Tau] (sanl\:0131) = \", NumberForm[tauS, 4], \" s\"}]];
+saqla[\"3_3_energiya\", g33e]", "Input"],
+
+Cell["Normal koordinatalar \:03be\:2081 = (\:03b8\:2081 + \:03b8\:2082)/2 h\:00e1m \:03be\:2082 = (\:03b8\:2081 \:2212 \:03b8\:2082)/2 - turaql\:0131 amplitudal\:0131 taza garmonikal\:0131q terbelisler.", "Text"],
+
+Cell["xi1 = (th1[ts60] + th2[ts60])/2; xi2 = (th1[ts60] - th2[ts60])/2;
+Print[\"\[Xi]1 jiyiligi (sanl\:0131) = \", nolOtiw[ts60, xi1], \"   (\[Omega]1 = \", omega1, \")\"];
+Print[\"\[Xi]2 jiyiligi (sanl\:0131) = \", nolOtiw[ts60, xi2], \"   (\[Omega]2 = \", omega2[kp], \")\"];
+g33n = Plot[{(th1[t] + th2[t])/2, (th1[t] - th2[t])/2}, {t, 0, 15}, PlotPoints -> 400,
+   PlotLegends -> {\"\[Xi]1 = (\[Theta]1 + \[Theta]2)/2\", \"\[Xi]2 = (\[Theta]1 - \[Theta]2)/2\"},
+   AxesLabel -> {\"t, s\", \"\[Xi], rad\"}, ImageSize -> 700,
+   PlotLabel -> \"Normal koordinatalar - turaql\:0131 amplitudal\:0131 garmonikal\:0131q terbelisler\"];
+saqla[\"3_3_normal_koordinatalar\", g33n]", "Input"],
+
+Cell["3.4. Mayatnik terbelisini\:0144 spektri", "Subsection"],
+
+Cell["\:03b8\:2081(t) terbelisini\:0144 Fure spektrinde normal jiyilikler \:03c9\:2081 h\:00e1m \:03c9\:2082 ge s\:00e1ykes eki sh\:0131\:0144 baqlanad\:0131.", "Text"],
+
+Cell["{s1, s2} = sheshim[kp, {th0, 0, 0, 0}, 200];
+dts = 0.01; tsp = Range[0., 200. - dts, dts]; ysp = s1[tsp]; nsp = Length[ysp];
+amp = 2 Abs[Fourier[ysp, FourierParameters -> {-1, -1}]][[1 ;; Floor[nsp/2]]];
+oms = 2 Pi (Range[Floor[nsp/2]] - 1)/(nsp dts);
+pks2 = Select[FindPeaks[amp], #[[2]] > 0.2 Max[amp] &];
+Print[\"Spektrdegi sh\:0131\:0144lar: \[Omega] = \", oms[[pks2[[All, 1]]]], \" rad/s;   teoriya: \", {omega1, omega2[kp]}];
+g34 = ListLinePlot[Transpose[{oms, amp}], PlotRange -> {{3, 6.5}, All},
+   AxesLabel -> {\"\[Omega], rad/s\", \"Amplituda, rad\"}, GridLines -> {{omega1, omega2[kp]}, None},
+   GridLinesStyle -> Directive[Red, Dashed], ImageSize -> 600,
+   PlotLabel -> \"\[Theta]1(t) spektri: terbelis eki normal modan\:0131\:0144 qos\:0131nd\:0131s\:0131\"];
+saqla[\"3_4_mayatnik_spektri\", g34]", "Input"],
+
+Cell["3.5. Energiya aw\:0131s\:0131w waqt\:0131n\:0131\:0144 baylan\:0131s qatt\:0131l\:0131\:01f5\:0131na baylan\:0131sl\:0131l\:0131\:01f5\:0131", "Subsection"],
+
+Cell["Prujina qatt\:0131l\:0131\:01f5\:0131 k n\:0131\:0144 h\:00e1r q\:0131yl\:0131 m\:00e1nisleri ush\:0131n sanl\:0131 t\:00e1jiriybe \:00f3tkerip, \:03c4 waqt\:0131n \:00f3lsheymiz h\:00e1m d\:00e1l formula \:03c4 = \:03c0/(\:03c9\:2082 \:2212 \:03c9\:2081) h\:00e1m de \:00e1lsiz baylan\:0131s jaq\:0131nlas\:0131w\:0131 \:03c4 \:2248 \:03c0\:03c9\:2080/\:03ba menen sal\:0131st\:0131ram\:0131z.", "Text"],
+
+Cell["ks = {0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0};
+tauData = Table[Module[{tt = tauTeor[kk], f1, f2, ts, e},
+     {f1, f2} = sheshim[kk, {th0, 0, 0, 0}, 2.5 tt];
+     ts = Range[0., 2.5 tt, 0.002];
+     e = energiyalar[{f1, f2}, kk][ts];
+     {kk, kappa[kk], tt, tauOlshew[ts, e[[2]], f1[ts]], Pi w0/kappa[kk]}], {kk, ks}];
+Print[TableForm[tauData, TableHeadings -> {None,
+    {\"k, N/m\", \"\[Kappa], 1/s^2\", \"\[Tau] teor, s\", \"\[Tau] sanl\:0131, s\", \"\[Tau] \[TildeTilde] \[Pi]\[Omega]0/\[Kappa]\"}}]];
+g35 = Legended[Show[
+    LogPlot[{tauTeor[kk], Pi w0/kappa[kk]}, {kk, 0.2, 3.2}, PlotStyle -> {Blue, Directive[Orange, Dashed]}],
+    ListLogPlot[tauData[[All, {1, 4}]], PlotStyle -> Directive[Red, PointSize[0.02]]],
+    AxesLabel -> {\"k, N/m\", \"\[Tau], s\"}, PlotLabel -> \"Energiyan\:0131\:0144 tol\:0131q aw\:0131s\:0131w waqt\:0131\",
+    PlotRange -> All, ImageSize -> 600],
+   LineLegend[{Blue, Directive[Orange, Dashed], Red},
+    {\"\[Tau] = \[Pi]/(\[Omega]2 - \[Omega]1)\", \"\[Tau] \[TildeTilde] \[Pi]\[Omega]0/\[Kappa] (\:00e1lsiz baylan\:0131s)\", \"sanl\:0131 t\:00e1jiriybe\"}]];
+saqla[\"3_5_tau_k_baylanisi\", g35]", "Input"],
+
+Cell["3.6. \:00dalken amplitudalar: s\:0131z\:0131ql\:0131 emes effektler", "Subsection"],
+
+Cell["\:00dalken aw\:0131tq\:0131larda sin \:03b8 \:2248 \:03b8 jaq\:0131nlas\:0131w\:0131 or\:0131nlanbayd\:0131: terbelis jiyiligi amplituda\:01f5a baylan\:0131sl\:0131 bol\:0131p qalad\:0131, son\:0131\:0144 n\:00e1tiyjesinde energiya almas\:0131w\:0131n\:0131\:0144 waqt\:0131 \:00f3zgeredi. \:03b8\:2080 = 0,1 rad h\:00e1m \:03b8\:2080 = 1 rad ush\:0131n s\:0131z\:0131ql\:0131 h\:00e1m s\:0131z\:0131ql\:0131 emes modellerdi sal\:0131st\:0131ram\:0131z.", "Text"],
+
+Cell["g36 = Column[Table[Module[{fl1, fl2, fn1, fn2, ts = Range[0., 80., 0.005], el, en},
+     {fl1, fl2} = sheshim[kp, {th00, 0, 0, 0}, 80];
+     {fn1, fn2} = sheshim[kp, {th00, 0, 0, 0}, 80, True];
+     el = energiyalar[{fl1, fl2}, kp][ts]; en = energiyalar[{fn1, fn2}, kp, True][ts];
+     Print[\"\[Theta]0 = \", th00, \" rad:   \[Tau] (s\:0131z\:0131ql\:0131) = \", tauOlshew[ts, el[[2]], fl1[ts]],
+      \" s;   \[Tau] (s\:0131z\:0131ql\:0131 emes) = \", tauOlshew[ts, en[[2]], fn1[ts]], \" s\"];
+     ListLinePlot[{Transpose[{ts, el[[2]]/Total[el]}], Transpose[{ts, en[[2]]/Total[en]}]},
+      PlotLegends -> {\"s\:0131z\:0131ql\:0131 model\", \"s\:0131z\:0131ql\:0131 emes model (sin \[Theta])\"},
+      AxesLabel -> {\"t, s\", \"E2/E\"}, PlotRange -> {0, 1.05}, ImageSize -> 700,
+      PlotLabel -> Row[{\"\[Theta]0 = \", th00, \" rad\"}]]], {th00, {0.1, 1.0}}]];
+saqla[\"3_6_siziqli_emes\", g36]", "Input"],
+
+Cell["3.7. Mayatnikler animaciyas\:0131", "Subsection"],
+
+Cell["Eki mayatnik h\:00e1m prujinan\:0131\:0144 qoz\:01f5al\:0131s\:0131 (3.3-b\:00f3limdegi sheshim). gifSaqla = True etip qoysa\:0144\:0131z, animaciya GIF fayl\:01f5a saqlanad\:0131.", "Text"],
+
+Cell["prujina[p1_, p2_, nz_: 12, wd_: 0.015] := Module[{d = p2 - p1, u, nrm},
+   u = d/Norm[d]; nrm = {-u[[2]], u[[1]]};
+   Line[Join[{p1}, Table[p1 + d (j - 1/2)/nz + (-1)^j wd nrm, {j, 1, nz}], {p2}]]];
+Dp = 0.35; piv1 = {-Dp/2, 0}; piv2 = {Dp/2, 0};
+mayatnikSuwret[t_] := Module[{q1 = th1[t], q2 = th2[t], b1, b2, c1, c2},
+   b1 = piv1 + l {Sin[q1], -Cos[q1]}; b2 = piv2 + l {Sin[q2], -Cos[q2]};
+   c1 = piv1 + a {Sin[q1], -Cos[q1]}; c2 = piv2 + a {Sin[q2], -Cos[q2]};
+   Graphics[{Thickness[0.012], Line[{{-0.45, 0}, {0.45, 0}}], Thickness[0.004],
+     Line[{piv1, b1}], Line[{piv2, b2}], Gray, prujina[c1, c2],
+     Blue, Disk[b1, 0.03], Orange, Disk[b2, 0.03], Black,
+     Text[Row[{\"t = \", NumberForm[t, {4, 1}], \" s\"}], {-0.35, -0.57}]},
+    PlotRange -> {{-0.5, 0.5}, {-0.6, 0.05}}, ImageSize -> 350]];
+gifSaqla = False;
+If[gifSaqla, Export[FileNameJoin[{natiyjeDir, \"baylanisqan_mayatnikler.gif\"}],
+   Table[mayatnikSuwret[t], {t, 0, 30, 0.1}], \"DisplayDurations\" -> 0.1]];", "Input"],
+
+Cell["Manipulate[
+ Row[{mayatnikSuwret[t],
+   Plot[{th1[s], th2[s]}, {s, 0, Max[t, 0.1]}, PlotRange -> {{0, tm}, {-0.11, 0.11}},
+    PlotStyle -> {Blue, Orange}, AxesLabel -> {\"t, s\", \"\[Theta], rad\"}, ImageSize -> 450,
+    PlotPoints -> 300]}],
+ {{t, 0, \"t, s\"}, 0, tm, ControlType -> Animator, AnimationRate -> 1, AnimationRunning -> False}]", "Input"],
+
+Cell["3.8. Interaktiv model: baylan\:0131s qatt\:0131l\:0131\:01f5\:0131n\:0131\:0144 t\:00e1siri", "Subsection"],
+
+Cell["Manipulate[
+ Module[{f1, f2},
+  {f1, f2} = sheshim[kk, {0.1, 0, 0, 0}, 60];
+  Plot[Evaluate[Module[{ee = energiyalar[{f1, f2}, kk][t]}, {ee[[1]], ee[[2]]}/Total[ee]]], {t, 0, 60},
+   PlotRange -> {0, 1.05}, PlotPoints -> 600, PlotLegends -> {\"E1/E\", \"E2/E\"},
+   AxesLabel -> {\"t, s\", \"E/E_tol\:0131q\"}, ImageSize -> 650,
+   PlotLabel -> Row[{\"k = \", kk, \" N/m:   \[Omega]1 = \", NumberForm[omega1, 4], \",  \[Omega]2 = \",
+      NumberForm[omega2[kk], 4], \" rad/s,   \[Tau] = \", NumberForm[tauTeor[kk], 4], \" s\"}]]],
+ {{kk, 1, \"k, N/m\"}, 0.1, 5, 0.1}, ContinuousAction -> False]", "Input"],
+
+Cell["4. \:00d3z betinshe or\:0131nlaw ush\:0131n taps\:0131rmalar", "Section"],
+
+Cell["Variantlar kestesi (oq\:0131t\:0131wsh\:0131 t\:00e1repinen beriledi):", "Text"],
+
+Cell["variantlar = {
+   (* \:2116, \:03bd1 Hz, \:03bd2 Hz, \:03c9x:\:03c9y, \:03b4, l m, m kg, k N/m, a m *)
+   {1, 4.0, 4.4, \"1:2\", Pi/6, 0.40, 0.10, 0.8, 0.20},
+   {2, 6.0, 6.5, \"2:3\", Pi/4, 0.60, 0.25, 1.2, 0.30},
+   {3, 3.0, 3.2, \"3:4\", Pi/3, 0.80, 0.30, 1.5, 0.40},
+   {4, 8.0, 8.8, \"1:3\", Pi/2, 0.50, 0.15, 0.6, 0.20},
+   {5, 5.0, 5.25, \"3:5\", Pi/5, 0.70, 0.20, 2.0, 0.35},
+   {6, 2.0, 2.3, \"2:5\", Pi/8, 0.45, 0.12, 0.5, 0.15},
+   {7, 7.0, 7.4, \"4:5\", Pi/6, 0.90, 0.40, 3.0, 0.45},
+   {8, 4.5, 5.0, \"1:4\", Pi/3, 0.55, 0.18, 1.0, 0.25}};
+Print[Grid[Prepend[variantlar,
+    {\"\:2116\", \"\[Nu]1, Hz\", \"\[Nu]2, Hz\", \"\[Omega]x:\[Omega]y\", \"\[Delta]\", \"l, m\", \"m, kg\", \"k, N/m\", \"a, m\"}],
+   Frame -> All, Background -> {None, {1 -> LightBlue}}]];", "Input"],
+
+Cell["\:00d3z variant\:0131\:0144\:0131zda\:01f5\:0131 \:03bd\:2081, \:03bd\:2082 ush\:0131n biyeniya grafigin d\:00fazi\:0144. Biyeniya d\:00e1wirin sanl\:0131 \:00f3lshep, T_b = 1/|\:03bd\:2082 \:2212 \:03bd\:2081| formulas\:0131 menen sal\:0131st\:0131r\:0131\:0144.", "Item"],
+
+Cell["A\:2081 = 1 h\:00e1m A\:2082 = 0,2; 0,4; 0,6; 0,8; 1,0 m\:00e1nisleri ush\:0131n modulyaciya tere\:0144ligin \:00f3lshe\:0144 h\:00e1m m(A\:2082/A\:2081) grafigin d\:00fazi\:0144.", "Item"],
+
+Cell["Variant\:0131\:0144\:0131zda\:01f5\:0131 \:03c9_x:\:03c9_y h\:00e1m \:03b4 ush\:0131n Lissaju figuras\:0131n d\:00fazi\:0144. Tiyiw noqatlar\:0131n sanap, jiyilikler qatnas\:0131n an\:0131qla\:0144.", "Item"],
+
+Cell["Variant\:0131\:0144\:0131zda\:01f5\:0131 l, m, k, a parametrleri ush\:0131n \:03c9\:2081, \:03c9\:2082, \:03c4 h\:00e1m T_E m\:00e1nislerin esapla\:0144. Sanl\:0131 t\:00e1jiriybe j\:00e1rdeminde \:03c4 n\:0131 \:00f3lshep, teoriya menen sal\:0131st\:0131r\:0131\:0144.", "Item"],
+
+Cell["Keri m\:00e1sele: \:03b8\:2082(t) grafigi boy\:0131nsha \:00f3lshengen \:03c4 m\:00e1nisinen prujina qatt\:0131l\:0131\:01f5\:0131 k n\:0131 an\:0131qla\:0144.", "Item"],
+
+Cell["Birdey bolma\:01f5an mayatnikler (l\:2082 = 1,1\:00b7l\:2081) ush\:0131n energiya almas\:0131w\:0131n modellestiri\:0144. Energiyan\:0131\:0144 tol\:0131q aw\:0131spaw\:0131n\:0131\:0144 sebebin t\:00fasindiri\:0144.", "Item"],
+
+Cell["Ekinshi mayatnikke baslan\:01f5\:0131sh tezlik beri\:0144: \:03b8\:2081(0) = \:03b8\:2082(0) = 0, \:03b8\:2082'(0) = v\:2080. Energiya almas\:0131w\:0131 \:00f3zgere me?", "Item"],
+
+Cell["(Qos\:0131msha) Te\:0144lemelerge s\:00f3niw a\:01f5zas\:0131 \:2212\:03b3\:03b8' qos\:0131p, biyeniyalard\:0131\:0144 s\:00f3niwin izertle\:0144.", "Item"],
+
+Cell["5. Qada\:01f5alaw sorawlar\:0131", "Section"],
+
+Cell["Qanday sh\:00e1rt or\:0131nlan\:01f5anda eki garmonikal\:0131q terbelisti\:0144 qos\:0131nd\:0131s\:0131 garmonikal\:0131q terbelis bolad\:0131?", "Item"],
+
+Cell["Biyeniya degenimiz ne? Biyeniya d\:00e1wiri qanday an\:0131qlanad\:0131?", "Item"],
+
+Cell["Amplitudalar te\:0144 bolmasa, biyeniyalard\:0131\:0144 t\:00fari qalay \:00f3zgeredi?", "Item"],
+
+Cell["Lissaju figuras\:0131 qashan tuy\:0131q s\:0131z\:0131q bolad\:0131?", "Item"],
+
+Cell["Lissaju figuras\:0131 boy\:0131nsha jiyilikler qatnas\:0131 qalay an\:0131qlanad\:0131?", "Item"],
+
+Cell["Normal moda (normal terbelis) degenimiz ne? Eki mayatnik sistemas\:0131nda neshe normal moda bar?", "Item"],
+
+Cell["Normal jiyilikler sisteman\:0131\:0144 qays\:0131 parametrlerine baylan\:0131sl\:0131?", "Item"],
+
+Cell["Energiyan\:0131\:0144 aw\:0131s\:0131w waqt\:0131 baylan\:0131s qatt\:0131l\:0131\:01f5\:0131na qalay baylan\:0131sl\:0131?", "Item"],
+
+Cell["Ne ush\:0131n \:00falken amplitudalarda energiya almas\:0131w\:0131 \:00f3zgeredi?", "Item"],
+
+Cell["Baylan\:0131sqan terbelislerge t\:00e1biyattan h\:00e1m texnikadan m\:0131sallar keltiri\:0144.", "Item"],
+
+Cell["6. Esabatqa qoy\:0131latu\:01f5\:0131n talaplar", "Section"],
+
+Cell["Jum\:0131st\:0131\:0144 at\:0131 h\:00e1m maqseti, q\:0131sqasha teoriya h\:00e1m tiykar\:01f5\:0131 formulalar.", "Item"],
+
+Cell["D\:00fazilgen grafikler (biyeniyalar, Lissaju figuralar\:0131, mayatniklerdi\:0144 terbelisleri h\:00e1m energiyalar\:0131).", "Item"],
+
+Cell["\:00d3lshew n\:00e1tiyjelerini\:0144 kestesi: T_b, jiyilikler qatnas\:0131, \:03c9\:2081, \:03c9\:2082, \:03c4 - teoriya h\:00e1m sanl\:0131 t\:00e1jiriybe, sal\:0131st\:0131rmal\:0131 q\:00e1telikler.", "Item"],
+
+Cell["Juwmaqlar: al\:0131n\:01f5an n\:00e1tiyjelerdi\:0144 fizikal\:0131q m\:00e1nisi h\:00e1m teoriya menen s\:00e1ykesligi.", "Item"]
+},
+WindowSize->{1150, 850},
+WindowMargins->{{Automatic, 20}, {Automatic, 20}},
+WindowTitle->"12-jumis. Terbelislerdi qosiw. Baylanisqan mayatnikler",
+StyleDefinitions->"Default.nb"
+]

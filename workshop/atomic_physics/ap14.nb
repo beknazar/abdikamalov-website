@@ -1,0 +1,21 @@
+Notebook[{
+  Cell["Vodorod atomining nozik tuzilishi", "Title"],
+  Cell["Interaktiv amaliy mashg'ulot: relativistik tuzatish, spin-orbit o'zaro ta'siri va alpha ni baholash", "Subtitle"],
+  Cell["Ushbu daftar Wolfram Language skriptidagi hisoblash funksiyalarini yuklaydi. Ikkala faylni bir papkada saqlang, so'ng birinchi kod katagini baholang.", "Text"],
+  Cell[BoxData[RowBox[{"Get", "[", "FileNameJoin", "[", "{", "NotebookDirectory", "[", "]", ",", "\"fine_structure_practicum_uz.wl\"", "}", "]", "]"}]], "Input"],
+  Cell["Interaktiv amaliy mashg'ulot", "Section"],
+  Cell[BoxData[RowBox[{"FineStructurePracticum", "[", "]"}]], "Input"],
+  Cell["Tezkor hisoblar", "Section"],
+  Cell["n = 2 holatlari: tuzatishlar eV birliklarida.", "Text"],
+  Cell[BoxData[RowBox[{"fineStructureTable", "[", "fineStructureStates", "[", "2", "]", "]"}]], "Input"],
+  Cell["n = 3 holatlari: tuzatishlar eV birliklarida.", "Text"],
+  Cell[BoxData[RowBox[{"fineStructureTable", "[", "fineStructureStates", "[", "3", "]", "]"}]], "Input"],
+  Cell["2p nozik-tuzilish intervali 10.97 GHz deb olinsa, alpha bahosi.", "Text"],
+  Cell[BoxData[RowBox[{"alphaEstimate", "[", RowBox[{"10.97", "*", "10", "^", "9"}], ",", "2", "]"}]], "Input"],
+  Cell["Ishlatilgan konstantalar NIST e'lon qilgan 2022 CODATA tavsiya qiymatlariga asoslangan. Hisobda kamaytirilgan massa va alpha^4 tartibidagi Dirac nozik tuzilish modeli qo'llangan.", "Text"]
+},
+WindowTitle -> "Vodorod atomining nozik tuzilishi - amaliy mashg'ulot",
+WindowSize -> {1100, 850},
+StyleDefinitions -> "Default.nb"
+]
+

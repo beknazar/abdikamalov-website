@@ -1,0 +1,145 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell[CellGroupData[{
+Cell["Kompyuterlik praktikum: Mexanika", "Title"],
+Cell["Jum\:0131s \:2116 8. Qatt\:0131 denelerdi\:0144 inerciya momenti. Shteyner teoremas\:0131", "Subtitle"],
+Cell["Bural\:0131w mayatnigi j\:00e1rdeminde h\:00e1r q\:0131yl\:0131 formada\:01f5\:0131 denelerdi\:0144 (disk, saq\:0131yna, shar, sterjen) inerciya momentlerin an\:0131qlaw h\:00e1m Shteyner teoremas\:0131n t\:00e1jiriybede tekseriw", "Subsubtitle"],
+Cell["Mathematica 12.0 h\:00e1m onnan ja\:0144a versiyalar ush\:0131n. Kletkalard\:0131 joqar\:0131dan t\:00f3menge qarap izbe-iz or\:0131nla\:0144 (Evaluation \:2192 Evaluate Notebook). \:00d3z variant nomeri\:0144izdi 1-b\:00f3limde kirgizi\:0144.", "Text"],
+Cell[CellGroupData[{
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+Cell["bural\:0131w mayatnigi j\:00e1rdeminde disk, saq\:0131yna, shar h\:00e1m sterjenni\:0144 inerciya momentlerin an\:0131qlaw;", "Item"],
+Cell["t\:00e1jiriybe n\:00e1tiyjelerin teoriyal\:0131q formulalar menen sal\:0131st\:0131r\:0131w;", "Item"],
+Cell["Shteyner teoremas\:0131n t\:00e1jiriybede tekseriw;", "Item"],
+Cell["\:00f3lshew q\:00e1teliklerin bahalaw us\:0131llar\:0131n (Styudent koefficienti, janapay \:00f3lshewler q\:00e1teligi) me\:0144geriw.", "Item"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["Q\:0131sqasha teoriya", "Section"],
+Cell[CellGroupData[{
+Cell["Inerciya momenti", "Subsection"],
+Cell["Inerciya momenti \:2014 qatt\:0131 deneni\:0144 aylanba qoz\:01f5al\:0131s\:0131nda\:01f5\:0131 inertliligini\:0144 \:00f3lshemi (ilgerilemeli qoz\:01f5al\:0131sta\:01f5\:0131 massan\:0131\:0144 analog\:0131). Materiall\:0131q noqatlar sistemas\:0131 ush\:0131n I = \:03a3 m_i r_i\:00b2, tutas dene ush\:0131n I = \:222b r\:00b2 dm, bul jerde r \:2014 dm massal\:0131 elementten aylan\:0131w k\:00f3sherine shekemgi aral\:0131q. \:00d3lshem birligi \:2014 kg\:00b7m\:00b2.", "Text"],
+Cell["Massa oray\:0131 arqal\:0131 \:00f3tetu\:01f5\:0131n simmetriya k\:00f3sherine sal\:0131st\:0131r\:01f5anda\:01f5\:0131 inerciya momentleri:", "Text"],
+Cell["tutas disk (cilindr):  I = m R\:00b2/2;", "Item"],
+Cell["qal\:0131\:0144 diywall\:0131 saq\:0131yna (qam\:0131s cilindr):  I = m (R1\:00b2 + R2\:00b2)/2;  ji\:0144ishke saq\:0131yna:  I = m R\:00b2;", "Item"],
+Cell["tutas shar:  I = 2/5 m R\:00b2;", "Item"],
+Cell["ji\:0144ishke sterjen (ortas\:0131nan \:00f3tetu\:01f5\:0131n perpendikulyar k\:00f3sher):  I = m L\:00b2/12.", "Item"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["Bural\:0131w mayatnigi", "Subsection"],
+Cell["Bural\:0131w mayatnigi \:2014 vertikal serpimli s\:0131m\:01f5a (yamasa spiral prujina\:01f5a) bekitilgen usta\:01f5\:0131sh h\:00e1m o\:01f5an ornat\:0131latu\:01f5\:0131n deneden ibarat. Dene \:03c6 m\:00fayeshke bur\:0131l\:01f5anda serpimli k\:00fashlerdi\:0144 momenti M = \:2212D \:03c6 payda bolad\:0131, bul jerde D \:2014 bural\:0131w turaql\:0131s\:0131 (N\:00b7m/rad). Aylanba qoz\:01f5al\:0131s dinamikas\:0131n\:0131\:0144 tiykar\:01f5\:0131 te\:0144lemesi I \:03c6'' = \:2212D \:03c6 garmonikal\:0131q terbelisler te\:0144lemesine al\:0131p keledi. Terbelis d\:00e1wiri:   T = 2\:03c0 \:221a(I/D).", "Text"],
+Cell["Haq\:0131yq\:0131y mayatnikte terbelisler s\:00f3netu\:01f5\:0131n bolad\:0131: \:03c6'' + 2\:03b2 \:03c6' + \:03c90\:00b2 \:03c6 = 0, \:03c90\:00b2 = D/I. Kishi \:03b2 da (\:03b2 \:226a \:03c90) d\:00e1wir derlik \:00f3zgermeydi:  T = 2\:03c0/\:221a(\:03c90\:00b2 \:2212 \:03b2\:00b2).", "Text"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["\:00d3lshew us\:0131l\:0131", "Subsection"],
+Cell["Bos usta\:01f5\:0131sht\:0131\:0144 terbelis d\:00e1wiri T0, inerciya momenti belgili etalon dene ornat\:0131l\:01f5anda\:01f5\:0131 d\:00e1wir T_et bols\:0131n. Onda   D = 4\:03c0\:00b2 I_et/(T_et\:00b2 \:2212 T0\:00b2),   I0 = I_et T0\:00b2/(T_et\:00b2 \:2212 T0\:00b2),   h\:00e1m q\:00e1legen dene ush\:0131n   I = D (T\:00b2 \:2212 T0\:00b2)/(4\:03c0\:00b2) = I_et (T\:00b2 \:2212 T0\:00b2)/(T_et\:00b2 \:2212 T0\:00b2). Bul us\:0131l usta\:01f5\:0131sht\:0131\:0144 inerciya momenti I0 di h\:00e1m D ni ald\:0131nnan biliwdi talap etpeydi.", "Text"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["Shteyner teoremas\:0131", "Subsection"],
+Cell["Deneni\:0144 q\:00e1legen k\:00f3sherge sal\:0131st\:0131r\:01f5anda\:01f5\:0131 inerciya momenti I, massa oray\:0131 arqal\:0131 \:00f3tetu\:01f5\:0131n h\:00e1m o\:01f5an parallel k\:00f3sherge sal\:0131st\:0131r\:01f5anda\:01f5\:0131 inerciya momenti I_c menen dene massas\:0131n\:0131\:0144 k\:00f3sherler aras\:0131nda\:01f5\:0131 aral\:0131qt\:0131\:0144 kvadrat\:0131na k\:00f3beymesini\:0144 qos\:0131nd\:0131s\:0131na te\:0144:   I = I_c + m a\:00b2.", "Text"],
+Cell["Tekseriw us\:0131l\:0131: sterjenge massas\:0131 m bol\:01f5an eki birdey j\:00fak k\:00f3sherden a aral\:0131qta simmetriyal\:0131 ornat\:0131lad\:0131. Onda   T\:00b2 = (4\:03c0\:00b2/D)(I0 + I_st + 2 I_c) + (8\:03c0\:00b2 m/D) a\:00b2,   ya\:01f5n\:0131y T\:00b2 h\:00e1m a\:00b2 aras\:0131nda\:01f5\:0131 baylan\:0131s s\:0131z\:0131ql\:0131. Tuwr\:0131n\:0131\:0144 q\:0131yal\:0131q koefficientinen j\:00fakti\:0144 massas\:0131n tab\:0131w h\:00e1m on\:0131 t\:00e1rezide \:00f3lshengen m\:00e1n menen sal\:0131st\:0131r\:0131w \:2014 teoreman\:0131 t\:00e1jiriybede tekseriw bol\:0131p tab\:0131lad\:0131.", "Text"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["Virtual t\:00e1jiriybe haqq\:0131nda", "Subsection"],
+Cell["Bul praktikumda \:00abt\:00e1jiriybe\:00bb kompyuterde modellestiriledi: mayatnikti\:0144 qoz\:01f5al\:0131s te\:0144lemesi sanl\:0131 sheshiledi (NDSolve), n terbelis waqt\:0131 an\:0131qlanad\:0131 h\:00e1m o\:01f5an sekundomerdi qolda bas\:0131wda\:01f5\:0131 tos\:0131nnan q\:00e1telik qos\:0131lad\:0131. Qur\:0131lman\:0131\:0144 \:00abhaq\:0131yq\:0131y\:00bb parametrleri (D, I0) studentke belgisiz dep esaplanad\:0131 \:2014 olar t\:00e1jiriybe n\:00e1tiyjelerinen tab\:0131lad\:0131 h\:00e1m aq\:0131r\:0131nda \:00abhaq\:0131yq\:0131y\:00bb m\:00e1nler menen sal\:0131st\:0131r\:0131lad\:0131.", "Text"]
+}, Open]]
+}, Open]],
+Cell[CellGroupData[{
+Cell["1. Baslan\:01f5\:0131sh sazlawlar h\:00e1m variant", "Section"],
+Cell["ClearAll[\"Global`*\"];\nSetOptions[{Plot, ListPlot, ListLinePlot}, Frame -> True, GridLines -> Automatic,\n  BaseStyle -> {FontSize -> 12}, ImageSize -> 520];", "Input"],
+Cell["variant = 1;   (* <-- \:00f3z variant nomeri\:0144izdi jaz\:0131\:0144: 1, 2, 3, ... *)\nSeedRandom[variant];\nkv[x_, j_] := x (1 + 0.03 Sin[1.7 variant + j]);   (* variantqa baylan\:0131sl\:0131 \:00b13 % \:00f3zgeris *)", "Input"],
+Cell["Qur\:0131lman\:0131\:0144 \:00abhaq\:0131yq\:0131y\:00bb parametrleri (studentke belgisiz dep esaplanad\:0131) h\:00e1m \:00f3lshew sh\:00e1rtleri:", "Text"],
+Cell["dTrue = kv[0.0270, 1];      (* bural\:0131w turaql\:0131s\:0131, N\:00b7m/rad *)\ni0True = kv[4.0*^-4, 2];    (* bos usta\:01f5\:0131sht\:0131\:0144 inerciya momenti, kg\:00b7m\:00b2 *)\nbeta = 0.015;               (* s\:00f3niw koefficienti, 1/s *)\nsigmaReak = 0.12;           (* sekundomerdi qolda bas\:0131w q\:00e1teligi, s *)\ndtSek = 0.01;               (* sekundomerdi\:0144 b\:00f3lim bahas\:0131, s *)\nnTerb = 10;                 (* bir \:00f3lshewdegi terbelisler san\:0131 *)\nkQayt = 5;                  (* \:00f3lshewlerdi qaytalaw san\:0131 *)\nfi0 = 0.5;                  (* baslan\:01f5\:0131sh bural\:0131w m\:00fayeshi, rad *)", "Input"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["2. Deneler h\:00e1m olard\:0131\:0144 teoriyal\:0131q inerciya momentleri", "Section"],
+Cell["deneler = <|\n   \"Etalon cilindr\" -> <|\"tur\" -> \"disk\", \"m\" -> 0.500, \"R\" -> 0.0800|>,\n   \"Disk\" -> <|\"tur\" -> \"disk\", \"m\" -> kv[0.400, 3], \"R\" -> 0.110|>,\n   \"Saq\:0131yna\" -> <|\"tur\" -> \"saqiyna\", \"m\" -> kv[0.600, 4], \"R1\" -> 0.045, \"R2\" -> 0.050|>,\n   \"Shar\" -> <|\"tur\" -> \"shar\", \"m\" -> kv[0.760, 5], \"R\" -> 0.0725|>,\n   \"Sterjen\" -> <|\"tur\" -> \"sterjen\", \"m\" -> kv[0.133, 6], \"L\" -> 0.600|>|>;\njuk = <|\"tur\" -> \"cilindrJuk\", \"m\" -> kv[0.212, 7], \"r\" -> 0.020|>;  (* Shteyner ush\:0131n j\:00fak *)\ndmEt = 0.0005; dREt = 0.00005;  (* etalonn\:0131\:0144 massas\:0131 (kg) h\:00e1m radius\:0131n (m) \:00f3lshew q\:00e1telikleri *)", "Input"],
+Cell["inerciyaMomenti[d_Association] := Switch[d[\"tur\"],\n   \"disk\", d[\"m\"] d[\"R\"]^2/2,\n   \"saqiyna\", d[\"m\"] (d[\"R1\"]^2 + d[\"R2\"]^2)/2,\n   \"shar\", 2/5 d[\"m\"] d[\"R\"]^2,\n   \"sterjen\", d[\"m\"] d[\"L\"]^2/12,\n   \"cilindrJuk\", d[\"m\"] d[\"r\"]^2/2];\niTeor = inerciyaMomenti /@ deneler;", "Input"],
+Cell["olshemler[d_] := StringRiffle[KeyValueMap[#1 <> \" = \" <> ToString[NumberForm[#2, {5, 4}]] &,\n    KeyDrop[d, {\"tur\", \"m\"}]], \", \"];\nPrint[Grid[Prepend[\n    KeyValueMap[{#1, NumberForm[#2[\"m\"], {5, 4}], olshemler[#2], ScientificForm[iTeor[#1], 4]} &, deneler],\n    {\"Dene\", \"m, kg\", \"\:00d3lshemleri, m\", \"I teor, kg\:00b7m\:00b2\"}],\n   Frame -> All, Background -> {None, {LightBlue}}]];\nPrint[\"J\:00fak (2 dana):  m = \", NumberForm[juk[\"m\"], {5, 4}], \" kg,  r = \", juk[\"r\"],\n  \" m,  I_c = \", ScientificForm[inerciyaMomenti[juk], 4], \" kg\:00b7m\:00b2\"];", "Input"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["3. Formulalard\:0131 simvoll\:0131q tekseriw (I = \:222b r\:00b2 dm)", "Section"],
+Cell["Inerciya momentin an\:0131qlamas\:0131 boy\:0131nsha integrallap, I/m qatnas\:0131n tabam\:0131z (rho \:2014 t\:0131\:01f5\:0131zl\:0131q, h \:2014 biyiklik, lam \:2014 s\:0131z\:0131ql\:0131 t\:0131\:01f5\:0131zl\:0131q).", "Text"],
+Cell["Clear[rr, ph, th, z, x, a, rho, h, R, R1, R2, L, lam];\ncil[f_, r1_, r2_] := Integrate[f rr, {rr, r1, r2}, {ph, 0, 2 Pi}, {z, 0, h}];   (* dV = r dr d\:03c6 dz *)\nsfer[f_] := Integrate[f rr^2 Sin[th], {rr, 0, R}, {th, 0, Pi}, {ph, 0, 2 Pi}];  (* dV = r\:00b2 sin\:03b8 dr d\:03b8 d\:03c6 *)\nsimvol = {\n   {\"Disk\", Simplify[cil[rho rr^2, 0, R]/cil[rho, 0, R]]},\n   {\"Saq\:0131yna\", Simplify[cil[rho rr^2, R1, R2]/cil[rho, R1, R2]]},\n   {\"Shar\", Simplify[sfer[rho (rr Sin[th])^2]/sfer[rho]]},\n   {\"Sterjen\", Simplify[Integrate[lam x^2, {x, -L/2, L/2}]/Integrate[lam, {x, -L/2, L/2}]]}};\nGrid[Prepend[simvol, {\"Dene\", \"I / m\"}], Frame -> All, Background -> {None, {LightBlue}}]", "Input"],
+Cell["Shteyner teoremas\:0131: diskti k\:00f3sherden a aral\:0131qqa j\:0131lj\:0131t\:0131p, I/m ni esaplaym\:0131z.", "Text"],
+Cell["Simplify[Integrate[rho ((rr Cos[ph] + a)^2 + (rr Sin[ph])^2) rr, {rr, 0, R}, {ph, 0, 2 Pi}]/\n   Integrate[rho rr, {rr, 0, R}, {ph, 0, 2 Pi}]]\n(* n\:00e1tiyje: a\:00b2 + R\:00b2/2,  ya\:01f5n\:0131y  I = m R\:00b2/2 + m a\:00b2 *)", "Input"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["4. Bural\:0131w mayatnigin modellestiriw", "Section"],
+Cell["Qoz\:01f5al\:0131s te\:0144lemesi \:03c6'' + 2\:03b2 \:03c6' + (D/I) \:03c6 = 0 sanl\:0131 sheshiledi.", "Text"],
+Cell["fiSheshim[iTol_, dd_, b_, tMax_] := NDSolveValue[{fi''[t] + 2 b fi'[t] + dd/iTol fi[t] == 0,\n    fi[0] == fi0, fi'[0] == 0}, fi, {t, 0, tMax}];\nkorsetiletugin = {\"Disk\", \"Saq\:0131yna\", \"Shar\", \"Sterjen\"};\nsheshimler = fiSheshim[i0True + iTeor[#], dTrue, beta, 12] & /@ korsetiletugin;\ngrafikTerbelis = Plot[Evaluate[Join[Through[sheshimler[t]], {fi0 Exp[-beta t], -fi0 Exp[-beta t]}]],\n  {t, 0, 12}, PlotRange -> All, ImageSize -> 650,\n  PlotStyle -> Join[Table[Directive[ColorData[97][j], Thickness[0.004]], {j, 4}],\n    {Directive[Black, Dashed], Directive[Black, Dashed]}],\n  PlotLegends -> Join[korsetiletugin, {\"s\:00f3niw \:00f3gizi\", \"\"}],\n  FrameLabel -> {\"t, s\", \"\:03c6, rad\"},\n  PlotLabel -> \"H\:00e1r q\:0131yl\:0131 deneler ornat\:0131l\:01f5an bural\:0131w mayatnigi terbelisleri\"]", "Input"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["5. Virtual t\:00e1jiriybe: terbelis d\:00e1wirlerin \:00f3lshew", "Section"],
+Cell["Modelden n terbelis waqt\:0131 \:03c6(t) = 0 noqatlar\:0131 boy\:0131nsha an\:0131qlanad\:0131 (WhenEvent). O\:01f5an sekundomerdi iske qos\:0131w h\:00e1m toqtat\:0131wda\:01f5\:0131 eki \:01f5\:00e1rezsiz tos\:0131nnan q\:00e1telik qos\:0131lad\:0131 h\:00e1m n\:00e1tiyje 0.01 s qa shekem d\:00f3\:0144geleklenedi.", "Text"],
+Cell["dawirModel[iTol_, dd_, b_] := Module[{w0, tMax, nol, f},\n   w0 = Sqrt[dd/iTol];\n   tMax = 2 Pi/w0 (nTerb + 1.5);\n   nol = Reap[NDSolve[{f''[t] + 2 b f'[t] + dd/iTol f[t] == 0, f[0] == fi0, f'[0] == 0,\n        WhenEvent[f[t] == 0, Sow[t]]}, f, {t, 0, tMax}]][[2, 1]];\n   (nol[[2 nTerb + 1]] - nol[[1]])/nTerb];\nolshew[iTol_] := Round[nTerb dawirModel[iTol, dTrue, beta] +\n    RandomVariate[NormalDistribution[0, sigmaReak Sqrt[2]], kQayt], dtSek];\nstyudent[k_, p_: 0.95] := InverseCDF[StudentTDistribution[k - 1], (1 + p)/2];\ndawirNatiyje[w_List] := Module[{k = Length[w], tOrt, dTos},\n   tOrt = Mean[w]/nTerb;\n   dTos = styudent[k] StandardDeviation[w]/Sqrt[k];      (* tos\:0131nnan q\:00e1telik *)\n   {tOrt, Sqrt[dTos^2 + dtSek^2]/nTerb}];                 (* + \:00e1sbap q\:00e1teligi *)", "Input"],
+Cell["iTolJiyin = Association[Prepend[KeyValueMap[#1 -> i0True + #2 &, iTeor], \"Bos usta\:01f5\:0131sh\" -> i0True]];\nwaqit = olshew /@ iTolJiyin;\ndawir = dawirNatiyje /@ waqit;\nqatarlar = Table[Join[{k}, NumberForm[#, {5, 2}] & /@ waqit[k],\n    {NumberForm[dawir[k][[1]], {5, 4}], NumberForm[dawir[k][[2]], {4, 4}]}], {k, Keys[waqit]}];\nPrint[\"n = \", nTerb, \" terbelis waqt\:0131 (s), isenimlilik itimall\:0131\:01f5\:0131 p = 0.95\"];\nPrint[Grid[Prepend[qatarlar, Join[{\"Dene\"}, Table[\"t\" <> ToString[j] <> \", s\", {j, kQayt}],\n     {\"T, s\", \"\:0394T, s\"}]], Frame -> All, Background -> {None, {LightBlue}}]];", "Input"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["6. Kalibrovka: D h\:00e1m I0 di an\:0131qlaw", "Section"],
+Cell["Janapay \:00f3lshewlerdi\:0144 q\:00e1teligi:  \:0394F = \:221a( \:03a3 (\:2202F/\:2202x_j \:00b7 \:0394x_j)\:00b2 ). Tuw\:0131nd\:0131lar simvoll\:0131q esaplanad\:0131.", "Text"],
+Cell["qatelik[f_, vars_List, vals_List, errs_List] := Module[{rules = Thread[vars -> vals]},\n   Sqrt[Sum[((D[f, vars[[j]]] /. rules) errs[[j]])^2, {j, Length[vars]}]]];\n{t0, dt0} = dawir[\"Bos usta\:01f5\:0131sh\"];\n{tEt, dtEt} = dawir[\"Etalon cilindr\"];\niEt = iTeor[\"Etalon cilindr\"];\ndiEt = iEt Sqrt[(dmEt/deneler[[\"Etalon cilindr\", \"m\"]])^2 + (2 dREt/deneler[[\"Etalon cilindr\", \"R\"]])^2];", "Input"],
+Cell["dFormula = 4 Pi^2 xIet/(xTet^2 - xT0^2);\ni0Formula = xIet xT0^2/(xTet^2 - xT0^2);\niFormula = xIet (xT^2 - xT0^2)/(xTet^2 - xT0^2);\nolsh = {xIet -> iEt, xTet -> tEt, xT0 -> t0};\ndExp = dFormula /. olsh;\ndDelta = qatelik[dFormula, {xIet, xTet, xT0}, {iEt, tEt, t0}, {diEt, dtEt, dt0}];\ni0Exp = i0Formula /. olsh;\ndi0 = qatelik[i0Formula, {xIet, xTet, xT0}, {iEt, tEt, t0}, {diEt, dtEt, dt0}];\nPrint[\"I_et = \", Around[iEt, diEt], \" kg\:00b7m\:00b2\"];\nPrint[\"D  = \", Around[dExp, dDelta], \" N\:00b7m/rad      [\:00abhaq\:0131yq\:0131y\:00bb m\:00e1n: \", NumberForm[dTrue, {5, 5}], \"]\"];\nPrint[\"I0 = \", Around[i0Exp, di0], \" kg\:00b7m\:00b2      [\:00abhaq\:0131yq\:0131y\:00bb m\:00e1n: \", ScientificForm[i0True, 4], \"]\"];", "Input"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["7. Denelerdi\:0144 inerciya momentlerin an\:0131qlaw", "Section"],
+Cell["izertlenetugin = {\"Disk\", \"Saq\:0131yna\", \"Shar\", \"Sterjen\"};\nnatiyje = Table[Module[{tt, dtt, ie, die},\n    {tt, dtt} = dawir[k];\n    ie = iFormula /. Append[olsh, xT -> tt];\n    die = qatelik[iFormula, {xIet, xTet, xT0, xT}, {iEt, tEt, t0, tt}, {diEt, dtEt, dt0, dtt}];\n    {k, iTeor[k], ie, die, 100 Abs[ie - iTeor[k]]/iTeor[k]}], {k, izertlenetugin}];\nPrint[Grid[Prepend[\n    {#[[1]], ScientificForm[#[[2]], 4], ScientificForm[#[[3]], 4], ScientificForm[#[[4]], 2],\n       NumberForm[#[[5]], {4, 2}], NumberForm[Abs[#[[3]] - #[[2]]]/#[[4]], {3, 2}]} & /@ natiyje,\n    {\"Dene\", \"I teor, kg\:00b7m\:00b2\", \"I exp, kg\:00b7m\:00b2\", \"\:0394I, kg\:00b7m\:00b2\", \"\:03b5, %\", \"|I exp \:2212 I teor|/\:0394I\"}],\n   Frame -> All, Background -> {None, {LightBlue}}]];\nPrint[\"Eger |I exp \:2212 I teor|/\:0394I < 1\:20262 bolsa, n\:00e1tiyjeler q\:00e1telik shegaras\:0131nda s\:00e1ykes keledi.\"];", "Input"],
+Cell["grafikSalistiriw = BarChart[natiyje[[All, {2, 3}]], ChartLabels -> {natiyje[[All, 1]], None},\n  ChartLegends -> {\"Teoriya\", \"T\:00e1jiriybe\"}, ChartStyle -> {LightBlue, Orange},\n  Frame -> True, FrameLabel -> {None, \"I, kg\:00b7m\:00b2\"}, ImageSize -> 520,\n  PlotLabel -> \"Inerciya momentleri: teoriya h\:00e1m t\:00e1jiriybe\"]", "Input"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["8. Shteyner teoremas\:0131n tekseriw", "Section"],
+Cell["Sterjenge eki birdey j\:00fak k\:00f3sherden a aral\:0131qta simmetriyal\:0131 ornat\:0131lad\:0131. H\:00e1r bir a ush\:0131n d\:00e1wir \:00f3lshenedi.", "Text"],
+Cell["sterjen = deneler[\"Sterjen\"];\niSt = inerciyaMomenti[sterjen]; iC = inerciyaMomenti[juk]; mJ = juk[\"m\"];\naList = {0.05, 0.10, 0.15, 0.20, 0.25};          (* j\:00faklerdi\:0144 k\:00f3sherden aral\:0131\:01f5\:0131, m *)\niSistema[a_] := i0True + iSt + 2 (iC + mJ a^2);\nsteinerData = Table[Join[{a}, dawirNatiyje[olshew[iSistema[a]]]], {a, aList}];   (* {a, T, \:0394T} *)\nPrint[Grid[Prepend[\n    {NumberForm[#[[1]], {3, 2}], NumberForm[#[[2]], {5, 4}], NumberForm[#[[3]], {4, 4}],\n       NumberForm[#[[1]]^2, {5, 4}], NumberForm[#[[2]]^2, {6, 4}]} & /@ steinerData,\n    {\"a, m\", \"T, s\", \"\:0394T, s\", \"a\:00b2, m\:00b2\", \"T\:00b2, s\:00b2\"}], Frame -> All, Background -> {None, {LightBlue}}]];", "Input"],
+Cell["E\:0144 kishi kvadratlar us\:0131l\:0131 menen T\:00b2 = A + B a\:00b2 tuwr\:0131s\:0131n j\:00fargizemiz. B = 8\:03c0\:00b2 m/D bol\:01f5anl\:0131qtan m = B D/(8\:03c0\:00b2); bos a\:01f5zadan  I_st + 2 I_c = A D/(4\:03c0\:00b2) \:2212 I0.", "Text"],
+Cell["xy = {#[[1]]^2, #[[2]]^2} & /@ steinerData;\nfit = LinearModelFit[xy, x, x];\n{aFit, bFit} = fit[\"BestFitParameters\"];\n{daFit, dbFit} = fit[\"ParameterErrors\"];\nmJExp = bFit dExp/(8 Pi^2);\ndmJExp = mJExp Sqrt[(dbFit/bFit)^2 + (dDelta/dExp)^2];\niBazaExp = aFit dExp/(4 Pi^2) - i0Exp;\nPrint[\"T\:00b2 = A + B a\:00b2:   A = \", Around[aFit, daFit], \" s\:00b2,   B = \", Around[bFit, dbFit],\n  \" s\:00b2/m\:00b2,   R\:00b2 = \", NumberForm[fit[\"RSquared\"], {6, 5}]];\nPrint[\"J\:00fakti\:0144 massas\:0131 (q\:0131yal\:0131qtan):  m exp = \", Around[mJExp, dmJExp], \" kg,   t\:00e1rezide:  m = \",\n  NumberForm[mJ, {5, 4}], \" kg\"];\nPrint[\"I_st + 2 I_c (bos a\:01f5zadan):  \", ScientificForm[iBazaExp, 4], \" kg\:00b7m\:00b2,   teoriya:  \",\n  ScientificForm[iSt + 2 iC, 4], \" kg\:00b7m\:00b2\"];", "Input"],
+Cell["grafikT2 = Show[\n  Plot[fit[s], {s, 0, 0.065}, PlotStyle -> Blue, PlotRange -> All],\n  ListPlot[{#[[1]]^2, Around[#[[2]]^2, 2 #[[2]] #[[3]]]} & /@ steinerData,\n   PlotStyle -> {Red, PointSize[0.015]}],\n  FrameLabel -> {\"a\:00b2, m\:00b2\", \"T\:00b2, s\:00b2\"},\n  PlotLabel -> \"Shteyner teoremas\:0131n tekseriw: T\:00b2 ni\:0144 a\:00b2 qa baylan\:0131sl\:0131l\:0131\:01f5\:0131\"]", "Input"],
+Cell["iAExp = dExp steinerData[[All, 2]]^2/(4 Pi^2) - i0Exp;     (* sterjen + eki j\:00fak, t\:00e1jiriybe *)\ngrafikI = Show[\n  Plot[iSt + 2 iC + 2 mJ s, {s, 0, 0.065}, PlotStyle -> Darker[Green], PlotRange -> All],\n  ListPlot[Transpose[{aList^2, iAExp}], PlotStyle -> {Purple, PointSize[0.018]}],\n  FrameLabel -> {\"a\:00b2, m\:00b2\", \"I, kg\:00b7m\:00b2\"},\n  PlotLabel -> \"I = I_st + 2I_c + 2m a\:00b2  (s\:0131z\:0131q \:2014 teoriya, noqatlar \:2014 t\:00e1jiriybe)\"]", "Input"],
+Cell["Tuwr\:0131dan-tuwr\:0131 tekseriw: inerciya momentini\:0144 \:00f3simi \:0394I = I(a) \:2212 I(a1) teoriya boy\:0131nsha 2m(a\:00b2 \:2212 a1\:00b2) ge te\:0144.", "Text"],
+Cell["Print[Grid[Prepend[Table[\n     With[{dIe = iAExp[[i]] - iAExp[[1]], dIt = 2 mJ (aList[[i]]^2 - aList[[1]]^2)},\n      {aList[[i]], ScientificForm[dIe, 4], ScientificForm[dIt, 4], NumberForm[100 Abs[dIe - dIt]/dIt, {4, 2}]}],\n     {i, 2, Length[aList]}],\n    {\"a, m\", \"\:0394I exp, kg\:00b7m\:00b2\", \"\:0394I teor = 2m(a\:00b2 \:2212 a1\:00b2)\", \"\:03b5, %\"}],\n   Frame -> All, Background -> {None, {LightBlue}}]];", "Input"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["9. Interaktiv modeller", "Section"],
+Cell[CellGroupData[{
+Cell["Bural\:0131w mayatnigi", "Subsection"],
+Cell["Dene t\:00farin, massas\:0131n, \:00f3lshemin, D h\:00e1m \:03b2 n\:0131 \:00f3zgertip, terbelis d\:00e1wiri qalay \:00f3zgeretu\:01f5\:0131n\:0131n baqla\:0144. Animaciyan\:0131 iske qos\:0131w ush\:0131n \:00abt\:00bb slayderini\:0144 qas\:0131nda\:01f5\:0131 \:25b6 t\:00faymesin bas\:0131\:0144.", "Text"],
+Cell["Manipulate[\n Module[{iB, iTolM, w0, wd, fiM, figura},\n  iB = Switch[tur, \"Disk\", m R^2/2, \"Saq\:0131yna\", m R^2, \"Shar\", 2/5 m R^2, \"Sterjen\", m (2 R)^2/12];\n  iTolM = 4.0*^-4 + iB;\n  w0 = Sqrt[dd/iTolM]; wd = Sqrt[Max[w0^2 - b^2, 10.^-12]];\n  fiM[tt_] := 0.6 Exp[-b tt] (Cos[wd tt] + b/wd Sin[wd tt]);\n  figura = Switch[tur,\n    \"Disk\", {LightBlue, EdgeForm[Black], Disk[{0, 0}, R]},\n    \"Saq\:0131yna\", {Orange, EdgeForm[Black], Annulus[{0, 0}, {0.88 R, R}]},\n    \"Shar\", {Lighter[Purple, 0.6], EdgeForm[Black], Disk[{0, 0}, R], White, Opacity[0.6],\n      Disk[{-0.3 R, 0.3 R}, 0.25 R]},\n    \"Sterjen\", {Gray, EdgeForm[Black], Rectangle[{-R, -0.012}, {R, 0.012}]}];\n  Row[{\n    Plot[fiM[tt], {tt, 0, 20}, PlotRange -> {-0.65, 0.65}, ImageSize -> 430,\n     Epilog -> {Red, PointSize[0.025], Point[{t, fiM[t]}]}, FrameLabel -> {\"t, s\", \"\:03c6, rad\"},\n     PlotLabel -> Row[{\"T = \", NumberForm[2 Pi/wd, {4, 3}], \" s,   I = \", ScientificForm[iTolM, 3], \" kg\:00b7m\:00b2\"}]],\n    Graphics[{Rotate[{figura, Red, Thick, Line[{{0, 0}, {R, 0}}]}, fiM[t], {0, 0}],\n      Black, Dashed, Line[{{0, 0}, {0.32, 0}}]},\n     PlotRange -> 0.33, ImageSize -> 260, Frame -> True, FrameTicks -> None,\n     PlotLabel -> \"Joqar\:0131dan k\:00f3riniw\"]}, \"   \"]],\n {{tur, \"Disk\", \"Dene\"}, {\"Disk\", \"Saq\:0131yna\", \"Shar\", \"Sterjen\"}},\n {{m, 0.4, \"m, kg\"}, 0.1, 1.0, Appearance -> \"Labeled\"},\n {{R, 0.11, \"R (yamasa L/2), m\"}, 0.03, 0.30, Appearance -> \"Labeled\"},\n {{dd, 0.027, \"D, N\:00b7m/rad\"}, 0.01, 0.05, Appearance -> \"Labeled\"},\n {{b, 0.02, \"\:03b2, 1/s\"}, 0, 0.3, Appearance -> \"Labeled\"},\n {{t, 0, \"t, s\"}, 0, 20, ControlType -> Animator, AnimationRate -> 1, AnimationRunning -> False}]", "Input"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["Shteyner teoremas\:0131", "Subsection"],
+Cell["Manipulate[\n Module[{iBaza, iA},\n  iBaza = 0.133 0.6^2/12 + 2 mj rj^2/2;\n  iA = iBaza + 2 mj a^2;\n  Row[{\n    Graphics[{Gray, EdgeForm[Black], Rectangle[{-0.3, -0.008}, {0.3, 0.008}],\n      Darker[Blue], Disk[{a, 0}, rj], Disk[{-a, 0}, rj], Red, PointSize[0.03], Point[{0, 0}],\n      Black, Arrowheads[{-0.04, 0.04}], Arrow[{{0, -0.05}, {a, -0.05}}], Text[\"a\", {a/2, -0.065}]},\n     PlotRange -> {{-0.33, 0.33}, {-0.09, 0.09}}, ImageSize -> 380, Frame -> True, FrameTicks -> None,\n     PlotLabel -> \"Sterjen h\:00e1m eki j\:00fak (joqar\:0131dan k\:00f3riniw)\"],\n    Plot[iBaza + 2 mj s^2, {s, 0, 0.28}, ImageSize -> 380, PlotRange -> All,\n     Epilog -> {Red, PointSize[0.03], Point[{a, iA}]}, FrameLabel -> {\"a, m\", \"I, kg\:00b7m\:00b2\"},\n     PlotLabel -> Row[{\"I = I_st + 2I_c + 2m a\:00b2 = \", ScientificForm[iA, 3], \" kg\:00b7m\:00b2\"}]]}, \"   \"]],\n {{a, 0.10, \"a, m\"}, 0.03, 0.27, Appearance -> \"Labeled\"},\n {{mj, 0.212, \"j\:00fak massas\:0131, kg\"}, 0.05, 0.5, Appearance -> \"Labeled\"},\n {{rj, 0.02, \"j\:00fak radius\:0131, m\"}, 0.01, 0.03, Appearance -> \"Labeled\"}]", "Input"]
+}, Open]]
+}, Open]],
+Cell[CellGroupData[{
+Cell["10. Grafiklerdi fayl\:01f5a saqlaw", "Section"],
+Cell["papka = Quiet[Check[NotebookDirectory[], Directory[]]];\nIf[! StringQ[papka], papka = Directory[]];\npapka = FileNameJoin[{papka, \"natiyjeler_v\" <> ToString[variant]}];\nIf[! DirectoryQ[papka], CreateDirectory[papka]];\nMapThread[Export[FileNameJoin[{papka, #1}], #2, ImageResolution -> 150] &,\n  {{\"01_terbelisler.png\", \"02_salistiriw.png\", \"03_shteyner_T2.png\", \"04_shteyner_I.png\"},\n   {grafikTerbelis, grafikSalistiriw, grafikT2, grafikI}}];\nPrint[\"Grafikler saqland\:0131: \", papka];", "Input"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["11. Juwmaq", "Section"],
+Cell["Print[\"\:2022 Denelerdi\:0144 inerciya momentleri teoriyadan e\:0144 k\:00f3bi \",\n  NumberForm[Max[natiyje[[All, 5]]], {3, 1}], \" % \:01f5a par\:0131q q\:0131lad\:0131.\"];\nPrint[\"\:2022 T\:00b2(a\:00b2) baylan\:0131s\:0131 s\:0131z\:0131ql\:0131 (R\:00b2 = \", NumberForm[fit[\"RSquared\"], {6, 5}],\n  \") \:2014 Shteyner teoremas\:0131 tast\:0131y\:0131qland\:0131.\"];\nPrint[\"\:2022 Q\:0131yal\:0131qtan tab\:0131l\:01f5an j\:00fak massas\:0131 t\:00e1rezide \:00f3lshengen m\:00e1nnen \",\n  NumberForm[100 Abs[mJExp - mJ]/mJ, {3, 1}], \" % \:01f5a par\:0131q q\:0131lad\:0131.\"];", "Input"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["\:00d3z betinshe or\:0131nlaw ush\:0131n taps\:0131rmalar", "Section"],
+Cell["\:00d3z variant nomeri\:0144izdi kirgizip, barl\:0131q esaplawlard\:0131 or\:0131nla\:0144; \:00f3lshew kestelerin h\:00e1m grafiklerdi esabatqa kirgizi\:0144.", "ItemNumbered"],
+Cell["Terbelisler san\:0131n nTerb = 5, 10, 20 etip \:00f3zgerti\:0144. T ni\:0144 q\:00e1teligi qalay \:00f3zgeredi? N\:00e1tiyjeni t\:00fasindiri\:0144.", "ItemNumbered"],
+Cell["Sekundomer q\:00e1teligin sigmaReak = 0.05 s h\:00e1m 0.3 s etip al\:0131\:0144, inerciya momentini\:0144 d\:00e1lligine t\:00e1sirin bahala\:0144.", "ItemNumbered"],
+Cell["S\:00f3niw koefficientin beta = 0.1 h\:00e1m 0.3 1/s etip \:00falkeyti\:0144. D\:00e1wir h\:00e1m an\:0131qlan\:01f5an inerciya momenti qalay \:00f3zgeredi? Nege?", "ItemNumbered"],
+Cell["Ji\:0144ishke diywall\:0131 qam\:0131s shar (I = 2/3 m R\:00b2) ush\:0131n modeldi qos\:0131\:0144 h\:00e1m on\:0131 massas\:0131, radius\:0131 birdey tutas shar menen sal\:0131st\:0131r\:0131\:0144.", "ItemNumbered"],
+Cell["J\:00faklerdi asimmetriyal\:0131 (a1 \:2260 a2) jaylast\:0131r\:0131\:0144. Shteyner formulas\:0131 qalay jaz\:0131lad\:0131? Esaplawlar arqal\:0131 tekseri\:0144.", "ItemNumbered"]
+}, Open]],
+Cell[CellGroupData[{
+Cell["Qada\:01f5alaw sorawlar\:0131", "Section"],
+Cell["Inerciya momenti degenimiz ne? On\:0131\:0144 fizikal\:0131q m\:00e1nisi h\:00e1m \:00f3lshem birligi qanday?", "ItemNumbered"],
+Cell["Inerciya momenti nelerge baylan\:0131sl\:0131? Bir dene ush\:0131n ol birden-bir m\:00e1niske iye me?", "ItemNumbered"],
+Cell["Massas\:0131 h\:00e1m radius\:0131 birdey tutas disk penen ji\:0144ishke saq\:0131ynan\:0131\:0144 qays\:0131s\:0131n\:0131\:0144 inerciya momenti \:00falken? Nege?", "ItemNumbered"],
+Cell["Bural\:0131w mayatnigi terbelis d\:00e1wirini\:0144 formulas\:0131n keltirip sh\:0131\:01f5ar\:0131\:0144.", "ItemNumbered"],
+Cell["Bural\:0131w turaql\:0131s\:0131 D qalay an\:0131qlanad\:0131? Etalon deneni\:0144 waz\:0131ypas\:0131 ne?", "ItemNumbered"],
+Cell["Shteyner teoremas\:0131n tuj\:0131r\:0131mla\:0144 h\:00e1m d\:00e1lille\:0144.", "ItemNumbered"],
+Cell["Ne ush\:0131n T\:00b2 ni\:0144 a\:00b2 qa baylan\:0131sl\:0131l\:0131\:01f5\:0131 s\:0131z\:0131ql\:0131? Tuwr\:0131n\:0131\:0144 q\:0131yal\:0131\:01f5\:0131 h\:00e1m bos a\:01f5zas\:0131 neni a\:0144latad\:0131?", "ItemNumbered"],
+Cell["\:00d3lshew q\:00e1teliklerini\:0144 tiykar\:01f5\:0131 derekleri qanday? Olard\:0131 qalay kemeytiwge bolad\:0131?", "ItemNumbered"],
+Cell["Massa oray\:0131 arqal\:0131 \:00f3tetu\:01f5\:0131n k\:00f3sherge sal\:0131st\:0131r\:01f5anda\:01f5\:0131 inerciya momenti barl\:0131q parallel k\:00f3sherler aras\:0131nda e\:0144 kishi ekenin k\:00f3rseti\:0144.", "ItemNumbered"]
+}, Open]]
+}, Open]]
+},
+WindowSize->{1100, 850},
+WindowMargins->{{Automatic, 40}, {Automatic, 30}},
+StyleDefinitions->"Default.nb"
+]

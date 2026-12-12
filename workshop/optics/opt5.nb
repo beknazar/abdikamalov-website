@@ -1,0 +1,134 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["5-kompyuterlik praktikum. Jaqt\:0131l\:0131qt\:0131\:0144 dispersiyas\:0131. Prizma", "Title"],
+
+Cell["\:00abOptika\:00bb kurs\:0131. Shiyshe prizman\:0131\:0144 e\:0144 kishi aw\:0131s\:0131w m\:00fayeshi boy\:0131nsha s\:0131n\:0131w k\:00f3rsetkishin an\:0131qlaw; n(\:03bb) dispersiyal\:0131q iymek s\:0131z\:0131\:01f5\:0131; Koshi formulas\:0131", "Subtitle"],
+
+Cell["Jum\:0131st\:0131\:0144 maqseti", "Section"],
+
+Cell["Prizmada\:01f5\:0131 nurd\:0131\:0144 j\:00farisin modellestiriw h\:00e1m aw\:0131s\:0131w m\:00fayeshini\:0144 t\:00fasiw m\:00fayeshine baylan\:0131sl\:0131l\:0131\:01f5\:0131n \:03b4(\:03b8\:2081) \:00fayreniw.", "Item"],
+
+Cell["E\:0144 kishi aw\:0131s\:0131w m\:00fayeshi \:03b4min boy\:0131nsha spektr s\:0131z\:0131qlar\:0131 ush\:0131n s\:0131n\:0131w k\:00f3rsetkishin n esaplaw (goniometr \:00f3lshewlerin imitaciyalaw).", "Item"],
+
+Cell["n(\:03bb) dispersiyal\:0131q iymek s\:0131z\:0131\:01f5\:0131n d\:00faziw h\:00e1m on\:0131 Koshi formulas\:0131 n(\:03bb) = a + b/\:03bb\:00b2 + c/\:03bb\:2074 menen approksimaciyalaw.", "Item"],
+
+Cell["Ortasha dispersiya, Abbe san\:0131, m\:00fayeshlik dispersiya h\:00e1m prizman\:0131\:0144 aj\:0131rata al\:0131w q\:00e1biletin esaplaw.", "Item"],
+
+Cell["Q\:0131sqasha teoriya", "Section"],
+
+Cell["Dispersiya dep zatt\:0131\:0144 s\:0131n\:0131w k\:00f3rsetkishini\:0144 jaqt\:0131l\:0131qt\:0131\:0144 tolq\:0131n uz\:0131nl\:0131\:01f5\:0131na (jiyiligine) baylan\:0131sl\:0131l\:0131\:01f5\:0131na ayt\:0131lad\:0131: n = n(\:03bb). M\:00f3lder shiyshede k\:00f3rinetu\:01f5\:0131n oblastta tolq\:0131n uz\:0131nl\:0131\:01f5\:0131 kemeygen say\:0131n n artad\:0131 (dn/d\:03bb < 0) \:2014 bul normal dispersiya. Sonl\:0131qtan fiolet nurlar q\:0131z\:0131l nurlar\:01f5a qara\:01f5anda k\:00fashlirek s\:0131nad\:0131 h\:00e1m aq jaqt\:0131l\:0131q prizmada spektrge jay\:0131lad\:0131.", "Text"],
+
+Cell["S\:0131nd\:0131r\:0131wsh\:0131 m\:00fayeshi A bol\:01f5an prizma\:01f5a \:03b8\:2081 m\:00fayeshi menen t\:00fasken nurd\:0131\:0144 aw\:0131s\:0131w m\:00fayeshi:", "Text"],
+
+Cell["\:03b4 = \:03b8\:2081 + \:03b8\:2082 \:2212 A,   sin \:03b8\:2081 = n sin r\:2081,   r\:2081 + r\:2082 = A,   sin \:03b8\:2082 = n sin r\:2082.", "DisplayFormula"],
+
+Cell["Nur prizma ishinde simmetriyal\:0131 \:00f3tkende (r\:2081 = r\:2082 = A/2, \:03b8\:2081 = \:03b8\:2082) aw\:0131s\:0131w m\:00fayeshi e\:0144 kishi m\:00e1niske erisedi. Bul ja\:01f5dayda:", "Text"],
+
+Cell["n = sin((A + \:03b4min)/2) / sin(A/2).", "DisplayFormula"],
+
+Cell["M\:00f3lder oblastta dispersiyal\:0131q iymek s\:0131z\:0131q Koshi formulas\:0131 menen jaqs\:0131 s\:00fawretlenedi:", "Text"],
+
+Cell["n(\:03bb) = a + b/\:03bb\:00b2 + c/\:03bb\:2074 + \:2026", "DisplayFormula"],
+
+Cell["Shiyshelerdi\:0144 dispersiyal\:0131q xarakteristikalar\:0131: ortasha dispersiya nF \:2212 nC; Abbe san\:0131 \:03bdd = (nd \:2212 1)/(nF \:2212 nC), bul jerde F (486.1 nm), d (587.6 nm), C (656.3 nm) \:2014 Fraungofer s\:0131z\:0131qlar\:0131. Prizman\:0131\:0144 m\:00fayeshlik dispersiyas\:0131 h\:00e1m aj\:0131rata al\:0131w q\:00e1bileti:", "Text"],
+
+Cell["D = d\:03b4/d\:03bb = 2 sin(A/2) / cos((A + \:03b4min)/2) \:00b7 dn/d\:03bb,     R = \:03bb/\:0394\:03bb = b\:00b7|dn/d\:03bb|  (b \:2014 prizma ultan\:0131n\:0131\:0144 uz\:0131nl\:0131\:01f5\:0131).", "DisplayFormula"],
+
+Cell["S\:0131n\:0131w k\:00f3rsetkishini\:0144 q\:00e1teligi (q\:00e1telikler tarqal\:0131w n\:0131zam\:0131):", "Text"],
+
+Cell["\:0394n = \:221a[ (cos((A+\:03b4)/2)/(2 sin(A/2)) \:00b7 \:0394\:03b4)\:00b2 + (sin(\:03b4/2)/(2 sin\:00b2(A/2)) \:00b7 \:0394A)\:00b2 ].", "DisplayFormula"],
+
+Cell["1. Baslan\:01f5\:0131sh ma\:01f5l\:0131wmatlar h\:00e1m funkciyalar", "Section"],
+
+Cell["\:00abHaq\:0131yq\:0131y\:00bb s\:0131n\:0131w k\:00f3rsetkishi Zellmeyer formulas\:0131 n\:00b2(\:03bb) = 1 + \:03a3 B\:1d62\:03bb\:00b2/(\:03bb\:00b2 \:2212 C\:1d62) arqal\:0131 beriledi (\:03bb \:2014 mkm). Variant nomerin \:00f3zgertip, \:00f3z shiyshe t\:00fari\:0144izdi al\:0131\:0144.", "Text"],
+
+Cell["ClearAll[\"Global`*\"];\nvariant = 1;   (* studentti\:0144 variant nomeri: 1, 2, 3, ... *)\n\nglasses = <|\n   \"N-BK7 (kr\[OAcute]n)\" -> {{1.03961212, 0.231792344, 1.01046945}, {0.00600069867, 0.0200179144, 103.560653}},\n   \"F2 (flint)\" -> {{1.34533359, 0.209073176, 0.937357162}, {0.00997743871, 0.0470450767, 111.886764}},\n   \"N-SF11 (aw\:0131r flint)\" -> {{1.73759695, 0.313747346, 1.89878101}, {0.013188707, 0.0623068142, 155.23629}},\n   \"Kvarc shiyshe (SiO2)\" -> {{0.6961663, 0.4079426, 0.8974794}, {0.00467914826, 0.0135120631, 97.9340025}}|>;\nglassNames = Keys[glasses];\n\n(* Zellmeyer formulas\:0131, lam - mkm *)\nnSell[lam_?NumericQ, g_String] := Module[{b, c}, {b, c} = glasses[g];\n   Sqrt[1 + Total[b lam^2/(lam^2 - c)]]];\n\n(* Spektr s\:0131z\:0131qlar\:0131: {belgi, \[Lambda] nm, derek, re\:0144i} *)\nlines = {{\"h\", 404.66, \"Hg\", \"fiolet\"}, {\"g\", 435.83, \"Hg\", \"k\[OAcute]k\"},\n   {\"F\", 486.13, \"H\", \"k\[OAcute]k-jas\:0131l\"}, {\"e\", 546.07, \"Hg\", \"jas\:0131l\"},\n   {\"d\", 587.56, \"He\", \"sar\:0131\"}, {\"D\", 589.29, \"Na\", \"sar\:0131\"},\n   {\"C\", 656.27, \"H\", \"q\:0131z\:0131l\"}, {\"r\", 706.52, \"He\", \"q\:0131z\:0131l\"}};\ncol[lnm_] := ColorData[\"VisibleSpectrum\"][lnm];", "Input"],
+
+Cell["(* Prizmada\:01f5\:0131 aw\:0131s\:0131w m\[UAcute]yeshi \[Delta](\[Theta]1), radianlarda *)\ndelta[th1_?NumericQ, n_?NumericQ, a_?NumericQ] := Module[{r1, s},\n   r1 = ArcSin[Sin[th1]/n]; s = n Sin[a - r1];\n   If[Abs[s] <= 1, th1 + ArcSin[s] - a, Indeterminate]];\ndeltaMin[n_, a_] := 2 ArcSin[n Sin[a/2]] - a;\nnFromDelta[d_, a_] := Sin[(a + d)/2]/Sin[a/2];\ndnErr[d_, a_, dd_, da_] := Sqrt[(Cos[(a + d)/2]/(2 Sin[a/2]) dd)^2 + (Sin[d/2]/(2 Sin[a/2]^2) da)^2];\n\n(* Radiand\:0131 \[OpenCurlyDoubleQuote]gradus minut\[CloseCurlyDoubleQuote] t\[UAcute]rinde jaz\:0131w *)\ngm[x_?NumericQ] := Module[{d = x/Degree, g, mm},\n   g = Floor[d]; mm = Round[6000 (d - g)];\n   If[mm >= 6000, g++; mm = 0];\n   ToString[g] <> \"\[Degree]\" <> IntegerString[Quotient[mm, 100], 10, 2] <> \".\" <>\n    IntegerString[Mod[mm, 100], 10, 2] <> \"\[Prime]\"];", "Input"],
+
+Cell["2. Nurd\:0131\:0144 prizmada\:01f5\:0131 j\:00farisi", "Section"],
+
+Cell["Nurd\:0131\:0144 j\:00farisi vektorl\:0131q Snell n\:0131zam\:0131 j\:00e1rdeminde izlenedi: t = \:03b7 d + (\:03b7 cos i \:2212 \:221a(1 \:2212 \:03b7\:00b2(1 \:2212 cos\:00b2 i))) N, bul jerde \:03b7 = n\:2081/n\:2082.", "Text"],
+
+Cell["refract[d_, nn_, eta_] := Module[{ci = -nn . d, k}, k = 1 - eta^2 (1 - ci^2);\n   If[k < 0, None, eta d + (eta ci - Sqrt[k]) nn]];\nprismVerts[a_] := N[{{0, 0}, {-Sin[a/2], -Cos[a/2]}, {Sin[a/2], -Cos[a/2]}}];\n\nrayPath[th1_?NumericQ, n_?NumericQ, a_?NumericQ] :=\n  Module[{p0, pl, pr, nl, nr, din, h1, st, dint, uv, h2, dout},\n   {p0, pl, pr} = prismVerts[a];\n   nl = N[{-Cos[a/2], Sin[a/2]}]; nr = N[{Cos[a/2], Sin[a/2]}];\n   din = RotationMatrix[th1] . (-nl);\n   h1 = p0 + 0.55 (pl - p0); st = h1 - 0.9 din;\n   dint = refract[din, nl, 1/n];\n   If[dint === None, {st, h1},\n    uv = LinearSolve[Transpose[{dint, -(pr - p0)}], p0 - h1];\n    If[uv[[2]] < 0 || uv[[2]] > 1 || uv[[1]] <= 0, {st, h1, h1 + 0.8 dint},\n     h2 = h1 + uv[[1]] dint;\n     dout = refract[dint, -nr, n];\n     If[dout === None, {st, h1, h2}, {st, h1, h2, h2 + 1.6 dout}]]]];\n\ndrawPrism[th1_, a_, g_, lams_] := Graphics[{\n    {Opacity[0.35], RGBColor[0.62, 0.77, 0.91], EdgeForm[White], Polygon[prismVerts[a]]},\n    Table[With[{p = rayPath[th1, nSell[l/1000., g], a]},\n      {{White, AbsoluteThickness[2], Line[p[[;; 2]]]},\n       {col[l], AbsoluteThickness[1.2], Line[p[[2 ;;]]]}}], {l, lams}]},\n   Background -> GrayLevel[0.07], PlotRange -> {{-1.6, 2.1}, {-1.5, 0.6}},\n   ImageSize -> 520];", "Input"],
+
+Cell["3. Variant parametrleri h\:00e1m prizma m\:00fayeshin \:00f3lshew", "Section"],
+
+Cell["glass = glassNames[[Mod[variant - 1, 4] + 1]];\naTrue = (60 + {0, -5, 5, -10, 0}[[Mod[variant - 1, 5] + 1]]) Degree;\nIf[StringStartsQ[glass, \"N-SF11\"], aTrue = Min[aTrue, 55 Degree]];\naTrue = N[aTrue];\nSeedRandom[1000 + variant];\nsPhi = N[Degree/60];   (* goniometrdi\:0144 bir oq\:0131w\:0131n\:0131\:0144 q\[AAcute]teligi, 1\[Prime] *)\nsA = N[Degree/60];     (* A m\[UAcute]yeshin \[OAcute]lshew q\[AAcute]teligi, 1\[Prime] *)\naMeas = aTrue + RandomVariate[NormalDistribution[0, sA]];\nPrint[\"Variant \[NumberSign] \", variant, \":  shiyshe \[LongDash] \", glass];\nPrint[\"Prizman\:0131\:0144 s\:0131nd\:0131r\:0131wsh\:0131 m\[UAcute]yeshi:  A = \", gm[aMeas], \"  \[PlusMinus] 1\[Prime]\"];", "Input"],
+
+Cell["4. Aw\:0131s\:0131w m\:00fayeshini\:0144 t\:00fasiw m\:00fayeshine baylan\:0131sl\:0131l\:0131\:01f5\:0131 \:03b4(\:03b8\:2081)", "Section"],
+
+Cell["H\:00e1r bir tolq\:0131n uz\:0131nl\:0131\:01f5\:0131 ush\:0131n \:03b4(\:03b8\:2081) iymek s\:0131z\:0131\:01f5\:0131n\:0131\:0144 minimum\:0131 bar. Qara noqatlar \:2014 e\:0144 kishi aw\:0131s\:0131w m\:00fayeshi \:03b4min (\:03b8\:2081 = \:03b8\:2082 bol\:01f5anda).", "Text"],
+
+Cell["lineSel = Select[lines, #[[1]] =!= \"D\" &];\nShow[Plot[Evaluate[Table[delta[t Degree, nSell[l[[2]]/1000., glass], aTrue]/Degree, {l, lineSel}]],\n   {t, 20, 89.5}, PlotStyle -> (Directive[col[#[[2]]], AbsoluteThickness[2]] & /@ lineSel),\n   PlotLegends -> (Row[{#[[1]], \": \[Lambda] = \", #[[2]], \" nm\"}] & /@ lineSel),\n   Frame -> True, FrameLabel -> {\"T\[UAcute]siw m\[UAcute]yeshi \[Theta]1, \[Degree]\", \"Aw\:0131s\:0131w m\[UAcute]yeshi \[Delta], \[Degree]\"},\n   PlotLabel -> \"\[Delta](\[Theta]1) baylan\:0131sl\:0131l\:0131\:01f5\:0131 (\" <> glass <> \")\", GridLines -> Automatic,\n   ImageSize -> 600],\n  Graphics[{Black, PointSize[0.012], Table[With[{n = nSell[l[[2]]/1000., glass]},\n      Point[{ArcSin[n Sin[aTrue/2]], deltaMin[n, aTrue]}/Degree]], {l, lineSel}]}]]", "Input"],
+
+Cell["5. Aq jaqt\:0131l\:0131qt\:0131\:0144 prizmada spektrge jay\:0131l\:0131w\:0131", "Section"],
+
+Cell["th550 = ArcSin[nSell[0.55, glass] Sin[aTrue/2]];\nLabeled[drawPrism[th550, aTrue, glass, Range[400, 700, 20]],\n \"\[Theta]1 = \" <> ToString[NumberForm[th550/Degree, {4, 1}]] <> \"\[Degree] (\[Lambda] = 550 nm ush\:0131n e\:0144 kishi aw\:0131s\:0131w)\", Top]", "Input"],
+
+Cell["Interaktiv model", "Subsection"],
+
+Cell["S\:00fargishler j\:00e1rdeminde t\:00fasiw m\:00fayeshin \:03b8\:2081, prizma m\:00fayeshin A h\:00e1m shiyshe t\:00farin \:00f3zgerti\:0144. E\:0144 kishi aw\:0131s\:0131w rejimin h\:00e1m tol\:0131q ishki sha\:01f5\:0131l\:0131s\:0131w sh\:00e1rtin baqla\:0144.", "Text"],
+
+Cell["Manipulate[\n Module[{ls = {400, 550, 700}, pr},\n  pr = Plot[Evaluate[Table[delta[t Degree, nSell[l/1000., g], a Degree]/Degree, {l, ls}]], {t, 5, 89.5},\n    PlotStyle -> (Directive[col[#], AbsoluteThickness[2]] & /@ ls), Frame -> True,\n    FrameLabel -> {\"\[Theta]1, \[Degree]\", \"\[Delta], \[Degree]\"}, PlotRange -> All, ImageSize -> 360,\n    Epilog -> {PointSize[0.025], Table[With[{y = delta[th Degree, nSell[l/1000., g], a Degree]},\n        If[NumericQ[y], {col[l], Point[{th, y/Degree}]}, {}]], {l, ls}]}];\n  Column[{\n    Row[{drawPrism[th Degree, a Degree, g, Range[400, 700, 25]], Spacer[10], pr}],\n    Row[{\"\[Delta](400 nm) = \", NumberForm[delta[th Degree, nSell[0.4, g], a Degree]/Degree, {5, 2}],\n      \"\[Degree],   \[Delta](700 nm) = \", NumberForm[delta[th Degree, nSell[0.7, g], a Degree]/Degree, {5, 2}], \"\[Degree]\"}]}]],\n {{th, 50, \"\[Theta]1, \[Degree]\"}, 20, 89, 0.5, Appearance -> \"Labeled\"},\n {{a, 60, \"A, \[Degree]\"}, 30, 70, 0.5, Appearance -> \"Labeled\"},\n {{g, \"F2 (flint)\", \"Shiyshe\"}, glassNames},\n SaveDefinitions -> True]", "Input"],
+
+Cell["6. E\:0144 kishi aw\:0131s\:0131w m\:00fayeshin \:00f3lshew (goniometr)", "Section"],
+
+Cell["\:00d3lshew \:00abshep\:2013o\:0144\:00bb us\:0131l\:0131 menen or\:0131nlanad\:0131: kolimatordan sh\:0131qqan nurd\:0131\:0144 spektr s\:0131z\:0131\:01f5\:0131 e\:0144 kishi aw\:0131s\:0131w ja\:01f5day\:0131nda ald\:0131n shep, so\:0144 o\:0144 t\:00e1repte baqlanad\:0131. Sonda \:03b4min = (\:03c6_shep \:2212 \:03c6_o\:0144)/2, on\:0131\:0144 q\:00e1teligi \:0394\:03b4 = \:03c3\:03c6/\:221a2.", "Text"],
+
+Cell["phi0 = N[Pi];  (* aw\:0131spa\:01f5an nurd\:0131\:0144 shama menen oq\:0131w\:0131 *)\nmeas = Table[Module[{lam = l[[2]]/1000., nt, dmt, phiL, phiR, dm},\n    nt = nSell[lam, glass]; dmt = deltaMin[nt, aTrue];\n    phiL = phi0 + dmt + RandomVariate[NormalDistribution[0, sPhi]];\n    phiR = phi0 - dmt + RandomVariate[NormalDistribution[0, sPhi]];\n    dm = (phiL - phiR)/2;\n    {l[[1]], l[[2]], l[[4]], phiL, phiR, dm, nFromDelta[dm, aMeas],\n     dnErr[dm, aMeas, sPhi/Sqrt[2], sA]}], {l, lines}];\n\nGrid[Prepend[{#[[1]], NumberForm[#[[2]], {5, 2}], #[[3]], gm[#[[4]]], gm[#[[5]]], gm[#[[6]]],\n      NumberForm[#[[7]], {6, 5}], NumberForm[#[[8]], {5, 5}]} & /@ meas,\n   Style[#, Bold] & /@ {\"S\:0131z.\", \"\[Lambda], nm\", \"Re\:0144i\", \"\[CurlyPhi] shep\", \"\[CurlyPhi] o\:0144\", \"\[Delta]min\", \"n\", \"\[CapitalDelta]n\"}],\n Frame -> All, Alignment -> Center, Background -> {None, {LightBlue}}, Spacings -> {1.2, 0.6}]", "Input"],
+
+Cell["Eskertiw: \:00f3z laboratoriyal\:0131q \:00f3lshewleri\:0144iz bolsa, meas dizimindegi \:03c6_shep h\:00e1m \:03c6_o\:0144 m\:00e1nislerin (radianlarda) yamasa tikkeley \:03b4min m\:00e1nislerin \:00f3zi\:0144izdikine almast\:0131r\:0131\:0144.", "Text"],
+
+Cell["7. Dispersiyal\:0131q iymek s\:0131z\:0131q h\:00e1m Koshi formulas\:0131", "Section"],
+
+Cell["lamE = meas[[All, 2]]/1000.; nE = meas[[All, 7]]; dnE = meas[[All, 8]];\ndata = Transpose[{lamE, nE}];\nfit2 = LinearModelFit[data, {1/x^2}, x, Weights -> 1/dnE^2, VarianceEstimatorFunction -> (1 &)];\nfit3 = LinearModelFit[data, {1/x^2, 1/x^4}, x, Weights -> 1/dnE^2, VarianceEstimatorFunction -> (1 &)];\nchi2[f_] := Total[(f[\"FitResiduals\"]/dnE)^2];\n{p2, e2} = {fit2[\"BestFitParameters\"], fit2[\"ParameterErrors\"]};\n{p3, e3} = {fit3[\"BestFitParameters\"], fit3[\"ParameterErrors\"]};\nnu2 = Length[nE] - 2; nu3 = Length[nE] - 3;\n\nGrid[{{\"\", \"a\", \"b, mkm\.b2\", \"c, mkm\:2074\", \"\[Chi]\.b2/\[Nu]\"},\n  {\"Eki a\:01f5zal\:0131: n = a + b/\[Lambda]\.b2\",\n   Row[{NumberForm[p2[[1]], {6, 5}], \" \[PlusMinus] \", NumberForm[e2[[1]], {5, 5}]}],\n   Row[{NumberForm[p2[[2]], {6, 5}], \" \[PlusMinus] \", NumberForm[e2[[2]], {5, 5}]}], \"\[LongDash]\",\n   NumberForm[chi2[fit2]/nu2, {4, 2}]},\n  {\"\[CapitalUAcute]sh a\:01f5zal\:0131: n = a + b/\[Lambda]\.b2 + c/\[Lambda]\:2074\",\n   Row[{NumberForm[p3[[1]], {6, 5}], \" \[PlusMinus] \", NumberForm[e3[[1]], {5, 5}]}],\n   Row[{NumberForm[p3[[2]], {6, 5}], \" \[PlusMinus] \", NumberForm[e3[[2]], {5, 5}]}],\n   Row[{NumberForm[p3[[3]], {6, 6}], \" \[PlusMinus] \", NumberForm[e3[[3]], {6, 6}]}],\n   NumberForm[chi2[fit3]/nu3, {4, 2}]}}, Frame -> All, Background -> {None, {LightBlue}}]", "Input"],
+
+Cell["errPts = Table[{Black, Line[{{lamE[[i]] 1000, nE[[i]] - dnE[[i]]}, {lamE[[i]] 1000, nE[[i]] + dnE[[i]]}}],\n    PointSize[0.022], Point[{lamE[[i]] 1000, nE[[i]]}],\n    col[lamE[[i]] 1000], PointSize[0.016], Point[{lamE[[i]] 1000, nE[[i]]}]}, {i, Length[nE]}];\nerrPtsX = Table[{Black, Line[{{1/lamE[[i]]^2, nE[[i]] - dnE[[i]]}, {1/lamE[[i]]^2, nE[[i]] + dnE[[i]]}}],\n    PointSize[0.022], Point[{1/lamE[[i]]^2, nE[[i]]}],\n    col[lamE[[i]] 1000], PointSize[0.016], Point[{1/lamE[[i]]^2, nE[[i]]}]}, {i, Length[nE]}];\n\nGraphicsRow[{\n  Show[Plot[{nSell[l/1000., glass], fit2[l/1000.], fit3[l/1000.]}, {l, 380, 750},\n    PlotStyle -> {Directive[Black, Dotted], Directive[Blue, AbsoluteThickness[2]], Directive[Red, Dashed]},\n    PlotLegends -> Placed[{\"Zellmeyer (\[AAcute]debiyat)\", \"Koshi (eki a\:01f5zal\:0131)\", \"Koshi (\[UAcute]sh a\:01f5zal\:0131)\"}, {0.7, 0.8}],\n    Frame -> True, FrameLabel -> {\"Tolq\:0131n uz\:0131nl\:0131\:01f5\:0131 \[Lambda], nm\", \"S\:0131n\:0131w k\[OAcute]rsetkishi n\"},\n    PlotLabel -> \"Dispersiyal\:0131q iymek s\:0131z\:0131q n(\[Lambda])\", GridLines -> Automatic],\n   Graphics[errPts]],\n  Show[Plot[p2[[1]] + p2[[2]] u, {u, 1.6, 6.6}, PlotStyle -> Directive[Blue, AbsoluteThickness[2]],\n    Frame -> True, FrameLabel -> {\"1/\[Lambda]\.b2, mkm\:207b\.b2\", \"n\"},\n    PlotLabel -> \"Koshi formulas\:0131n s\:0131z\:0131qland\:0131r\:0131w\", GridLines -> Automatic],\n   Graphics[errPtsX]]}, ImageSize -> 950]", "Input"],
+
+Cell["(* Approksimaciya qald\:0131qlar\:0131 *)\nListPlot[{Transpose[{lamE 1000 - 2, 10^4 fit2[\"FitResiduals\"]}], Transpose[{lamE 1000 + 2, 10^4 fit3[\"FitResiduals\"]}]},\n PlotStyle -> {Blue, Red}, PlotMarkers -> {Automatic, 9}, Frame -> True,\n FrameLabel -> {\"\[Lambda], nm\", \"(n \[Minus] n(Koshi))\[CenterDot]10\:2074\"},\n PlotLegends -> {\"eki a\:01f5zal\:0131\", \"\[UAcute]sh a\:01f5zal\:0131\"}, GridLines -> {None, {0}},\n PlotLabel -> \"Approksimaciya qald\:0131qlar\:0131\", ImageSize -> 600]", "Input"],
+
+Cell["8. Dispersiyal\:0131q xarakteristikalar", "Section"],
+
+Cell["Eger eki a\:01f5zal\:0131 Koshi formulas\:0131 jetkiliksiz bolsa (\:03c7\:00b2/\:03bd > 2), esaplawlar \:00fash a\:01f5zal\:0131 formula boy\:0131nsha or\:0131nlanad\:0131.", "Text"],
+
+Cell["koshi[l_, p_] := Sum[p[[k + 1]] l^(-2 k), {k, 0, Length[p] - 1}];\n{pBest, modelName} = If[chi2[fit2]/nu2 > 2, {p3, \"\[UAcute]sh a\:01f5zal\:0131\"}, {p2, \"eki a\:01f5zal\:0131\"}];\n{lF, ld, lC} = {0.48613, 0.58756, 0.65627};\n{nF, nd, nC} = koshi[#, pBest] & /@ {lF, ld, lC};\n{nFt, ndt, nCt} = nSell[#, glass] & /@ {lF, ld, lC};\ndndl = (D[koshi[tt, pBest], tt]) /. tt -> ld;              (* mkm^-1 *)\ndmd = deltaMin[nd, aMeas];\ndAng = 2 Sin[aMeas/2]/Cos[(aMeas + dmd)/2] dndl;           (* rad/mkm *)\nbBase = 2*30.0 Sin[aMeas/2];                               (* qaptal\:0131 30 mm prizma ultan\:0131, mm *)\nres = bBase 1000 Abs[dndl];\n\nGrid[{\n  {\"Model\", modelName, \"\"},\n  {\"nF, nd, nC\", Row[NumberForm[#, {6, 5}] & /@ {nF, nd, nC}, \",  \"], \"\"},\n  {\"Ortasha dispersiya nF \:2212 nC\", NumberForm[nF - nC, {5, 5}], Row[{\"\[AAcute]debiyat: \", NumberForm[nFt - nCt, {5, 5}]}]},\n  {\"Abbe san\:0131 \[Nu]d\", NumberForm[(nd - 1)/(nF - nC), {4, 1}], Row[{\"\[AAcute]debiyat: \", NumberForm[(ndt - 1)/(nFt - nCt), {4, 1}]}]},\n  {\"dn/d\[Lambda] (587.6 nm), nm\:207b\.b9\", ScientificForm[dndl 10^-3, 4], \"\"},\n  {\"M\[UAcute]yeshlik dispersiya D, \[Prime]/nm\", NumberForm[dAng/Degree 60/1000, {4, 3}], \"\"},\n  {\"Aj\:0131rata al\:0131w q\[AAcute]bileti R (b = \" <> ToString[NumberForm[bBase, {3, 1}]] <> \" mm)\", Round[res],\n   If[res >= 589.3/0.597, \"Na D-dublettin aj\:0131ratad\:0131\", \"Na D-dublettin aj\:0131ratpayd\:0131\"]}},\n Frame -> All, Alignment -> Left, Background -> {{LightBlue}, None}]", "Input"],
+
+Cell["9. H\:00e1r q\:0131yl\:0131 shiyshelerdi sal\:0131st\:0131r\:0131w", "Section"],
+
+Cell["GraphicsRow[{\n  Plot[Evaluate[Table[nSell[l/1000., g], {g, glassNames}]], {l, 380, 750}, PlotLegends -> glassNames,\n   Frame -> True, FrameLabel -> {\"\[Lambda], nm\", \"n\"}, PlotLabel -> \"H\[AAcute]r q\:0131yl\:0131 shiyshelerdi\:0144 dispersiyas\:0131\"],\n  Plot[Evaluate[Table[deltaMin[nSell[l/1000., g], 50 Degree]/Degree, {g, glassNames}]], {l, 380, 750},\n   PlotLegends -> glassNames, Frame -> True, FrameLabel -> {\"\[Lambda], nm\", \"\[Delta]min, \[Degree]\"},\n   PlotLabel -> \"E\:0144 kishi aw\:0131s\:0131w m\[UAcute]yeshi (A = 50\[Degree])\"]}, ImageSize -> 950]", "Input"],
+
+Cell["\:00d3z betinshe or\:0131nlaw ush\:0131n taps\:0131rmalar", "Section"],
+
+Cell["\:00d3z variant\:0131\:0144\:0131z ush\:0131n (variant = N) barl\:0131q kletkalard\:0131 or\:0131nla\:0144. \:00d3lshew kestesin h\:00e1m Koshi koefficientlerin esabatqa k\:00f3shirip jaz\:0131\:0144.", "ItemNumbered"],
+
+Cell["Al\:0131n\:01f5an a, b koefficientlerin h\:00e1m Abbe san\:0131n \:00e1debiyatta\:01f5\:0131 m\:00e1nisler menen sal\:0131st\:0131r\:0131\:0144. Shiyshe t\:00farin (kr\:00f3n yamasa flint) an\:0131qla\:0144.", "ItemNumbered"],
+
+Cell["Goniometr q\:00e1teligin sPhi = 1\:2032 orn\:0131na 0.1\:2032 h\:00e1m 5\:2032 etip al\:0131\:0144. Koshi koefficientlerini\:0144 q\:00e1teligi qalay \:00f3zgeredi?", "ItemNumbered"],
+
+Cell["Eki h\:00e1m \:00fash a\:01f5zal\:0131 Koshi formulalar\:0131n \:03c7\:00b2/\:03bd boy\:0131nsha sal\:0131st\:0131r\:0131\:0144. Qays\:0131 shiysheler ush\:0131n \:00fashinshi a\:01f5za \:00e1hmiyetli h\:00e1m ne ush\:0131n?", "ItemNumbered"],
+
+Cell["Interaktiv modelde A m\:00fayeshin \:00falkeytip, tol\:0131q ishki sha\:01f5\:0131l\:0131s\:0131w baslanatu\:01f5\:0131n shegaral\:0131q m\:00fayeshti tab\:0131\:0144 h\:00e1m on\:0131 A = 2 arcsin(1/n) formulas\:0131 menen sal\:0131st\:0131r\:0131\:0144.", "ItemNumbered"],
+
+Cell["Natriydi\:0144 D-dublettin (589.0 h\:00e1m 589.6 nm) aj\:0131rat\:0131w ush\:0131n prizma ultan\:0131n\:0131\:0144 e\:0144 kishi uz\:0131nl\:0131\:01f5\:0131n esapla\:0144.", "ItemNumbered"],
+
+Cell["Qada\:01f5alaw sorawlar\:0131", "Section"],
+
+Cell["Jaqt\:0131l\:0131q dispersiyas\:0131 degen ne? Normal h\:00e1m anomal dispersiyan\:0131\:0144 ay\:0131rmash\:0131l\:0131\:01f5\:0131 nede?", "ItemNumbered"],
+
+Cell["Ne ush\:0131n e\:0144 kishi aw\:0131s\:0131w ja\:01f5day\:0131nda nur prizma ishinde ultan\:01f5a parallel \:00f3tedi?", "ItemNumbered"],
+
+Cell["n = sin((A + \:03b4min)/2)/sin(A/2) formulas\:0131n keltirip sh\:0131\:01f5ar\:0131\:0144.", "ItemNumbered"],
+
+Cell["Koshi formulas\:0131 qanday sh\:00e1rtlerde or\:0131nl\:0131? On\:0131\:0144 Zellmeyer formulas\:0131nan parq\:0131 nede?", "ItemNumbered"],
+
+Cell["Abbe san\:0131 neni xarakterleydi? Kr\:00f3n h\:00e1m flint shiysheler qalay aj\:0131rat\:0131lad\:0131?", "ItemNumbered"],
+
+Cell["Prizmal\:0131 spektroskopt\:0131\:0144 aj\:0131rata al\:0131w q\:00e1bileti neden \:01f5\:00e1rezli?", "ItemNumbered"],
+
+Cell["Ne ush\:0131n kemalaqta fiolet re\:0144 ishki, q\:0131z\:0131l re\:0144 s\:0131rtq\:0131 t\:00e1repte bolad\:0131?", "ItemNumbered"]
+},
+WindowSize->{1100, 800},
+StyleDefinitions->"Default.nb"
+]
