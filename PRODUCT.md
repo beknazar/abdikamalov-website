@@ -97,6 +97,7 @@ The only place on the web where these Karakalpak-language physics textbooks, tra
 - The offline ZIP includes both index languages, fonts, notebooks, registration document, and an optional Windows opener.
 - Direct opening in Mathematica on Windows requires extracting the entire ZIP and running `wolfram/install.cmd` once. It opens a local notebook from the extracted folder. Downloaded `.nb` files also open through installed Mathematica on Windows, macOS, and Linux.
 - Software registration certificate DGU 71479 appears at `/workshop/#certificate`. Both named authors and rights holders receive credit. The original Uzbek title, PDF, and preview remain available.
+- The certificate is important introductory content. Show its preview and PDF action beside the heading on desktop and before notebook browsing on phones.
 - Old `/certificates/` URLs redirect to the workshop registration section so shared links continue to work.
 - The home page exposes Computer workshop beside Interviews & media. Both links remain available during library searches and filtering.
 - The home page separates the profile from library search, with clearer navigation and larger touch targets.

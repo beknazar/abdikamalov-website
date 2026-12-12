@@ -22,7 +22,7 @@ UI = {
         'eyebrow': 'General physics · practical study',
         'meta': '{n} notebooks · 6 subjects · Course materials in Karakalpak',
         'download_all': 'Download the complete workshop · ZIP',
-        'registration_link': 'Registration document', 'skip': 'Skip to notebooks',
+        'browse': 'Browse notebooks', 'skip': 'Skip to notebooks',
         'navigation': 'Main navigation', 'language': 'Language', 'subjects': 'Subjects',
         'all': 'All notebooks', 'count': 'Notebooks: {n}', 'search': 'Find a notebook',
         'placeholder': 'Topic, keyword, or filename…', 'search_hint': 'Search all six subjects. Topic descriptions keep the authors’ original wording.',
@@ -40,10 +40,12 @@ UI = {
         'setup_needed': 'Complete the Windows setup below before using direct opening. You can also download the .nb file.',
         'ready': 'Direct opening is enabled. Select a notebook’s “Open in Mathematica” link.',
         'instructions': 'Full setup instructions',
-        'cert_heading': 'Registration of the electronic study guide',
+        'cert_heading': 'Registration certificate',
+        'cert_issuer': 'Ministry of Justice, Republic of Uzbekistan',
+        'cert_details': 'Document details and authors',
         'cert_text': 'Software registration certificate DGU 71479, issued by the Ministry of Justice of the Republic of Uzbekistan on 9 December 2026.',
         'cert_authors': 'Authors and rights holders: BAXTIYAR ABDIRAZAKOVICH ABDIKAMALOV and RAYGUL MURATBAEVNA XOJANAZAROVA.',
-        'cert_open': 'Open registration document', 'cert_alt': 'Registration certificate DGU 71479',
+        'cert_open': 'View certificate', 'cert_alt': 'Registration certificate DGU 71479',
         'return': 'Return to the library', 'updated': 'Updated 12 December 2026',
         'subject_titles': ['Mechanics', 'Molecular physics', 'Electricity & magnetism', 'Optics', 'Atomic physics', 'Nuclear & particle physics'],
     },
@@ -54,7 +56,7 @@ UI = {
         'eyebrow': 'Общая физика · практические занятия',
         'meta': '{n} блокнотов · 6 разделов · Материалы на каракалпакском языке',
         'download_all': 'Скачать практикум целиком · ZIP',
-        'registration_link': 'Свидетельство о регистрации', 'skip': 'Перейти к блокнотам',
+        'browse': 'К темам практикума', 'skip': 'Перейти к блокнотам',
         'navigation': 'Основная навигация', 'language': 'Язык', 'subjects': 'Разделы',
         'all': 'Все блокноты', 'count': 'Блокнотов: {n}', 'search': 'Найти блокнот',
         'placeholder': 'Тема, ключевое слово или имя файла…',
@@ -73,7 +75,9 @@ UI = {
         'setup_needed': 'Для прямого открытия сначала выполните настройку Windows ниже. Также можно скачать файл .nb.',
         'ready': 'Прямое открытие включено. Выберите «Открыть в Mathematica» рядом с нужной темой.',
         'instructions': 'Подробная инструкция',
-        'cert_heading': 'Регистрация электронного учебного пособия',
+        'cert_heading': 'Свидетельство о регистрации',
+        'cert_issuer': 'Министерство юстиции Республики Узбекистан',
+        'cert_details': 'Сведения о документе и авторах',
         'cert_text': 'Свидетельство о регистрации программы DGU 71479 выдано Министерством юстиции Республики Узбекистан 9 декабря 2026 года.',
         'cert_authors': 'Авторы и правообладатели: BAXTIYAR ABDIRAZAKOVICH ABDIKAMALOV и RAYGUL MURATBAEVNA XOJANAZAROVA.',
         'cert_open': 'Открыть свидетельство', 'cert_alt': 'Свидетельство о регистрации DGU 71479',
@@ -151,15 +155,21 @@ def render(language, offline=False):
  <div class="masthead-links"><nav class="site-nav" aria-label="{e(t['navigation'])}"><a href="{home}">{e(t['library'])}</a><a href="./" aria-current="page">{e(t['title'])}</a><a href="{home}media/{'ru/' if language == 'ru' else ''}">{e(t['media'])}</a></nav><nav class="language-switch" aria-label="{e(t['language'])}">{language_links}</nav></div>
 </div></header>
 <main class="wrap" id="workshop">
- <div class="work-heading"><p class="eyebrow">{e(t['eyebrow'])}</p><h1>{e(t['title'])}</h1><p class="intro">{e(t['intro'])}</p><p class="work-authors">{e(DATA['authors_display'])}</p><p class="work-meta">{e(t['meta'].format(n=TOTAL))}</p>
- <div class="work-actions"><a class="work-button" href="{zip_url}" download>{e(t['download_all'])} <span aria-hidden="true">↓</span></a><a class="work-text-link" href="#certificate">{e(t['registration_link'])}</a></div></div>
+ <div class="work-hero">
+ <div class="work-heading"><p class="eyebrow">{e(t['eyebrow'])}</p><h1>{e(t['title'])}</h1><p class="intro">{e(t['intro'])}</p><p class="work-authors">{e(DATA['authors_display'])}</p><p class="work-meta">{e(t['meta'].format(n=TOTAL))}</p></div>
+ <section class="registration" id="certificate" aria-labelledby="registration-heading">
+  <a class="registration-preview" href="{cert_pdf}" type="application/pdf"><img src="{cert_preview}" width="960" height="1358" alt="{e(t['cert_alt'])}" fetchpriority="high"></a>
+  <div class="registration-copy"><p class="eyebrow">DGU 71479 · 09.12.2026</p><h2 id="registration-heading">{e(t['cert_heading'])}</h2><p class="registration-issuer">{e(t['cert_issuer'])}</p><a class="work-button registration-open" href="{cert_pdf}" type="application/pdf">{e(t['cert_open'])} · PDF <span aria-hidden="true">↗</span></a></div>
+  <details class="registration-details"><summary>{e(t['cert_details'])}</summary><p>{e(t['cert_text'])}</p><p class="registration-original" lang="uz">{e(CERT['original_title'])}</p><p>{e(t['cert_authors'])}</p></details>
+ </section>
+ <div class="work-actions"><a class="work-button" href="{zip_url}" download>{e(t['download_all'])} <span aria-hidden="true">↓</span></a><a class="work-text-link" href="#all">{e(t['browse'])}</a></div>
+ </div>
  <details class="opening-guide" id="mathematica-help"><summary>{e(t['help'])}</summary><div class="opening-content"><div><h2>{e(t['standard_title'])}</h2><p>{e(t['standard'])}</p><p>{e(t['standard_more'])}</p><p><a href="{readme}">{e(t['instructions'])}</a></p></div><div><h2>{e(t['windows_title'])}</h2><p id="launcher-message" class="launcher-message" role="status" hidden></p><ol><li>{e(t['step1'])}</li><li>{e(t['step2'])}</li><li>{e(t['step3'])}</li></ol><div id="launcher-controls" hidden><label class="launcher-check"><input type="checkbox" id="launcher-ready"><span>{e(t['ready_check'])}</span></label></div><p class="opening-note">{e(t['local_copy'])}</p></div></div></details>
  <div class="work-layout">
   <details class="subjects" id="subject-menu" open><summary>{e(t['subjects'])}</summary><h2 class="subjects-heading" id="subjects-heading">{e(t['subjects'])}</h2><nav aria-label="{e(t['subjects'])}"><ul class="subject-links">{''.join(subject_links)}</ul></nav></details>
   <div class="work-content"><form class="work-search" id="notebook-search" role="search" hidden><div class="search-top"><label for="notebook-query">{e(t['search'])}</label><p class="work-count" id="work-count" role="status">{e(t['count'].format(n=TOTAL))}</p></div><div class="work-search-row"><input id="notebook-query" type="search" name="q" placeholder="{e(t['placeholder'])}" aria-describedby="work-search-hint" autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="button" class="work-clear" id="clear-search" hidden>{e(t['clear'])}</button></div><p class="work-search-hint" id="work-search-hint">{e(t['search_hint'])}</p></form>
   <div class="work-results" id="all" tabindex="-1"><div class="work-empty" id="work-empty" hidden><p>{e(t['empty'])}</p><button class="work-clear" type="button" id="show-all">{e(t['show_all'])}</button></div>{''.join(sections)}</div></div>
  </div>
- <section class="registration" id="certificate" aria-labelledby="registration-heading"><div><p class="eyebrow">DGU 71479 · 09.12.2026</p><h2 id="registration-heading">{e(t['cert_heading'])}</h2><p>{e(t['cert_text'])}</p><p class="registration-original" lang="uz">{e(CERT['original_title'])}</p><p>{e(t['cert_authors'])}</p><div class="work-actions"><a class="work-button" href="{cert_pdf}" type="application/pdf">{e(t['cert_open'])} · PDF</a></div></div><a class="registration-preview" href="{cert_pdf}" type="application/pdf"><img src="{cert_preview}" width="960" height="1358" alt="{e(t['cert_alt'])}" loading="lazy"></a></section>
  <footer class="work-footer"><a href="{home}">← {e(t['return'])}</a><p>{e(t['updated'])}</p></footer>
 </main>
 </body>

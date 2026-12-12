@@ -79,6 +79,7 @@ This repository hosts the personal website of Professor Bakhtiyar Abdikamalov, f
 
 ### Workshop registration document
 - DGU 71479 appears within https://abdikamalov.com/workshop/#certificate, alongside the teaching materials.
+- A prominent introductory panel shows its preview, number, date, issuer, and PDF action. Document details and authors remain available in a disclosure.
 - The page preserves both authors and rights holders, the original Uzbek title, a preview, and the original PDF.
 - Source details remain in `scripts/certificates.json`; document files remain in `certificates/documents/` and `certificates/previews/`.
 - Old `/certificates/` and `/certificates/ru/` links redirect to the workshop registration section. Regenerate redirects with `python3 scripts/render_certificates.py`.

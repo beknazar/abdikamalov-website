@@ -496,4 +496,4 @@ The workshop uses the existing black, off-white, red, and self-hosted Fira Sans 
 
 The Windows opening instructions appear within an expandable panel. The Mathematica action opens this panel until the visitor confirms setup. Download links remain available independently. The offline package contains the same page layout and local fonts.
 
-The registration document appears within the workshop, after the notebook content, with a direct link near the page introduction. It retains the original Uzbek title, both named authors, a preview, and the original PDF. There is no separate awards category. Old certificate page URLs redirect to this section.
+The registration certificate is a prominent part of the workshop introduction. On desktop, its preview sits beside the page heading. On phones, it appears before downloads and notebook browsing. A red rule, certificate number, date, issuer, and direct PDF button make it easy to find. A disclosure retains the original Uzbek title and both named authors without crowding the introduction. There is no separate awards category. Old certificate page URLs still redirect to this section.
