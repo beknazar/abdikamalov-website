@@ -97,6 +97,21 @@ def version(path):
 
 def render(language, offline=False):
     t = UI[language]
+    if not offline and not DATA.get('published', False):
+        home = '../' if language == 'en' else '../../'
+        return f'''<!DOCTYPE html>
+<html lang="{language}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0; url={home}">
+<link rel="canonical" href="https://abdikamalov.com/">
+<title>{e(t['library'])}</title>
+</head>
+<body><p><a href="{home}">{e(t['return'])}</a></p></body>
+</html>
+'''
     rel = '' if language == 'en' else '../'
     home = ('../' if language == 'en' else '../../') if not offline else 'https://abdikamalov.com/'
     base_css = (rel + 'assets/base.css') if offline else home + 'media/media.css?v=' + version('media/media.css')

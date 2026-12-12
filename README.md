@@ -46,7 +46,6 @@ This repository hosts the personal website of Professor Bakhtiyar Abdikamalov, f
 - Responsive from 320px phones to wide desktops; WCAG AA contrast; keyboard accessible
 - Direct access to Interviews & media from the introduction and section navigation
 - A separate search row below the profile, with larger phone controls and Enter-to-results navigation
-- Direct access to Computer workshop, independent of search and format filters
 
 ### Interviews & media (media/index.html)
 - A dedicated recording archive at https://abdikamalov.com/media/
@@ -66,7 +65,9 @@ This repository hosts the personal website of Professor Bakhtiyar Abdikamalov, f
 - The original design, kept unchanged for reference
 
 ### Computer workshop (workshop/index.html)
-- Browse 105 Mathematica notebooks at https://abdikamalov.com/workshop/, linked from the home page and section navigation.
+- Temporarily hidden pending corrections. Both workshop routes and old certificate routes redirect to the library, and homepage workshop links are removed.
+- `published: false` in `scripts/workshop.json` keeps the public pages hidden when regenerated. Restore publication and homepage links only after corrections are approved.
+- The source and offline ZIP retain 105 Mathematica notebooks for correction.
 - `/workshop/ru/` provides a complete Russian interface. Topic titles and descriptions remain in their original Karakalpak.
 - Six subjects cover mechanics, molecular physics, electricity and magnetism, optics, atomic physics, and nuclear and particle physics.
 - Subject navigation, topic search, individual `.nb` downloads, and a complete offline ZIP provide access to the materials.

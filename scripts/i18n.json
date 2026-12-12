@@ -59,8 +59,7 @@
   "top": "Жоқарыға",
   "footer.classic": "Сайттың ески нусқасы",
   "nav.explore": "Басқа бөлимлер",
-  "nav.media": "Интервьюлер ҳәм медиа",
-  "nav.workshop": "Компьютерлик практикум"
+  "nav.media": "Интервьюлер ҳәм медиа"
  },
  "ru": {
   "html.lang": "ru",
@@ -122,8 +121,7 @@
   "top": "Наверх",
   "footer.classic": "Старая версия сайта",
   "nav.explore": "Другие разделы",
-  "nav.media": "Интервью и медиа",
-  "nav.workshop": "Компьютерный практикум"
+  "nav.media": "Интервью и медиа"
  },
  "en": {
   "html.lang": "en",
@@ -185,7 +183,6 @@
   "top": "Back to top",
   "footer.classic": "Classic version of the site",
   "nav.explore": "Explore",
-  "nav.media": "Interviews & media",
-  "nav.workshop": "Computer workshop"
+  "nav.media": "Interviews & media"
  }
 }
