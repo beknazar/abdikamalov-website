@@ -13,6 +13,7 @@ Static academic website of Professor Bakhtiyar Abdikamalov, hosted on GitHub Pag
 - `scripts/content.json` — audited inventory of every entry and link shown on the home page; `scripts/check_home_links.py <html>` verifies a page against it.
 - `media/` — static interviews and media archive, with local CSS/JS and WebP posters. English is the default; `media/ru/` and `media/kaa/` provide Russian and Karakalpak Cyrillic. Reviewed entries and date evidence live in `scripts/media.json`; translations and interface labels live in `scripts/media.{en,ru,kaa}.json`. Regenerate all three pages with `python3 scripts/render_media.py`.
 - Media MP4s are H.264/AAC with fast-start metadata, hosted as assets of GitHub release `media-2026-12-07`. Do not commit video binaries to the website repository. Verify published asset playback and byte ranges before linking new files.
+- `certificates/` and `certificates/ru/` hold the certificates and awards archive. Reviewed records live in `scripts/certificates.json`; regenerate pages with `python3 scripts/render_certificates.py`. Keep original PDFs, accurate document types, both authors where applicable, and source notes. The archive uses the existing media typography plus `certificates/certificates.css`.
 
 ## Common commands
 

@@ -86,3 +86,12 @@ The only place on the web where these Karakalpak-language physics textbooks, tra
 - English remains the default media page. Visible language links open complete Russian and Karakalpak Cyrillic pages, including descriptions, dates, categories, and playback controls.
 - The biographical film Miyweli daraq introduces the archive. Other recordings follow in descending displayed-date order, with separate film, interview, news/report, talk/tribute, and family filters.
 - Inactive players release their downloads while retaining the playback position. Slow loads offer a manual retry.
+
+## Certificates and awards (2026-12-12)
+
+- `/certificates/` and `/certificates/ru/` show documented certificates and awards in English and Russian.
+- The initial record is software registration certificate DGU 71479. It is not an award or a course qualification.
+- Both named authors and rights holders receive credit. The original Uzbek title and PDF remain available.
+- A small WebP preview loads with the page. The full PDF loads only when a visitor opens or downloads it.
+- The home page exposes this archive beside Interviews & media. Search remains specific to the digital library.
+- The home page separates the profile from library search, with clearer navigation and larger touch targets.

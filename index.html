@@ -95,22 +95,22 @@ p{margin:0}
 /* ---- жийек: the top band carries identity, language and search ---- */
 .band{background:var(--ink);color:var(--ground)}
 .hero{padding:clamp(18px,2.6vw,28px) var(--gutter) clamp(22px,2.8vw,30px);border-bottom:3px solid var(--signal)}
-.hero-grid{display:grid;grid-template-columns:148px minmax(0,1fr) minmax(400px,520px);grid-template-areas:"photo text side" "photo intro side" "photo contact side" "photo media side";column-gap:clamp(24px,3.2vw,48px);row-gap:0;max-width:1320px;align-items:start}
+.hero-grid{display:grid;grid-template-columns:148px minmax(0,1fr);grid-template-areas:"photo text" "photo intro" "photo contact" "photo media" "side side";column-gap:clamp(24px,3.2vw,48px);row-gap:0;max-width:1320px;margin-inline:auto;align-items:start}
 .hero-photo{grid-area:photo;margin:0}
 .hero-photo img{width:148px;height:auto;aspect-ratio:1073/1316;object-fit:cover;outline:2px solid var(--wool-ink);outline-offset:5px;margin:7px}
 .hero-text{grid-area:text;min-width:0}
 .hero h1{margin:-3px 0 10px;font:800 clamp(34px,4.1vw,56px)/1 var(--f-xcond);letter-spacing:.04em;text-transform:uppercase;text-wrap:balance}
 .hero-role{font:500 clamp(17px,1.4vw,20px)/1.3 var(--f-cond)}
 .hero-uni{margin-top:2px;font:500 15px/1.4 var(--f-cond);color:var(--wool-ink)}
-.hero-intro{grid-area:intro;margin-top:16px;max-width:56ch;font-size:clamp(16px,1.2vw,18px);line-height:1.5}
+.hero-intro{grid-area:intro;margin-top:14px;max-width:76ch;font-size:clamp(16px,1.2vw,18px);line-height:1.5}
 .hero-contact{grid-area:contact;display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:12px;font-size:15px;line-height:1.5;color:var(--wool-ink)}
 .hero-contact a{color:var(--ground);text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--chip-edge);white-space:nowrap}
 .hero-contact a:hover{text-decoration-color:var(--signal-hi)}
-.hero-media{grid-area:media;margin-top:16px}
-.hero-media .tile{min-height:44px;gap:12px;white-space:normal;text-align:left;line-height:1.3}
+.hero-media{grid-area:media;display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:18px}
+.hero-media .tile{min-height:44px;gap:18px;justify-content:space-between;white-space:normal;text-align:left;line-height:1.3;border-color:var(--chip-edge)}
 .hero-media .tile:hover{background:var(--ground);color:var(--ink)}
 .hero-media svg{flex:none;width:16px;height:16px}
-.side{grid-area:side;display:flex;flex-direction:column;align-items:stretch;gap:20px;min-width:0}
+.side{grid-area:side;display:flex;flex-direction:column;align-items:stretch;gap:20px;min-width:0;margin-top:28px;padding-top:22px;border-top:1px solid var(--chip-edge)}
 
 .lang{display:flex;align-self:flex-end}
 .lang[hidden]{display:none !important}
@@ -123,7 +123,7 @@ p{margin:0}
 .search-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 24px;margin-bottom:9px}
 .search-label{display:block;font:700 13px/1 var(--f-cond);letter-spacing:.12em;text-transform:uppercase;color:var(--wool-ink)}
 .search-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
-.search-field{display:flex;flex:1 1 260px;min-width:0}
+.search-field{display:flex;flex:1 1 380px;min-width:0}
 #q{flex:1 1 auto;min-width:0;height:44px;padding:0 14px;border:2px solid var(--ground);background:var(--ground);color:var(--ink);font:400 17px var(--f-body);border-radius:0;-webkit-appearance:none;appearance:none}
 #q::-webkit-search-decoration,#q::-webkit-search-cancel-button,#q::-webkit-search-results-button{-webkit-appearance:none;display:none}
 #q::placeholder{color:var(--wool);opacity:1}
@@ -131,7 +131,7 @@ p{margin:0}
 .tile--clear{margin-left:-2px;min-height:44px;border-color:var(--ground);color:var(--ground)}
 .tile--clear:hover{background:var(--ground);color:var(--ink)}
 .filters{display:flex}
-.filters .tile{margin-left:-2px;border-color:var(--chip-edge)}
+.filters .tile{min-height:44px;padding-inline:16px;margin-left:-2px;border-color:var(--chip-edge)}
 .filters .tile:first-child{margin-left:0}
 .filters .tile:hover{border-color:var(--ground);position:relative;z-index:1}
 .filters .tile[aria-pressed="true"]{background:var(--signal);border-color:var(--ground);color:var(--ground);position:relative;z-index:1}
@@ -205,13 +205,6 @@ footer.band{border-top:3px solid var(--signal)}
 .visitors{margin:0;display:grid;justify-items:center;gap:8px}
 .visitors figcaption{font:700 13px/1 var(--f-cond);letter-spacing:.12em;text-transform:uppercase;color:var(--wool-ink)}
 
-/* ---- mid widths: band stacks, rail still a column ---- */
-@media (max-width:1180px){
-  .hero-grid{grid-template-columns:148px minmax(0,1fr);grid-template-areas:"photo text" "photo intro" "photo contact" "photo media" "photo side";}
-  .side{margin-top:24px;gap:16px}
-  .lang{order:-1;align-self:flex-start}
-  .side .search{max-width:760px}
-}
 /* ---- tablet and phone: the band becomes a scrolling chip row ---- */
 @media (max-width:1023px){
   .frame{display:block}
@@ -228,11 +221,11 @@ footer.band{border-top:3px solid var(--signal)}
   .toc-panel{position:absolute;left:0;right:0;top:100%;z-index:21;max-height:calc(100vh - 50px);max-height:calc(100dvh - 50px);overflow-y:auto;overscroll-behavior:contain;background:var(--ink);border-top:2px solid var(--chip-edge);border-bottom:2px solid var(--chip-edge);padding:8px 0 12px}
   .toc-h{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   .toc li.gap{margin-top:10px}
-  .toc a{padding:9px var(--gutter) 9px calc(var(--gutter) - 4px)}
+  .toc a{min-height:44px;align-items:center;padding:9px var(--gutter) 9px calc(var(--gutter) - 4px)}
   .toc-top{display:none}
   .toc-search{display:inline-flex;align-items:center;flex:none;min-height:48px;padding:0 var(--gutter) 0 16px;border-left:2px solid var(--chip-edge);color:var(--ground);font:700 13px/1 var(--f-cond);letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
   .toc-search:hover{background:var(--rail-hover)}
-  .main{max-width:none}
+  .main{max-width:none;scroll-margin-top:62px}
   .cat{scroll-margin-top:62px}
   #q{scroll-margin-top:72px}
   .tile{min-height:44px}
@@ -243,20 +236,21 @@ footer.band{border-top:3px solid var(--signal)}
   .foot-links a{padding:10px 0}
 }
 @media (max-width:720px){
-  .hero{padding:12px var(--gutter) 16px}
+  .hero{padding:20px var(--gutter) 20px}
   .hero-grid{grid-template-columns:96px minmax(0,1fr);column-gap:16px}
   .hero-photo img{width:96px;margin:5px}
   .hero-photo{margin-bottom:4px}
   .hero h1{margin-top:4px;font-size:clamp(30px,8.6vw,38px);letter-spacing:.03em}
   .hero-intro{margin-top:12px;max-width:none;font-size:16px}
   .hero-contact{margin-top:6px;gap:4px 16px}
-  .hero-scholar{display:none}
-  .hero-grid{grid-template-areas:"photo text" "intro intro" "contact contact" "media media" "lang lang" "search search"}
-  .lang{grid-area:lang;margin-top:18px}
-  .search{grid-area:search;margin-top:12px}
+  .hero-media{gap:10px;margin-top:14px}
+  .hero-media .tile{flex:1 1 120px;min-height:52px;gap:10px;padding:10px 12px;font-size:13px;letter-spacing:.04em}
+  .hero-grid{grid-template-areas:"photo text" "intro intro" "contact contact" "media media" "side side"}
+  .lang{align-self:flex-start}
+  .search{margin-top:0}
   .search-head{margin-bottom:7px;gap:2px 16px}
   .search-meta{margin-top:8px}
-  .side{display:contents}
+  .side{margin-top:20px;padding-top:18px;gap:16px}
   .search-row{gap:10px}
   .search-field{flex-basis:100%}
   .filters{width:100%}
@@ -281,7 +275,8 @@ footer.band{border-top:3px solid var(--signal)}
   .filters .tile:nth-child(n+3){margin-top:-2px}
 }
 @media print{
-  .skip,.lang,.search,.rail,.visitors,.foot-links,.hero-photo,.empty{display:none !important}
+  .skip,.lang,.search,.rail,.visitors,.foot-links,.hero-photo,.hero-media,.empty{display:none !important}
+  .side{margin:0;padding:0;border:0}
   html,body,.band{background:#fff;color:#000}
   .hero{padding:0 0 12px}
   .hero-grid{display:block;max-width:none}
@@ -331,15 +326,18 @@ FINISH: no motion beyond colour transitions. Hover fills tiles black; focus ring
   </div>
   <p class="hero-intro" data-i18n="intro">A digital library: physics lecture texts and course packs, scientific books translated into Karakalpak, Karakalpak literature and dictionaries.</p>
   <p class="hero-contact"><a href="tel:+998975000251">+998 97 500 02 51</a><a href="mailto:bakh.abdik@gmail.com">bakh.abdik@gmail.com</a><a class="hero-scholar" href="https://scholar.google.com/citations?user=F96WeW0AAAAJ&amp;hl=ru" rel="noopener">Google Scholar</a></p>
-  <p class="hero-media"><a class="tile" href="media/"><span data-i18n="nav.media">Interviews &amp; media</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M8 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></p>
+  <nav class="hero-media" aria-label="Explore" data-i18n-aria="nav.explore">
+   <a class="tile" href="media/"><span data-i18n="nav.media">Interviews &amp; media</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M8 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+   <a class="tile" href="certificates/"><span data-i18n="nav.certificates">Certificates &amp; awards</span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M8 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+  </nav>
   <div class="side">
    <div class="lang" role="group" hidden aria-label="Language" data-i18n-aria="lang.switch">
-    <button type="button" class="tile" lang="kaa" data-lang="kaa" aria-pressed="true">Қарақалпақша</button>
+    <button type="button" class="tile" lang="kaa" data-lang="kaa" aria-pressed="false">Қарақалпақша</button>
     <button type="button" class="tile" lang="ru" data-lang="ru" aria-pressed="false">Русский</button>
-    <button type="button" class="tile" lang="en" data-lang="en" aria-pressed="false">English</button>
+    <button type="button" class="tile" lang="en" data-lang="en" aria-pressed="true">English</button>
    </div>
-   <form class="search" role="search" action="#catalog" onsubmit="return false">
-    <div class="search-head"><label class="search-label" for="q" data-i18n="search.label">Search the library</label><span class="count" id="count" role="status">168 басылым · 187 файл</span></div>
+   <form class="search" role="search" action="#catalog">
+    <div class="search-head"><label class="search-label" for="q" data-i18n="search.label">Search the library</label><span class="count" id="count" role="status">168 titles · 187 files</span></div>
     <div class="search-row">
      <div class="search-field">
       <input id="q" type="search" name="q" autocomplete="off" spellcheck="false" autocapitalize="off" enterkeyhint="search" aria-describedby="search-hint" placeholder="Author, title, year…" data-i18n-placeholder="search.placeholder" title="Type in Cyrillic or Latin" data-i18n-title="search.hint">
@@ -378,6 +376,7 @@ FINISH: no motion beyond colour transitions. Hover fills tiles black; focus ring
    <li><a href="#beruni"><span class="mark" aria-hidden="true"></span><span class="toc-label" data-i18n="sec.beruni">Al-Biruni. Selected works</span><span class="toc-n" data-count="beruni">3</span></a></li>
    <li><a href="#dictionaries"><span class="mark" aria-hidden="true"></span><span class="toc-label" data-i18n="sec.dictionaries">Dictionaries</span><span class="toc-n" data-count="dictionaries">5</span></a></li>
    <li class="gap"><a href="media/"><span class="mark" aria-hidden="true"></span><span class="toc-label" data-i18n="nav.media">Interviews &amp; media</span></a></li>
+   <li><a href="certificates/"><span class="mark" aria-hidden="true"></span><span class="toc-label" data-i18n="nav.certificates">Certificates &amp; awards</span></a></li>
    <li><a href="#contact"><span class="mark" aria-hidden="true"></span><span class="toc-label" data-i18n="nav.contact">Contact</span></a></li>
   </ol>
   <a class="toc-top" href="#top" data-i18n="top">Back to top</a>
@@ -387,7 +386,7 @@ FINISH: no motion beyond colour transitions. Hover fills tiles black; focus ring
  </nav>
  <script>if(window.matchMedia&&window.matchMedia('(max-width:1023px)').matches){document.getElementById('toc-dd').removeAttribute('open');}</script>
 
- <main class="main" id="catalog">
+ <main class="main" id="catalog" tabindex="-1">
   <p class="empty" id="empty" hidden data-i18n="search.none">Nothing found. Try another spelling.</p>
 <section class="cat" id="literature" aria-labelledby="h-literature">
  <h2 id="h-literature" data-n="61" data-i18n="sec.literature">Karakalpak literature</h2>
@@ -1515,7 +1514,7 @@ FINISH: no motion beyond colour transitions. Hover fills tiles black; focus ring
 <footer class="band">
  <div class="foot">
   <div class="foot-text">
-   <p data-i18n="footer.updated">Last updated 7 December 2026</p>
+   <p data-i18n="footer.updated">Last updated 12 December 2026</p>
    <p data-i18n="djvu.hint">DjVu files need a DjVu reader (for example DjVu Reader or SumatraPDF).</p>
    <p data-i18n="footer.rights">All materials belong to their authors and are shared for educational purposes.</p>
    <div class="foot-links"><a href="classic.htm" data-i18n="footer.classic">Classic version of the site</a><a href="#top" data-i18n="top">Back to top</a></div>
@@ -1524,7 +1523,7 @@ FINISH: no motion beyond colour transitions. Hover fills tiles black; focus ring
  </div>
 </footer>
 
-<script type="application/json" id="i18n-data">{"kaa":{"html.lang":"kaa","site.title":"Бахтияр Абдикамалов — физика профессоры, Қарақалпақ мәмлекетлик университети","meta.description":"Профессор Бахтияр Абдикамаловтың электрон китапханасы: физика бойынша лекциялар, қарақалпақ тилине аўдарылған илимий китаплар, қарақалпақ әдебияты, сөзликлер.","skip":"Мазмунға өтиў","nav.contact":"Байланыс","nav.media":"Интервьюлер ҳәм медиа","nav.sections":"Бөлимлер","nav.search":"Излеў","person.name":"Бахтияр Абдикамалов","person.role":"Физика профессоры","person.university":"Қарақалпақ мәмлекетлик университети","person.department":"Физика кафедрасы","person.address":"Нөкис, Қарақалпақстан, Өзбекстан. Абдиров көшеси, 1","contact.heading":"Байланыс","contact.phone":"Телефон","contact.email":"Электрон почта","contact.scholar":"Google Scholar профили","contact.scholar.desc":"Илимий ҳәм илимий-методикалық мийнетлер топламы","intro":"Физика бойынша лекциялар ҳәм оқыў қолланбалары, қарақалпақ тилине аўдарылған илимий китаплар, қарақалпақ әдебияты ҳәм сөзликлердиң электрон китапханасы.","stats.entries":"{n} басылым","stats.files":"{n} файл","search.label":"Китапханадан излеў","search.placeholder":"Автор, атама, жыл…","search.hint":"Кирилл ямаса латын ҳәриплери менен жазыўға болады","search.results":"{n} басылым табылды","search.none":"Ҳеш нәрсе табылмады. Басқаша жазып көриң.","search.clear":"Тазалаў","filter.all":"Барлығы","filter.pdf":"PDF","filter.djvu":"DjVu","filter.html":"HTML","filter.label":"Формат","lang.switch":"Тил","lang.kaa":"Қарақалпақша","lang.ru":"Русский","lang.en":"English","sec.literature":"Қарақалпақ әдебияты","sec.translated-books":"Қарақалпақ тилине аўдарылған китаплар","sec.music":"Қарақалпақ музыкасы","sec.popular-science":"Илимий ҳәм илимий-көпшилик әдебият","sec.course-packs":"Оқыў-методикалық комплекслер","sec.educational":"Оқыў әдебияты","sub.educational-2007":"2007","sec.articles":"Илимий мақалалар","sec.translations":"Б. Абдикамалов қарақалпақ тилине аўдарған китаплар ҳәм илимий мақалалар","sec.ansatbaev":"Нажиматдин Аңсатбаевтың 70 жыллығы","sec.explanatory-dictionary":"Қарақалпақ тилиниң түсиндирме сөзлиги","sec.beruni":"Әбиў Райхан Беруний. Таңламалы шығармалары","sec.dictionaries":"Сөзликлер","note.beruni-kanon":"Биринши — бесинши китаплар: файл жоқ. Алтыншы — он биринши китаплар ҳәм қосымшалар (сиглалар, ат-атаўлар, географиялық ҳәм этникалық атамалар, шығармалар ҳәм астрономиялық терминлер көрсеткишлери, мазмуны):","missing.label":"файл сақланбаған","missing.title":"Бул файл ески сайт менен бирге жоғалған. Түп нусқасы табылса, қайта қойылады.","djvu.hint":"DjVu файлларды ашыў ушын DjVu оқыў бағдарламасы керек (мысалы, DjVu Reader ямаса SumatraPDF).","footer.updated":"Соңғы жаңаланыў: 2026-жыл 7-декабрь","footer.visitors":"Келиўшилер","footer.rights":"Материаллар авторлардың меншиги, билимлендириў мақсетинде жайластырылған.","toc.heading":"Бөлимлер","top":"Жоқарыға","footer.classic":"Сайттың ески нусқасы"},"ru":{"html.lang":"ru","site.title":"Бахтияр Абдикамалов — профессор физики, Каракалпакский государственный университет","meta.description":"Электронная библиотека профессора Бахтияра Абдикамалова: лекции по физике, научные книги в переводе на каракалпакский язык, каракалпакская литература, словари.","skip":"Перейти к содержанию","nav.contact":"Контакты","nav.media":"Интервью и медиа","nav.sections":"Разделы","nav.search":"Поиск","person.name":"Бахтияр Абдикамалов","person.role":"Профессор физики","person.university":"Каракалпакский государственный университет","person.department":"Кафедра физики","person.address":"Нукус, Каракалпакстан, Узбекистан. Ул. Абдирова, 1","contact.heading":"Контакты","contact.phone":"Телефон","contact.email":"Электронная почта","contact.scholar":"Профиль Google Scholar","contact.scholar.desc":"Сборник научных и научно-методических трудов","intro":"Электронная библиотека: лекции и учебные пособия по физике, научные книги в переводе на каракалпакский язык, каракалпакская литература и словари.","stats.entries":"Изданий: {n}","stats.files":"файлов: {n}","search.label":"Поиск по библиотеке","search.placeholder":"Автор, название, год…","search.hint":"Можно писать кириллицей или латиницей","search.results":"Найдено изданий: {n}","search.none":"Ничего не найдено. Попробуйте другое написание.","search.clear":"Очистить","filter.all":"Все","filter.pdf":"PDF","filter.djvu":"DjVu","filter.html":"HTML","filter.label":"Формат","lang.switch":"Язык","lang.kaa":"Қарақалпақша","lang.ru":"Русский","lang.en":"English","sec.literature":"Каракалпакская литература","sec.translated-books":"Книги, переведённые на каракалпакский язык","sec.music":"Каракалпакская музыка","sec.popular-science":"Научная и научно-популярная литература","sec.course-packs":"Учебно-методические комплексы","sec.educational":"Учебная литература","sub.educational-2007":"2007","sec.articles":"Научные статьи","sec.translations":"Книги и научные статьи, переведённые на каракалпакский язык Б. Абдикамаловым","sec.ansatbaev":"70-летие Нажиматдина Ансатбаева","sec.explanatory-dictionary":"Толковый словарь каракалпакского языка","sec.beruni":"Абу Райхан Беруни. Избранные произведения","sec.dictionaries":"Словари","note.beruni-kanon":"Книги первая — пятая: файл отсутствует. Книги шестая — одиннадцатая и приложения (указатели сиглов, имён, географических и этнических названий, сочинений, астрономических терминов; оглавление):","missing.label":"файл утерян","missing.title":"Этот файл был утерян вместе со старым сайтом. Если найдётся оригинал, он будет восстановлен.","djvu.hint":"Для файлов DjVu нужна программа-просмотрщик (например, DjVu Reader или SumatraPDF).","footer.updated":"Последнее обновление: 7 декабря 2026 г.","footer.visitors":"Посетители","footer.rights":"Материалы принадлежат их авторам и размещены в образовательных целях.","toc.heading":"Разделы","top":"Наверх","footer.classic":"Старая версия сайта"},"en":{"html.lang":"en","site.title":"Bakhtiyar Abdikamalov — Professor of Physics, Karakalpak State University","meta.description":"Professor Bakhtiyar Abdikamalov's digital library: physics lecture texts, scientific books translated into Karakalpak, Karakalpak literature, dictionaries.","skip":"Skip to content","nav.contact":"Contact","nav.media":"Interviews & media","nav.sections":"Sections","nav.search":"Search","person.name":"Bakhtiyar Abdikamalov","person.role":"Professor of Physics","person.university":"Karakalpak State University","person.department":"Department of Physics","person.address":"1 Abdirov Street, Nukus, Karakalpakstan, Uzbekistan","contact.heading":"Contact","contact.phone":"Phone","contact.email":"Email","contact.scholar":"Google Scholar profile","contact.scholar.desc":"Collection of scientific and methodological works","intro":"A digital library: physics lecture texts and course packs, scientific books translated into Karakalpak, Karakalpak literature and dictionaries.","stats.entries":"{n} titles","stats.files":"{n} files","search.label":"Search the library","search.placeholder":"Author, title, year…","search.hint":"Type in Cyrillic or Latin","search.results":"Titles found: {n}","search.none":"Nothing found. Try another spelling.","search.clear":"Clear","filter.all":"All","filter.pdf":"PDF","filter.djvu":"DjVu","filter.html":"HTML","filter.label":"Format","lang.switch":"Language","lang.kaa":"Қарақалпақша","lang.ru":"Русский","lang.en":"English","sec.literature":"Karakalpak literature","sec.translated-books":"Books translated into Karakalpak","sec.music":"Karakalpak music","sec.popular-science":"Scientific and popular-science literature","sec.course-packs":"Course packs (teaching and methodological sets)","sec.educational":"Educational literature","sub.educational-2007":"2007","sec.articles":"Scientific articles","sec.translations":"Books and papers translated into Karakalpak by B. Abdikamalov","sec.ansatbaev":"Nazhimatdin Ansatbaev at 70","sec.explanatory-dictionary":"Explanatory dictionary of the Karakalpak language","sec.beruni":"Al-Biruni. Selected works","sec.dictionaries":"Dictionaries","note.beruni-kanon":"Books one to five: no file. Books six to eleven with the appendices (indexes of sigla, names, place and ethnic names, works, astronomical terms; contents):","missing.label":"file lost","missing.title":"This file was lost together with the old website. It will be restored if the original is found.","djvu.hint":"DjVu files need a DjVu reader (for example DjVu Reader or SumatraPDF).","footer.updated":"Last updated 7 December 2026","footer.visitors":"Visitors","footer.rights":"All materials belong to their authors and are shared for educational purposes.","toc.heading":"Sections","top":"Back to top","footer.classic":"Classic version of the site"}}</script>
+<script type="application/json" id="i18n-data">{"kaa":{"html.lang":"kaa","site.title":"Бахтияр Абдикамалов — физика профессоры, Қарақалпақ мәмлекетлик университети","meta.description":"Профессор Бахтияр Абдикамаловтың электрон китапханасы: физика бойынша лекциялар, қарақалпақ тилине аўдарылған илимий китаплар, қарақалпақ әдебияты, сөзликлер.","skip":"Мазмунға өтиў","nav.contact":"Байланыс","nav.media":"Интервьюлер ҳәм медиа","nav.sections":"Бөлимлер","nav.search":"Излеў","person.name":"Бахтияр Абдикамалов","person.role":"Физика профессоры","person.university":"Қарақалпақ мәмлекетлик университети","person.department":"Физика кафедрасы","person.address":"Нөкис, Қарақалпақстан, Өзбекстан. Абдиров көшеси, 1","contact.heading":"Байланыс","contact.phone":"Телефон","contact.email":"Электрон почта","contact.scholar":"Google Scholar профили","contact.scholar.desc":"Илимий ҳәм илимий-методикалық мийнетлер топламы","intro":"Физика бойынша лекциялар ҳәм оқыў қолланбалары, қарақалпақ тилине аўдарылған илимий китаплар, қарақалпақ әдебияты ҳәм сөзликлердиң электрон китапханасы.","stats.entries":"{n} басылым","stats.files":"{n} файл","search.label":"Китапханадан излеў","search.placeholder":"Автор, атама, жыл…","search.hint":"Кирилл ямаса латын ҳәриплери менен жазыўға болады","search.results":"{n} басылым табылды","search.none":"Ҳеш нәрсе табылмады. Басқаша жазып көриң.","search.clear":"Тазалаў","filter.all":"Барлығы","filter.pdf":"PDF","filter.djvu":"DjVu","filter.html":"HTML","filter.label":"Формат","lang.switch":"Тил","lang.kaa":"Қарақалпақша","lang.ru":"Русский","lang.en":"English","sec.literature":"Қарақалпақ әдебияты","sec.translated-books":"Қарақалпақ тилине аўдарылған китаплар","sec.music":"Қарақалпақ музыкасы","sec.popular-science":"Илимий ҳәм илимий-көпшилик әдебият","sec.course-packs":"Оқыў-методикалық комплекслер","sec.educational":"Оқыў әдебияты","sub.educational-2007":"2007","sec.articles":"Илимий мақалалар","sec.translations":"Б. Абдикамалов қарақалпақ тилине аўдарған китаплар ҳәм илимий мақалалар","sec.ansatbaev":"Нажиматдин Аңсатбаевтың 70 жыллығы","sec.explanatory-dictionary":"Қарақалпақ тилиниң түсиндирме сөзлиги","sec.beruni":"Әбиў Райхан Беруний. Таңламалы шығармалары","sec.dictionaries":"Сөзликлер","note.beruni-kanon":"Биринши — бесинши китаплар: файл жоқ. Алтыншы — он биринши китаплар ҳәм қосымшалар (сиглалар, ат-атаўлар, географиялық ҳәм этникалық атамалар, шығармалар ҳәм астрономиялық терминлер көрсеткишлери, мазмуны):","missing.label":"файл сақланбаған","missing.title":"Бул файл ески сайт менен бирге жоғалған. Түп нусқасы табылса, қайта қойылады.","djvu.hint":"DjVu файлларды ашыў ушын DjVu оқыў бағдарламасы керек (мысалы, DjVu Reader ямаса SumatraPDF).","footer.updated":"Соңғы жаңаланыў: 2026-жыл 12-декабрь","footer.visitors":"Келиўшилер","footer.rights":"Материаллар авторлардың меншиги, билимлендириў мақсетинде жайластырылған.","toc.heading":"Бөлимлер","top":"Жоқарыға","footer.classic":"Сайттың ески нусқасы","nav.certificates":"Сертификатлар ҳәм сыйлықлар","nav.explore":"Басқа бөлимлер"},"ru":{"html.lang":"ru","site.title":"Бахтияр Абдикамалов — профессор физики, Каракалпакский государственный университет","meta.description":"Электронная библиотека профессора Бахтияра Абдикамалова: лекции по физике, научные книги в переводе на каракалпакский язык, каракалпакская литература, словари.","skip":"Перейти к содержанию","nav.contact":"Контакты","nav.media":"Интервью и медиа","nav.sections":"Разделы","nav.search":"Поиск","person.name":"Бахтияр Абдикамалов","person.role":"Профессор физики","person.university":"Каракалпакский государственный университет","person.department":"Кафедра физики","person.address":"Нукус, Каракалпакстан, Узбекистан. Ул. Абдирова, 1","contact.heading":"Контакты","contact.phone":"Телефон","contact.email":"Электронная почта","contact.scholar":"Профиль Google Scholar","contact.scholar.desc":"Сборник научных и научно-методических трудов","intro":"Электронная библиотека: лекции и учебные пособия по физике, научные книги в переводе на каракалпакский язык, каракалпакская литература и словари.","stats.entries":"Изданий: {n}","stats.files":"файлов: {n}","search.label":"Поиск по библиотеке","search.placeholder":"Автор, название, год…","search.hint":"Можно писать кириллицей или латиницей","search.results":"Найдено изданий: {n}","search.none":"Ничего не найдено. Попробуйте другое написание.","search.clear":"Очистить","filter.all":"Все","filter.pdf":"PDF","filter.djvu":"DjVu","filter.html":"HTML","filter.label":"Формат","lang.switch":"Язык","lang.kaa":"Қарақалпақша","lang.ru":"Русский","lang.en":"English","sec.literature":"Каракалпакская литература","sec.translated-books":"Книги, переведённые на каракалпакский язык","sec.music":"Каракалпакская музыка","sec.popular-science":"Научная и научно-популярная литература","sec.course-packs":"Учебно-методические комплексы","sec.educational":"Учебная литература","sub.educational-2007":"2007","sec.articles":"Научные статьи","sec.translations":"Книги и научные статьи, переведённые на каракалпакский язык Б. Абдикамаловым","sec.ansatbaev":"70-летие Нажиматдина Ансатбаева","sec.explanatory-dictionary":"Толковый словарь каракалпакского языка","sec.beruni":"Абу Райхан Беруни. Избранные произведения","sec.dictionaries":"Словари","note.beruni-kanon":"Книги первая — пятая: файл отсутствует. Книги шестая — одиннадцатая и приложения (указатели сиглов, имён, географических и этнических названий, сочинений, астрономических терминов; оглавление):","missing.label":"файл утерян","missing.title":"Этот файл был утерян вместе со старым сайтом. Если найдётся оригинал, он будет восстановлен.","djvu.hint":"Для файлов DjVu нужна программа-просмотрщик (например, DjVu Reader или SumatraPDF).","footer.updated":"Последнее обновление: 12 декабря 2026 г.","footer.visitors":"Посетители","footer.rights":"Материалы принадлежат их авторам и размещены в образовательных целях.","toc.heading":"Разделы","top":"Наверх","footer.classic":"Старая версия сайта","nav.certificates":"Сертификаты и награды","nav.explore":"Другие разделы"},"en":{"html.lang":"en","site.title":"Bakhtiyar Abdikamalov — Professor of Physics, Karakalpak State University","meta.description":"Professor Bakhtiyar Abdikamalov's digital library: physics lecture texts, scientific books translated into Karakalpak, Karakalpak literature, dictionaries.","skip":"Skip to content","nav.contact":"Contact","nav.media":"Interviews & media","nav.sections":"Sections","nav.search":"Search","person.name":"Bakhtiyar Abdikamalov","person.role":"Professor of Physics","person.university":"Karakalpak State University","person.department":"Department of Physics","person.address":"1 Abdirov Street, Nukus, Karakalpakstan, Uzbekistan","contact.heading":"Contact","contact.phone":"Phone","contact.email":"Email","contact.scholar":"Google Scholar profile","contact.scholar.desc":"Collection of scientific and methodological works","intro":"A digital library: physics lecture texts and course packs, scientific books translated into Karakalpak, Karakalpak literature and dictionaries.","stats.entries":"{n} titles","stats.files":"{n} files","search.label":"Search the library","search.placeholder":"Author, title, year…","search.hint":"Type in Cyrillic or Latin","search.results":"Titles found: {n}","search.none":"Nothing found. Try another spelling.","search.clear":"Clear","filter.all":"All","filter.pdf":"PDF","filter.djvu":"DjVu","filter.html":"HTML","filter.label":"Format","lang.switch":"Language","lang.kaa":"Қарақалпақша","lang.ru":"Русский","lang.en":"English","sec.literature":"Karakalpak literature","sec.translated-books":"Books translated into Karakalpak","sec.music":"Karakalpak music","sec.popular-science":"Scientific and popular-science literature","sec.course-packs":"Course packs (teaching and methodological sets)","sec.educational":"Educational literature","sub.educational-2007":"2007","sec.articles":"Scientific articles","sec.translations":"Books and papers translated into Karakalpak by B. Abdikamalov","sec.ansatbaev":"Nazhimatdin Ansatbaev at 70","sec.explanatory-dictionary":"Explanatory dictionary of the Karakalpak language","sec.beruni":"Al-Biruni. Selected works","sec.dictionaries":"Dictionaries","note.beruni-kanon":"Books one to five: no file. Books six to eleven with the appendices (indexes of sigla, names, place and ethnic names, works, astronomical terms; contents):","missing.label":"file lost","missing.title":"This file was lost together with the old website. It will be restored if the original is found.","djvu.hint":"DjVu files need a DjVu reader (for example DjVu Reader or SumatraPDF).","footer.updated":"Last updated 12 December 2026","footer.visitors":"Visitors","footer.rights":"All materials belong to their authors and are shared for educational purposes.","toc.heading":"Sections","top":"Back to top","footer.classic":"Classic version of the site","nav.certificates":"Certificates & awards","nav.explore":"Explore"}}</script>
 <script>
 (function () {
   'use strict';
@@ -1645,6 +1644,12 @@ FINISH: no motion beyond colour transitions. Hover fills tiles black; focus ring
     else { countEl.textContent = t('search.results').replace('{n}', state.shown); countEl.classList.remove('is-none'); }
   }
   var timer = null;
+  input.form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearTimeout(timer); state.q = input.value; run();
+    var catalog = doc.getElementById('catalog');
+    input.blur(); catalog.focus({ preventScroll: true }); catalog.scrollIntoView();
+  });
   input.addEventListener('input', function () {
     clearTimeout(timer);
     timer = setTimeout(function () { state.q = input.value; run(); }, 120);

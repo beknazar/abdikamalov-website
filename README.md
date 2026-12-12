@@ -45,6 +45,8 @@ This repository hosts the personal website of Professor Bakhtiyar Abdikamalov, f
 - English interface by default (Karakalpak and Russian dictionaries kept in the code, switch hidden); entries stay in their original language
 - Responsive from 320px phones to wide desktops; WCAG AA contrast; keyboard accessible
 - Direct access to Interviews & media from the introduction and section navigation
+- A separate search row below the profile, with larger phone controls and Enter-to-results navigation
+- Direct access to Certificates & awards, independent of search and format filters
 
 ### Interviews & media (media/index.html)
 - A dedicated recording archive at https://abdikamalov.com/media/
@@ -62,6 +64,16 @@ This repository hosts the personal website of Professor Bakhtiyar Abdikamalov, f
 
 ### Classic Version (classic.htm)
 - The original design, kept unchanged for reference
+
+### Certificates & awards (certificates/index.html)
+- A separate archive at https://abdikamalov.com/certificates/, linked from the home page and section navigation.
+- `/certificates/ru/` provides a complete Russian page.
+- The first record is software registration certificate DGU 71479, registered on 9 December 2026.
+- The page credits both authors and rights holders, preserves the Uzbek title, and provides a document preview and original PDF.
+- Reviewed source details live in `scripts/certificates.json`. Edit this record, then run `python3 scripts/render_certificates.py`.
+- Original PDFs live in `certificates/documents/`; lightweight previews live in `certificates/previews/`.
+- The archive works without JavaScript. It remains separate from the library's document counts and format filters.
+- Add only documented certificates and awards. Workshop files are teaching materials, not evidence of qualifications or awards.
 
 ## 🛠️ Local Development
 

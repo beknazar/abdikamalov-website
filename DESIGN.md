@@ -486,3 +486,10 @@ Copy a whole `<section class="cat">` (heading with `data-n` and `data-i18n="sec.
 - `scripts/content.json`: the audited inventory of every entry, link, lost file, contact and the counter; `scripts/check_home_links.py` enforces it.
 - `scripts/check_font_coverage.py` and `scripts/fetch_fonts.py`: font coverage and self-hosting.
 - `classic.htm`: the previous page, linked from the footer, not maintained.
+
+
+## Certificates and landing page update — 2026-12-12
+
+The profile now spans the header width. Library search sits in its own row below a thin rule. Interviews & media and Certificates & awards appear beside each other below the contact details. Both remain available during library filtering. Phone controls have larger touch targets, and Google Scholar remains visible. Enter in the search field focuses and scrolls to the results.
+
+The certificate archive uses the existing black, off-white, red, and self-hosted Fira Sans system. A document detail column sits beside a full-page preview on desktop. Phones show details, PDF actions, and then the preview. Original titles and both named authors remain visible. English and Russian use static pages. No JavaScript is required.

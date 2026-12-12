@@ -1,0 +1,37 @@
+{
+  "updated": "2026-12-12",
+  "entries": [
+    {
+      "id": "dgu-71479",
+      "category": "software-registration",
+      "number": "DGU 71479",
+      "date": "2026-12-09",
+      "original_title": "Umumiy fizika kurslari bilan maxsus fanlar bo'yicha elektron o'quv qo'llanma",
+      "original_language": "uz",
+      "authors": ["ABDIKAMALOV BAXTIYAR ABDIRAZAKOVICH", "XOJANAZAROVA RAYGUL MURATBAEVNA"],
+      "application": "DT 202612144",
+      "application_date": "2026-11-06",
+      "document": "documents/dgu-71479.pdf",
+      "preview": "previews/dgu-71479.webp",
+      "preview_width": 960,
+      "preview_height": 1358,
+      "source_notes": "DGU.pdf in the user-supplied computer workshop.zip. The certificate identifies both people as authors and rights holders. This is a software registration, not a course qualification or award. Dates and names were checked against the rendered original.",
+      "en": {
+        "title": "Electronic study guide for general physics and specialist subjects",
+        "type": "Software registration certificate",
+        "date_label": "9 December 2026",
+        "application_date_label": "6 November 2026",
+        "issuer": "Ministry of Justice, Republic of Uzbekistan",
+        "description": "Registration of an electronic study guide in Uzbekistan’s State Register of Software Products."
+      },
+      "ru": {
+        "title": "Электронное учебное пособие по общей физике и специальным дисциплинам",
+        "type": "Свидетельство о регистрации программы",
+        "date_label": "9 декабря 2026 года",
+        "application_date_label": "6 ноября 2026 года",
+        "issuer": "Министерство юстиции Республики Узбекистан",
+        "description": "Регистрация электронного учебного пособия в Государственном реестре программных продуктов Узбекистана."
+      }
+    }
+  ]
+}

@@ -52,12 +52,15 @@
   "missing.label": "файл сақланбаған",
   "missing.title": "Бул файл ески сайт менен бирге жоғалған. Түп нусқасы табылса, қайта қойылады.",
   "djvu.hint": "DjVu файлларды ашыў ушын DjVu оқыў бағдарламасы керек (мысалы, DjVu Reader ямаса SumatraPDF).",
-  "footer.updated": "Соңғы жаңаланыў: 2026-жыл 4-ноябрь",
+  "footer.updated": "Соңғы жаңаланыў: 2026-жыл 12-декабрь",
   "footer.visitors": "Келиўшилер",
   "footer.rights": "Материаллар авторлардың меншиги, билимлендириў мақсетинде жайластырылған.",
   "toc.heading": "Бөлимлер",
   "top": "Жоқарыға",
-  "footer.classic": "Сайттың ески нусқасы"
+  "footer.classic": "Сайттың ески нусқасы",
+  "nav.certificates": "Сертификатлар ҳәм сыйлықлар",
+  "nav.explore": "Басқа бөлимлер",
+  "nav.media": "Интервьюлер ҳәм медиа"
  },
  "ru": {
   "html.lang": "ru",
@@ -112,12 +115,15 @@
   "missing.label": "файл утерян",
   "missing.title": "Этот файл был утерян вместе со старым сайтом. Если найдётся оригинал, он будет восстановлен.",
   "djvu.hint": "Для файлов DjVu нужна программа-просмотрщик (например, DjVu Reader или SumatraPDF).",
-  "footer.updated": "Последнее обновление: 4 ноября 2026 г.",
+  "footer.updated": "Последнее обновление: 12 декабря 2026 г.",
   "footer.visitors": "Посетители",
   "footer.rights": "Материалы принадлежат их авторам и размещены в образовательных целях.",
   "toc.heading": "Разделы",
   "top": "Наверх",
-  "footer.classic": "Старая версия сайта"
+  "footer.classic": "Старая версия сайта",
+  "nav.certificates": "Сертификаты и награды",
+  "nav.explore": "Другие разделы",
+  "nav.media": "Интервью и медиа"
  },
  "en": {
   "html.lang": "en",
@@ -172,11 +178,14 @@
   "missing.label": "file lost",
   "missing.title": "This file was lost together with the old website. It will be restored if the original is found.",
   "djvu.hint": "DjVu files need a DjVu reader (for example DjVu Reader or SumatraPDF).",
-  "footer.updated": "Last updated 4 November 2026",
+  "footer.updated": "Last updated 12 December 2026",
   "footer.visitors": "Visitors",
   "footer.rights": "All materials belong to their authors and are shared for educational purposes.",
   "toc.heading": "Sections",
   "top": "Back to top",
-  "footer.classic": "Classic version of the site"
+  "footer.classic": "Classic version of the site",
+  "nav.certificates": "Certificates & awards",
+  "nav.explore": "Explore",
+  "nav.media": "Interviews & media"
  }
 }
