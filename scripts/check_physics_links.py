@@ -80,6 +80,24 @@ def main():
     expected = {entry['file']: entry for entry in topics + extras}
     if len(expected) != len(topics) + len(extras):
         problems.append('Manifest contains duplicate document paths')
+    view_counts = {'source': 0, 'converted': 0}
+    for entry in expected.values():
+        if not entry.get('exists', True):
+            continue
+        kind = 'source' if entry['format'] == 'pdf' else 'converted'
+        view_counts[kind] += 1
+        view_url = urlsplit(entry.get('view_url', ''))
+        complete = (entry.get('view_kind') == kind
+                    and view_url.scheme == 'https'
+                    and unquote(view_url.path).lower().endswith('.pdf')
+                    and entry.get('view_file', '').lower().endswith('.pdf')
+                    and isinstance(entry.get('view_size'), int) and entry['view_size'] > 0
+                    and re.fullmatch(r'[0-9a-f]{64}', entry.get('view_sha256', '')))
+        if not complete:
+            problems.append(f'Manifest has incomplete PDF viewing metadata: {entry["file"]}')
+        elif kind == 'source' and (entry['view_sha256'] != entry['sha256']
+                                   or entry['view_size'] != entry['size']):
+            problems.append(f'Source PDF viewing metadata differs from the original: {entry["file"]}')
     certificate = manifest['certificate']
     pdf = ROOT / 'physics' / certificate['file']
     if not pdf.is_file() or hashlib.sha256(pdf.read_bytes()).hexdigest() != certificate['sha256']:
@@ -115,15 +133,26 @@ def main():
             titles = [normalize(visible_text(node)) for node in children if node['tag'] == 'h3']
             if titles != [normalize(entry['title'])]:
                 problems.append(f'{relative}: title changed for {file}')
-            links = [node['attrs']['href'] for node in children
-                     if node['tag'] == 'a' and node['attrs'].get('href')]
+            anchors = [node['attrs'] for node in children
+                       if node['tag'] == 'a' and node['attrs'].get('href')]
+            links = [attrs['href'] for attrs in anchors]
             if entry.get('exists', True):
-                if links != [entry['url']]:
-                    problems.append(f'{relative}: incorrect download link for {file}')
+                view_url = entry.get('view_url')
+                allowed = [[view_url]]
+                if entry['format'] == 'pptx':
+                    allowed.append([view_url, entry['url']])
+                if links not in allowed:
+                    problems.append(f'{relative}: incorrect PDF view or original download link for {file}')
+                if (not anchors or anchors[0].get('href') != view_url
+                        or 'download' in anchors[0]
+                        or anchors[0].get('type') != 'application/pdf'):
+                    problems.append(f'{relative}: primary action must open the PDF without downloading: {file}')
             elif links:
                 problems.append(f'{relative}: unavailable document has a live link: {file}')
             if row['attrs'].get('data-original-file') != entry.get('original_file', file):
                 problems.append(f'{relative}: original path metadata changed for {file}')
+            if row['attrs'].get('data-source-format') != entry['format'].upper():
+                problems.append(f'{relative}: original format metadata changed for {file}')
         preview_found = False
         certificate_link = False
         for node in elements:
@@ -155,7 +184,8 @@ def main():
         print(f'FAIL: {len(problems)} problem(s)')
         return 1
     print(f'PASS: {len(topics)} source topics and {len(extras)} supplementary documents; '
-          'titles, links, certificate, local assets, and workshop status verified')
+          f'{view_counts["source"]} source PDFs and {view_counts["converted"]} converted PDFs; '
+          'viewing links, original metadata, certificate, assets, and workshop status verified')
     return 0
 
 

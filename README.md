@@ -70,9 +70,10 @@ This repository hosts the personal website of Professor Bakhtiyar Abdikamalov, f
 - The owner supplied `physics.zip` as the correct materials for registration document DGU 71479 on 13 December 2026.
 - The registration document replaces both scientist portraits. The original Karakalpak title, authors, university, subjects, and topic wording remain intact.
 - All 183 original topic rows are retained. Four astronomy paths were corrected using matching first-page PDF headings; evidence and original paths remain in `scripts/physics.json`.
-- The archive also contains PowerPoint presentations. Download links identify PDF and PPTX correctly. One previously unlinked crystal-physics course pack is included as additional material.
-- Original teaching-file bytes are stored in release `physics-2026-12-13` to avoid adding 340 MB to the Pages deployment. Asset names replace source directory separators with `--`.
-- `scripts/physics.json` records every file size and SHA256 digest. Run `python3 scripts/render_physics.py` after source or page changes, then `python3 scripts/check_physics_links.py` to verify both pages.
+- Every topic has an **Open PDF** action. The browser displays the file and offers its own save controls. All 46 PowerPoint presentations have PDF viewing editions and secondary links to their original PPTX files. One previously unlinked crystal-physics course pack is included as additional material.
+- PDFs are served directly from the separate [PDF files repository](https://github.com/beknazar/abdikamalov-physics-files) through GitHub Pages. Original PDF bytes are unchanged. Presentation exports preserve all slides and do not downsample images.
+- Original teaching-file bytes remain in release `physics-2026-12-13`. Release filenames replace source directory separators with `--`. The main Pages deployment contains only the catalogue and certificate assets.
+- `scripts/physics.json` records original files and PDF viewing URLs, sizes, and SHA256 digests. Run `python3 scripts/render_physics.py` after source or page changes, then `python3 scripts/check_physics_links.py` to verify both pages.
 
 ### Computer workshop (workshop/index.html)
 - Temporarily hidden pending corrections. Both workshop routes redirect to the library, and homepage workshop links are removed.

@@ -3,13 +3,14 @@
 import hashlib
 import html
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / 'scripts/physics.json').read_text())
 CERTIFICATE = json.loads((ROOT / 'scripts/certificates.json').read_text())['entries'][0]
 RELEASE = 'https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/'
+PDF_BASE = 'https://beknazar.github.io/abdikamalov-physics-files/'
 SUBJECT_NAMES = {
     'mexanika': ('Mechanics', 'Механика'),
     'mol': ('Molecular physics & thermodynamics', 'Молекулярная физика и термодинамика'),
@@ -28,14 +29,14 @@ SUBJECT_NAMES = {
 UI = {
     'en': {
         'title': 'Physics study guide', 'library': 'Library', 'media': 'Interviews & media',
-        'description': 'Physics lectures and teaching materials in Karakalpak, with PDF texts and PowerPoint presentations.',
+        'description': 'Read all physics lectures and teaching materials on screen as PDFs. Original PowerPoint files are also available.',
         'navigation': 'Main navigation', 'language': 'Language', 'skip': 'Skip to study materials',
-        'meta': '{subjects} subjects · PDF texts & PPTX presentations',
+        'meta': '{subjects} subjects · Open every topic as a PDF',
         'browse': 'Browse study materials', 'subjects': 'Subjects', 'all': 'All materials',
         'search': 'Find a topic', 'placeholder': 'Topic, keyword, or filename…',
         'search_hint': 'Search all subjects. Original topic titles remain in Karakalpak.',
         'count': 'Results: {n}', 'clear': 'Clear', 'empty': 'No materials match this search.',
-        'reset': 'Show all materials', 'download': 'Download {format}', 'unavailable': '{format} unavailable',
+        'reset': 'Show all materials', 'open_pdf': 'Open PDF', 'download': 'Download {format}', 'unavailable': '{format} unavailable',
         'missing_note': 'This file is absent from the supplied archive.',
         'additional': 'Additional material', 'additional_note': 'Further course material from the archive.',
         'certificate': 'Registration certificate', 'certificate_open': 'View certificate',
@@ -48,14 +49,14 @@ UI = {
     },
     'ru': {
         'title': 'Электронное пособие по физике', 'library': 'Библиотека', 'media': 'Интервью и медиа',
-        'description': 'Лекции и учебные материалы по физике на каракалпакском языке: тексты PDF и презентации PowerPoint.',
+        'description': 'Все лекции и учебные материалы по физике можно читать на экране в формате PDF. Оригиналы PowerPoint также доступны.',
         'navigation': 'Основная навигация', 'language': 'Язык', 'skip': 'Перейти к учебным материалам',
-        'meta': '{subjects} разделов · Тексты PDF и презентации PPTX',
+        'meta': '{subjects} разделов · Каждую тему можно открыть в PDF',
         'browse': 'Перейти к учебным материалам', 'subjects': 'Разделы', 'all': 'Все материалы',
         'search': 'Найти тему', 'placeholder': 'Тема, ключевое слово или имя файла…',
         'search_hint': 'Поиск по всем разделам. Названия тем сохранены на каракалпакском языке.',
         'count': 'Найдено: {n}', 'clear': 'Очистить', 'empty': 'По этому запросу материалы не найдены.',
-        'reset': 'Показать все материалы', 'download': 'Скачать {format}', 'unavailable': '{format} недоступен',
+        'reset': 'Показать все материалы', 'open_pdf': 'Открыть PDF', 'download': 'Скачать {format}', 'unavailable': '{format} недоступен',
         'missing_note': 'Этот файл отсутствует в переданном архиве.',
         'additional': 'Дополнительный материал', 'additional_note': 'Другой учебный материал из архива.',
         'certificate': 'Свидетельство о регистрации', 'certificate_open': 'Открыть свидетельство',
@@ -81,6 +82,15 @@ def file_url(entry):
     return entry.get('url') or RELEASE + quote(entry['file'].replace('/', '--'), safe='-._')
 
 
+def view_url(entry):
+    if entry.get('view_url'):
+        return entry['view_url']
+    source = PurePosixPath(entry['file'])
+    if source.is_absolute() or '..' in source.parts or source.suffix.lower() not in ('.pdf', '.pptx'):
+        raise ValueError(f'Cannot infer a PDF view URL for {entry["file"]!r}')
+    return PDF_BASE + quote(source.with_suffix('.pdf').as_posix(), safe='/-._')
+
+
 def size_label(size):
     if size is None:
         return ''
@@ -95,22 +105,31 @@ def additional_entries():
             and entry['file'] != DATA['certificate']['file']]
 
 
-def render_entry(entry, section_id, position, t):
+def render_entry(entry, section_id, position, t, language):
     fmt = entry['format'].upper()
     title = entry.get('title') or entry['file']
     description = entry.get('description', '')
     filename = entry['file']
     if entry.get('exists', True):
-        label = t['download'].format(format=fmt)
-        mime = 'application/pdf' if fmt == 'PDF' else 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
-        action = f'<a class="physics-download" href="{escape(file_url(entry))}" type="{mime}" aria-label="{escape(label + ": " + filename)}">{escape(label)}</a><span class="physics-file-size">{escape(size_label(entry.get("size")))}</span>'
+        label = t['open_pdf']
+        action = f'<a class="physics-open" href="{escape(view_url(entry))}" type="application/pdf" aria-label="{escape(label + ": " + filename)}">{escape(label)}</a>'
+        view_size = entry.get('view_size', entry.get('size') if fmt == 'PDF' else None)
+        if view_size is not None:
+            action += f'<span class="physics-file-size">{escape(size_label(view_size))}</span>'
+        if fmt == 'PPTX':
+            download_label = t['download'].format(format=fmt)
+            action += f'<a class="physics-download" href="{escape(file_url(entry))}" type="application/vnd.openxmlformats-officedocument.presentationml.presentation" aria-label="{escape(download_label + ": " + filename)}">{escape(download_label)}</a>'
         missing = ''
     else:
         action = f'<span class="physics-unavailable" aria-disabled="true">{escape(t["unavailable"].format(format=fmt))}</span>'
         missing = f'<p class="physics-missing-note">{escape(t["missing_note"])}</p>'
     note = f'<p class="physics-section-translation" lang="kaa">{escape(description)}</p>' if description else ''
+    viewing_note = entry.get('view_note', {}).get(language, '')
+    if viewing_note:
+        note += f'<p class="physics-view-note">{escape(viewing_note)}</p>'
     original_file = entry.get('original_file', filename)
-    return f'''<li class="physics-document" id="document-{escape(section_id)}-{position}" data-file="{escape(filename)}" data-original-file="{escape(original_file)}" data-format="{fmt}">
+    formats = 'PDF PPTX' if fmt == 'PPTX' else fmt
+    return f'''<li class="physics-document" id="document-{escape(section_id)}-{position}" data-file="{escape(filename)}" data-original-file="{escape(original_file)}" data-format="{formats}" data-source-format="{fmt}">
  <span class="physics-number" aria-hidden="true">{entry.get('number', position):02}</span>
  <div class="physics-document-body"><h3 lang="kaa">{escape(title)}</h3>{note}<p class="physics-file">{escape(filename)}</p>{missing}</div>
  <div class="physics-document-actions">{action}</div>
@@ -137,14 +156,14 @@ def render(language):
         translation = names[language_index]
         search_title = ' '.join([subject['title'], subject['heading'], *names])
         subject_links.append(f'<li><a href="#{escape(subject_id)}"><span lang="kaa">{escape(subject["title"])}</span><small>{len(subject["entries"])}</small></a></li>')
-        entries = ''.join(render_entry(entry, subject_id, index, t) for index, entry in enumerate(subject['entries'], 1))
+        entries = ''.join(render_entry(entry, subject_id, index, t, language) for index, entry in enumerate(subject['entries'], 1))
         sections.append(f'''<section class="physics-section" id="{escape(subject_id)}" aria-labelledby="heading-{escape(subject_id)}" data-search-title="{escape(search_title)}">
  <div class="physics-section-head"><div><h2 id="heading-{escape(subject_id)}" lang="kaa">{escape(subject['heading'])}</h2><p class="physics-section-translation">{escape(translation)}</p></div><span class="physics-section-count" aria-label="{escape(t['count'].format(n=len(subject['entries'])))}">{len(subject['entries'])}</span></div>
  <ol class="physics-documents">{entries}</ol>
 </section>''')
     if extras:
         subject_links.append(f'<li><a href="#additional-documents"><span>{escape(t["additional"])}</span><small>{len(extras)}</small></a></li>')
-        entries = ''.join(render_entry(entry, 'additional', index, t) for index, entry in enumerate(extras, 1))
+        entries = ''.join(render_entry(entry, 'additional', index, t, language) for index, entry in enumerate(extras, 1))
         sections.append(f'''<section class="physics-section" id="additional-documents" aria-labelledby="heading-additional" data-search-title="{escape(t['additional'])}">
  <div class="physics-section-head"><div><h2 id="heading-additional">{escape(t['additional'])}</h2><p class="physics-section-translation">{escape(t['additional_note'])}</p></div><span class="physics-section-count" aria-label="{escape(t['count'].format(n=len(extras)))}">{len(extras)}</span></div>
  <ol class="physics-documents">{entries}</ol>
@@ -196,6 +215,10 @@ def render(language):
 
 
 if __name__ == '__main__':
+    entries = [entry for subject in DATA['subjects'] for entry in subject['entries']] + additional_entries()
+    fallback_count = sum(entry.get('exists', True) and not entry.get('view_url') for entry in entries)
+    if fallback_count:
+        print(f'Note: {fallback_count} PDF view URLs use the deterministic path fallback; verify publication before deployment.')
     for lang in UI:
         path = ROOT / 'physics' / ('' if lang == 'en' else lang) / 'index.html'
         path.parent.mkdir(parents=True, exist_ok=True)

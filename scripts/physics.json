@@ -48,7 +48,12 @@
           "sha256": "2ba060ac2c95fcba215f63bd93e47bd2abf5f581d7b197b192d3d8b264c40e4b",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--1.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--1.pdf",
+          "view_file": "mexanika/1.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/1.pdf",
+          "view_size": 1576696,
+          "view_sha256": "2ba060ac2c95fcba215f63bd93e47bd2abf5f581d7b197b192d3d8b264c40e4b",
+          "view_kind": "source"
         },
         {
           "number": 2,
@@ -58,7 +63,12 @@
           "sha256": "5956072721f300e896d6d6318b358f447961b98c32d0199d7943179e270e01e3",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--2.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--2.pdf",
+          "view_file": "mexanika/2.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/2.pdf",
+          "view_size": 1122276,
+          "view_sha256": "5956072721f300e896d6d6318b358f447961b98c32d0199d7943179e270e01e3",
+          "view_kind": "source"
         },
         {
           "number": 3,
@@ -68,7 +78,12 @@
           "sha256": "84e0671cd4016891546954db2702fb4432874e7f3bfb8af461f2162370f3716e",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--3.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--3.pdf",
+          "view_file": "mexanika/3.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/3.pdf",
+          "view_size": 1018593,
+          "view_sha256": "84e0671cd4016891546954db2702fb4432874e7f3bfb8af461f2162370f3716e",
+          "view_kind": "source"
         },
         {
           "number": 4,
@@ -78,7 +93,12 @@
           "sha256": "cc6ca834d9cbe1afdcac9b67b09e7480d51f526ab164813612527ca3ef71e803",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--4.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--4.pdf",
+          "view_file": "mexanika/4.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/4.pdf",
+          "view_size": 1126526,
+          "view_sha256": "cc6ca834d9cbe1afdcac9b67b09e7480d51f526ab164813612527ca3ef71e803",
+          "view_kind": "source"
         },
         {
           "number": 5,
@@ -88,7 +108,12 @@
           "sha256": "95f0aa6e29ee6d6b78b26bec9e0d45eee9a0080eb13b9f311023914d1330a430",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--5.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--5.pdf",
+          "view_file": "mexanika/5.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/5.pdf",
+          "view_size": 719881,
+          "view_sha256": "95f0aa6e29ee6d6b78b26bec9e0d45eee9a0080eb13b9f311023914d1330a430",
+          "view_kind": "source"
         },
         {
           "number": 6,
@@ -98,7 +123,12 @@
           "sha256": "72f80f4e4c504ce6cc922624494181be14b21082796fb807302a33909f57c6e2",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--6.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--6.pdf",
+          "view_file": "mexanika/6.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/6.pdf",
+          "view_size": 1101500,
+          "view_sha256": "72f80f4e4c504ce6cc922624494181be14b21082796fb807302a33909f57c6e2",
+          "view_kind": "source"
         },
         {
           "number": 7,
@@ -108,7 +138,12 @@
           "sha256": "83c17f85b3762d6e995900d00897bae65b7c5a8b75e6cd6e4a209b43a31bb788",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--7.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--7.pdf",
+          "view_file": "mexanika/7.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/7.pdf",
+          "view_size": 948690,
+          "view_sha256": "83c17f85b3762d6e995900d00897bae65b7c5a8b75e6cd6e4a209b43a31bb788",
+          "view_kind": "source"
         },
         {
           "number": 8,
@@ -118,7 +153,12 @@
           "sha256": "82277a3e16f13ced80a456d5327f9213cfb57dbcb3b8947fb94909eab0875a90",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--8.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--8.pdf",
+          "view_file": "mexanika/8.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/8.pdf",
+          "view_size": 1168497,
+          "view_sha256": "82277a3e16f13ced80a456d5327f9213cfb57dbcb3b8947fb94909eab0875a90",
+          "view_kind": "source"
         },
         {
           "number": 9,
@@ -128,7 +168,12 @@
           "sha256": "12296f04106b5708415431843f26614e66d1f98fc58d5b898c11eeabe4c2d119",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--9.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--9.pdf",
+          "view_file": "mexanika/9.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/9.pdf",
+          "view_size": 935490,
+          "view_sha256": "12296f04106b5708415431843f26614e66d1f98fc58d5b898c11eeabe4c2d119",
+          "view_kind": "source"
         },
         {
           "number": 10,
@@ -138,7 +183,12 @@
           "sha256": "37eaea980a84e798ec82170d3561f28470392dc5e2767e4274e1f5aa80ee4c50",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--10.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--10.pdf",
+          "view_file": "mexanika/10.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/10.pdf",
+          "view_size": 863454,
+          "view_sha256": "37eaea980a84e798ec82170d3561f28470392dc5e2767e4274e1f5aa80ee4c50",
+          "view_kind": "source"
         },
         {
           "number": 11,
@@ -148,7 +198,12 @@
           "sha256": "af2b1bc0728bbc935efeb6d364f5816d5268febbc3f32377bdd1ff2946593dd9",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--11.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--11.pdf",
+          "view_file": "mexanika/11.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/11.pdf",
+          "view_size": 919617,
+          "view_sha256": "af2b1bc0728bbc935efeb6d364f5816d5268febbc3f32377bdd1ff2946593dd9",
+          "view_kind": "source"
         },
         {
           "number": 12,
@@ -158,7 +213,12 @@
           "sha256": "58731cfa3bddc0055836556135304a628ce4085a2318cd528704f2362a5292a2",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--12.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--12.pdf",
+          "view_file": "mexanika/12.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/12.pdf",
+          "view_size": 871982,
+          "view_sha256": "58731cfa3bddc0055836556135304a628ce4085a2318cd528704f2362a5292a2",
+          "view_kind": "source"
         },
         {
           "number": 13,
@@ -168,7 +228,12 @@
           "sha256": "1fbcaffc5f71d16dc4956914a7045833fe0c56d7f000150faa840e50de369227",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--13.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--13.pdf",
+          "view_file": "mexanika/13.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/13.pdf",
+          "view_size": 1363651,
+          "view_sha256": "1fbcaffc5f71d16dc4956914a7045833fe0c56d7f000150faa840e50de369227",
+          "view_kind": "source"
         },
         {
           "number": 14,
@@ -178,7 +243,12 @@
           "sha256": "910043cefd648c358652a48cbf24ef1d3e80ea3a8eeca5f42199258167417afd",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--14.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--14.pdf",
+          "view_file": "mexanika/14.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/14.pdf",
+          "view_size": 982769,
+          "view_sha256": "910043cefd648c358652a48cbf24ef1d3e80ea3a8eeca5f42199258167417afd",
+          "view_kind": "source"
         },
         {
           "number": 15,
@@ -188,7 +258,12 @@
           "sha256": "3e35693cdc96ff6bbfbca37e98f18e6f803946e20ebc59df5f56627608128c6f",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--15.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--15.pdf",
+          "view_file": "mexanika/15.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/15.pdf",
+          "view_size": 813923,
+          "view_sha256": "3e35693cdc96ff6bbfbca37e98f18e6f803946e20ebc59df5f56627608128c6f",
+          "view_kind": "source"
         },
         {
           "number": 16,
@@ -198,7 +273,12 @@
           "sha256": "aa8a7da6742abdd1965b2537782be3a4bb861c4763c04f44b41cd5bf5ccfb95c",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--16.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--16.pdf",
+          "view_file": "mexanika/16.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/16.pdf",
+          "view_size": 709903,
+          "view_sha256": "aa8a7da6742abdd1965b2537782be3a4bb861c4763c04f44b41cd5bf5ccfb95c",
+          "view_kind": "source"
         },
         {
           "number": 17,
@@ -208,7 +288,12 @@
           "sha256": "f2d02a144b9315679f1a3cd0f97a098bf8a73dd3de876c26e9ffb60cf43c1955",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--17.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--17.pdf",
+          "view_file": "mexanika/17.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/17.pdf",
+          "view_size": 1006017,
+          "view_sha256": "f2d02a144b9315679f1a3cd0f97a098bf8a73dd3de876c26e9ffb60cf43c1955",
+          "view_kind": "source"
         },
         {
           "number": 18,
@@ -218,7 +303,12 @@
           "sha256": "af2e1777e1aaa07bac7e86039861c6823dd1327f6f1eed1e13db9a0ccff9aed1",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--18.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--18.pdf",
+          "view_file": "mexanika/18.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/18.pdf",
+          "view_size": 524855,
+          "view_sha256": "af2e1777e1aaa07bac7e86039861c6823dd1327f6f1eed1e13db9a0ccff9aed1",
+          "view_kind": "source"
         },
         {
           "number": 19,
@@ -228,7 +318,12 @@
           "sha256": "752a187e3e3f3b9c7c080c64729f9f2fd2be65d9fa63adcee3381cda49f49818",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--19.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--19.pdf",
+          "view_file": "mexanika/19.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/19.pdf",
+          "view_size": 1269613,
+          "view_sha256": "752a187e3e3f3b9c7c080c64729f9f2fd2be65d9fa63adcee3381cda49f49818",
+          "view_kind": "source"
         },
         {
           "number": 20,
@@ -238,7 +333,12 @@
           "sha256": "fd6a14790e33f64604c26e21031ff187bcfab9f1b146804fb9312e9659d14078",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--20.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--20.pdf",
+          "view_file": "mexanika/20.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/20.pdf",
+          "view_size": 1206423,
+          "view_sha256": "fd6a14790e33f64604c26e21031ff187bcfab9f1b146804fb9312e9659d14078",
+          "view_kind": "source"
         },
         {
           "number": 21,
@@ -248,7 +348,12 @@
           "sha256": "b19d8ef53def1855385248264486d84096deb8d5663ae3282aebc8fa2c11c9be",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--21.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--21.pdf",
+          "view_file": "mexanika/21.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/21.pdf",
+          "view_size": 1382660,
+          "view_sha256": "b19d8ef53def1855385248264486d84096deb8d5663ae3282aebc8fa2c11c9be",
+          "view_kind": "source"
         },
         {
           "number": 22,
@@ -258,7 +363,12 @@
           "sha256": "b98d1fd2cf92e518e3de1ebe97bebd61590a1206c68c33cebe456b164fd7f4f5",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--22.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--22.pdf",
+          "view_file": "mexanika/22.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/22.pdf",
+          "view_size": 1001460,
+          "view_sha256": "b98d1fd2cf92e518e3de1ebe97bebd61590a1206c68c33cebe456b164fd7f4f5",
+          "view_kind": "source"
         },
         {
           "number": 23,
@@ -268,7 +378,12 @@
           "sha256": "ffe4facb084179e16004e0846b7b125ce290c36c76e3009b465dd0436091d0af",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--23.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--23.pdf",
+          "view_file": "mexanika/23.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/23.pdf",
+          "view_size": 893520,
+          "view_sha256": "ffe4facb084179e16004e0846b7b125ce290c36c76e3009b465dd0436091d0af",
+          "view_kind": "source"
         },
         {
           "number": 24,
@@ -278,7 +393,12 @@
           "sha256": "28f6d8471bd8775106cfd47fc08f00f895c5b980f3ba4269f20b4772619a4789",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--24.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--24.pdf",
+          "view_file": "mexanika/24.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/24.pdf",
+          "view_size": 1272423,
+          "view_sha256": "28f6d8471bd8775106cfd47fc08f00f895c5b980f3ba4269f20b4772619a4789",
+          "view_kind": "source"
         },
         {
           "number": 25,
@@ -288,7 +408,12 @@
           "sha256": "c54f55c7d8f3f72e93c00aaf8a06aabb658d42c82468344762ee4c787bcdfcbf",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--25.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--25.pdf",
+          "view_file": "mexanika/25.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/25.pdf",
+          "view_size": 855826,
+          "view_sha256": "c54f55c7d8f3f72e93c00aaf8a06aabb658d42c82468344762ee4c787bcdfcbf",
+          "view_kind": "source"
         },
         {
           "number": 26,
@@ -298,7 +423,12 @@
           "sha256": "4a46ec720f28061a92323ac2204778683fc59073fc2afbb13b8acf53f611defb",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--26.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--26.pdf",
+          "view_file": "mexanika/26.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/26.pdf",
+          "view_size": 10866882,
+          "view_sha256": "4a46ec720f28061a92323ac2204778683fc59073fc2afbb13b8acf53f611defb",
+          "view_kind": "source"
         },
         {
           "number": 27,
@@ -308,7 +438,12 @@
           "sha256": "c763c1efce7b8f664d0c97796661512aa9d580df56324f88eb49f8de7fbe749d",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--27.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--27.pdf",
+          "view_file": "mexanika/27.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mexanika/27.pdf",
+          "view_size": 4001614,
+          "view_sha256": "c763c1efce7b8f664d0c97796661512aa9d580df56324f88eb49f8de7fbe749d",
+          "view_kind": "source"
         }
       ]
     },
@@ -327,7 +462,12 @@
           "sha256": "428b5690ca317d844ce1851fe6bb9f339df329ccc4227f4a8e990ebac85eaa26",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--1.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--1.pdf",
+          "view_file": "mol_phys/1.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mol_phys/1.pdf",
+          "view_size": 1080291,
+          "view_sha256": "428b5690ca317d844ce1851fe6bb9f339df329ccc4227f4a8e990ebac85eaa26",
+          "view_kind": "source"
         },
         {
           "number": 2,
@@ -337,7 +477,12 @@
           "sha256": "d5c5450ddfab239b19bd0645b43de59c3d5688e6e7a7761e1bfa495a5e222c6d",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--2.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--2.pdf",
+          "view_file": "mol_phys/2.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mol_phys/2.pdf",
+          "view_size": 895619,
+          "view_sha256": "d5c5450ddfab239b19bd0645b43de59c3d5688e6e7a7761e1bfa495a5e222c6d",
+          "view_kind": "source"
         },
         {
           "number": 3,
@@ -347,7 +492,12 @@
           "sha256": "55a0ea8dad6315ad81bc3a07765c4fa07140551e5cce399e2d0caaf28371dfec",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--3.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--3.pdf",
+          "view_file": "mol_phys/3.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mol_phys/3.pdf",
+          "view_size": 1172281,
+          "view_sha256": "55a0ea8dad6315ad81bc3a07765c4fa07140551e5cce399e2d0caaf28371dfec",
+          "view_kind": "source"
         },
         {
           "number": 4,
@@ -357,7 +507,12 @@
           "sha256": "52e16cd3b489dc661fd3f7b2950d1801f8511f815d06a1075d4ec1febbd9fd99",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--4.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--4.pdf",
+          "view_file": "mol_phys/4.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mol_phys/4.pdf",
+          "view_size": 1376028,
+          "view_sha256": "52e16cd3b489dc661fd3f7b2950d1801f8511f815d06a1075d4ec1febbd9fd99",
+          "view_kind": "source"
         },
         {
           "number": 5,
@@ -367,7 +522,12 @@
           "sha256": "c54ca88c86618223a00261cece932e575ae3e2e7924731516a556f8e758516cb",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--5.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--5.pdf",
+          "view_file": "mol_phys/5.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mol_phys/5.pdf",
+          "view_size": 860683,
+          "view_sha256": "c54ca88c86618223a00261cece932e575ae3e2e7924731516a556f8e758516cb",
+          "view_kind": "source"
         },
         {
           "number": 6,
@@ -377,7 +537,12 @@
           "sha256": "190c62e1270fc4e876fc2b30b68cf2c5b4112fbed234b2cbb20ecad4f4687b2f",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--6.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--6.pdf",
+          "view_file": "mol_phys/6.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mol_phys/6.pdf",
+          "view_size": 688987,
+          "view_sha256": "190c62e1270fc4e876fc2b30b68cf2c5b4112fbed234b2cbb20ecad4f4687b2f",
+          "view_kind": "source"
         },
         {
           "number": 7,
@@ -387,7 +552,12 @@
           "sha256": "909b29c37fca9d277380bee78de44e45efb4e14cf6e64cf7ef573a9756d2a7d7",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--7.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--7.pdf",
+          "view_file": "mol_phys/7.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mol_phys/7.pdf",
+          "view_size": 982894,
+          "view_sha256": "909b29c37fca9d277380bee78de44e45efb4e14cf6e64cf7ef573a9756d2a7d7",
+          "view_kind": "source"
         },
         {
           "number": 8,
@@ -397,7 +567,12 @@
           "sha256": "11c40a8324bc4ac57d23200b5c4f58593eb6c4d4426d984fb1aba35a0c931a39",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--8.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--8.pdf",
+          "view_file": "mol_phys/8.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mol_phys/8.pdf",
+          "view_size": 1235485,
+          "view_sha256": "11c40a8324bc4ac57d23200b5c4f58593eb6c4d4426d984fb1aba35a0c931a39",
+          "view_kind": "source"
         },
         {
           "number": 9,
@@ -407,7 +582,12 @@
           "sha256": "887a8748e534f9917c99e5ecd8b71b07b46e5aa6c5ee47eac6f22957d28f46b7",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--9.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--9.pdf",
+          "view_file": "mol_phys/9.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mol_phys/9.pdf",
+          "view_size": 1424784,
+          "view_sha256": "887a8748e534f9917c99e5ecd8b71b07b46e5aa6c5ee47eac6f22957d28f46b7",
+          "view_kind": "source"
         },
         {
           "number": 10,
@@ -417,7 +597,12 @@
           "sha256": "1eb5152c74788f43d3f57f9641cace20474797f6a7b36c3bbd646b264d10c955",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--10.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--10.pdf",
+          "view_file": "mol_phys/10.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mol_phys/10.pdf",
+          "view_size": 803420,
+          "view_sha256": "1eb5152c74788f43d3f57f9641cace20474797f6a7b36c3bbd646b264d10c955",
+          "view_kind": "source"
         },
         {
           "number": 11,
@@ -427,7 +612,12 @@
           "sha256": "fcdb2aecde21851ac4dcd2a7efd9ee6cfebf81f1b57f62bfde20e12dcb5e2a87",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--11.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--11.pdf",
+          "view_file": "mol_phys/11.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mol_phys/11.pdf",
+          "view_size": 890676,
+          "view_sha256": "fcdb2aecde21851ac4dcd2a7efd9ee6cfebf81f1b57f62bfde20e12dcb5e2a87",
+          "view_kind": "source"
         },
         {
           "number": 12,
@@ -437,7 +627,12 @@
           "sha256": "87cb93908f7385ca70dd642c1ad0d9030019c04b0d732d26e8148b40e2fa9cc5",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--12.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--12.pdf",
+          "view_file": "mol_phys/12.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mol_phys/12.pdf",
+          "view_size": 1076065,
+          "view_sha256": "87cb93908f7385ca70dd642c1ad0d9030019c04b0d732d26e8148b40e2fa9cc5",
+          "view_kind": "source"
         },
         {
           "number": 13,
@@ -447,7 +642,12 @@
           "sha256": "c52a4bd91f0940d07cd7b710197839adf59d21ae053262ed4bc95c7fd305557f",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--13.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--13.pdf",
+          "view_file": "mol_phys/13.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mol_phys/13.pdf",
+          "view_size": 1023581,
+          "view_sha256": "c52a4bd91f0940d07cd7b710197839adf59d21ae053262ed4bc95c7fd305557f",
+          "view_kind": "source"
         },
         {
           "number": 14,
@@ -457,7 +657,12 @@
           "sha256": "6654fb8a6fc21b50b77e4e7a29219561e40a4934ad281cdb75db42f4df485b9b",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--14.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--14.pdf",
+          "view_file": "mol_phys/14.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mol_phys/14.pdf",
+          "view_size": 929034,
+          "view_sha256": "6654fb8a6fc21b50b77e4e7a29219561e40a4934ad281cdb75db42f4df485b9b",
+          "view_kind": "source"
         },
         {
           "number": 15,
@@ -467,7 +672,12 @@
           "sha256": "aec66245e161c1250b98af55df05403d11a9c2493bf932c696282a68346f1678",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--15.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--15.pdf",
+          "view_file": "mol_phys/15.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mol_phys/15.pdf",
+          "view_size": 1397545,
+          "view_sha256": "aec66245e161c1250b98af55df05403d11a9c2493bf932c696282a68346f1678",
+          "view_kind": "source"
         },
         {
           "number": 16,
@@ -477,7 +687,12 @@
           "sha256": "a45abf1105b13f2e2eb352719d4591d2181cd0641325ac86e67ee3b006a01a2a",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--16.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--16.pdf",
+          "view_file": "mol_phys/16.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mol_phys/16.pdf",
+          "view_size": 1559704,
+          "view_sha256": "a45abf1105b13f2e2eb352719d4591d2181cd0641325ac86e67ee3b006a01a2a",
+          "view_kind": "source"
         },
         {
           "number": 17,
@@ -487,7 +702,12 @@
           "sha256": "5ebfeb1d7eb9351e8641cb6b726c48dc16332bc78e92d48f3f58ef6709f24e9f",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--17.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--17.pdf",
+          "view_file": "mol_phys/17.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mol_phys/17.pdf",
+          "view_size": 1097532,
+          "view_sha256": "5ebfeb1d7eb9351e8641cb6b726c48dc16332bc78e92d48f3f58ef6709f24e9f",
+          "view_kind": "source"
         },
         {
           "number": 18,
@@ -497,7 +717,12 @@
           "sha256": "1d89da4877aaf252bbefa17f06a533e7819132ac6dcb1ef706cda8bd4e2099b8",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--18.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--18.pdf",
+          "view_file": "mol_phys/18.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mol_phys/18.pdf",
+          "view_size": 883774,
+          "view_sha256": "1d89da4877aaf252bbefa17f06a533e7819132ac6dcb1ef706cda8bd4e2099b8",
+          "view_kind": "source"
         },
         {
           "number": 19,
@@ -507,7 +732,12 @@
           "sha256": "58d814f867a5be468aac9e9436792d206835c415575f5a9fab808a897c5a263a",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--19.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--19.pdf",
+          "view_file": "mol_phys/19.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mol_phys/19.pdf",
+          "view_size": 1889873,
+          "view_sha256": "58d814f867a5be468aac9e9436792d206835c415575f5a9fab808a897c5a263a",
+          "view_kind": "source"
         },
         {
           "number": 20,
@@ -517,7 +747,12 @@
           "sha256": "bc3e820b4061cc953ed2d0da72ee0b4642be7caa832c0451affc22036e82a4d4",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--20.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--20.pdf",
+          "view_file": "mol_phys/20.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mol_phys/20.pdf",
+          "view_size": 908258,
+          "view_sha256": "bc3e820b4061cc953ed2d0da72ee0b4642be7caa832c0451affc22036e82a4d4",
+          "view_kind": "source"
         },
         {
           "number": 21,
@@ -527,7 +762,12 @@
           "sha256": "cf0dc4deb44d421809c306a6a57e5848b0f601fd2a92f3253b9f421e846babe2",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--21.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--21.pdf",
+          "view_file": "mol_phys/21.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mol_phys/21.pdf",
+          "view_size": 1055248,
+          "view_sha256": "cf0dc4deb44d421809c306a6a57e5848b0f601fd2a92f3253b9f421e846babe2",
+          "view_kind": "source"
         },
         {
           "number": 22,
@@ -537,7 +777,12 @@
           "sha256": "b5ec51da8699549bf1902d9359a11d8a502936b5183c8e21e9c0715ca674c2e6",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--22.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--22.pdf",
+          "view_file": "mol_phys/22.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mol_phys/22.pdf",
+          "view_size": 3289486,
+          "view_sha256": "b5ec51da8699549bf1902d9359a11d8a502936b5183c8e21e9c0715ca674c2e6",
+          "view_kind": "source"
         },
         {
           "number": 23,
@@ -547,7 +792,12 @@
           "sha256": "96fce01f6c6a444c5135e4c01160b10578b3591a5632c57130bbb6509c0abaf4",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--23.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--23.pdf",
+          "view_file": "mol_phys/23.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/mol_phys/23.pdf",
+          "view_size": 7290632,
+          "view_sha256": "96fce01f6c6a444c5135e4c01160b10578b3591a5632c57130bbb6509c0abaf4",
+          "view_kind": "source"
         }
       ]
     },
@@ -566,7 +816,12 @@
           "sha256": "1c85d5d0593c992c01d23d12b2d2ebd59a76c8dc5d55bd55f637ebdd446e407e",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--1.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--1.pdf",
+          "view_file": "el_magn/1.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/el_magn/1.pdf",
+          "view_size": 239643,
+          "view_sha256": "1c85d5d0593c992c01d23d12b2d2ebd59a76c8dc5d55bd55f637ebdd446e407e",
+          "view_kind": "source"
         },
         {
           "number": 2,
@@ -576,7 +831,12 @@
           "sha256": "2dd65d18d7d7d230cf29cfaf67edfe86bad25512fa4e8f235d5879f9d6eb0672",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--2.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--2.pdf",
+          "view_file": "el_magn/2.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/el_magn/2.pdf",
+          "view_size": 465761,
+          "view_sha256": "2dd65d18d7d7d230cf29cfaf67edfe86bad25512fa4e8f235d5879f9d6eb0672",
+          "view_kind": "source"
         },
         {
           "number": 3,
@@ -586,7 +846,12 @@
           "sha256": "af431649a53d662200cba25b49b05d8f4d685adea68f7c0725985a3ccd3e765a",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--3.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--3.pdf",
+          "view_file": "el_magn/3.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/el_magn/3.pdf",
+          "view_size": 530772,
+          "view_sha256": "af431649a53d662200cba25b49b05d8f4d685adea68f7c0725985a3ccd3e765a",
+          "view_kind": "source"
         },
         {
           "number": 4,
@@ -596,7 +861,12 @@
           "sha256": "2a2bad4667f63bd686f1135be60d0ce3017b7a09ae1c77f22f88723c6701f410",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--4.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--4.pdf",
+          "view_file": "el_magn/4.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/el_magn/4.pdf",
+          "view_size": 440719,
+          "view_sha256": "2a2bad4667f63bd686f1135be60d0ce3017b7a09ae1c77f22f88723c6701f410",
+          "view_kind": "source"
         },
         {
           "number": 5,
@@ -606,7 +876,12 @@
           "sha256": "ca77346d2720d6fc6498ccb539c62032d15775d02709ebdac0011aec0171894b",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--5.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--5.pdf",
+          "view_file": "el_magn/5.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/el_magn/5.pdf",
+          "view_size": 431423,
+          "view_sha256": "ca77346d2720d6fc6498ccb539c62032d15775d02709ebdac0011aec0171894b",
+          "view_kind": "source"
         },
         {
           "number": 6,
@@ -616,7 +891,12 @@
           "sha256": "d3cc4a2f7049037ab99e8b08792e8ea89af99d16c4246e11ad58901d39d1451c",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--6.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--6.pdf",
+          "view_file": "el_magn/6.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/el_magn/6.pdf",
+          "view_size": 441789,
+          "view_sha256": "d3cc4a2f7049037ab99e8b08792e8ea89af99d16c4246e11ad58901d39d1451c",
+          "view_kind": "source"
         },
         {
           "number": 7,
@@ -626,7 +906,12 @@
           "sha256": "ca22cbc7e9b02dd9df827659de430a535f13f6b25ba97cbf94e4cec46ead8ec0",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--7.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--7.pdf",
+          "view_file": "el_magn/7.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/el_magn/7.pdf",
+          "view_size": 470142,
+          "view_sha256": "ca22cbc7e9b02dd9df827659de430a535f13f6b25ba97cbf94e4cec46ead8ec0",
+          "view_kind": "source"
         },
         {
           "number": 8,
@@ -636,7 +921,12 @@
           "sha256": "192deb7ef76b059df310d5e83467f5bc16099e99cec89aa821d6fd92a11ca189",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--8.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--8.pdf",
+          "view_file": "el_magn/8.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/el_magn/8.pdf",
+          "view_size": 376539,
+          "view_sha256": "192deb7ef76b059df310d5e83467f5bc16099e99cec89aa821d6fd92a11ca189",
+          "view_kind": "source"
         },
         {
           "number": 9,
@@ -646,7 +936,12 @@
           "sha256": "65215cead90e6911d88f604bffd3896b17640afb70321b2c44757fb4880001c8",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--9.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--9.pdf",
+          "view_file": "el_magn/9.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/el_magn/9.pdf",
+          "view_size": 580144,
+          "view_sha256": "65215cead90e6911d88f604bffd3896b17640afb70321b2c44757fb4880001c8",
+          "view_kind": "source"
         },
         {
           "number": 10,
@@ -656,7 +951,12 @@
           "sha256": "00fbc7e6e5a1f127f05fea5d7c66cf88c1346ede926f7c4d5830d637d26efccf",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--10.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--10.pdf",
+          "view_file": "el_magn/10.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/el_magn/10.pdf",
+          "view_size": 375565,
+          "view_sha256": "00fbc7e6e5a1f127f05fea5d7c66cf88c1346ede926f7c4d5830d637d26efccf",
+          "view_kind": "source"
         },
         {
           "number": 11,
@@ -666,7 +966,12 @@
           "sha256": "8a3b512b5c95c011e7904ccecceb64c61a77a29718014378ba056108c37fc5f9",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--11.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--11.pdf",
+          "view_file": "el_magn/11.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/el_magn/11.pdf",
+          "view_size": 507661,
+          "view_sha256": "8a3b512b5c95c011e7904ccecceb64c61a77a29718014378ba056108c37fc5f9",
+          "view_kind": "source"
         },
         {
           "number": 12,
@@ -676,7 +981,12 @@
           "sha256": "5d55dae816563a7a577c0b4b72e4d1b7e55f033754555b14cbedad0fbb61ea0d",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--12.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--12.pdf",
+          "view_file": "el_magn/12.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/el_magn/12.pdf",
+          "view_size": 389022,
+          "view_sha256": "5d55dae816563a7a577c0b4b72e4d1b7e55f033754555b14cbedad0fbb61ea0d",
+          "view_kind": "source"
         },
         {
           "number": 13,
@@ -686,7 +996,12 @@
           "sha256": "d20bf70f8511755116602b5022ec2ae9d655d3026721a84fb71f709e9f6a04ff",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--13.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--13.pdf",
+          "view_file": "el_magn/13.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/el_magn/13.pdf",
+          "view_size": 276254,
+          "view_sha256": "d20bf70f8511755116602b5022ec2ae9d655d3026721a84fb71f709e9f6a04ff",
+          "view_kind": "source"
         },
         {
           "number": 14,
@@ -696,7 +1011,12 @@
           "sha256": "9af431336fd55dce5fc3739048fc251fc140a30416efc244b4a7d0e4ff7418ce",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--14.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--14.pdf",
+          "view_file": "el_magn/14.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/el_magn/14.pdf",
+          "view_size": 455919,
+          "view_sha256": "9af431336fd55dce5fc3739048fc251fc140a30416efc244b4a7d0e4ff7418ce",
+          "view_kind": "source"
         },
         {
           "number": 15,
@@ -706,7 +1026,12 @@
           "sha256": "d3a935fd6d36af2b4fb9e6a3020b1432566f2ff4fca50cfe4a187ca234061001",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--15.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--15.pdf",
+          "view_file": "el_magn/15.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/el_magn/15.pdf",
+          "view_size": 405848,
+          "view_sha256": "d3a935fd6d36af2b4fb9e6a3020b1432566f2ff4fca50cfe4a187ca234061001",
+          "view_kind": "source"
         },
         {
           "number": 16,
@@ -716,7 +1041,12 @@
           "sha256": "d39195aa96d60d202e293372f3a2c7ce2f465eadd13da9760d1079043b940625",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--16.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--16.pdf",
+          "view_file": "el_magn/16.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/el_magn/16.pdf",
+          "view_size": 326576,
+          "view_sha256": "d39195aa96d60d202e293372f3a2c7ce2f465eadd13da9760d1079043b940625",
+          "view_kind": "source"
         },
         {
           "number": 17,
@@ -726,7 +1056,12 @@
           "sha256": "ca19060070f87b52092869e0ba4320bfda927ee0739dde6c3faaacf26b70ca0c",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--17.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--17.pdf",
+          "view_file": "el_magn/17.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/el_magn/17.pdf",
+          "view_size": 431834,
+          "view_sha256": "ca19060070f87b52092869e0ba4320bfda927ee0739dde6c3faaacf26b70ca0c",
+          "view_kind": "source"
         },
         {
           "number": 18,
@@ -736,7 +1071,12 @@
           "sha256": "ef31876c24bbc24b4f63a9cc7333a7c32565371c5a630f67192e6a5421eaad9e",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--18.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--18.pdf",
+          "view_file": "el_magn/18.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/el_magn/18.pdf",
+          "view_size": 520673,
+          "view_sha256": "ef31876c24bbc24b4f63a9cc7333a7c32565371c5a630f67192e6a5421eaad9e",
+          "view_kind": "source"
         },
         {
           "number": 19,
@@ -746,7 +1086,12 @@
           "sha256": "5153f3543771753884408cbbe3e89ca8521cfb8157f2a8914e645c7d1417b75b",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--19.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--19.pdf",
+          "view_file": "el_magn/19.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/el_magn/19.pdf",
+          "view_size": 418033,
+          "view_sha256": "5153f3543771753884408cbbe3e89ca8521cfb8157f2a8914e645c7d1417b75b",
+          "view_kind": "source"
         },
         {
           "number": 20,
@@ -756,7 +1101,12 @@
           "sha256": "eb923912e62dac644075510ad40d3a70cb30b0938d72594797d810a09869f9e5",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--20.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--20.pdf",
+          "view_file": "el_magn/20.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/el_magn/20.pdf",
+          "view_size": 425008,
+          "view_sha256": "eb923912e62dac644075510ad40d3a70cb30b0938d72594797d810a09869f9e5",
+          "view_kind": "source"
         }
       ]
     },
@@ -775,7 +1125,12 @@
           "sha256": "5ef976aafb0cbc39f5f35d24f0e6edf5a1a46f23cb50f55a9c3fbb7f3a09fd1a",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--1.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--1.pdf",
+          "view_file": "optika/1.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/optika/1.pdf",
+          "view_size": 345029,
+          "view_sha256": "5ef976aafb0cbc39f5f35d24f0e6edf5a1a46f23cb50f55a9c3fbb7f3a09fd1a",
+          "view_kind": "source"
         },
         {
           "number": 2,
@@ -785,7 +1140,12 @@
           "sha256": "3ca75790f2bc3fd5a0e904e485d987f9dd6068ec61748ed187054d80ed4fa12c",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--2.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--2.pdf",
+          "view_file": "optika/2.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/optika/2.pdf",
+          "view_size": 403921,
+          "view_sha256": "3ca75790f2bc3fd5a0e904e485d987f9dd6068ec61748ed187054d80ed4fa12c",
+          "view_kind": "source"
         },
         {
           "number": 3,
@@ -795,7 +1155,12 @@
           "sha256": "06cbf227d2a4097cb941140b46eefc34362887abdafc802356632f5f5085796b",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--3.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--3.pdf",
+          "view_file": "optika/3.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/optika/3.pdf",
+          "view_size": 551544,
+          "view_sha256": "06cbf227d2a4097cb941140b46eefc34362887abdafc802356632f5f5085796b",
+          "view_kind": "source"
         },
         {
           "number": 4,
@@ -805,7 +1170,12 @@
           "sha256": "d35ef73f2f6b1eec33c11f7849bd180b71d91ad3914ceac1b9a689fa29437a4d",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--4.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--4.pdf",
+          "view_file": "optika/4.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/optika/4.pdf",
+          "view_size": 1068599,
+          "view_sha256": "d35ef73f2f6b1eec33c11f7849bd180b71d91ad3914ceac1b9a689fa29437a4d",
+          "view_kind": "source"
         },
         {
           "number": 5,
@@ -815,7 +1185,12 @@
           "sha256": "ac9490c8ce7dd410f5d910c3a8cf88eb61c2622190293994fb764fe3a6b6b79f",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--5.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--5.pdf",
+          "view_file": "optika/5.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/optika/5.pdf",
+          "view_size": 354978,
+          "view_sha256": "ac9490c8ce7dd410f5d910c3a8cf88eb61c2622190293994fb764fe3a6b6b79f",
+          "view_kind": "source"
         },
         {
           "number": 6,
@@ -825,7 +1200,12 @@
           "sha256": "38959133923d341ea2042223494205a51acee99d69b54c8af999e199fef836f0",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--6.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--6.pdf",
+          "view_file": "optika/6.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/optika/6.pdf",
+          "view_size": 439578,
+          "view_sha256": "38959133923d341ea2042223494205a51acee99d69b54c8af999e199fef836f0",
+          "view_kind": "source"
         },
         {
           "number": 7,
@@ -835,7 +1215,12 @@
           "sha256": "ded8bfae51f95060a67f3e973c81b26ac9774ecdccc890011b98096ee7816cf6",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--7.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--7.pdf",
+          "view_file": "optika/7.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/optika/7.pdf",
+          "view_size": 540515,
+          "view_sha256": "ded8bfae51f95060a67f3e973c81b26ac9774ecdccc890011b98096ee7816cf6",
+          "view_kind": "source"
         },
         {
           "number": 8,
@@ -845,7 +1230,12 @@
           "sha256": "61dcfaefe9cbac54e428aed9a243da050818a3182a2bde6dbda6cd3566de4619",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--8.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--8.pdf",
+          "view_file": "optika/8.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/optika/8.pdf",
+          "view_size": 643935,
+          "view_sha256": "61dcfaefe9cbac54e428aed9a243da050818a3182a2bde6dbda6cd3566de4619",
+          "view_kind": "source"
         },
         {
           "number": 9,
@@ -855,7 +1245,12 @@
           "sha256": "39efd6cbb624e78a210bd381d1ff65d92be45b5ae6652df1ae371406ca838646",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--9.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--9.pdf",
+          "view_file": "optika/9.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/optika/9.pdf",
+          "view_size": 1111920,
+          "view_sha256": "39efd6cbb624e78a210bd381d1ff65d92be45b5ae6652df1ae371406ca838646",
+          "view_kind": "source"
         },
         {
           "number": 10,
@@ -865,7 +1260,12 @@
           "sha256": "ee422586c291de654bd01a3869bb92e8a10350132e9372ad51df442f5ed719de",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--10.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--10.pdf",
+          "view_file": "optika/10.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/optika/10.pdf",
+          "view_size": 423466,
+          "view_sha256": "ee422586c291de654bd01a3869bb92e8a10350132e9372ad51df442f5ed719de",
+          "view_kind": "source"
         },
         {
           "number": 11,
@@ -875,7 +1275,12 @@
           "sha256": "553f4e418c23117bfd2097cdbdf4b16aa28231d6368f0c954b6be0dff523dd2a",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--11.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--11.pdf",
+          "view_file": "optika/11.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/optika/11.pdf",
+          "view_size": 819897,
+          "view_sha256": "553f4e418c23117bfd2097cdbdf4b16aa28231d6368f0c954b6be0dff523dd2a",
+          "view_kind": "source"
         },
         {
           "number": 12,
@@ -885,7 +1290,12 @@
           "sha256": "a55482778371c2efee2d16ccac56136541ed424454b99a91a6ef1b2b323da2ee",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--12.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--12.pdf",
+          "view_file": "optika/12.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/optika/12.pdf",
+          "view_size": 734209,
+          "view_sha256": "a55482778371c2efee2d16ccac56136541ed424454b99a91a6ef1b2b323da2ee",
+          "view_kind": "source"
         },
         {
           "number": 13,
@@ -895,7 +1305,12 @@
           "sha256": "65aa268c96fcdc24ad848a7d09f52870dc4edb5e02885cfb3454648ef2feca09",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--13.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--13.pdf",
+          "view_file": "optika/13.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/optika/13.pdf",
+          "view_size": 586631,
+          "view_sha256": "65aa268c96fcdc24ad848a7d09f52870dc4edb5e02885cfb3454648ef2feca09",
+          "view_kind": "source"
         },
         {
           "number": 14,
@@ -905,7 +1320,12 @@
           "sha256": "a91124c8416fee878724012d6406a29207e64078c1c0e54b8234edc801520bf4",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--14.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--14.pdf",
+          "view_file": "optika/14.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/optika/14.pdf",
+          "view_size": 790578,
+          "view_sha256": "a91124c8416fee878724012d6406a29207e64078c1c0e54b8234edc801520bf4",
+          "view_kind": "source"
         },
         {
           "number": 15,
@@ -915,7 +1335,12 @@
           "sha256": "28301fcc3fe94a5cacf5a5a98e0d57a0ea6f31f71716e84d5768cd39ebf96fd6",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--15.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--15.pdf",
+          "view_file": "optika/15.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/optika/15.pdf",
+          "view_size": 669676,
+          "view_sha256": "28301fcc3fe94a5cacf5a5a98e0d57a0ea6f31f71716e84d5768cd39ebf96fd6",
+          "view_kind": "source"
         },
         {
           "number": 16,
@@ -925,7 +1350,12 @@
           "sha256": "918048f3747bc48992d630152c111d42e25337c4947f7dbaffff6f096a5c94f5",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--16.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--16.pdf",
+          "view_file": "optika/16.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/optika/16.pdf",
+          "view_size": 932882,
+          "view_sha256": "918048f3747bc48992d630152c111d42e25337c4947f7dbaffff6f096a5c94f5",
+          "view_kind": "source"
         }
       ]
     },
@@ -944,7 +1374,13 @@
           "sha256": "bc0e540f831aa1c31e102c405016844b8903299a08a5af9eabff832788587d5e",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--1.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--1.pptx",
+          "view_file": "atom-phys/1.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/1.pdf",
+          "view_size": 7907708,
+          "view_sha256": "4cd9e87e5cb22c38eb9f7ee617d006f44da5a08bfa5da5b88235d055d33e719c",
+          "view_kind": "converted",
+          "view_pages": 70
         },
         {
           "number": 2,
@@ -954,7 +1390,13 @@
           "sha256": "2c365269b58c51ae89a1c3144ff6d7cead94a4415a53888947e131bdd31802e2",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--2.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--2.pptx",
+          "view_file": "atom-phys/2.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/2.pdf",
+          "view_size": 2171032,
+          "view_sha256": "fe5d475bccdd4d1df87dbff401b8c8f39f93897d0f8d647b6d3e100ee58812ee",
+          "view_kind": "converted",
+          "view_pages": 13
         },
         {
           "number": 3,
@@ -964,7 +1406,13 @@
           "sha256": "f7f7ee1f264dca3c609fa9ffc5d61fc1f724bbc7c15a1efb1d0c2edc479fe3bd",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--3.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--3.pptx",
+          "view_file": "atom-phys/3.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/3.pdf",
+          "view_size": 7083096,
+          "view_sha256": "5476b0b27efb31aca0fa6e2ecf4c3a6c21eedaaff97ff2e8856e26dcd3a4622f",
+          "view_kind": "converted",
+          "view_pages": 53
         },
         {
           "number": 4,
@@ -974,7 +1422,13 @@
           "sha256": "5063cf873c7d1e607dc98149f9c53cd4e8e5e527e2f096bd4931965f3af510a9",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--4.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--4.pptx",
+          "view_file": "atom-phys/4.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/4.pdf",
+          "view_size": 2590507,
+          "view_sha256": "bea9ae8aa053f973b75197c647281d080c63f02a2f7beee9eb00330fdc8b725b",
+          "view_kind": "converted",
+          "view_pages": 27
         },
         {
           "number": 5,
@@ -984,7 +1438,13 @@
           "sha256": "b567e51564629342ff726ef0127fd0c84d67c666fbb929fddd07f8c72a09f6ff",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--5.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--5.pptx",
+          "view_file": "atom-phys/5.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/5.pdf",
+          "view_size": 3368752,
+          "view_sha256": "421e76605662eda4a369c853c07d53f8c48bcc49e69b267cc7e2c81b581e1859",
+          "view_kind": "converted",
+          "view_pages": 27
         },
         {
           "number": 6,
@@ -994,7 +1454,13 @@
           "sha256": "6cb552f6e42ce392c40aa15ef533405e2dbc6be653d5cd4027fdcb92d80ac56b",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--6.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--6.pptx",
+          "view_file": "atom-phys/6.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/6.pdf",
+          "view_size": 5218177,
+          "view_sha256": "4907485c2ed60c2551ef5f452f43da2be728244ff03f84ac43b71b86220a41b8",
+          "view_kind": "converted",
+          "view_pages": 54
         },
         {
           "number": 7,
@@ -1004,7 +1470,13 @@
           "sha256": "8ba7d438879859e0e26981b9a64f28937304ad492720f39e5f3b6c03be97c26a",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--7.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--7.pptx",
+          "view_file": "atom-phys/7.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/7.pdf",
+          "view_size": 4799956,
+          "view_sha256": "37d7b7e12347b6d45300364d41f7b42f19b6d37b16e3e8b756e003aa77445f6b",
+          "view_kind": "converted",
+          "view_pages": 45
         },
         {
           "number": 8,
@@ -1014,7 +1486,13 @@
           "sha256": "c818d34cea23833ede06ddb2cc5b5e31a10ae4e84a98272e29941263ebadac6f",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--8.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--8.pptx",
+          "view_file": "atom-phys/8.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/8.pdf",
+          "view_size": 2537148,
+          "view_sha256": "fe3c3ad6b90296792a188ece06327462dc0f9c073bbb87c35ed3b5d9b49f259c",
+          "view_kind": "converted",
+          "view_pages": 28
         },
         {
           "number": 9,
@@ -1024,7 +1502,13 @@
           "sha256": "7a7b58211c58ad15d09bc6eba13d6da2f5d877eb425413b6ac4578f40c637aae",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--9.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--9.pptx",
+          "view_file": "atom-phys/9.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/9.pdf",
+          "view_size": 5529331,
+          "view_sha256": "5e9ef5710024c6789b654c156237571c830a3d9ad550b54486cc16c85781a657",
+          "view_kind": "converted",
+          "view_pages": 52
         },
         {
           "number": 10,
@@ -1034,7 +1518,13 @@
           "sha256": "06e57006637a590214634ff277cdefadbee1603dcc41d4c85d84ba030a8a40ad",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--10.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--10.pptx",
+          "view_file": "atom-phys/10.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/10.pdf",
+          "view_size": 4533177,
+          "view_sha256": "a83acef2461e4bbbc8831649efee8fb8ac215426441f069f7868d55a9dda8da3",
+          "view_kind": "converted",
+          "view_pages": 38
         },
         {
           "number": 11,
@@ -1044,7 +1534,13 @@
           "sha256": "ac938e691a7284f122430fbc826884265030c55de507637a47589179c119d16b",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--11.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--11.pptx",
+          "view_file": "atom-phys/11.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/11.pdf",
+          "view_size": 1975761,
+          "view_sha256": "3474b151d165d2d36e706199b16e081f63768fc080bc53d446b43252267e62e5",
+          "view_kind": "converted",
+          "view_pages": 19
         },
         {
           "number": 12,
@@ -1054,7 +1550,13 @@
           "sha256": "9d0eadd7a230c4ebccfdae9698e3527b345fc048cbfab59d76e90ce6f8f0e92f",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--12.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--12.pptx",
+          "view_file": "atom-phys/12.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/12.pdf",
+          "view_size": 3993947,
+          "view_sha256": "3834e0f4d97fe783d3109620b47d1f518aca92311a2179cdeb228e9f860dc918",
+          "view_kind": "converted",
+          "view_pages": 41
         },
         {
           "number": 13,
@@ -1064,7 +1566,13 @@
           "sha256": "bb1fcdd98046eeaf5b7d9d4e061fea9ec179c16e0554361600eb2f834f73e529",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--13.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--13.pptx",
+          "view_file": "atom-phys/13.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/13.pdf",
+          "view_size": 3885624,
+          "view_sha256": "78aa821ee787a720c459a5e35bc40a8bfb3d8d1f564d00e26da33cb72002dce9",
+          "view_kind": "converted",
+          "view_pages": 39
         },
         {
           "number": 14,
@@ -1074,7 +1582,13 @@
           "sha256": "96f94944940bb0e50f307c09084c26136b162b29bd4e5dc236ac19f9e87a3283",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--14.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--14.pptx",
+          "view_file": "atom-phys/14.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/14.pdf",
+          "view_size": 3412387,
+          "view_sha256": "83cf0814c18ecbb38673d2c1a1f222df2f0ae83808e75c859006c43c4a58948c",
+          "view_kind": "converted",
+          "view_pages": 36
         },
         {
           "number": 15,
@@ -1084,7 +1598,13 @@
           "sha256": "de6082525d3edf478057f5bdb323106f7740cdd4b0ddb794c66da1de57049c98",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--15.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--15.pptx",
+          "view_file": "atom-phys/15.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/15.pdf",
+          "view_size": 4277855,
+          "view_sha256": "58fe141b031a6f999ebacbaa6e8acf086e9533833a8a014eb61dd9882f28e346",
+          "view_kind": "converted",
+          "view_pages": 42
         },
         {
           "number": 16,
@@ -1094,7 +1614,13 @@
           "sha256": "0e1a1fc3adc5b80acabd56664319447511b72968ecb3782fe1ef56a56ca0d7aa",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--16.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--16.pptx",
+          "view_file": "atom-phys/16.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/16.pdf",
+          "view_size": 3231619,
+          "view_sha256": "88a9968fdbe7aeeffd15dd5f9b8b15b350828f688ddaf3efdc79abdc61d59ac9",
+          "view_kind": "converted",
+          "view_pages": 34
         },
         {
           "number": 17,
@@ -1104,7 +1630,13 @@
           "sha256": "ff60d0cd972fdb1cd2a98b5aa4fc858f2a4e1877f6c7cd202567c477623b9e79",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--17.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--17.pptx",
+          "view_file": "atom-phys/17.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/17.pdf",
+          "view_size": 2895349,
+          "view_sha256": "aadd701e677ce7688e9ad53d2bdc520ab47aa1c18ec8fa9d442de16ee86639e6",
+          "view_kind": "converted",
+          "view_pages": 31
         },
         {
           "number": 18,
@@ -1114,7 +1646,13 @@
           "sha256": "ff319b9c63c5caa794539a75eff404b92ca3667aece1daed93c1510d68a7f63c",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--18.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--18.pptx",
+          "view_file": "atom-phys/18.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/18.pdf",
+          "view_size": 3357935,
+          "view_sha256": "aa2d5bb75a2a644bb8d6ffc399e914782ff6caf55379c8ca0c2d195c71fd840b",
+          "view_kind": "converted",
+          "view_pages": 32
         },
         {
           "number": 19,
@@ -1124,7 +1662,13 @@
           "sha256": "67b9249aa741775ba482f2fa1959939641db54694458ed6d74dfa844843dd78c",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--19.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--19.pptx",
+          "view_file": "atom-phys/19.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/19.pdf",
+          "view_size": 7078025,
+          "view_sha256": "220bc187f22d5c07019a8e96273035ddabc580356786ca9a1c7521b5205c594e",
+          "view_kind": "converted",
+          "view_pages": 75
         },
         {
           "number": 20,
@@ -1134,7 +1678,17 @@
           "sha256": "82d74751c6815e3a35dc1aa0e07e80128b71db49b15963124dfedc0c34e97e0a",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--20.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--20.pptx",
+          "view_file": "atom-phys/20.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/20.pdf",
+          "view_size": 8626177,
+          "view_sha256": "32c5b3061d34033ec346f5bd7ec239d366311f86fa8ebbd3a66ae2d5a199a1df",
+          "view_kind": "converted",
+          "view_pages": 54,
+          "view_note": {
+            "en": "Video is available in the original PPTX.",
+            "ru": "Видео доступно в оригинале PPTX."
+          }
         },
         {
           "number": 21,
@@ -1144,7 +1698,13 @@
           "sha256": "51d3a320ac9a7a0e7437286d0321e7ec1d11179aa6a198e1aff4e40dd0051afc",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--21.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--21.pptx",
+          "view_file": "atom-phys/21.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/21.pdf",
+          "view_size": 1382899,
+          "view_sha256": "93549f8f4420cbbf28eb6d6421ed5907ce01732f5c2be193075dae06043c7633",
+          "view_kind": "converted",
+          "view_pages": 14
         },
         {
           "number": 22,
@@ -1154,7 +1714,13 @@
           "sha256": "40676216c6d56e2cff90acc30505c9ad9144bf0ebee02557dce465d911bdcd93",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--22.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--22.pptx",
+          "view_file": "atom-phys/22.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/22.pdf",
+          "view_size": 8601063,
+          "view_sha256": "1c2faf6d86cf14ca2608a22421f686aea09e1445bf2cf947e89444091161f104",
+          "view_kind": "converted",
+          "view_pages": 75
         },
         {
           "number": 23,
@@ -1164,7 +1730,13 @@
           "sha256": "7a91a3927c33563bcf0d228c63da381e71f8313a9387091337376e237a4fd4e2",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--23.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--23.pptx",
+          "view_file": "atom-phys/23.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/23.pdf",
+          "view_size": 2167539,
+          "view_sha256": "3e1d1153d4bcc8ac377908abe5366ddadb6bf25b6629c64e1eb94e86a9f2fc82",
+          "view_kind": "converted",
+          "view_pages": 18
         },
         {
           "number": 24,
@@ -1174,7 +1746,13 @@
           "sha256": "c19910b7f96fbc04023651f15005c4006b87bd5a3a82fa6fc1a03fc088fd5880",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--24.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--24.pptx",
+          "view_file": "atom-phys/24.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/24.pdf",
+          "view_size": 3704556,
+          "view_sha256": "30892e5216bce474c2e7e6d7aeebd0cbff3aaccb064cced8c75171fd8e63c5c6",
+          "view_kind": "converted",
+          "view_pages": 37
         },
         {
           "number": 25,
@@ -1184,7 +1762,13 @@
           "sha256": "7e014bc01ac05d645c57059a64b06713f38f8d1cac9364c9a873a3e636188e34",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--25.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--25.pptx",
+          "view_file": "atom-phys/25.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/25.pdf",
+          "view_size": 6707768,
+          "view_sha256": "03cd7e3165dd6c6929b4e353d2f2d50cca43e0e4e8dd65b8c5d0a2cd89c71051",
+          "view_kind": "converted",
+          "view_pages": 60
         },
         {
           "number": 26,
@@ -1194,7 +1778,13 @@
           "sha256": "a4f1c57b7499c3d9163dadf44d84be7dadec26d895f5e0c7913cd753bfc18aa0",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--26.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--26.pptx",
+          "view_file": "atom-phys/26.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/26.pdf",
+          "view_size": 3899511,
+          "view_sha256": "1abc083e102299d288650668b335bca13f325e2876f6938915a0ea424e246f8a",
+          "view_kind": "converted",
+          "view_pages": 34
         },
         {
           "number": 27,
@@ -1204,7 +1794,13 @@
           "sha256": "423aa15f6de1591112238ab500921426f728877e44623896533a17e9eac0829c",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--27.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--27.pptx",
+          "view_file": "atom-phys/27.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/27.pdf",
+          "view_size": 3933158,
+          "view_sha256": "a3c8cfd51bceb9e3261ffbafc820dd1a59f7da5d1f3aa5be11e294d0107d347c",
+          "view_kind": "converted",
+          "view_pages": 36
         },
         {
           "number": 28,
@@ -1214,7 +1810,13 @@
           "sha256": "c4609fef122ceca8347e4f79b41297d73ad70a168832d57af31914431c9233ca",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--28.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--28.pptx",
+          "view_file": "atom-phys/28.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/28.pdf",
+          "view_size": 3299872,
+          "view_sha256": "b773d23ec2e57bf83672f13ca546583a90820fd5f3f8960e18a92782c9bc61ab",
+          "view_kind": "converted",
+          "view_pages": 35
         },
         {
           "number": 29,
@@ -1224,7 +1826,13 @@
           "sha256": "e3f275a6c9b2c1d8d4daca212f10d51974e98446ee456a40b269d37c69de94b3",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--29.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--29.pptx",
+          "view_file": "atom-phys/29.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/atom-phys/29.pdf",
+          "view_size": 3787236,
+          "view_sha256": "9442e772cd9b172e2648f3764b32e09fe844287042a339891718159d08c9bce9",
+          "view_kind": "converted",
+          "view_pages": 31
         }
       ]
     },
@@ -1243,7 +1851,12 @@
           "sha256": "be973db979c23b85477bc9c0aacadcf41a36e0ec11816b37e48b4081e68a6410",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/nuclear_physics--1.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/nuclear_physics--1.pdf",
+          "view_file": "nuclear_physics/1.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/nuclear_physics/1.pdf",
+          "view_size": 5705456,
+          "view_sha256": "be973db979c23b85477bc9c0aacadcf41a36e0ec11816b37e48b4081e68a6410",
+          "view_kind": "source"
         }
       ]
     },
@@ -1262,7 +1875,12 @@
           "sha256": "437eb02c50699199c33a1263f504a37a7ef8df869975fe9c12d8fe89bd358d91",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--1.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--1.pdf",
+          "view_file": "genaral_relativity/1.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/genaral_relativity/1.pdf",
+          "view_size": 1087203,
+          "view_sha256": "437eb02c50699199c33a1263f504a37a7ef8df869975fe9c12d8fe89bd358d91",
+          "view_kind": "source"
         },
         {
           "number": 2,
@@ -1272,7 +1890,12 @@
           "sha256": "8f0173b9f6a92ac7238f6ecb2d13a486ca7fc0889cd8ef20c1940074b04fac17",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--2.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--2.pdf",
+          "view_file": "genaral_relativity/2.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/genaral_relativity/2.pdf",
+          "view_size": 809009,
+          "view_sha256": "8f0173b9f6a92ac7238f6ecb2d13a486ca7fc0889cd8ef20c1940074b04fac17",
+          "view_kind": "source"
         },
         {
           "number": 3,
@@ -1282,7 +1905,12 @@
           "sha256": "677ef383f9e4d587d8e2a2ec148c5decf1d764319ec3106fa13a6a5db8a32ea1",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--3.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--3.pdf",
+          "view_file": "genaral_relativity/3.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/genaral_relativity/3.pdf",
+          "view_size": 710209,
+          "view_sha256": "677ef383f9e4d587d8e2a2ec148c5decf1d764319ec3106fa13a6a5db8a32ea1",
+          "view_kind": "source"
         },
         {
           "number": 4,
@@ -1292,7 +1920,12 @@
           "sha256": "439856feb2bc9cf996925844756f5ed773acdf1b752fe3a58fbc17f7f38e5a74",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--4.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--4.pdf",
+          "view_file": "genaral_relativity/4.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/genaral_relativity/4.pdf",
+          "view_size": 1128037,
+          "view_sha256": "439856feb2bc9cf996925844756f5ed773acdf1b752fe3a58fbc17f7f38e5a74",
+          "view_kind": "source"
         },
         {
           "number": 5,
@@ -1302,7 +1935,12 @@
           "sha256": "cb136540df59d17a9b9d4fdf89d6ed975cfecbf0626e11869b233c6dd910bbbd",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--5.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--5.pdf",
+          "view_file": "genaral_relativity/5.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/genaral_relativity/5.pdf",
+          "view_size": 672183,
+          "view_sha256": "cb136540df59d17a9b9d4fdf89d6ed975cfecbf0626e11869b233c6dd910bbbd",
+          "view_kind": "source"
         },
         {
           "number": 6,
@@ -1312,7 +1950,12 @@
           "sha256": "6bbac46009bf97b87a255d6fa26fe8fb834f0ee445e61135a71da39024057600",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--6.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--6.pdf",
+          "view_file": "genaral_relativity/6.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/genaral_relativity/6.pdf",
+          "view_size": 768788,
+          "view_sha256": "6bbac46009bf97b87a255d6fa26fe8fb834f0ee445e61135a71da39024057600",
+          "view_kind": "source"
         },
         {
           "number": 7,
@@ -1322,7 +1965,12 @@
           "sha256": "e097dbf651b772c4e27d48c185b03738b3ddc166d694a611f5c7b848127e82f1",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--7.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--7.pdf",
+          "view_file": "genaral_relativity/7.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/genaral_relativity/7.pdf",
+          "view_size": 963773,
+          "view_sha256": "e097dbf651b772c4e27d48c185b03738b3ddc166d694a611f5c7b848127e82f1",
+          "view_kind": "source"
         },
         {
           "number": 8,
@@ -1332,7 +1980,12 @@
           "sha256": "f4f63014328ed218990a3b9771d56f39d6c42dc993a683ffff198d1f2e16a243",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--8.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--8.pdf",
+          "view_file": "genaral_relativity/8.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/genaral_relativity/8.pdf",
+          "view_size": 1768802,
+          "view_sha256": "f4f63014328ed218990a3b9771d56f39d6c42dc993a683ffff198d1f2e16a243",
+          "view_kind": "source"
         }
       ]
     },
@@ -1351,7 +2004,12 @@
           "sha256": "7cdaade5d264984c8cd07db4c9866fc4f596c42a49bea564a8dd69d818f33de3",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--1.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--1.pdf",
+          "view_file": "astronomy/1.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/astronomy/1.pdf",
+          "view_size": 1721890,
+          "view_sha256": "7cdaade5d264984c8cd07db4c9866fc4f596c42a49bea564a8dd69d818f33de3",
+          "view_kind": "source"
         },
         {
           "number": 2,
@@ -1361,7 +2019,12 @@
           "sha256": "845fbb2e139a1790ae7c459d751d5ca3a7345d303338d9741746d264cd535f3c",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--2.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--2.pdf",
+          "view_file": "astronomy/2.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/astronomy/2.pdf",
+          "view_size": 812616,
+          "view_sha256": "845fbb2e139a1790ae7c459d751d5ca3a7345d303338d9741746d264cd535f3c",
+          "view_kind": "source"
         },
         {
           "number": 3,
@@ -1371,7 +2034,12 @@
           "sha256": "fe071c0c0479037327df43ba7447a858cbbdb35d57a97aae4e98413b52240521",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--3.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--3.pdf",
+          "view_file": "astronomy/3.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/astronomy/3.pdf",
+          "view_size": 299401,
+          "view_sha256": "fe071c0c0479037327df43ba7447a858cbbdb35d57a97aae4e98413b52240521",
+          "view_kind": "source"
         },
         {
           "number": 4,
@@ -1381,7 +2049,12 @@
           "sha256": "dff417750ee96e910ed8c1529011dfcd9145088c36c955c4e4498853e00b679a",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--4.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--4.pdf",
+          "view_file": "astronomy/4.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/astronomy/4.pdf",
+          "view_size": 639473,
+          "view_sha256": "dff417750ee96e910ed8c1529011dfcd9145088c36c955c4e4498853e00b679a",
+          "view_kind": "source"
         },
         {
           "number": 5,
@@ -1391,7 +2064,12 @@
           "sha256": "cb13305117e0ede2e2c237f67ee14d366aae078c6d16074c664a7536a9d40031",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--5.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--5.pdf",
+          "view_file": "astronomy/5.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/astronomy/5.pdf",
+          "view_size": 300797,
+          "view_sha256": "cb13305117e0ede2e2c237f67ee14d366aae078c6d16074c664a7536a9d40031",
+          "view_kind": "source"
         },
         {
           "number": 6,
@@ -1401,7 +2079,12 @@
           "sha256": "edec3df99e462b90d7da4a01e6b28ca3bc6dc4bcec2559822c73918c7ca82262",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--6.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--6.pdf",
+          "view_file": "astronomy/6.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/astronomy/6.pdf",
+          "view_size": 378934,
+          "view_sha256": "edec3df99e462b90d7da4a01e6b28ca3bc6dc4bcec2559822c73918c7ca82262",
+          "view_kind": "source"
         },
         {
           "number": 7,
@@ -1411,7 +2094,12 @@
           "sha256": "3c489c8904bce42b58fa883dd7635252ff5835a246b348b60746b4373025064d",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--7.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--7.pdf",
+          "view_file": "astronomy/7.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/astronomy/7.pdf",
+          "view_size": 422513,
+          "view_sha256": "3c489c8904bce42b58fa883dd7635252ff5835a246b348b60746b4373025064d",
+          "view_kind": "source"
         },
         {
           "number": 8,
@@ -1421,7 +2109,12 @@
           "sha256": "78bedffcc7610d8ad50ebf33ecf817e46cd816b3a3f9ae363f577bdb1137890a",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--8.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--8.pdf",
+          "view_file": "astronomy/8.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/astronomy/8.pdf",
+          "view_size": 734812,
+          "view_sha256": "78bedffcc7610d8ad50ebf33ecf817e46cd816b3a3f9ae363f577bdb1137890a",
+          "view_kind": "source"
         },
         {
           "number": 9,
@@ -1431,7 +2124,12 @@
           "sha256": "4d4bc5e9633d621143cb6b228700d84ccc31b441a6d7edbe35595abf8fb0428f",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--9.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--9.pdf",
+          "view_file": "astronomy/9.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/astronomy/9.pdf",
+          "view_size": 369601,
+          "view_sha256": "4d4bc5e9633d621143cb6b228700d84ccc31b441a6d7edbe35595abf8fb0428f",
+          "view_kind": "source"
         },
         {
           "number": 10,
@@ -1441,7 +2139,12 @@
           "sha256": "61ab103f3373dcb978e136dc17876296e0c7d02ddadae93e8a5325bdce18f809",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--10.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--10.pdf",
+          "view_file": "astronomy/10.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/astronomy/10.pdf",
+          "view_size": 1302241,
+          "view_sha256": "61ab103f3373dcb978e136dc17876296e0c7d02ddadae93e8a5325bdce18f809",
+          "view_kind": "source"
         },
         {
           "number": 11,
@@ -1451,7 +2154,12 @@
           "sha256": "29f800487e23ddd721ba1831a232b5e21091dba60f685e443e2d4dc796807188",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--11.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--11.pdf",
+          "view_file": "astronomy/11.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/astronomy/11.pdf",
+          "view_size": 1010835,
+          "view_sha256": "29f800487e23ddd721ba1831a232b5e21091dba60f685e443e2d4dc796807188",
+          "view_kind": "source"
         },
         {
           "number": 12,
@@ -1461,7 +2169,12 @@
           "sha256": "5d88ba7dcf3d5d48861d5f2440d6c5aa8baa28a844c1942f6d2658e367a80738",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--12.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--12.pdf",
+          "view_file": "astronomy/12.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/astronomy/12.pdf",
+          "view_size": 359265,
+          "view_sha256": "5d88ba7dcf3d5d48861d5f2440d6c5aa8baa28a844c1942f6d2658e367a80738",
+          "view_kind": "source"
         },
         {
           "number": 13,
@@ -1471,7 +2184,12 @@
           "sha256": "5e821a1b9f79bcc45d606e37d2a2a0d435c152456ae9ef82a684d4af28bbcd33",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--13.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--13.pdf",
+          "view_file": "astronomy/13.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/astronomy/13.pdf",
+          "view_size": 2613061,
+          "view_sha256": "5e821a1b9f79bcc45d606e37d2a2a0d435c152456ae9ef82a684d4af28bbcd33",
+          "view_kind": "source"
         },
         {
           "number": 14,
@@ -1481,7 +2199,12 @@
           "sha256": "0171a881427b5f79b429b0ac9881f69391121d671dfcb9795c40043d4614a76a",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--14.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--14.pdf",
+          "view_file": "astronomy/14.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/astronomy/14.pdf",
+          "view_size": 1939017,
+          "view_sha256": "0171a881427b5f79b429b0ac9881f69391121d671dfcb9795c40043d4614a76a",
+          "view_kind": "source"
         },
         {
           "number": 15,
@@ -1491,7 +2214,12 @@
           "sha256": "3709070a4c6ceac4c2f460c1038aad20fb3c72cc8c27f4fb0542696724e1c244",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--15.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--15.pdf",
+          "view_file": "astronomy/15.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/astronomy/15.pdf",
+          "view_size": 1648660,
+          "view_sha256": "3709070a4c6ceac4c2f460c1038aad20fb3c72cc8c27f4fb0542696724e1c244",
+          "view_kind": "source"
         },
         {
           "number": 16,
@@ -1501,7 +2229,12 @@
           "sha256": "173e687550d6ca2d7b943fb04453b5e78846793bb04b0cfc9782a84fe928636f",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--16.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--16.pdf",
+          "view_file": "astronomy/16.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/astronomy/16.pdf",
+          "view_size": 488779,
+          "view_sha256": "173e687550d6ca2d7b943fb04453b5e78846793bb04b0cfc9782a84fe928636f",
+          "view_kind": "source"
         },
         {
           "number": 17,
@@ -1511,7 +2244,12 @@
           "sha256": "5497d5239143cf527bdf53649460ef8ac3ce664637d6efe0dd240479037771bb",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--17.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--17.pdf",
+          "view_file": "astronomy/17.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/astronomy/17.pdf",
+          "view_size": 696290,
+          "view_sha256": "5497d5239143cf527bdf53649460ef8ac3ce664637d6efe0dd240479037771bb",
+          "view_kind": "source"
         },
         {
           "number": 18,
@@ -1523,7 +2261,12 @@
           "exists": true,
           "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--19.pdf",
           "original_file": "astronomy/18.pdf",
-          "document_lecture_number": 19
+          "document_lecture_number": 19,
+          "view_file": "astronomy/19.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/astronomy/19.pdf",
+          "view_size": 749630,
+          "view_sha256": "ddc4cdfd93d94c1bc9f11f5b03d97e2ea8611ff4e5b330568aeb174dc74e0257",
+          "view_kind": "source"
         },
         {
           "number": 19,
@@ -1535,7 +2278,12 @@
           "exists": true,
           "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--20.pdf",
           "original_file": "astronomy/19.pdf",
-          "document_lecture_number": 20
+          "document_lecture_number": 20,
+          "view_file": "astronomy/20.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/astronomy/20.pdf",
+          "view_size": 693991,
+          "view_sha256": "257f687965526167f2fb4b87db4ada05688a2889e832f92c4634d73df4068530",
+          "view_kind": "source"
         },
         {
           "number": 20,
@@ -1547,7 +2295,12 @@
           "exists": true,
           "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--21.pdf",
           "original_file": "astronomy/20.pdf",
-          "document_lecture_number": 21
+          "document_lecture_number": 21,
+          "view_file": "astronomy/21.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/astronomy/21.pdf",
+          "view_size": 108257,
+          "view_sha256": "5a3e8c420d9cc21c2ceb32334ea36d2aae87a224b3eda2ce5da8fe884acca7ba",
+          "view_kind": "source"
         },
         {
           "number": 21,
@@ -1559,7 +2312,12 @@
           "exists": true,
           "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--22.pdf",
           "original_file": "astronomy/21.pdf",
-          "document_lecture_number": 22
+          "document_lecture_number": 22,
+          "view_file": "astronomy/22.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/astronomy/22.pdf",
+          "view_size": 7009804,
+          "view_sha256": "5b94d3375e0877a315519c01dbd73e5790343c06fdccbe92ad717ad5c5ef792c",
+          "view_kind": "source"
         }
       ]
     },
@@ -1578,7 +2336,12 @@
           "sha256": "ca37378f05c7b2e6f8e3f98d3723073ee6022e91eb27a45a170818c6e10aa6e7",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--1.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--1.pdf",
+          "view_file": "history_physics/1.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/history_physics/1.pdf",
+          "view_size": 2134331,
+          "view_sha256": "ca37378f05c7b2e6f8e3f98d3723073ee6022e91eb27a45a170818c6e10aa6e7",
+          "view_kind": "source"
         },
         {
           "number": 2,
@@ -1588,7 +2351,12 @@
           "sha256": "1226bc55b0ecd6072a13312a33791e91da3870181ad0974c11f0ef1a9daa45d2",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--2.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--2.pdf",
+          "view_file": "history_physics/2.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/history_physics/2.pdf",
+          "view_size": 806238,
+          "view_sha256": "1226bc55b0ecd6072a13312a33791e91da3870181ad0974c11f0ef1a9daa45d2",
+          "view_kind": "source"
         },
         {
           "number": 3,
@@ -1598,7 +2366,12 @@
           "sha256": "e5df4d8d318e7d1caa6b279f219d50b504eb09ed747ced7ddce0477c19e7568c",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--3.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--3.pdf",
+          "view_file": "history_physics/3.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/history_physics/3.pdf",
+          "view_size": 450820,
+          "view_sha256": "e5df4d8d318e7d1caa6b279f219d50b504eb09ed747ced7ddce0477c19e7568c",
+          "view_kind": "source"
         },
         {
           "number": 4,
@@ -1608,7 +2381,12 @@
           "sha256": "2795489e9527bb9437181b29998dbef9acc38f1882d90b876cae11614802f7ed",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--4.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--4.pdf",
+          "view_file": "history_physics/4.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/history_physics/4.pdf",
+          "view_size": 1018037,
+          "view_sha256": "2795489e9527bb9437181b29998dbef9acc38f1882d90b876cae11614802f7ed",
+          "view_kind": "source"
         },
         {
           "number": 5,
@@ -1618,7 +2396,12 @@
           "sha256": "2d5ef12c481ce2e5ebe0566b28ba2c881b0be7155bf624131e7f608b5e4ba5de",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--5.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--5.pdf",
+          "view_file": "history_physics/5.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/history_physics/5.pdf",
+          "view_size": 1580415,
+          "view_sha256": "2d5ef12c481ce2e5ebe0566b28ba2c881b0be7155bf624131e7f608b5e4ba5de",
+          "view_kind": "source"
         },
         {
           "number": 6,
@@ -1628,7 +2411,12 @@
           "sha256": "8a1e75fae17889b10ae01cf16f2062fefddeb392e4c00fc209ff0361019a69ae",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--6.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--6.pdf",
+          "view_file": "history_physics/6.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/history_physics/6.pdf",
+          "view_size": 886527,
+          "view_sha256": "8a1e75fae17889b10ae01cf16f2062fefddeb392e4c00fc209ff0361019a69ae",
+          "view_kind": "source"
         },
         {
           "number": 7,
@@ -1638,7 +2426,12 @@
           "sha256": "6cb40a3a41df34d2571d177e9c6e67e749d98de8b9de61b737d43d9226f680df",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--7.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--7.pdf",
+          "view_file": "history_physics/7.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/history_physics/7.pdf",
+          "view_size": 519352,
+          "view_sha256": "6cb40a3a41df34d2571d177e9c6e67e749d98de8b9de61b737d43d9226f680df",
+          "view_kind": "source"
         },
         {
           "number": 8,
@@ -1648,7 +2441,12 @@
           "sha256": "f53bf2b1867870715c675dc8b0d4872785facd54d5856b5bfd3a943d31a94340",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--8.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--8.pdf",
+          "view_file": "history_physics/8.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/history_physics/8.pdf",
+          "view_size": 461439,
+          "view_sha256": "f53bf2b1867870715c675dc8b0d4872785facd54d5856b5bfd3a943d31a94340",
+          "view_kind": "source"
         },
         {
           "number": 9,
@@ -1658,7 +2456,12 @@
           "sha256": "ca5571f103aedc31bb45ad839e5d8ed9669cee445a4cd22dfb91633f7f97cd1f",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--9.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--9.pdf",
+          "view_file": "history_physics/9.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/history_physics/9.pdf",
+          "view_size": 804916,
+          "view_sha256": "ca5571f103aedc31bb45ad839e5d8ed9669cee445a4cd22dfb91633f7f97cd1f",
+          "view_kind": "source"
         },
         {
           "number": 10,
@@ -1668,7 +2471,12 @@
           "sha256": "88e8f4cdf7684ad1b7b7258f34dd6519e96712edf13b6225805e8034cbfd46d2",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--10.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--10.pdf",
+          "view_file": "history_physics/10.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/history_physics/10.pdf",
+          "view_size": 1572581,
+          "view_sha256": "88e8f4cdf7684ad1b7b7258f34dd6519e96712edf13b6225805e8034cbfd46d2",
+          "view_kind": "source"
         },
         {
           "number": 11,
@@ -1678,7 +2486,12 @@
           "sha256": "0c9fb10ce7d503d030b4997c1c4f72a401edf7dd624e7904786beb858065898e",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--11.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--11.pdf",
+          "view_file": "history_physics/11.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/history_physics/11.pdf",
+          "view_size": 288246,
+          "view_sha256": "0c9fb10ce7d503d030b4997c1c4f72a401edf7dd624e7904786beb858065898e",
+          "view_kind": "source"
         },
         {
           "number": 12,
@@ -1688,7 +2501,12 @@
           "sha256": "34ca12e189f72d191a74c6e62d0b729ec407f0d7787720d35bfd073d0dd7ee65",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--12.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--12.pdf",
+          "view_file": "history_physics/12.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/history_physics/12.pdf",
+          "view_size": 91849,
+          "view_sha256": "34ca12e189f72d191a74c6e62d0b729ec407f0d7787720d35bfd073d0dd7ee65",
+          "view_kind": "source"
         },
         {
           "number": 13,
@@ -1698,7 +2516,12 @@
           "sha256": "eb791829c5c39fd75ff60dc8f1adbce3f4dcbca10a301e79e7e9c3d20c0f9bc3",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--13.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--13.pdf",
+          "view_file": "history_physics/13.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/history_physics/13.pdf",
+          "view_size": 286986,
+          "view_sha256": "eb791829c5c39fd75ff60dc8f1adbce3f4dcbca10a301e79e7e9c3d20c0f9bc3",
+          "view_kind": "source"
         },
         {
           "number": 14,
@@ -1708,7 +2531,12 @@
           "sha256": "95672e3d35e88ef8f9f39b8238edc189f34bb1ac6537a1918de219cc9a5f53f8",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--14.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--14.pdf",
+          "view_file": "history_physics/14.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/history_physics/14.pdf",
+          "view_size": 173821,
+          "view_sha256": "95672e3d35e88ef8f9f39b8238edc189f34bb1ac6537a1918de219cc9a5f53f8",
+          "view_kind": "source"
         },
         {
           "number": 15,
@@ -1718,7 +2546,12 @@
           "sha256": "0904a1aac45100fce7704ea0fa6d1992b26d42fa480a65a85edb641c3d2451b4",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--15.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--15.pdf",
+          "view_file": "history_physics/15.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/history_physics/15.pdf",
+          "view_size": 282149,
+          "view_sha256": "0904a1aac45100fce7704ea0fa6d1992b26d42fa480a65a85edb641c3d2451b4",
+          "view_kind": "source"
         },
         {
           "number": 16,
@@ -1728,7 +2561,12 @@
           "sha256": "8cd7d073c2b16efb2d95f82d13ed9e7071e356791ff8a910d851b2f3255afcac",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--16.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--16.pdf",
+          "view_file": "history_physics/16.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/history_physics/16.pdf",
+          "view_size": 175100,
+          "view_sha256": "8cd7d073c2b16efb2d95f82d13ed9e7071e356791ff8a910d851b2f3255afcac",
+          "view_kind": "source"
         },
         {
           "number": 17,
@@ -1738,7 +2576,12 @@
           "sha256": "186a702b5d41ab215f5cd4e5db53a04b025ab669e0854c3c9560b174f20ab6d2",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--17.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--17.pdf",
+          "view_file": "history_physics/17.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/history_physics/17.pdf",
+          "view_size": 329351,
+          "view_sha256": "186a702b5d41ab215f5cd4e5db53a04b025ab669e0854c3c9560b174f20ab6d2",
+          "view_kind": "source"
         },
         {
           "number": 18,
@@ -1748,7 +2591,12 @@
           "sha256": "8e4d2212f27f3691bb61d4ad2e27b5bcdbaf21666c1a3540186b84e75f843dac",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--18.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--18.pdf",
+          "view_file": "history_physics/18.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/history_physics/18.pdf",
+          "view_size": 217395,
+          "view_sha256": "8e4d2212f27f3691bb61d4ad2e27b5bcdbaf21666c1a3540186b84e75f843dac",
+          "view_kind": "source"
         }
       ]
     },
@@ -1767,7 +2615,13 @@
           "sha256": "014d938fea1f83ca3a47976fe236ad6d5b238fb0de46c10f5effbee7d57a2e61",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--1.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--1.pptx",
+          "view_file": "crystallography/1.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/crystallography/1.pdf",
+          "view_size": 9780109,
+          "view_sha256": "b2695012fd9374acb91eb82ab57c906c697425f55d7ec0f2d5e4ce1934e74d13",
+          "view_kind": "converted",
+          "view_pages": 58
         },
         {
           "number": 2,
@@ -1777,7 +2631,13 @@
           "sha256": "69851fa4e08f5f96cfd55db5589caf7e035bcc27aefa57105f39ac40657bfde3",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--2.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--2.pptx",
+          "view_file": "crystallography/2.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/crystallography/2.pdf",
+          "view_size": 2637019,
+          "view_sha256": "3b473bb751c985c631af27eb7890637500fe44ac8165b23a3a7b81b19849c354",
+          "view_kind": "converted",
+          "view_pages": 20
         },
         {
           "number": 3,
@@ -1787,7 +2647,13 @@
           "sha256": "96bc7be9d7ab69577d1719fbf354d67f2d128b395a038ad0e18e4fe83cde5b77",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--3.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--3.pptx",
+          "view_file": "crystallography/3.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/crystallography/3.pdf",
+          "view_size": 1467102,
+          "view_sha256": "fa704c1696ae829e9675c793a8f7a577f2fd175fc0b6a67b09a68146bfd89e39",
+          "view_kind": "converted",
+          "view_pages": 12
         },
         {
           "number": 4,
@@ -1797,7 +2663,13 @@
           "sha256": "2f878ffd9d12028ec5cf33ece9884239d55d6d83652926caa45427dab500a736",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--4.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--4.pptx",
+          "view_file": "crystallography/4.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/crystallography/4.pdf",
+          "view_size": 955901,
+          "view_sha256": "d5806f5e5c7739e3db0298c9b0c90b3f1556cc90e14ba6e20890d67019aed2eb",
+          "view_kind": "converted",
+          "view_pages": 11
         },
         {
           "number": 5,
@@ -1807,7 +2679,13 @@
           "sha256": "b55666081de5d92f91d46b70cc4449ba05e33728ecc64a67367583b2c1a63389",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--5.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--5.pptx",
+          "view_file": "crystallography/5.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/crystallography/5.pdf",
+          "view_size": 214792,
+          "view_sha256": "1b77f9ced9452c52132513e631a70caa16de679ead3986cea357bf43b896739a",
+          "view_kind": "converted",
+          "view_pages": 4
         },
         {
           "number": 6,
@@ -1817,7 +2695,13 @@
           "sha256": "14211eca2fdfcfbd48d877c6f9694cfa7d32490a7e109c0c33e4f541d3d00a94",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--6.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--6.pptx",
+          "view_file": "crystallography/6.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/crystallography/6.pdf",
+          "view_size": 2158896,
+          "view_sha256": "4e00fbb3aeb016246b9fa29abf189b381c92d89d7ad09c3ceb237378283be5cf",
+          "view_kind": "converted",
+          "view_pages": 17
         },
         {
           "number": 7,
@@ -1827,7 +2711,13 @@
           "sha256": "f09b90b24c6a1d02f7039e1cd67902182d4afcd0320517a6073ab5439863243f",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--7.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--7.pptx",
+          "view_file": "crystallography/7.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/crystallography/7.pdf",
+          "view_size": 1660868,
+          "view_sha256": "8f9cff0ab192d5e48b4fd5b60ab6f0457af0454c4b1998c6cd6568c7e6339d93",
+          "view_kind": "converted",
+          "view_pages": 13
         },
         {
           "number": 8,
@@ -1837,7 +2727,13 @@
           "sha256": "4fa54da976f705285734d11a2cc3ba29f31934d1b72b5c1701758f22e9317666",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--8.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--8.pptx",
+          "view_file": "crystallography/8.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/crystallography/8.pdf",
+          "view_size": 2181583,
+          "view_sha256": "c612ecf85ce0739a6e156dcf7105b7f9463e780468c6369ad5ccf416bff3a337",
+          "view_kind": "converted",
+          "view_pages": 23
         },
         {
           "number": 9,
@@ -1847,7 +2743,13 @@
           "sha256": "20f17554d3db30637a5e7374b6ba779be96357d0cdb349f89107c95fc790bc3f",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--9.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--9.pptx",
+          "view_file": "crystallography/9.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/crystallography/9.pdf",
+          "view_size": 427751,
+          "view_sha256": "920bd7215bff0c37c1f133bc7f1e13622eaded67f79dc40ac41b9c5d146d2ee0",
+          "view_kind": "converted",
+          "view_pages": 6
         },
         {
           "number": 10,
@@ -1857,7 +2759,13 @@
           "sha256": "3e94fa3560a6d332e72ac8e8b27cc5e1d2cedea07cec325e959c62479b03f27d",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--10.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--10.pptx",
+          "view_file": "crystallography/10.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/crystallography/10.pdf",
+          "view_size": 1909474,
+          "view_sha256": "3f3322f3abc4950134250e573cca3660d5a2310d289294b1776ab5468b975eb8",
+          "view_kind": "converted",
+          "view_pages": 21
         },
         {
           "number": 11,
@@ -1867,7 +2775,13 @@
           "sha256": "da24b8cf0cb6b2debf629b01165aba5d320e49fb9bdd2a1706eb8e43b9bc570b",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--11.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--11.pptx",
+          "view_file": "crystallography/11.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/crystallography/11.pdf",
+          "view_size": 1216850,
+          "view_sha256": "ce1ccd38363cb185250a65af597833b1cd0f20c385e853fe5bcebc3447dade8b",
+          "view_kind": "converted",
+          "view_pages": 12
         },
         {
           "number": 12,
@@ -1877,7 +2791,13 @@
           "sha256": "b546211aa448ccdfefba55b6dc3f724659cddf31861c7de9ab00efd7e989a130",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--12.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--12.pptx",
+          "view_file": "crystallography/12.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/crystallography/12.pdf",
+          "view_size": 1580758,
+          "view_sha256": "276467cbf2657fd83fc9eaa71b115c1177f58cd2df81302c0c10bfa79f31b2a8",
+          "view_kind": "converted",
+          "view_pages": 25
         },
         {
           "number": 13,
@@ -1887,7 +2807,13 @@
           "sha256": "f54e3b471c7316f95c2d386b8b74d1a3842f450591a48bae6aa5b6b1d5314b03",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--13.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--13.pptx",
+          "view_file": "crystallography/13.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/crystallography/13.pdf",
+          "view_size": 4859287,
+          "view_sha256": "c80991d9690282fb881d5a6c6b22ebefb8432a5a2dab6ffb76755588bf494161",
+          "view_kind": "converted",
+          "view_pages": 41
         },
         {
           "number": 14,
@@ -1897,7 +2823,13 @@
           "sha256": "0749f1fca8fe9d91a806252f3989b28cbd90e9ed5a8a25d7b89addfb254e604b",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--14.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--14.pptx",
+          "view_file": "crystallography/14.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/crystallography/14.pdf",
+          "view_size": 2071007,
+          "view_sha256": "f32661477cf310e141c85f431906107c7bd400bd4833715bb3f8696f9cb2b888",
+          "view_kind": "converted",
+          "view_pages": 23
         },
         {
           "number": 15,
@@ -1907,7 +2839,13 @@
           "sha256": "e58594032d230e80cbbf9604b237bd0a38f22db71852cd3dac130bb0ea473e17",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--15.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--15.pptx",
+          "view_file": "crystallography/15.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/crystallography/15.pdf",
+          "view_size": 983434,
+          "view_sha256": "c46a600a5952811a1b3599aefc93e62c4579091d6aed5c15a0b3318f3524fc9b",
+          "view_kind": "converted",
+          "view_pages": 10
         },
         {
           "number": 16,
@@ -1917,7 +2855,13 @@
           "sha256": "72a09a0b73c152500ce1a06f68361365d6201c378b8610b9718d8b9326a602be",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--16.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--16.pptx",
+          "view_file": "crystallography/16.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/crystallography/16.pdf",
+          "view_size": 2756757,
+          "view_sha256": "854b051a1f06fc44b3ce006e0743b47d731ef3aedfdc3262edcbac6dfd051254",
+          "view_kind": "converted",
+          "view_pages": 31
         },
         {
           "number": 17,
@@ -1927,7 +2871,13 @@
           "sha256": "e7e46b3cfea611387217c3d99a0f3aff8ad228e21217fd5ded368c5b69433cdc",
           "format": "pptx",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--17.pptx"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--17.pptx",
+          "view_file": "crystallography/17.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/crystallography/17.pdf",
+          "view_size": 5541810,
+          "view_sha256": "9422bda28f47ccfceacade24aa6191c441c631d2ab32115dc41981a821573376",
+          "view_kind": "converted",
+          "view_pages": 35
         }
       ]
     },
@@ -1946,7 +2896,12 @@
           "sha256": "9688bcdc1c0da1f439d24c156ce84e9816165662f5d0b707ebfff266781ec54e",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/pss--1.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/pss--1.pdf",
+          "view_file": "pss/1.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/pss/1.pdf",
+          "view_size": 4692774,
+          "view_sha256": "9688bcdc1c0da1f439d24c156ce84e9816165662f5d0b707ebfff266781ec54e",
+          "view_kind": "source"
         }
       ]
     },
@@ -1965,7 +2920,12 @@
           "sha256": "4d13d29173bd18651e379d27e97fd74ac671d28e8d8815a94a2dbd349a31624a",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/sm--1.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/sm--1.pdf",
+          "view_file": "sm/1.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/sm/1.pdf",
+          "view_size": 2934014,
+          "view_sha256": "4d13d29173bd18651e379d27e97fd74ac671d28e8d8815a94a2dbd349a31624a",
+          "view_kind": "source"
         }
       ]
     },
@@ -1984,7 +2944,12 @@
           "sha256": "1fbd06ada26f1bf1403bbeb5b787dcc2a2cf78485234e6605681372fdbc02c95",
           "format": "pdf",
           "exists": true,
-          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/material--1.pdf"
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/material--1.pdf",
+          "view_file": "material/1.pdf",
+          "view_url": "https://beknazar.github.io/abdikamalov-physics-files/material/1.pdf",
+          "view_size": 5060192,
+          "view_sha256": "1fbd06ada26f1bf1403bbeb5b787dcc2a2cf78485234e6605681372fdbc02c95",
+          "view_kind": "source"
         }
       ]
     }
@@ -2000,7 +2965,12 @@
         "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystal_physics--1.pdf",
         "title": "Kristallar fizikası",
         "description": "Oqıtıw texnologiyası (oqıw-metodikalıq kompleks, 2026–2027 oqıw jılı ushın)",
-        "evidence": "certificate_qa verified the title and description on the PDF cover. This document is present in the archive but has no topic link in the original index."
+        "evidence": "certificate_qa verified the title and description on the PDF cover. This document is present in the archive but has no topic link in the original index.",
+        "view_file": "crystal_physics/1.pdf",
+        "view_url": "https://beknazar.github.io/abdikamalov-physics-files/crystal_physics/1.pdf",
+        "view_size": 2520861,
+        "view_sha256": "e1c249934821c2dabc4510e35d4e80060ef15558c729c4d0cc740df5d0649817",
+        "view_kind": "source"
       },
       {
         "file": "einstein.jpg",
@@ -2078,5 +3048,13 @@
     "tag": "physics-2026-12-13",
     "asset_base_url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/",
     "asset_naming": "Replace / in the original file path with --."
+  },
+  "viewing": {
+    "base_url": "https://beknazar.github.io/abdikamalov-physics-files/",
+    "repository": "beknazar/abdikamalov-physics-files",
+    "source_pdf_count": 138,
+    "converted_pdf_count": 46,
+    "converted_pages": 1512,
+    "conversion": "LibreOfficeDev 26.8.0.0.alpha0; image downsampling disabled; 1512 slide pages verified. The embedded video poster in atom-phys/20.pdf page 16 is preserved; video playback remains in the original PPTX."
   }
 }
