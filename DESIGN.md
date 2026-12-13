@@ -490,6 +490,8 @@ Copy a whole `<section class="cat">` (heading with `data-n` and `data-i18n="sec.
 
 ## Computer workshop and landing page update — 2026-12-12
 
+Historical implementation: the computer workshop is now hidden. The correct registration document is displayed with the physics study guide described below.
+
 The profile now spans the header width. Library search sits in its own row below a thin rule. Computer workshop and Interviews & media appear beside each other below the contact details. Both remain available during library filtering. Phone controls have larger touch targets, and Google Scholar remains visible. Enter in the search field focuses and scrolls to the results.
 
 The workshop uses the existing black, off-white, red, and self-hosted Fira Sans system. A subject rail sits beside notebook topics on desktop. The rail becomes a disclosure control on phones. Each topic shows its original Karakalpak title and description, filename, file size, download link, and optional Mathematica action. Search covers all six subjects. Without JavaScript, all 105 notebook links remain available.
@@ -498,4 +500,12 @@ The workshop header contains only navigation and language links. It omits the pe
 
 The Windows opening instructions appear within an expandable panel. The Mathematica action opens this panel until the visitor confirms setup. Download links remain available independently. The offline package contains the same page layout and local fonts.
 
-The registration certificate is a prominent part of the workshop introduction. On desktop, its preview sits beside the page heading. On phones, it appears before downloads and notebook browsing. A red rule, certificate number, date, issuer, and direct PDF button make it easy to find. A disclosure retains the original Uzbek title and both named authors without crowding the introduction. There is no separate awards category. Old certificate page URLs still redirect to this section.
+The original certificate treatment used a prominent introductory panel. Its association with the old workshop was incorrect; the corrected physics guide now uses this treatment.
+
+## Physics study guide — 2026-12-13
+
+The homepage links to Physics study guide alongside Interviews & media. The old workshop remains hidden. The new guide uses the established black, off-white, red, and Fira Sans visual system, with a compact navigation header and no personal identity banner.
+
+The correct registration document replaces the Einstein and Newton portraits. Its preview, document number, date, issuer, and PDF action appear beside the guide title on desktop and before the materials on phones. A disclosure preserves both named authors and the original Uzbek registration title. There is no separate awards category. Old certificate URLs redirect to this guide.
+
+The original Karakalpak title, university, authors, subject order, and topic text remain intact. The interface offers English and Russian labels. A subject rail, search, clear file types, and file sizes help readers find the PDF and PowerPoint materials. All links remain available without JavaScript. Direct downloads use the verified original bytes stored in a dedicated GitHub release. The page does not require Mathematica.

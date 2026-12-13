@@ -13,8 +13,9 @@ Static academic website of Professor Bakhtiyar Abdikamalov, hosted on GitHub Pag
 - `scripts/content.json` — audited inventory of every entry and link shown on the home page; `scripts/check_home_links.py <html>` verifies a page against it.
 - `media/` — static interviews and media archive, with local CSS/JS and WebP posters. English is the default; `media/ru/` and `media/kaa/` provide Russian and Karakalpak Cyrillic. Reviewed entries and date evidence live in `scripts/media.json`; translations and interface labels live in `scripts/media.{en,ru,kaa}.json`. Regenerate all three pages with `python3 scripts/render_media.py`.
 - Media MP4s are H.264/AAC with fast-start metadata, hosted as assets of GitHub release `media-2026-12-07`. Do not commit video binaries to the website repository. Verify published asset playback and byte ranges before linking new files.
-- The workshop is temporarily hidden pending corrections: `published: false` in `scripts/workshop.json`. Public workshop and certificate routes redirect to the library; homepage workshop links are removed. Preserve this state until corrections are approved. The inventory preserves 105 original Mathematica `.nb` files across six subjects, with original Karakalpak topic names and descriptions. Run `python3 scripts/render_workshop.py` to regenerate both redirects and the complete offline ZIP.
-- Software registration DGU 71479 appears within `workshop/#certificate`. This document accompanies the teaching materials; it is not a separate awards category. Keep both named authors, the Uzbek title, original PDF, and preview. Source details remain in `scripts/certificates.json`, with assets in `certificates/documents/` and `certificates/previews/`. Old `certificates/` URLs redirect to the workshop registration section; `scripts/render_certificates.py` maintains these redirects.
+- `physics/` and `physics/ru/` contain the correct electronic physics study guide supplied in `physics.zip` on 13 December 2026. Preserve the source titles, authors, and subjects in `scripts/physics.json`. The original index has 183 topic rows; four astronomy file mappings were corrected against PDF headings. One additional crystal-physics course pack is included. Original PDF/PPTX bytes live in GitHub release `physics-2026-12-13`; do not commit the 340 MB of teaching files to this already large Pages repository. Run `python3 scripts/render_physics.py` to refresh both pages.
+- The old computer workshop remains hidden: `published: false` in `scripts/workshop.json`. Its public routes redirect to the library; homepage workshop links remain removed. Do not restore it when changing the physics guide. Its source inventory preserves 105 Mathematica `.nb` files.
+- Software registration DGU 71479 belongs with `physics/#certificate`, not the old computer workshop. Keep both named authors, the Uzbek title, original PDF, and preview. The new page uses `physics/DGU.pdf` and `physics/dgu-71479.webp`. Source details remain in `scripts/certificates.json`. Old `certificates/` URLs redirect to the physics guide registration section; `scripts/render_certificates.py` maintains these redirects. There is no separate awards category.
 - The offline ZIP includes notebooks, the English/Russian index, fonts, the registration document, and the optional Windows opener. Direct opening requires extracting the whole ZIP and running `wolfram/install.cmd` once. The opener accepts only exact local paths from `wolfram/notebooks.txt`. Keep ordinary `.nb` downloads available for all platforms. Native Windows launch requires validation on Windows with Mathematica installed.
 
 ## Common commands
@@ -22,6 +23,10 @@ Static academic website of Professor Bakhtiyar Abdikamalov, hosted on GitHub Pag
 ```bash
 # Verify the home page still has every document link and entry text
 python3 scripts/check_home_links.py index.html
+
+# Regenerate and verify the physics study guide
+python3 scripts/render_physics.py
+python3 scripts/check_physics_links.py
 
 # Regenerate workshop pages and the complete offline package
 python3 scripts/render_workshop.py

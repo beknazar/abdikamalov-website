@@ -1,23 +1,16 @@
 #!/usr/bin/env python3
-"""Keep previously shared certificate URLs pointed at the workshop document."""
+"""Keep previously shared certificate URLs pointed at the correct physics guide."""
 from pathlib import Path
-import json
 
 ROOT = Path(__file__).resolve().parent.parent
-WORKSHOP_PUBLISHED = json.loads((ROOT / 'scripts/workshop.json').read_text()).get('published', False)
 
 
 def render(language):
     russian = language == 'ru'
-    destination = ('../../workshop/ru/' if russian else '../workshop/') + '#certificate'
-    canonical = 'https://abdikamalov.com/workshop/' + ('ru/' if russian else '') + '#certificate'
+    destination = ('../../physics/ru/' if russian else '../physics/') + '#certificate'
+    canonical = 'https://abdikamalov.com/physics/' + ('ru/' if russian else '') + '#certificate'
     title = 'Свидетельство о регистрации' if russian else 'Registration document'
-    label = 'Открыть документ в компьютерном практикуме' if russian else 'Open the document in the computer workshop'
-    if not WORKSHOP_PUBLISHED:
-        destination = '../../' if russian else '../'
-        canonical = 'https://abdikamalov.com/'
-        title = 'Библиотека' if russian else 'Library'
-        label = 'Вернуться в библиотеку' if russian else 'Return to the library'
+    label = 'Открыть свидетельство в электронном пособии по физике' if russian else 'Open the registration document in the physics study guide'
     page = f'''<!DOCTYPE html>
 <html lang="{language}">
 <head>

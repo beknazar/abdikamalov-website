@@ -59,7 +59,8 @@
   "top": "Жоқарыға",
   "footer.classic": "Сайттың ески нусқасы",
   "nav.explore": "Басқа бөлимлер",
-  "nav.media": "Интервьюлер ҳәм медиа"
+  "nav.media": "Интервьюлер ҳәм медиа",
+  "nav.physics": "Физика бойынша электронлық оқыў қолланбасы"
  },
  "ru": {
   "html.lang": "ru",
@@ -121,7 +122,8 @@
   "top": "Наверх",
   "footer.classic": "Старая версия сайта",
   "nav.explore": "Другие разделы",
-  "nav.media": "Интервью и медиа"
+  "nav.media": "Интервью и медиа",
+  "nav.physics": "Электронное пособие по физике"
  },
  "en": {
   "html.lang": "en",
@@ -183,6 +185,7 @@
   "top": "Back to top",
   "footer.classic": "Classic version of the site",
   "nav.explore": "Explore",
-  "nav.media": "Interviews & media"
+  "nav.media": "Interviews & media",
+  "nav.physics": "Physics study guide"
  }
 }

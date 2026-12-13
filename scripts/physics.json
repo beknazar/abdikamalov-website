@@ -1,0 +1,2082 @@
+{
+  "updated": "2026-12-13",
+  "source": {
+    "archive": "physics.zip",
+    "encoding": "utf-8",
+    "language": "kaa",
+    "title": "Ulıwma fizika kursları menen arnawlı pánler boyınsha elektronlıq oqıw qollanbası",
+    "page_title": "Ulıwma fizika kursları boyınsha lekciyalar hám oqıw qollanbaları",
+    "university": "Berdaq atındaǵı Qaraqalpaq mámleketlik universitetiniń fizika kafedrası",
+    "authors": "B.A.Abdikamalov, R.M.Xojanazarova",
+    "audience": "Fizika qánigeliginiń studentleri ushın arnalǵan",
+    "original_index_sha256": "b53c20bbcecb180874b577ea5daf621b9049c999c6b5fb5d7b5c0f632ef176fc",
+    "link_generation": "Each topic at position n links to directory/n.format. The original index uses numeric order starting at 1."
+  },
+  "counts": {
+    "archive_files": 188,
+    "archive_bytes": 343526702,
+    "pdf_files": 139,
+    "pptx_files": 46,
+    "subjects": 13,
+    "topic_links": 183,
+    "unique_topic_links": 183,
+    "missing_topic_links": 0,
+    "existing_topic_links": 183,
+    "source_missing_topic_links": 1
+  },
+  "certificate": {
+    "file": "DGU.pdf",
+    "format": "pdf",
+    "size": 2730201,
+    "sha256": "cfc609a635d4111e81d0143e0366089e8a1319271f5dc0ad056d69cffc4fa4d4",
+    "matches_published_certificate": true,
+    "url": "/physics/DGU.pdf"
+  },
+  "subjects": [
+    {
+      "id": "mexanika",
+      "title": "Mexanika",
+      "heading": "Mexanika",
+      "directory": "mexanika",
+      "format": "pdf",
+      "entries": [
+        {
+          "number": 1,
+          "title": "Kirisiw. Mexanika páni. Pándi úyreniwdegi mashqalalar, metodikalıq kórsetpeler. Mexanikanıń fizikanıń bólimleri hám basqa tábiyiy pánlerdi úyreniwde tutqan orni.",
+          "file": "mexanika/1.pdf",
+          "size": 1576696,
+          "sha256": "2ba060ac2c95fcba215f63bd93e47bd2abf5f581d7b197b192d3d8b264c40e4b",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--1.pdf"
+        },
+        {
+          "number": 2,
+          "title": "Mexanikalıq qozǵalıs. Keńislik, waqıt, esaplaw sistemaları haqqında túsinik. Tuwrı sızıqlı qozǵalıs.",
+          "file": "mexanika/2.pdf",
+          "size": 1122276,
+          "sha256": "5956072721f300e896d6d6318b358f447961b98c32d0199d7943179e270e01e3",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--2.pdf"
+        },
+        {
+          "number": 3,
+          "title": "Iymek sızıqlı qozǵalıs. Aylanbalı qozǵalıs. Vertikal, gorizont hám gorizontqa qıya baǵıtta ılaqtırılǵan deneniń qozǵalısı. Qattı denelerdiń qozǵalısı.",
+          "file": "mexanika/3.pdf",
+          "size": 1018593,
+          "sha256": "84e0671cd4016891546954db2702fb4432874e7f3bfb8af461f2162370f3716e",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--3.pdf"
+        },
+        {
+          "number": 4,
+          "title": "Dinamika. Denelerdiń bir biri menen tásirlesiwi. Kúsh. Kúshlerdi ólshew. Kúshlerdi qosıw. Noqatqa tásir etiwshi kúshlerdiń teń salmaqlıq shárti.",
+          "file": "mexanika/4.pdf",
+          "size": 1126526,
+          "sha256": "cc6ca834d9cbe1afdcac9b67b09e7480d51f526ab164813612527ca3ef71e803",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--4.pdf"
+        },
+        {
+          "number": 5,
+          "title": "Nyuton nızamları.",
+          "file": "mexanika/5.pdf",
+          "size": 719881,
+          "sha256": "95f0aa6e29ee6d6b78b26bec9e0d45eee9a0080eb13b9f311023914d1330a430",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--5.pdf"
+        },
+        {
+          "number": 6,
+          "title": "Denelerdiń erkintúsiwi. Salmaqsızlıq. Deneniń erkin bolmaǵan qozǵalısı. Impuls. Kúsh hám deneniń impulsi. Impulstiń saqlanıw nızamı. Ózgeriwshi massaǵa iye deneniń qozǵalısı. Mesherskiy teńlemesin keltirip shıǵarıw.",
+          "file": "mexanika/6.pdf",
+          "size": 1101500,
+          "sha256": "72f80f4e4c504ce6cc922624494181be14b21082796fb807302a33909f57c6e2",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--6.pdf"
+        },
+        {
+          "number": 7,
+          "title": "Jumıs hám energiya. Deformaciyanıń potencial energiyası. Kinetikalıq energiya. Deneniń potencial energiyası. Energiyanıń saqlanıw nızamı.",
+          "file": "mexanika/7.pdf",
+          "size": 948690,
+          "sha256": "83c17f85b3762d6e995900d00897bae65b7c5a8b75e6cd6e4a209b43a31bb788",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--7.pdf"
+        },
+        {
+          "number": 8,
+          "title": "Soqlıǵısıwlar.",
+          "file": "mexanika/8.pdf",
+          "size": 1168497,
+          "sha256": "82277a3e16f13ced80a456d5327f9213cfb57dbcb3b8947fb94909eab0875a90",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--8.pdf"
+        },
+        {
+          "number": 9,
+          "title": "Súykelis kúshleri. Súykelistiń túrleri. Jabıskaq súykelis. Stoks formulası. Qurǵaq súykelis. Sırǵanawdaǵı súykelis. Dumalanıwdaǵı súykelis.",
+          "file": "mexanika/9.pdf",
+          "size": 935490,
+          "sha256": "12296f04106b5708415431843f26614e66d1f98fc58d5b898c11eeabe4c2d119",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--9.pdf"
+        },
+        {
+          "number": 10,
+          "title": "Inerciallıq emes sistemalardaǵı denelerdiń qozǵalısı. Múyeshlik tezlik hám sızıqlı tezlik vektorları arasındaǵı baylanıs. Aylanbalı qozǵalıstaǵı sistemada denege tásir etiwshi inerciya kúshleri.",
+          "file": "mexanika/10.pdf",
+          "size": 863454,
+          "sha256": "37eaea980a84e798ec82170d3561f28470392dc5e2767e4274e1f5aa80ee4c50",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--10.pdf"
+        },
+        {
+          "number": 11,
+          "title": "Koriolis tezleniwi hám kúshi. Fuko mayatnigi.",
+          "file": "mexanika/11.pdf",
+          "size": 919617,
+          "sha256": "af2b1bc0728bbc935efeb6d364f5816d5268febbc3f32377bdd1ff2946593dd9",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--11.pdf"
+        },
+        {
+          "number": 12,
+          "title": "Qattı denelerdiń ilgerilemeli hám aylanbalı qozǵalısları. Ózgermeytuǵın kósherge iye bolǵan deneniń teń salmaqlıqta turıw shárti. Deneniń qozǵalmaytuǵın kósheri átirapındaǵı aylanbalı qozǵalıs nızamı hám onıń teńlemesi.",
+          "file": "mexanika/12.pdf",
+          "size": 871982,
+          "sha256": "58731cfa3bddc0055836556135304a628ce4085a2318cd528704f2362a5292a2",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--12.pdf"
+        },
+        {
+          "number": 13,
+          "title": "Impuls momenti. Salmaq hám inerciya orayları, olardı anıqlaw usılları. Qattı deneniń inerciya orayınıń qozǵalıs nızamı. Gyuygens-Shteyner teoreması. Aylanıwshı deneniń kinetikalıq energiyası. Inerciya momentlerin esaplaw.",
+          "file": "mexanika/13.pdf",
+          "size": 1363651,
+          "sha256": "1fbcaffc5f71d16dc4956914a7045833fe0c56d7f000150faa840e50de369227",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--13.pdf"
+        },
+        {
+          "number": 14,
+          "title": "Galileydiń salıstırmalıq principi hám Galiley túrlendiriwleri.",
+          "file": "mexanika/14.pdf",
+          "size": 982769,
+          "sha256": "910043cefd648c358652a48cbf24ef1d3e80ea3a8eeca5f42199258167417afd",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--14.pdf"
+        },
+        {
+          "number": 15,
+          "title": "Lorenc túrlendiriwleri hám olardan kelip shıǵatuǵın nátiyjeler.",
+          "file": "mexanika/15.pdf",
+          "size": 813923,
+          "sha256": "3e35693cdc96ff6bbfbca37e98f18e6f803946e20ebc59df5f56627608128c6f",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--15.pdf"
+        },
+        {
+          "number": 16,
+          "title": "Saqlanıw nızamları.",
+          "file": "mexanika/16.pdf",
+          "size": 709903,
+          "sha256": "aa8a7da6742abdd1965b2537782be3a4bb861c4763c04f44b41cd5bf5ccfb95c",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--16.pdf"
+        },
+        {
+          "number": 17,
+          "title": "Deformaciya. Deformaciyanıń túrleri. Serpimli hám elastik deformaciyalar. Guk nızamı.",
+          "file": "mexanika/17.pdf",
+          "size": 1006017,
+          "sha256": "f2d02a144b9315679f1a3cd0f97a098bf8a73dd3de876c26e9ffb60cf43c1955",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--17.pdf"
+        },
+        {
+          "number": 18,
+          "title": "Qattı denelerdiń deformaciyalanıwınıń bazı bir ózgeshelikleri. Serpimli gisterezis. Deformaciyanıń energiyası hám energiyanıń tıǵızlıǵı.",
+          "file": "mexanika/18.pdf",
+          "size": 524855,
+          "sha256": "af2e1777e1aaa07bac7e86039861c6823dd1327f6f1eed1e13db9a0ccff9aed1",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--18.pdf"
+        },
+        {
+          "number": 19,
+          "title": "Pútkil dúnyalıq tartılıs nızamı. Aspan mexanikasınıń tiykarǵı nızamları.",
+          "file": "mexanika/19.pdf",
+          "size": 1269613,
+          "sha256": "752a187e3e3f3b9c7c080c64729f9f2fd2be65d9fa63adcee3381cda49f49818",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--19.pdf"
+        },
+        {
+          "number": 20,
+          "title": "Jerdiń jasalma joldaslarınıń hám kosmoslıq apparatlardıń qozǵalısı. Kosmoslıq tezlikler. Tasıwlar hám qaytıwlar. Gravitaciyalıq energiya. Gravitaciyalıq radius. Álemniń ólshemleri. Qara qurdımlar.",
+          "file": "mexanika/20.pdf",
+          "size": 1206423,
+          "sha256": "fd6a14790e33f64604c26e21031ff187bcfab9f1b146804fb9312e9659d14078",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--20.pdf"
+        },
+        {
+          "number": 21,
+          "title": "Suyıqlıqlar hám gazlerdiń qozǵalısı. Zattıń agregat halları. Suyıqlıqtıń stacionar aǵıwı. Ideal suyıqlıq bólekshesi ushın dinamikanıń tiykarǵı nızamı. Bernulli teńlemesi. Suyıqlıqtıń yamasa gaz aǵımınıń denege tásiri. Reynolds sanı. Torrichelli formulası. Magnus effekti. Kóteriw kúshi.",
+          "file": "mexanika/21.pdf",
+          "size": 1382660,
+          "sha256": "b19d8ef53def1855385248264486d84096deb8d5663ae3282aebc8fa2c11c9be",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--21.pdf"
+        },
+        {
+          "number": 22,
+          "title": "Terbelmeli qozǵalıs. Dáwirli procesler. Garmonikalıq terbelmeli qozǵalıs, onıń parametrleri. Amplituda, jiyilik, terbelisler dáwiri túsinikleri. Matematikalıq mayatnik hám onıń kinematikası, dinamikası. Matematikalıq mayatnik nızamları. Fizikalıq mayatnikler, túrleri, olardıń qozǵalıs teńlemeleri. Prujinalı mayatnik, onıń qozǵalıs teńlemesi, terbeliw nızamları. Menshikli terbelislerde energiyanıń ózgeriw hám onıń grafigi.",
+          "file": "mexanika/22.pdf",
+          "size": 1001460,
+          "sha256": "b98d1fd2cf92e518e3de1ebe97bebd61590a1206c68c33cebe456b164fd7f4f5",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--22.pdf"
+        },
+        {
+          "number": 23,
+          "title": "Sóniwshi terbelmeli qozǵalıs. Sóniw dekrementi. Májbúriy terbelisler hám onıń qozǵalıs teńlemesi. Rezonans. Terbelislerdi qosıw.",
+          "file": "mexanika/23.pdf",
+          "size": 893520,
+          "sha256": "ffe4facb084179e16004e0846b7b125ce290c36c76e3009b465dd0436091d0af",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--23.pdf"
+        },
+        {
+          "number": 24,
+          "title": "Tolqınlar. Kóldeneń hám boylıq tolqınlar. Tolqın beti hám frontı. Tardıń terbelisi. Tegis sinusoidallıq tolqın. Tolqınnıń qozǵalıs energiyası. Tolqın energiyasınıń aǵımı. Umov vektorı. Tolqınnıń intensivligi. Tolqınlardıń interferenciyası.",
+          "file": "mexanika/24.pdf",
+          "size": 1272423,
+          "sha256": "28f6d8471bd8775106cfd47fc08f00f895c5b980f3ba4269f20b4772619a4789",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--24.pdf"
+        },
+        {
+          "number": 25,
+          "title": "Turǵın tolqınlar. Ses hám onıń tábiyatı. Akustika elementleri. Sestiń parametrleri: kúshi, biyikligi, tembri. Sestiń basımı. Sestiń intensivligi. Sestiń kúshiniń (qattılıǵı) birlikleri. Doppler effekti. Ultrases hám onı payda etiw usılları; pezoeffekt, magnitostrikciya.",
+          "file": "mexanika/25.pdf",
+          "size": 855826,
+          "sha256": "c54f55c7d8f3f72e93c00aaf8a06aabb658d42c82468344762ee4c787bcdfcbf",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--25.pdf"
+        },
+        {
+          "number": 26,
+          "title": "Barlıǵı bir faylda.",
+          "file": "mexanika/26.pdf",
+          "size": 10866882,
+          "sha256": "4a46ec720f28061a92323ac2204778683fc59073fc2afbb13b8acf53f611defb",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--26.pdf"
+        },
+        {
+          "number": 27,
+          "title": "Mexanika kursı boyınsha laboratoriyalıq jumıslar.",
+          "file": "mexanika/27.pdf",
+          "size": 4001614,
+          "sha256": "c763c1efce7b8f664d0c97796661512aa9d580df56324f88eb49f8de7fbe749d",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mexanika--27.pdf"
+        }
+      ]
+    },
+    {
+      "id": "mol",
+      "title": "Molekulalıq fizika hám termodinamika",
+      "heading": "Molekulalıq fizika hám termodinamika",
+      "directory": "mol_phys",
+      "format": "pdf",
+      "entries": [
+        {
+          "number": 1,
+          "title": "Kóp bólekshelerden turatuǵın sistemalardı úyreniw usılları. Matematikalıq túsinikler.",
+          "file": "mol_phys/1.pdf",
+          "size": 1080291,
+          "sha256": "428b5690ca317d844ce1851fe6bb9f339df329ccc4227f4a8e990ebac85eaa26",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--1.pdf"
+        },
+        {
+          "number": 2,
+          "title": "Sistemalardıń makroskopiyalıq hám mikroskopiyalıq halları.",
+          "file": "mol_phys/2.pdf",
+          "size": 895619,
+          "sha256": "d5c5450ddfab239b19bd0645b43de59c3d5688e6e7a7761e1bfa495a5e222c6d",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--2.pdf"
+        },
+        {
+          "number": 3,
+          "title": "Makrohallardıń itimallıǵı. Fluktuaciyalar.",
+          "file": "mol_phys/3.pdf",
+          "size": 1172281,
+          "sha256": "55a0ea8dad6315ad81bc3a07765c4fa07140551e5cce399e2d0caaf28371dfec",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--3.pdf"
+        },
+        {
+          "number": 4,
+          "title": "Maksvell bólistiriliwi. Basım. Temperatura.",
+          "file": "mol_phys/4.pdf",
+          "size": 1376028,
+          "sha256": "52e16cd3b489dc661fd3f7b2950d1801f8511f815d06a1075d4ec1febbd9fd99",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--4.pdf"
+        },
+        {
+          "number": 5,
+          "title": "Bolsman bólistiriliwi. Energiyanıń erkinlik dárejesi boyınsha bólistiriliwi. Broun qozǵalısınıń mánisi.",
+          "file": "mol_phys/5.pdf",
+          "size": 860683,
+          "sha256": "c54ca88c86618223a00261cece932e575ae3e2e7924731516a556f8e758516cb",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--5.pdf"
+        },
+        {
+          "number": 6,
+          "title": "Maksvell-Bolsman bólistiriliwi.",
+          "file": "mol_phys/6.pdf",
+          "size": 688987,
+          "sha256": "190c62e1270fc4e876fc2b30b68cf2c5b4112fbed234b2cbb20ecad4f4687b2f",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--6.pdf"
+        },
+        {
+          "number": 7,
+          "title": "Termodinamikanıń birinshi baslaması. Differensial formalar hám tolıq differensiallar.",
+          "file": "mol_phys/7.pdf",
+          "size": 982894,
+          "sha256": "909b29c37fca9d277380bee78de44e45efb4e14cf6e64cf7ef573a9756d2a7d7",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--7.pdf"
+        },
+        {
+          "number": 8,
+          "title": "Qaytımlı hám qaytımlı emes processler. Jıllılıq sıyımlıǵı.",
+          "file": "mol_phys/8.pdf",
+          "size": 1235485,
+          "sha256": "11c40a8324bc4ac57d23200b5c4f58593eb6c4d4426d984fb1aba35a0c931a39",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--8.pdf"
+        },
+        {
+          "number": 9,
+          "title": "Ideal gazlerdegi processler.",
+          "file": "mol_phys/9.pdf",
+          "size": 1424784,
+          "sha256": "887a8748e534f9917c99e5ecd8b71b07b46e5aa6c5ee47eac6f22957d28f46b7",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--9.pdf"
+        },
+        {
+          "number": 10,
+          "title": "Ideal gazdiń entropiyası.",
+          "file": "mol_phys/10.pdf",
+          "size": 803420,
+          "sha256": "1eb5152c74788f43d3f57f9641cace20474797f6a7b36c3bbd646b264d10c955",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--10.pdf"
+        },
+        {
+          "number": 11,
+          "title": "Sikllıq processler.",
+          "file": "mol_phys/11.pdf",
+          "size": 890676,
+          "sha256": "fcdb2aecde21851ac4dcd2a7efd9ee6cfebf81f1b57f62bfde20e12dcb5e2a87",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--11.pdf"
+        },
+        {
+          "number": 12,
+          "title": "Temperaturalardıń absolyut termodinamikalıq shkalası. Termodinamikanıń ekinshi baslaması.",
+          "file": "mol_phys/12.pdf",
+          "size": 1076065,
+          "sha256": "87cb93908f7385ca70dd642c1ad0d9030019c04b0d732d26e8148b40e2fa9cc5",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--12.pdf"
+        },
+        {
+          "number": 13,
+          "title": "Termodinamikanıń ekinshi baslamasına berilgen anıqlamalar. Termodinamikalıq potensiallar hám termodinamikalıq ornıqlılıq shárti.",
+          "file": "mol_phys/13.pdf",
+          "size": 1023581,
+          "sha256": "c52a4bd91f0940d07cd7b710197839adf59d21ae053262ed4bc95c7fd305557f",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--13.pdf"
+        },
+        {
+          "number": 14,
+          "title": "Molekulalardaǵı atomlar arasındaǵı baylanıs kúshleri.",
+          "file": "mol_phys/14.pdf",
+          "size": 929034,
+          "sha256": "6654fb8a6fc21b50b77e4e7a29219561e40a4934ad281cdb75db42f4df485b9b",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--14.pdf"
+        },
+        {
+          "number": 15,
+          "title": "Fazalar hám fazalıq ótiwler. Gaz halınan suyıq halǵa ótiw. Klapeyron-Klauzius teńlemesi.",
+          "file": "mol_phys/15.pdf",
+          "size": 1397545,
+          "sha256": "aec66245e161c1250b98af55df05403d11a9c2493bf932c696282a68346f1678",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--15.pdf"
+        },
+        {
+          "number": 16,
+          "title": "Van-der-Vaals teńlemesi. Djoul-Tomson effekti.",
+          "file": "mol_phys/16.pdf",
+          "size": 1559704,
+          "sha256": "a45abf1105b13f2e2eb352719d4591d2181cd0641325ac86e67ee3b006a01a2a",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--16.pdf"
+        },
+        {
+          "number": 17,
+          "title": "Bet kerimi. Suyıqlıqlardıń puwlanıwı hám qaynawı. Osmoslıq basım.",
+          "file": "mol_phys/17.pdf",
+          "size": 1097532,
+          "sha256": "5ebfeb1d7eb9351e8641cb6b726c48dc16332bc78e92d48f3f58ef6709f24e9f",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--17.pdf"
+        },
+        {
+          "number": 18,
+          "title": "Qattı denelerdiń simmetriyası hám qurılısı.",
+          "file": "mol_phys/18.pdf",
+          "size": 883774,
+          "sha256": "1d89da4877aaf252bbefa17f06a533e7819132ac6dcb1ef706cda8bd4e2099b8",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--18.pdf"
+        },
+        {
+          "number": 19,
+          "title": "Qattı denelerdiń jıllılıq sıyımlıǵı. Qattı denelerdiń jıllılıq keńeyiwi.",
+          "file": "mol_phys/19.pdf",
+          "size": 1889873,
+          "sha256": "58d814f867a5be468aac9e9436792d206835c415575f5a9fab808a897c5a263a",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--19.pdf"
+        },
+        {
+          "number": 20,
+          "title": "Kóshiw procesleri.",
+          "file": "mol_phys/20.pdf",
+          "size": 908258,
+          "sha256": "bc3e820b4061cc953ed2d0da72ee0b4642be7caa832c0451affc22036e82a4d4",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--20.pdf"
+        },
+        {
+          "number": 21,
+          "title": "Termodinamikalıq potensiallardı relyativistlik túrlendiriw hám ulıwmalıq relyativistlik termodinamika máseleleri.",
+          "file": "mol_phys/21.pdf",
+          "size": 1055248,
+          "sha256": "cf0dc4deb44d421809c306a6a57e5848b0f601fd2a92f3253b9f421e846babe2",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--21.pdf"
+        },
+        {
+          "number": 22,
+          "title": "Ulıwma fizika boyınsha laboratoriyalıq praktikumda ótkerilgen eksperimentler nátiyjelerin qayta islew usılları.",
+          "file": "mol_phys/22.pdf",
+          "size": 3289486,
+          "sha256": "b5ec51da8699549bf1902d9359a11d8a502936b5183c8e21e9c0715ca674c2e6",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--22.pdf"
+        },
+        {
+          "number": 23,
+          "title": "Barlıǵı.",
+          "file": "mol_phys/23.pdf",
+          "size": 7290632,
+          "sha256": "96fce01f6c6a444c5135e4c01160b10578b3591a5632c57130bbb6509c0abaf4",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/mol_phys--23.pdf"
+        }
+      ]
+    },
+    {
+      "id": "elmagn",
+      "title": "Elektr hám magnetizm",
+      "heading": "Elektr hám magnetizm",
+      "directory": "el_magn",
+      "format": "pdf",
+      "entries": [
+        {
+          "number": 1,
+          "title": "Kirisiw. Elektr hám magnetizm páni. Pánniń maqseti. Pánniń wazıypası, metodikalıq kórsetpeler, bahalaw kriteriyleri. Pánniń qánigeler tayarlawda tutqan orni. Predmetler aralıq baylanısı. Elektr hám magnetizmge tiyisli ulıwmalıq maǵlıwmatlar.",
+          "file": "el_magn/1.pdf",
+          "size": 239643,
+          "sha256": "1c85d5d0593c992c01d23d12b2d2ebd59a76c8dc5d55bd55f637ebdd446e407e",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--1.pdf"
+        },
+        {
+          "number": 2,
+          "title": "Elektrostatika. Elektr zaryadlarınıń óz-ara tásirlesiw nızamı. Kulon nızamı. Noqatlıq zaryad haqqında túsinik. Zaryadlardıń xalıq aralıq SI hám SGS birlikler sistemasındaǵı ólshem birlikleri. Elektr maydanı. Elektr maydanı kernewligi. Superpoziciya principi. Zaryadlardıń sızıqlı, betlik hám kólemlik tıǵızlıqları.",
+          "file": "el_magn/2.pdf",
+          "size": 465761,
+          "sha256": "2dd65d18d7d7d230cf29cfaf67edfe86bad25512fa4e8f235d5879f9d6eb0672",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--2.pdf"
+        },
+        {
+          "number": 3,
+          "title": "Elektr maydanın grafikalıq táriplew. Kúsh sızıqları. Elektrostatikalıq maydanınıń indukciya vektorı hám onıń aǵısı. Elektr maydanın esaplaw. Ostrogradskiy-Gauss teoreması. Ostrogradskiy-Gauss teoremasınıń differencial kórinisi. Elektrostatikalıq maydanda islengen jumıs. Elektr dipoli.",
+          "file": "el_magn/3.pdf",
+          "size": 530772,
+          "sha256": "af431649a53d662200cba25b49b05d8f4d685adea68f7c0725985a3ccd3e765a",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--3.pdf"
+        },
+        {
+          "number": 4,
+          "title": "Potencial. Potenciallar ayırması. Potenciallar gradienti. Ekvipotencial betler. Matematikalıq elektrostatikanıń ulıwmalıq máselesi. Puasson hám Laplas teńlemeleri.",
+          "file": "el_magn/4.pdf",
+          "size": 440719,
+          "sha256": "2a2bad4667f63bd686f1135be60d0ce3017b7a09ae1c77f22f88723c6701f410",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--4.pdf"
+        },
+        {
+          "number": 5,
+          "title": "Elektr maydanındaǵı ótkizgishler. Elektr sıyımlıǵı. Sıyımlıq birlikleri. Kondensatorlardıń sıyımlıǵı. Elektr maydanı energiyası hám onıń tıǵızlıǵı.",
+          "file": "el_magn/5.pdf",
+          "size": 431423,
+          "sha256": "ca77346d2720d6fc6498ccb539c62032d15775d02709ebdac0011aec0171894b",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--5.pdf"
+        },
+        {
+          "number": 6,
+          "title": "Elektr maydanındaǵı dielektrikler.",
+          "file": "el_magn/6.pdf",
+          "size": 441789,
+          "sha256": "d3cc4a2f7049037ab99e8b08792e8ea89af99d16c4246e11ad58901d39d1451c",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--6.pdf"
+        },
+        {
+          "number": 7,
+          "title": "Turaqlı elektr tokı. Elektr tokınıń xarakteristikaları. Ótkizgishlik elektr tokı. Qarsılıq hám onıń temperaturaǵa ǵárezliligi. Om nızamınıń differencial kórinisi. Tuyıq shınjır ushın Om nızamı. Kirxgof qaǵıydaları.",
+          "file": "el_magn/7.pdf",
+          "size": 470142,
+          "sha256": "ca22cbc7e9b02dd9df827659de430a535f13f6b25ba97cbf94e4cec46ead8ec0",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--7.pdf"
+        },
+        {
+          "number": 8,
+          "title": "Elektr qozǵawshı kúsh. Turaqlı elektr tokınıń jumısı, quwatı hám jıllılıq tásirleri. Djoul-Lenc nızamı. Galvanikalıq elementler. Tok dereginiń paydalı jumıs koefficenti.",
+          "file": "el_magn/8.pdf",
+          "size": 376539,
+          "sha256": "192deb7ef76b059df310d5e83467f5bc16099e99cec89aa821d6fd92a11ca189",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--8.pdf"
+        },
+        {
+          "number": 9,
+          "title": "Elektr ótkizgishlerdiń tábiyatı. Metallardaǵı elektr ótkizgishlik. Rike, Mandelshtam-Papaleksi hám Styuart-Tolmen tájiriybeleri. Metallardaǵı elektr ótkizgishliktiń klassikalıq elektron teoriyası tiykarında Om hám Djoul-Lenc, Videman-Franc nızamların túsindiriw. Yarım ótkizgishler. Yarım ótkizgishlerdiń elektr ótkizgishligi. Taza hám aralaspalı elektr ótkizgishlik. Asa ótkizgishlik hám onıń tiykarǵı qásiyetleri.",
+          "file": "el_magn/9.pdf",
+          "size": 580144,
+          "sha256": "65215cead90e6911d88f604bffd3896b17640afb70321b2c44757fb4880001c8",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--9.pdf"
+        },
+        {
+          "number": 10,
+          "title": "Vakuumdegi elektr tokı. Termoelektronlıq emissiya. Volt-amperlik xarakteristikası. Toyınıw tokınıń temperaturaǵa baylanıslı ekenligi.",
+          "file": "el_magn/10.pdf",
+          "size": 375565,
+          "sha256": "00fbc7e6e5a1f127f05fea5d7c66cf88c1346ede926f7c4d5830d637d26efccf",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--10.pdf"
+        },
+        {
+          "number": 11,
+          "title": "Suyıqlıqlardaǵı hám gazlerdegi elektr tokı. Suyıqlıqlardaǵı hám gazlerdegi elektr tokınıń tábiyatı. Elektroliz hám elektrolitlik dissociaciya. Faradeydiń elektroliz nızamları hám elementar zaryad. Galvanikalıq elementler hám akkumulyatorlar. Ionizaciya hám rekombinaciya. Plazma.",
+          "file": "el_magn/11.pdf",
+          "size": 507661,
+          "sha256": "8a3b512b5c95c011e7904ccecceb64c61a77a29718014378ba056108c37fc5f9",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--11.pdf"
+        },
+        {
+          "number": 12,
+          "title": "Toqlardıń magnit maydanı. Toqlardıń óz-ara magnitlik tásiri. Magnit maydanınıń indukciya vektorı. Tok elementi. Bio-Savara-Laplas nızamı. Magnit maydanınıń kernewligi. Tuwrı tok hám aylanbalı toqlardıń magnit maydanlarınıń kernewliklerin esaplaw. Solenoidtıń kósheri boyınsha magnit maydanınıń kernewliginiń tarqalıwı. Parallel toqlardıń óz-ara magnitlik tásirlesiwi.",
+          "file": "el_magn/12.pdf",
+          "size": 389022,
+          "sha256": "5d55dae816563a7a577c0b4b72e4d1b7e55f033754555b14cbedad0fbb61ea0d",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--12.pdf"
+        },
+        {
+          "number": 13,
+          "title": "Magnit aǵısı. Magnit maydanındaǵı tokli kontur. Magnit maydanı kernewliginiń cirkulyaciyası. Magnit maydanındaǵı tok ótip turǵan ótkizgish. Amper kúshi. Magnit maydanında qozǵalıwshı zaryadlanǵan bólekshege tásir etiwshi kúsh. Qozǵalıstaǵı zaryadlanǵan bóleksheniń magnit maydanı.",
+          "file": "el_magn/13.pdf",
+          "size": 276254,
+          "sha256": "d20bf70f8511755116602b5022ec2ae9d655d3026721a84fb71f709e9f6a04ff",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--13.pdf"
+        },
+        {
+          "number": 14,
+          "title": "Magnetikler. Zatlardıń magnitlik qásiyetleri. Molekulalıq toqlar. Magnitleniw vektorı. Diamagnetikler, paramagnetikler, ferromagnetikler. Para- hám diamagnetizmdi túsindiriw.",
+          "file": "el_magn/14.pdf",
+          "size": 455919,
+          "sha256": "9af431336fd55dce5fc3739048fc251fc140a30416efc244b4a7d0e4ff7418ce",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--14.pdf"
+        },
+        {
+          "number": 15,
+          "title": "Ferromagnetikler. Ferromagnetiklerdi magnitlew processi. Gisterezis qurıǵı. Qaldıq magnitleniw hám koercitiv kúsh. Ferromagnetizmdi túsindiriw. Ferromagnitlik domenlar haqqında túsinik.",
+          "file": "el_magn/15.pdf",
+          "size": 405848,
+          "sha256": "d3a935fd6d36af2b4fb9e6a3020b1432566f2ff4fca50cfe4a187ca234061001",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--15.pdf"
+        },
+        {
+          "number": 16,
+          "title": "Elektromagnitlik indukciya qubılısı. Elektromagnitlik indukciya. Faradey tájiriybeleri. Lenc qádesi. Elektromagnit indukciyanıń tiykarǵı nızamı. Ózlik indukciya qubılısı.",
+          "file": "el_magn/16.pdf",
+          "size": 326576,
+          "sha256": "d39195aa96d60d202e293372f3a2c7ce2f465eadd13da9760d1079043b940625",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--16.pdf"
+        },
+        {
+          "number": 17,
+          "title": "Induktivlik. Solenoidtıń induktivligi. Ózlik indukciya nátiyjesinde shınjırdaǵı toqtıń joǵalıwı hám tikleniwi. Magnit maydanınıń energiyası. Óz-ara indukciya.",
+          "file": "el_magn/17.pdf",
+          "size": 431834,
+          "sha256": "ca19060070f87b52092869e0ba4320bfda927ee0739dde6c3faaacf26b70ca0c",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--17.pdf"
+        },
+        {
+          "number": 18,
+          "title": "Elektr terbelisleri. Menshikli elektr terbelisleri. Sóniwshi elektr terbelisleri. Menshikli elektr terbelisleriniń teńlemesi. Sóniw bolmaǵandaǵı elektr terbelisleri. Májbúriy elektr terbelisleri.",
+          "file": "el_magn/18.pdf",
+          "size": 520673,
+          "sha256": "ef31876c24bbc24b4f63a9cc7333a7c32565371c5a630f67192e6a5421eaad9e",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--18.pdf"
+        },
+        {
+          "number": 19,
+          "title": "Ózgermeli tok. Ózgermeli elektr tokı shınjırındaǵı aktiv qarsılıq, sıyımlıq hám induktivlik. Vektorlıq diagrammalar usılı. Ózgermeli toqlar ushın Om nızamı. Ózgermeli toqtıń quwatı hám jumısı. Tok hám kernewdiń effektivlik mánisleri. Kernew hám tok rezonansı.",
+          "file": "el_magn/19.pdf",
+          "size": 418033,
+          "sha256": "5153f3543771753884408cbbe3e89ca8521cfb8157f2a8914e645c7d1417b75b",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--19.pdf"
+        },
+        {
+          "number": 20,
+          "title": "Maksvell postulatları. Awısıw tokı. Maksvell teńlemeleri hám olardıń tájiriybelerden kelip shıǵatuǵın tiykarları. Maksvell teńlemeleriniń fizika ilimindegi tutqan orni. Elektromagnit tolqınlar. Elektromagnit tolqınlardıń qásiyetleri, olardıń kóldeneń tolqın ekenligi. Tolqın energiyası. Poynting vektorı. Elektromagnit tolqınlardı payda etiw. Gerc tájiriybeleri.",
+          "file": "el_magn/20.pdf",
+          "size": 425008,
+          "sha256": "eb923912e62dac644075510ad40d3a70cb30b0938d72594797d810a09869f9e5",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/el_magn--20.pdf"
+        }
+      ]
+    },
+    {
+      "id": "optika",
+      "title": "Optika",
+      "heading": "Optika",
+      "directory": "optika",
+      "format": "pdf",
+      "entries": [
+        {
+          "number": 1,
+          "title": "Kirisiw. Qısqasha tariyxıy kirisiw. Optikanıń tiykarǵı nızamları.",
+          "file": "optika/1.pdf",
+          "size": 345029,
+          "sha256": "5ef976aafb0cbc39f5f35d24f0e6edf5a1a46f23cb50f55a9c3fbb7f3a09fd1a",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--1.pdf"
+        },
+        {
+          "number": 2,
+          "title": "Tolqınlar. Tolqınnıń payda bolıwı. Tolqın teńlemesi.",
+          "file": "optika/2.pdf",
+          "size": 403921,
+          "sha256": "3ca75790f2bc3fd5a0e904e485d987f9dd6068ec61748ed187054d80ed4fa12c",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--2.pdf"
+        },
+        {
+          "number": 3,
+          "title": "Fotometrlik túsinikler hám birlikler.",
+          "file": "optika/3.pdf",
+          "size": 551544,
+          "sha256": "06cbf227d2a4097cb941140b46eefc34362887abdafc802356632f5f5085796b",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--3.pdf"
+        },
+        {
+          "number": 4,
+          "title": "Jaqtılıqtıń interferenciyası. Kogerentlik.",
+          "file": "optika/4.pdf",
+          "size": 1068599,
+          "sha256": "d35ef73f2f6b1eec33c11f7849bd180b71d91ad3914ceac1b9a689fa29437a4d",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--4.pdf"
+        },
+        {
+          "number": 5,
+          "title": "Turǵın jaqtılıq tolqınları.",
+          "file": "optika/5.pdf",
+          "size": 354978,
+          "sha256": "ac9490c8ce7dd410f5d910c3a8cf88eb61c2622190293994fb764fe3a6b6b79f",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--5.pdf"
+        },
+        {
+          "number": 6,
+          "title": "Interferenciya jolaqların lokalizaciyalaw.",
+          "file": "optika/6.pdf",
+          "size": 439578,
+          "sha256": "38959133923d341ea2042223494205a51acee99d69b54c8af999e199fef836f0",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--6.pdf"
+        },
+        {
+          "number": 7,
+          "title": "Interferenciyalıq ásbaplar hám interferenciyanıń paydalanılıwı.",
+          "file": "optika/7.pdf",
+          "size": 540515,
+          "sha256": "ded8bfae51f95060a67f3e973c81b26ac9774ecdccc890011b98096ee7816cf6",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--7.pdf"
+        },
+        {
+          "number": 8,
+          "title": "Jaqtılıqtıń difrakciyası. Gyuygens principi hám onıń qollanılıwı.",
+          "file": "optika/8.pdf",
+          "size": 643935,
+          "sha256": "61dcfaefe9cbac54e428aed9a243da050818a3182a2bde6dbda6cd3566de4619",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--8.pdf"
+        },
+        {
+          "number": 9,
+          "title": "Parallel nurlardaǵı difrakciya (Fraungofer difrakciyası).",
+          "file": "optika/9.pdf",
+          "size": 1111920,
+          "sha256": "39efd6cbb624e78a210bd381d1ff65d92be45b5ae6652df1ae371406ca838646",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--9.pdf"
+        },
+        {
+          "number": 10,
+          "title": "Kóp ólshemli strukturalardaǵı difrakciya.",
+          "file": "optika/10.pdf",
+          "size": 423466,
+          "sha256": "ee422586c291de654bd01a3869bb92e8a10350132e9372ad51df442f5ed719de",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--10.pdf"
+        },
+        {
+          "number": 11,
+          "title": "Golografiya.",
+          "file": "optika/11.pdf",
+          "size": 819897,
+          "sha256": "553f4e418c23117bfd2097cdbdf4b16aa28231d6368f0c954b6be0dff523dd2a",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--11.pdf"
+        },
+        {
+          "number": 12,
+          "title": "Geometriyalıq optika. Geometriyalıq (nurlıq) optikanıń tiykarǵı qaǵıydaları.",
+          "file": "optika/12.pdf",
+          "size": 734209,
+          "sha256": "a55482778371c2efee2d16ccac56136541ed424454b99a91a6ef1b2b323da2ee",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--12.pdf"
+        },
+        {
+          "number": 13,
+          "title": "Optikalıq sistemalardıń aberraciyaları.",
+          "file": "optika/13.pdf",
+          "size": 586631,
+          "sha256": "65aa268c96fcdc24ad848a7d09f52870dc4edb5e02885cfb3454648ef2feca09",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--13.pdf"
+        },
+        {
+          "number": 14,
+          "title": "Optikalıq ásbaplar.",
+          "file": "optika/14.pdf",
+          "size": 790578,
+          "sha256": "a91124c8416fee878724012d6406a29207e64078c1c0e54b8234edc801520bf4",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--14.pdf"
+        },
+        {
+          "number": 15,
+          "title": "Optikalıq ásbaplardıń difrakciyalıq teoriyası.",
+          "file": "optika/15.pdf",
+          "size": 669676,
+          "sha256": "28301fcc3fe94a5cacf5a5a98e0d57a0ea6f31f71716e84d5768cd39ebf96fd6",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--15.pdf"
+        },
+        {
+          "number": 16,
+          "title": "Shınıǵıwlar.",
+          "file": "optika/16.pdf",
+          "size": 932882,
+          "sha256": "918048f3747bc48992d630152c111d42e25337c4947f7dbaffff6f096a5c94f5",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/optika--16.pdf"
+        }
+      ]
+    },
+    {
+      "id": "atom",
+      "title": "Atomlıq fizika",
+      "heading": "Atomlıq fizika",
+      "directory": "atom-phys",
+      "format": "pptx",
+      "entries": [
+        {
+          "number": 1,
+          "title": "Atom fizikasına kirisiw. Jaqtılıq kvantları. Jaqtılıq kvantınıń energiyası menen impulsi. Fotoelektrlik effekt. Kompton effekti.",
+          "file": "atom-phys/1.pptx",
+          "size": 8220386,
+          "sha256": "bc0e540f831aa1c31e102c405016844b8903299a08a5af9eabff832788587d5e",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--1.pptx"
+        },
+        {
+          "number": 2,
+          "title": "Vavilov-Cherenkov nurlanıwı.",
+          "file": "atom-phys/2.pptx",
+          "size": 2031826,
+          "sha256": "2c365269b58c51ae89a1c3144ff6d7cead94a4415a53888947e131bdd31802e2",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--2.pptx"
+        },
+        {
+          "number": 3,
+          "title": "Jıllılıq nurlanıwı nızamları.",
+          "file": "atom-phys/3.pptx",
+          "size": 7005673,
+          "sha256": "f7f7ee1f264dca3c609fa9ffc5d61fc1f724bbc7c15a1efb1d0c2edc479fe3bd",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--3.pptx"
+        },
+        {
+          "number": 4,
+          "title": "Nurlanıwdıń kvantlıq teoriyası.",
+          "file": "atom-phys/4.pptx",
+          "size": 2843307,
+          "sha256": "5063cf873c7d1e607dc98149f9c53cd4e8e5e527e2f096bd4931965f3af510a9",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--4.pptx"
+        },
+        {
+          "number": 5,
+          "title": "Foton gazi hám onıń qásiyetleri.",
+          "file": "atom-phys/5.pptx",
+          "size": 3474138,
+          "sha256": "b567e51564629342ff726ef0127fd0c84d67c666fbb929fddd07f8c72a09f6ff",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--5.pptx"
+        },
+        {
+          "number": 6,
+          "title": "Atomnıń qurılısı (dáslepki maǵlıwmatlar).",
+          "file": "atom-phys/6.pptx",
+          "size": 6672382,
+          "sha256": "6cb552f6e42ce392c40aa15ef533405e2dbc6be653d5cd4027fdcb92d80ac56b",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--6.pptx"
+        },
+        {
+          "number": 7,
+          "title": "Bor postulatları.",
+          "file": "atom-phys/7.pptx",
+          "size": 5210114,
+          "sha256": "8ba7d438879859e0e26981b9a64f28937304ad492720f39e5f3b6c03be97c26a",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--7.pptx"
+        },
+        {
+          "number": 8,
+          "title": "Bor teoriyasınıń principiallıq kemshilikleri.",
+          "file": "atom-phys/8.pptx",
+          "size": 2792995,
+          "sha256": "c818d34cea23833ede06ddb2cc5b5e31a10ae4e84a98272e29941263ebadac6f",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--8.pptx"
+        },
+        {
+          "number": 9,
+          "title": "Korpuskulalıq-tolqınlıq dualizm.",
+          "file": "atom-phys/9.pptx",
+          "size": 5995401,
+          "sha256": "7a7b58211c58ad15d09bc6eba13d6da2f5d877eb425413b6ac4578f40c637aae",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--9.pptx"
+        },
+        {
+          "number": 10,
+          "title": "Anıqsızlıq qatnasları.",
+          "file": "atom-phys/10.pptx",
+          "size": 4784540,
+          "sha256": "06e57006637a590214634ff277cdefadbee1603dcc41d4c85d84ba030a8a40ad",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--10.pptx"
+        },
+        {
+          "number": 11,
+          "title": "Kvantlıq mexanikanıń elementleri.",
+          "file": "atom-phys/11.pptx",
+          "size": 2150528,
+          "sha256": "ac938e691a7284f122430fbc826884265030c55de507637a47589179c119d16b",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--11.pptx"
+        },
+        {
+          "number": 12,
+          "title": "Shredinger teńlemesi.",
+          "file": "atom-phys/12.pptx",
+          "size": 4388158,
+          "sha256": "9d0eadd7a230c4ebccfdae9698e3527b345fc048cbfab59d76e90ce6f8f0e92f",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--12.pptx"
+        },
+        {
+          "number": 13,
+          "title": "Bóleksheniń impuls momenti.",
+          "file": "atom-phys/13.pptx",
+          "size": 4175891,
+          "sha256": "bb1fcdd98046eeaf5b7d9d4e061fea9ec179c16e0554361600eb2f834f73e529",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--13.pptx"
+        },
+        {
+          "number": 14,
+          "title": "Kvantlıq mexanikanıń bir ólshemli máseleleri.",
+          "file": "atom-phys/14.pptx",
+          "size": 3748048,
+          "sha256": "96f94944940bb0e50f307c09084c26136b162b29bd4e5dc236ac19f9e87a3283",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--14.pptx"
+        },
+        {
+          "number": 15,
+          "title": "Potencial tabaldırıq hám diywal oblastındaǵı bóleksheniń qozǵalısı.",
+          "file": "atom-phys/15.pptx",
+          "size": 4631188,
+          "sha256": "de6082525d3edf478057f5bdb323106f7740cdd4b0ddb794c66da1de57049c98",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--15.pptx"
+        },
+        {
+          "number": 16,
+          "title": "Shekli tereńlikke iye potencial shuqırdaǵı bólekshe.",
+          "file": "atom-phys/16.pptx",
+          "size": 3551348,
+          "sha256": "0e1a1fc3adc5b80acabd56664319447511b72968ecb3782fe1ef56a56ca0d7aa",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--16.pptx"
+        },
+        {
+          "number": 17,
+          "title": "Kvantlıq garmonikalıq oscillyator.",
+          "file": "atom-phys/17.pptx",
+          "size": 3185724,
+          "sha256": "ff60d0cd972fdb1cd2a98b5aa4fc858f2a4e1877f6c7cd202567c477623b9e79",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--17.pptx"
+        },
+        {
+          "number": 18,
+          "title": "Vodorod hám vodorod tárizli atomlar.",
+          "file": "atom-phys/18.pptx",
+          "size": 3648065,
+          "sha256": "ff319b9c63c5caa794539a75eff404b92ca3667aece1daed93c1510d68a7f63c",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--18.pptx"
+        },
+        {
+          "number": 19,
+          "title": "Vodorod hám vodorod tárizli atomlardıń kvantlıq teoriyası.",
+          "file": "atom-phys/19.pptx",
+          "size": 7654927,
+          "sha256": "67b9249aa741775ba482f2fa1959939641db54694458ed6d74dfa844843dd78c",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--19.pptx"
+        },
+        {
+          "number": 20,
+          "title": "Atomlardaǵı magnetizm.",
+          "file": "atom-phys/20.pptx",
+          "size": 13593229,
+          "sha256": "82d74751c6815e3a35dc1aa0e07e80128b71db49b15963124dfedc0c34e97e0a",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--20.pptx"
+        },
+        {
+          "number": 21,
+          "title": "Jaqtılıq nurlanǵanda hám jutılǵanda orın alatuǵın saylap alıw qaǵıydaları.",
+          "file": "atom-phys/21.pptx",
+          "size": 1527417,
+          "sha256": "51d3a320ac9a7a0e7437286d0321e7ec1d11179aa6a198e1aff4e40dd0051afc",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--21.pptx"
+        },
+        {
+          "number": 22,
+          "title": "Vodorod penen siltili metallardıń spektrallıq sızıqlarınıń juqa strukturası.",
+          "file": "atom-phys/22.pptx",
+          "size": 9146521,
+          "sha256": "40676216c6d56e2cff90acc30505c9ad9144bf0ebee02557dce465d911bdcd93",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--22.pptx"
+        },
+        {
+          "number": 23,
+          "title": "Mikrobólekshelerdiń teppe-teńligi. Kóp elektronlı atomlar.",
+          "file": "atom-phys/23.pptx",
+          "size": 2360062,
+          "sha256": "7a91a3927c33563bcf0d228c63da381e71f8313a9387091337376e237a4fd4e2",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--23.pptx"
+        },
+        {
+          "number": 24,
+          "title": "Kóp elektronlı atom.",
+          "file": "atom-phys/24.pptx",
+          "size": 4063373,
+          "sha256": "c19910b7f96fbc04023651f15005c4006b87bd5a3a82fa6fc1a03fc088fd5880",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--24.pptx"
+        },
+        {
+          "number": 25,
+          "title": "Kóp elektronlı atomlardı táriyiplewdiń ulıwmalıq principleri.",
+          "file": "atom-phys/25.pptx",
+          "size": 7248720,
+          "sha256": "7e014bc01ac05d645c57059a64b06713f38f8d1cac9364c9a873a3e636188e34",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--25.pptx"
+        },
+        {
+          "number": 26,
+          "title": "Májbúriy nurlanıw.",
+          "file": "atom-phys/26.pptx",
+          "size": 4066146,
+          "sha256": "a4f1c57b7499c3d9163dadf44d84be7dadec26d895f5e0c7913cd753bfc18aa0",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--26.pptx"
+        },
+        {
+          "number": 27,
+          "title": "Makroskopiyalıq kvantlıq effektler.",
+          "file": "atom-phys/27.pptx",
+          "size": 4278482,
+          "sha256": "423aa15f6de1591112238ab500921426f728877e44623896533a17e9eac0829c",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--27.pptx"
+        },
+        {
+          "number": 28,
+          "title": "Kristallıq pánjereniń jıllılıq sıyımlıǵı.",
+          "file": "atom-phys/28.pptx",
+          "size": 3565094,
+          "sha256": "c4609fef122ceca8347e4f79b41297d73ad70a168832d57af31914431c9233ca",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--28.pptx"
+        },
+        {
+          "number": 29,
+          "title": "Qattı denelerdiń zonalıq teoriyası.",
+          "file": "atom-phys/29.pptx",
+          "size": 3758880,
+          "sha256": "e3f275a6c9b2c1d8d4daca212f10d51974e98446ee456a40b269d37c69de94b3",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/atom-phys--29.pptx"
+        }
+      ]
+    },
+    {
+      "id": "yadro",
+      "title": "Yadrolıq fizika hám elementar bóleksheler fizikası",
+      "heading": "Yadrolıq fizika",
+      "directory": "nuclear_physics",
+      "format": "pdf",
+      "entries": [
+        {
+          "number": 1,
+          "title": "Yadrolıq fizika menen joqarı energiyalar fizikasın úyreniw boyınsha metodikalıq materiallar hám máseleler toplamı (sheshimleri menen).",
+          "file": "nuclear_physics/1.pdf",
+          "size": 5705456,
+          "sha256": "be973db979c23b85477bc9c0aacadcf41a36e0ec11816b37e48b4081e68a6410",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/nuclear_physics--1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "gr",
+      "title": "Ulıwmalıq salıstırmalıq teoriyası",
+      "heading": "Ulıwmalıq salıstırmalıq teoriyası",
+      "directory": "genaral_relativity",
+      "format": "pdf",
+      "entries": [
+        {
+          "number": 1,
+          "title": "Klassikalıq fizikadaǵı qozǵalıstıń salıstırmalıǵı. Galileydiń salıstırmalıq principi. Eynshteynniń salıstırmalıq principi. Tásirlesiwdiń tarqalıwı ushın shekli tezliktiń bar ekenligi principi. Jaqtılıqtıń tezligi fundamentallıq fizikalıq shama sıpatında.",
+          "file": "genaral_relativity/1.pdf",
+          "size": 1087203,
+          "sha256": "437eb02c50699199c33a1263f504a37a7ef8df869975fe9c12d8fe89bd358d91",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--1.pdf"
+        },
+        {
+          "number": 2,
+          "title": "Lorenc túrlendiriwleri hám onnan kelip shıǵatuǵın nátiyjeler. Keńisliklik hám waqıtlıq kesindilerdiń salıstırmalıǵı. Eynshteynniń tezliklerdi qosıw nızamı. Aberraciya. Bir waqıtlılıqtıń salıstırmalıǵı.",
+          "file": "genaral_relativity/2.pdf",
+          "size": 809009,
+          "sha256": "8f0173b9f6a92ac7238f6ecb2d13a486ca7fc0889cd8ef20c1940074b04fac17",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--2.pdf"
+        },
+        {
+          "number": 3,
+          "title": "Interval. Waqıtqa, keńislikke hám jaqtılıqqa megzes intervallar. Menshikli waqıt. Minkovskiy keńisligi (Minkovskiydiń keńislik-waqıtı). Lorenc túrlendiriwlerin hám tezliklerdi qosıw nızamın geometriyalıq kóz-qarastan interpretaciyalaw.",
+          "file": "genaral_relativity/3.pdf",
+          "size": 710209,
+          "sha256": "677ef383f9e4d587d8e2a2ec148c5decf1d764319ec3106fa13a6a5db8a32ea1",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--3.pdf"
+        },
+        {
+          "number": 4,
+          "title": "Tórt ólshemli vektorlar, tezlik hám tezleniw. Erkin bóleksheniń energiyası. Kinetikalıq energiya. Deneniń tınıshlıqtaǵı energiyası. Deneniń impulsi hám energiyası.",
+          "file": "genaral_relativity/4.pdf",
+          "size": 1128037,
+          "sha256": "439856feb2bc9cf996925844756f5ed773acdf1b752fe3a58fbc17f7f38e5a74",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--4.pdf"
+        },
+        {
+          "number": 5,
+          "title": "Gravitaciyalıq tásirlesiwdi geometriyalastırıw. Ulıwmalıq salıstırmalıq teoriyası tiykarında jatatuǵın gipotezalar.",
+          "file": "genaral_relativity/5.pdf",
+          "size": 672183,
+          "sha256": "cb136540df59d17a9b9d4fdf89d6ed975cfecbf0626e11869b233c6dd910bbbd",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--5.pdf"
+        },
+        {
+          "number": 6,
+          "title": "Gravitaciyalıq maydan teńlemeleri. Gravitaciyalıq maydanda qozǵalıwshı materiallıq noqattıń qozǵalıs teńlemesi.",
+          "file": "genaral_relativity/6.pdf",
+          "size": 768788,
+          "sha256": "6bbac46009bf97b87a255d6fa26fe8fb834f0ee445e61135a71da39024057600",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--6.pdf"
+        },
+        {
+          "number": 7,
+          "title": "Merkuriy planetasınıń perigeliyiniń awısıwı. Quyashtıń gravitaciyalıq maydanındaǵı jaqtılıq nurınıń baǵıtınıń ózgerisi. Gravitaciyalıq qızılǵa awısıw.",
+          "file": "genaral_relativity/7.pdf",
+          "size": 963773,
+          "sha256": "e097dbf651b772c4e27d48c185b03738b3ddc166d694a611f5c7b848127e82f1",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--7.pdf"
+        },
+        {
+          "number": 8,
+          "title": "Qara qurdımlar. Kosmologiya. Eynshteyn teńlemeleriniń Fridman sheshimleri. Fridman modelleri. Xabbl nızamı. Úrleniwshi (inflyaciyalıq) Álem modeli.",
+          "file": "genaral_relativity/8.pdf",
+          "size": 1768802,
+          "sha256": "f4f63014328ed218990a3b9771d56f39d6c42dc993a683ffff198d1f2e16a243",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/genaral_relativity--8.pdf"
+        }
+      ]
+    },
+    {
+      "id": "astro",
+      "title": "Astronomiya",
+      "heading": "Astronomiya",
+      "directory": "astronomy",
+      "format": "pdf",
+      "entries": [
+        {
+          "number": 1,
+          "title": "Astronomiya ilimi hám onıń kelip shıǵıwı.",
+          "file": "astronomy/1.pdf",
+          "size": 1721890,
+          "sha256": "7cdaade5d264984c8cd07db4c9866fc4f596c42a49bea564a8dd69d818f33de3",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--1.pdf"
+        },
+        {
+          "number": 2,
+          "title": "Ámeliy astronomiyanıń tiykarları.",
+          "file": "astronomy/2.pdf",
+          "size": 812616,
+          "sha256": "845fbb2e139a1790ae7c459d751d5ca3a7345d303338d9741746d264cd535f3c",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--2.pdf"
+        },
+        {
+          "number": 3,
+          "title": "Astronomiyalıq baqlawlar tiykarında orınnıń geografiyalıq keńligin juwıq belgilew.",
+          "file": "astronomy/3.pdf",
+          "size": 299401,
+          "sha256": "fe071c0c0479037327df43ba7447a858cbbdb35d57a97aae4e98413b52240521",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--3.pdf"
+        },
+        {
+          "number": 4,
+          "title": "Álemniń dúzilsi haqqındaǵı kóz-qaraslar.",
+          "file": "astronomy/4.pdf",
+          "size": 639473,
+          "sha256": "dff417750ee96e910ed8c1529011dfcd9145088c36c955c4e4498853e00b679a",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--4.pdf"
+        },
+        {
+          "number": 5,
+          "title": "Aspan mexanikasınıń elementleri.",
+          "file": "astronomy/5.pdf",
+          "size": 300797,
+          "sha256": "cb13305117e0ede2e2c237f67ee14d366aae078c6d16074c664a7536a9d40031",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--5.pdf"
+        },
+        {
+          "number": 6,
+          "title": "Aspan mexanikasınıń elementleri (dawamı).",
+          "file": "astronomy/6.pdf",
+          "size": 378934,
+          "sha256": "edec3df99e462b90d7da4a01e6b28ca3bc6dc4bcec2559822c73918c7ca82262",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--6.pdf"
+        },
+        {
+          "number": 7,
+          "title": "Kosmonavtika elementleri.",
+          "file": "astronomy/7.pdf",
+          "size": 422513,
+          "sha256": "3c489c8904bce42b58fa883dd7635252ff5835a246b348b60746b4373025064d",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--7.pdf"
+        },
+        {
+          "number": 8,
+          "title": "Jerdiń jasalma joldaslarınıń orbitalarınıń elementleri.",
+          "file": "astronomy/8.pdf",
+          "size": 734812,
+          "sha256": "78bedffcc7610d8ad50ebf33ecf817e46cd816b3a3f9ae363f577bdb1137890a",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--8.pdf"
+        },
+        {
+          "number": 9,
+          "title": "Ayǵa hám planetalarǵa ushıw máseleleri.",
+          "file": "astronomy/9.pdf",
+          "size": 369601,
+          "sha256": "4d4bc5e9633d621143cb6b228700d84ccc31b441a6d7edbe35595abf8fb0428f",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--9.pdf"
+        },
+        {
+          "number": 10,
+          "title": "Teleskoplar hám observatoriyalar.",
+          "file": "astronomy/10.pdf",
+          "size": 1302241,
+          "sha256": "61ab103f3373dcb978e136dc17876296e0c7d02ddadae93e8a5325bdce18f809",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--10.pdf"
+        },
+        {
+          "number": 11,
+          "title": "Quyash eń jaqın juldız sıpatında.",
+          "file": "astronomy/11.pdf",
+          "size": 1010835,
+          "sha256": "29f800487e23ddd721ba1831a232b5e21091dba60f685e443e2d4dc796807188",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--11.pdf"
+        },
+        {
+          "number": 12,
+          "title": "Quyashta júzege keletuǵın fizikalıq qubılıslar.",
+          "file": "astronomy/12.pdf",
+          "size": 359265,
+          "sha256": "5d88ba7dcf3d5d48861d5f2440d6c5aa8baa28a844c1942f6d2658e367a80738",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--12.pdf"
+        },
+        {
+          "number": 13,
+          "title": "Quyash sistemasınıń ishki planetaları hám olardıń joldasları.",
+          "file": "astronomy/13.pdf",
+          "size": 2613061,
+          "sha256": "5e821a1b9f79bcc45d606e37d2a2a0d435c152456ae9ef82a684d4af28bbcd33",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--13.pdf"
+        },
+        {
+          "number": 14,
+          "title": "Quyash sistemasınıń sırtqı planetaları hám olardıń joldasları.",
+          "file": "astronomy/14.pdf",
+          "size": 1939017,
+          "sha256": "0171a881427b5f79b429b0ac9881f69391121d671dfcb9795c40043d4614a76a",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--14.pdf"
+        },
+        {
+          "number": 15,
+          "title": "Quyash sistemasındaǵı karlik planetalar, kishi planetalar, basqa da aspan deneleri.",
+          "file": "astronomy/15.pdf",
+          "size": 1648660,
+          "sha256": "3709070a4c6ceac4c2f460c1038aad20fb3c72cc8c27f4fb0542696724e1c244",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--15.pdf"
+        },
+        {
+          "number": 16,
+          "title": "Juldızlar.",
+          "file": "astronomy/16.pdf",
+          "size": 488779,
+          "sha256": "173e687550d6ca2d7b943fb04453b5e78846793bb04b0cfc9782a84fe928636f",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--16.pdf"
+        },
+        {
+          "number": 17,
+          "title": "Juldızlarǵa shekemgi qashıqlıqlardı anıqlaw.",
+          "file": "astronomy/17.pdf",
+          "size": 696290,
+          "sha256": "5497d5239143cf527bdf53649460ef8ac3ce664637d6efe0dd240479037771bb",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--17.pdf"
+        },
+        {
+          "number": 18,
+          "title": "Galaktikalar.",
+          "file": "astronomy/19.pdf",
+          "size": 749630,
+          "sha256": "ddc4cdfd93d94c1bc9f11f5b03d97e2ea8611ff4e5b330568aeb174dc74e0257",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--19.pdf",
+          "original_file": "astronomy/18.pdf",
+          "document_lecture_number": 19
+        },
+        {
+          "number": 19,
+          "title": "Galaktikalardıń fizikalıq qásiyetleri.",
+          "file": "astronomy/20.pdf",
+          "size": 693991,
+          "sha256": "257f687965526167f2fb4b87db4ada05688a2889e832f92c4634d73df4068530",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--20.pdf",
+          "original_file": "astronomy/19.pdf",
+          "document_lecture_number": 20
+        },
+        {
+          "number": 20,
+          "title": "Galaktikalardıń Álemdegi tarqalıwı.",
+          "file": "astronomy/21.pdf",
+          "size": 108257,
+          "sha256": "5a3e8c420d9cc21c2ceb32334ea36d2aae87a224b3eda2ce5da8fe884acca7ba",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--21.pdf",
+          "original_file": "astronomy/20.pdf",
+          "document_lecture_number": 21
+        },
+        {
+          "number": 21,
+          "title": "Álem hám ondaǵı nukleosintez.",
+          "file": "astronomy/22.pdf",
+          "size": 7009804,
+          "sha256": "5b94d3375e0877a315519c01dbd73e5790343c06fdccbe92ad717ad5c5ef792c",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/astronomy--22.pdf",
+          "original_file": "astronomy/21.pdf",
+          "document_lecture_number": 22
+        }
+      ]
+    },
+    {
+      "id": "tariyx",
+      "title": "Fizika tariyxı",
+      "heading": "Fizika tariyxı",
+      "directory": "history_physics",
+      "format": "pdf",
+      "entries": [
+        {
+          "number": 1,
+          "title": "Kirisiw. Áyyemgi dáwirler.",
+          "file": "history_physics/1.pdf",
+          "size": 2134331,
+          "sha256": "ca37378f05c7b2e6f8e3f98d3723073ee6022e91eb27a45a170818c6e10aa6e7",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--1.pdf"
+        },
+        {
+          "number": 2,
+          "title": "Fizikanıń tuwılıwı.",
+          "file": "history_physics/2.pdf",
+          "size": 806238,
+          "sha256": "1226bc55b0ecd6072a13312a33791e91da3870181ad0974c11f0ef1a9daa45d2",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--2.pdf"
+        },
+        {
+          "number": 3,
+          "title": "Klassikalıq mexanikanıń dóretiliwi: Gyuygens hám Nyuton.",
+          "file": "history_physics/3.pdf",
+          "size": 450820,
+          "sha256": "e5df4d8d318e7d1caa6b279f219d50b504eb09ed747ced7ddce0477c19e7568c",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--3.pdf"
+        },
+        {
+          "number": 4,
+          "title": "XVIII ásir.",
+          "file": "history_physics/4.pdf",
+          "size": 1018037,
+          "sha256": "2795489e9527bb9437181b29998dbef9acc38f1882d90b876cae11614802f7ed",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--4.pdf"
+        },
+        {
+          "number": 5,
+          "title": "XIX ásir fizikasınıń ulıwma xarakteristikası.",
+          "file": "history_physics/5.pdf",
+          "size": 1580415,
+          "sha256": "2d5ef12c481ce2e5ebe0566b28ba2c881b0be7155bf624131e7f608b5e4ba5de",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--5.pdf"
+        },
+        {
+          "number": 6,
+          "title": "Elektronnıń ashılıwı, radioaktivlik.",
+          "file": "history_physics/6.pdf",
+          "size": 886527,
+          "sha256": "8a1e75fae17889b10ae01cf16f2062fefddeb392e4c00fc209ff0361019a69ae",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--6.pdf"
+        },
+        {
+          "number": 7,
+          "title": "XX ásirdiń ulıwmalıq xarakteristikası.",
+          "file": "history_physics/7.pdf",
+          "size": 519352,
+          "sha256": "6cb40a3a41df34d2571d177e9c6e67e749d98de8b9de61b737d43d9226f680df",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--7.pdf"
+        },
+        {
+          "number": 8,
+          "title": "Atomnıń qurılısı.",
+          "file": "history_physics/8.pdf",
+          "size": 461439,
+          "sha256": "f53bf2b1867870715c675dc8b0d4872785facd54d5856b5bfd3a943d31a94340",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--8.pdf"
+        },
+        {
+          "number": 9,
+          "title": "Kvantlıq teoriya.",
+          "file": "history_physics/9.pdf",
+          "size": 804916,
+          "sha256": "ca5571f103aedc31bb45ad839e5d8ed9669cee445a4cd22dfb91633f7f97cd1f",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--9.pdf"
+        },
+        {
+          "number": 10,
+          "title": "Astrofizika hám kosmologiya.",
+          "file": "history_physics/10.pdf",
+          "size": 1572581,
+          "sha256": "88e8f4cdf7684ad1b7b7258f34dd6519e96712edf13b6225805e8034cbfd46d2",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--10.pdf"
+        },
+        {
+          "number": 11,
+          "title": "Aerodinamika hám meteorologiya.",
+          "file": "history_physics/11.pdf",
+          "size": 288246,
+          "sha256": "0c9fb10ce7d503d030b4997c1c4f72a401edf7dd624e7904786beb858065898e",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--11.pdf"
+        },
+        {
+          "number": 12,
+          "title": "XXI ásir.",
+          "file": "history_physics/12.pdf",
+          "size": 91849,
+          "sha256": "34ca12e189f72d191a74c6e62d0b729ec407f0d7787720d35bfd073d0dd7ee65",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--12.pdf"
+        },
+        {
+          "number": 13,
+          "title": "Ózbekstanda fizika iliminiń rawajlanıw tariyxınan.",
+          "file": "history_physics/13.pdf",
+          "size": 286986,
+          "sha256": "eb791829c5c39fd75ff60dc8f1adbce3f4dcbca10a301e79e7e9c3d20c0f9bc3",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--13.pdf"
+        },
+        {
+          "number": 14,
+          "title": "Ózbekstanda fizika iliminiń rawajlanıw tariyxınan (dawamı).",
+          "file": "history_physics/14.pdf",
+          "size": 173821,
+          "sha256": "95672e3d35e88ef8f9f39b8238edc189f34bb1ac6537a1918de219cc9a5f53f8",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--14.pdf"
+        },
+        {
+          "number": 15,
+          "title": "Fizika iliminiń xronologiyası.",
+          "file": "history_physics/15.pdf",
+          "size": 282149,
+          "sha256": "0904a1aac45100fce7704ea0fa6d1992b26d42fa480a65a85edb641c3d2451b4",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--15.pdf"
+        },
+        {
+          "number": 16,
+          "title": "Ekinshi dáwir (XIX ásirdiń 60-jılları – 1894 jıl).",
+          "file": "history_physics/16.pdf",
+          "size": 175100,
+          "sha256": "8cd7d073c2b16efb2d95f82d13ed9e7071e356791ff8a910d851b2f3255afcac",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--16.pdf"
+        },
+        {
+          "number": 17,
+          "title": "Házirgi zaman fizikasınıń dáwiri (1905-jıldan baslap). Birinshi dáwir (1905 – 1931).",
+          "file": "history_physics/17.pdf",
+          "size": 329351,
+          "sha256": "186a702b5d41ab215f5cd4e5db53a04b025ab669e0854c3c9560b174f20ab6d2",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--17.pdf"
+        },
+        {
+          "number": 18,
+          "title": "Úshinshi dáwir (1955-jıldan baslap).",
+          "file": "history_physics/18.pdf",
+          "size": 217395,
+          "sha256": "8e4d2212f27f3691bb61d4ad2e27b5bcdbaf21666c1a3540186b84e75f843dac",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/history_physics--18.pdf"
+        }
+      ]
+    },
+    {
+      "id": "krist",
+      "title": "Kristallografiya",
+      "heading": "Kristallografiya",
+      "directory": "crystallography",
+      "format": "pptx",
+      "entries": [
+        {
+          "number": 1,
+          "title": "Kristallografiya ilimine kirisiw.",
+          "file": "crystallography/1.pptx",
+          "size": 9127471,
+          "sha256": "014d938fea1f83ca3a47976fe236ad6d5b238fb0de46c10f5effbee7d57a2e61",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--1.pptx"
+        },
+        {
+          "number": 2,
+          "title": "Kristallografiyadan tiykarǵı maǵlıwmatlar. Kristallardıń strukturası hám keńislik pánjeresi.",
+          "file": "crystallography/2.pptx",
+          "size": 2649773,
+          "sha256": "69851fa4e08f5f96cfd55db5589caf7e035bcc27aefa57105f39ac40657bfde3",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--2.pptx"
+        },
+        {
+          "number": 3,
+          "title": "Kristallardıń ápiwayı shekli simmetriya elementleri.",
+          "file": "crystallography/3.pptx",
+          "size": 1490972,
+          "sha256": "96bc7be9d7ab69577d1719fbf354d67f2d128b395a038ad0e18e4fe83cde5b77",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--3.pptx"
+        },
+        {
+          "number": 4,
+          "title": "Simmetriyalıq operaciyalardı qosıw haqqındaǵı teoremalar.",
+          "file": "crystallography/4.pptx",
+          "size": 1013402,
+          "sha256": "2f878ffd9d12028ec5cf33ece9884239d55d6d83652926caa45427dab500a736",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--4.pptx"
+        },
+        {
+          "number": 5,
+          "title": "Simmetriyalıq operaciyalardı matricalardıń járdeminde ámelge asırıw.",
+          "file": "crystallography/5.pptx",
+          "size": 266265,
+          "sha256": "b55666081de5d92f91d46b70cc4449ba05e33728ecc64a67367583b2c1a63389",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--5.pptx"
+        },
+        {
+          "number": 6,
+          "title": "Kristallografiyalıq proekciyalar.",
+          "file": "crystallography/6.pptx",
+          "size": 2187530,
+          "sha256": "14211eca2fdfcfbd48d877c6f9694cfa7d32490a7e109c0c33e4f541d3d00a94",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--6.pptx"
+        },
+        {
+          "number": 7,
+          "title": "Kristallografiyalıq kategoriyalar, sistemalar hám singoniyalar.",
+          "file": "crystallography/7.pptx",
+          "size": 1579160,
+          "sha256": "f09b90b24c6a1d02f7039e1cd67902182d4afcd0320517a6073ab5439863243f",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--7.pptx"
+        },
+        {
+          "number": 8,
+          "title": "Kristallardıń simmetriyasınıń noqatlıq toparları (klassları).",
+          "file": "crystallography/8.pptx",
+          "size": 2356496,
+          "sha256": "4fa54da976f705285734d11a2cc3ba29f31934d1b72b5c1701758f22e9317666",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--8.pptx"
+        },
+        {
+          "number": 9,
+          "title": "Kristallardıń strukturasınıń (qurılısınıń) simmetriyası.",
+          "file": "crystallography/9.pptx",
+          "size": 496392,
+          "sha256": "20f17554d3db30637a5e7374b6ba779be96357d0cdb349f89107c95fc790bc3f",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--9.pptx"
+        },
+        {
+          "number": 10,
+          "title": "Brave pánjereleri. Simmetriyanıń keńisliktegi 230 toparları. Keri pánjere. Strukturalıq kristallografiyanıń tiykarǵı formulaları.",
+          "file": "crystallography/10.pptx",
+          "size": 2075666,
+          "sha256": "3e94fa3560a6d332e72ac8e8b27cc5e1d2cedea07cec325e959c62479b03f27d",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--10.pptx"
+        },
+        {
+          "number": 11,
+          "title": "Translyaciyalıq pánjereni geometriyalıq táriyiplew. Tiykarǵı túsinikler hám terminler.",
+          "file": "crystallography/11.pptx",
+          "size": 1309361,
+          "sha256": "da24b8cf0cb6b2debf629b01165aba5d320e49fb9bdd2a1706eb8e43b9bc570b",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--11.pptx"
+        },
+        {
+          "number": 12,
+          "title": "Kristallografiyanıń sistematikası.",
+          "file": "crystallography/12.pptx",
+          "size": 1945689,
+          "sha256": "b546211aa448ccdfefba55b6dc3f724659cddf31861c7de9ab00efd7e989a130",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--12.pptx"
+        },
+        {
+          "number": 13,
+          "title": "Noqatlıq gruppalar.",
+          "file": "crystallography/13.pptx",
+          "size": 4967688,
+          "sha256": "f54e3b471c7316f95c2d386b8b74d1a3842f450591a48bae6aa5b6b1d5314b03",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--13.pptx"
+        },
+        {
+          "number": 14,
+          "title": "Simmetriya gruppasınıń algebrası.",
+          "file": "crystallography/14.pptx",
+          "size": 2214320,
+          "sha256": "0749f1fca8fe9d91a806252f3989b28cbd90e9ed5a8a25d7b89addfb254e604b",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--14.pptx"
+        },
+        {
+          "number": 15,
+          "title": "Simmetriyalardıń ierarxiyası. Kyuridiń sheklik gruppaları.",
+          "file": "crystallography/15.pptx",
+          "size": 1054521,
+          "sha256": "e58594032d230e80cbbf9604b237bd0a38f22db71852cd3dac130bb0ea473e17",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--15.pptx"
+        },
+        {
+          "number": 16,
+          "title": "Keńisliktegi gruppalar.",
+          "file": "crystallography/16.pptx",
+          "size": 2942320,
+          "sha256": "72a09a0b73c152500ce1a06f68361365d6201c378b8610b9718d8b9326a602be",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--16.pptx"
+        },
+        {
+          "number": 17,
+          "title": "Tıǵız jaylastırıw principleri. Politipiya.",
+          "file": "crystallography/17.pptx",
+          "size": 4826885,
+          "sha256": "e7e46b3cfea611387217c3d99a0f3aff8ad228e21217fd5ded368c5b69433cdc",
+          "format": "pptx",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystallography--17.pptx"
+        }
+      ]
+    },
+    {
+      "id": "qdf",
+      "title": "Qattı deneler fizikası",
+      "heading": "Qattı deneler fizikası",
+      "directory": "pss",
+      "format": "pdf",
+      "entries": [
+        {
+          "number": 1,
+          "title": "Barlıq lekciyalar bir faylda.",
+          "file": "pss/1.pdf",
+          "size": 4692774,
+          "sha256": "9688bcdc1c0da1f439d24c156ce84e9816165662f5d0b707ebfff266781ec54e",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/pss--1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "sm",
+      "title": "Standart model",
+      "heading": "Standart model",
+      "directory": "sm",
+      "format": "pdf",
+      "entries": [
+        {
+          "number": 1,
+          "title": "Barlıq lekciyalar bir faylda.",
+          "file": "sm/1.pdf",
+          "size": 2934014,
+          "sha256": "4d13d29173bd18651e379d27e97fd74ac671d28e8d8815a94a2dbd349a31624a",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/sm--1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "mat",
+      "title": "Fizikalıq materialtanıw",
+      "heading": "Fizikalıq materialtanıw",
+      "directory": "material",
+      "format": "pdf",
+      "entries": [
+        {
+          "number": 1,
+          "title": "Barlıq lekciyalar bir faylda.",
+          "file": "material/1.pdf",
+          "size": 5060192,
+          "sha256": "1fbd06ada26f1bf1403bbeb5b787dcc2a2cf78485234e6605681372fdbc02c95",
+          "format": "pdf",
+          "exists": true,
+          "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/material--1.pdf"
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "missing_files": [],
+    "unlinked_files": [
+      {
+        "file": "crystal_physics/1.pdf",
+        "format": "pdf",
+        "size": 2520861,
+        "sha256": "e1c249934821c2dabc4510e35d4e80060ef15558c729c4d0cc740df5d0649817",
+        "url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/crystal_physics--1.pdf",
+        "title": "Kristallar fizikası",
+        "description": "Oqıtıw texnologiyası (oqıw-metodikalıq kompleks, 2026–2027 oqıw jılı ushın)",
+        "evidence": "certificate_qa verified the title and description on the PDF cover. This document is present in the archive but has no topic link in the original index."
+      },
+      {
+        "file": "einstein.jpg",
+        "format": "jpg",
+        "size": 24478,
+        "sha256": "278ed499b8a7cb13a19057f031ed4aeeaa562d8f73ccea08c82d55f7be996ff0"
+      },
+      {
+        "file": "index.html",
+        "format": "html",
+        "size": 28799,
+        "sha256": "b53c20bbcecb180874b577ea5daf621b9049c999c6b5fb5d7b5c0f632ef176fc"
+      },
+      {
+        "file": "newton.jpg",
+        "format": "jpg",
+        "size": 2725,
+        "sha256": "51c5137e3bbe25fda33ecfa2d6d1ab15615ca26049ced2e8db76399c7cd3ccdb"
+      },
+      {
+        "file": "DGU.pdf",
+        "format": "pdf",
+        "size": 2730201,
+        "sha256": "cfc609a635d4111e81d0143e0366089e8a1319271f5dc0ad056d69cffc4fa4d4",
+        "matches_published_certificate": true,
+        "url": "/physics/DGU.pdf"
+      }
+    ],
+    "duplicate_links": [],
+    "duplicate_content": [],
+    "notes": [
+      "Preserved every original topic title. Corrected four astronomy file mappings using verified PDF first-page headings and lecture numbers. Original source paths remain in original_file and audit.corrections.",
+      "The archive contains PPTX presentations as well as PDFs. The original index explicitly links PPTX files in atom-phys and crystallography.",
+      "DGU.pdf is not linked from the original index. Einstein and Newton appear as images, not hyperlinks."
+    ],
+    "corrections": [
+      {
+        "original_file": "astronomy/18.pdf",
+        "file": "astronomy/19.pdf",
+        "title": "Galaktikalar.",
+        "document_lecture_number": 19,
+        "evidence": "certificate_qa verified the first page of astronomy/19.pdf. It identifies lecture 19 and the exact heading “Galaktikalar.”. The original index generated sequential filenames and skipped the archive numbering gap at 18."
+      },
+      {
+        "original_file": "astronomy/19.pdf",
+        "file": "astronomy/20.pdf",
+        "title": "Galaktikalardıń fizikalıq qásiyetleri.",
+        "document_lecture_number": 20,
+        "evidence": "certificate_qa verified the first page of astronomy/20.pdf. It identifies lecture 20 and the exact heading “Galaktikalardıń fizikalıq qásiyetleri.”. The original index generated sequential filenames and skipped the archive numbering gap at 18."
+      },
+      {
+        "original_file": "astronomy/20.pdf",
+        "file": "astronomy/21.pdf",
+        "title": "Galaktikalardıń Álemdegi tarqalıwı.",
+        "document_lecture_number": 21,
+        "evidence": "certificate_qa verified the first page of astronomy/21.pdf. It identifies lecture 21 and the exact heading “Galaktikalardıń Álemdegi tarqalıwı.”. The original index generated sequential filenames and skipped the archive numbering gap at 18."
+      },
+      {
+        "original_file": "astronomy/21.pdf",
+        "file": "astronomy/22.pdf",
+        "title": "Álem hám ondaǵı nukleosintez.",
+        "document_lecture_number": 22,
+        "evidence": "certificate_qa verified the first page of astronomy/22.pdf. It identifies lecture 22 and the exact heading “Álem hám ondaǵı nukleosintez.”. The original index generated sequential filenames and skipped the archive numbering gap at 18."
+      }
+    ],
+    "source_index_errors": [
+      {
+        "file": "astronomy/18.pdf",
+        "issue": "The original index points to a file absent from the archive. The four final astronomy topics use source index positions 18–21, but their verified PDFs use lecture filenames 19–22.",
+        "resolution": "Corrected the four topic mappings using each PDF first-page heading and lecture number. Preserved original_file on each corrected entry."
+      }
+    ]
+  },
+  "release": {
+    "tag": "physics-2026-12-13",
+    "asset_base_url": "https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/",
+    "asset_naming": "Replace / in the original file path with --."
+  }
+}

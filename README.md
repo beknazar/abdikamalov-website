@@ -45,6 +45,7 @@ This repository hosts the personal website of Professor Bakhtiyar Abdikamalov, f
 - English interface by default (Karakalpak and Russian dictionaries kept in the code, switch hidden); entries stay in their original language
 - Responsive from 320px phones to wide desktops; WCAG AA contrast; keyboard accessible
 - Direct access to Interviews & media from the introduction and section navigation
+- Direct access to the Physics study guide, with the correct registration document and PDF/PPTX materials
 - A separate search row below the profile, with larger phone controls and Enter-to-results navigation
 
 ### Interviews & media (media/index.html)
@@ -64,8 +65,17 @@ This repository hosts the personal website of Professor Bakhtiyar Abdikamalov, f
 ### Classic Version (classic.htm)
 - The original design, kept unchanged for reference
 
+### Physics study guide (physics/index.html)
+- Published at https://abdikamalov.com/physics/ with a Russian interface at `/physics/ru/`, linked from the homepage.
+- The owner supplied `physics.zip` as the correct materials for registration document DGU 71479 on 13 December 2026.
+- The registration document replaces both scientist portraits. The original Karakalpak title, authors, university, subjects, and topic wording remain intact.
+- All 183 original topic rows are retained. Four astronomy paths were corrected using matching first-page PDF headings; evidence and original paths remain in `scripts/physics.json`.
+- The archive also contains PowerPoint presentations. Download links identify PDF and PPTX correctly. One previously unlinked crystal-physics course pack is included as additional material.
+- Original teaching-file bytes are stored in release `physics-2026-12-13` to avoid adding 340 MB to the Pages deployment. Asset names replace source directory separators with `--`.
+- `scripts/physics.json` records every file size and SHA256 digest. Run `python3 scripts/render_physics.py` after source or page changes, then `python3 scripts/check_physics_links.py` to verify both pages.
+
 ### Computer workshop (workshop/index.html)
-- Temporarily hidden pending corrections. Both workshop routes and old certificate routes redirect to the library, and homepage workshop links are removed.
+- Temporarily hidden pending corrections. Both workshop routes redirect to the library, and homepage workshop links are removed.
 - `published: false` in `scripts/workshop.json` keeps the public pages hidden when regenerated. Restore publication and homepage links only after corrections are approved.
 - The source and offline ZIP retain 105 Mathematica notebooks for correction.
 - `/workshop/ru/` provides a complete Russian interface. Topic titles and descriptions remain in their original Karakalpak.
@@ -78,12 +88,12 @@ This repository hosts the personal website of Professor Bakhtiyar Abdikamalov, f
 - Reviewed records live in `scripts/workshop.json`. Run `python3 scripts/render_workshop.py` after changes to records or workshop assets.
 - All notebook links remain available without JavaScript. Workshop counts remain separate from the main library counts.
 
-### Workshop registration document
-- DGU 71479 appears within https://abdikamalov.com/workshop/#certificate, alongside the teaching materials.
+### Physics study guide registration document
+- DGU 71479 appears within https://abdikamalov.com/physics/#certificate, alongside the correct teaching materials.
 - A prominent introductory panel shows its preview, number, date, issuer, and PDF action. Document details and authors remain available in a disclosure.
 - The page preserves both authors and rights holders, the original Uzbek title, a preview, and the original PDF.
 - Source details remain in `scripts/certificates.json`; document files remain in `certificates/documents/` and `certificates/previews/`.
-- Old `/certificates/` and `/certificates/ru/` links redirect to the workshop registration section. Regenerate redirects with `python3 scripts/render_certificates.py`.
+- Old `/certificates/` and `/certificates/ru/` links redirect to the physics guide registration section. Regenerate redirects with `python3 scripts/render_certificates.py`.
 - The site has no separate certificates and awards category.
 
 ## 🛠️ Local Development
