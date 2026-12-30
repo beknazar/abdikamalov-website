@@ -75,10 +75,10 @@ This repository hosts the personal website of Professor Bakhtiyar Abdikamalov, f
 - Original teaching-file bytes remain in release `physics-2026-12-13`. Release filenames replace source directory separators with `--`. The main Pages deployment contains only the catalogue and certificate assets.
 - `scripts/physics.json` records original files and PDF viewing URLs, sizes, and SHA256 digests. Run `python3 scripts/render_physics.py` after source or page changes, then `python3 scripts/check_physics_links.py` to verify both pages.
 
-### Computer workshop (workshop/index.html)
-- Temporarily hidden pending corrections. Both workshop routes redirect to the library, and homepage workshop links are removed.
-- `published: false` in `scripts/workshop.json` keeps the public pages hidden when regenerated. Restore publication and homepage links only after corrections are approved.
-- The source and offline ZIP retain 105 Mathematica notebooks for correction.
+### Physics practicum (workshop/index.html)
+- The homepage links to [Улыўма физика курсы бойынша компьютерлик практикум](https://abdikamalov.com/workshop/).
+- Both language versions and the offline ZIP include the six authors, 105 Mathematica notebooks and registration DGU 72830 dated 29 December 2026.
+- `scripts/certificates.json` records the six authors and two rights holders separately. The original certificate and its preview live in `certificates/documents/` and `certificates/previews/`.
 - `/workshop/ru/` provides a complete Russian interface. Topic titles and descriptions remain in their original Karakalpak.
 - Six subjects cover mechanics, molecular physics, electricity and magnetism, optics, atomic physics, and nuclear and particle physics.
 - Subject navigation, topic search, individual `.nb` downloads, and a complete offline ZIP provide access to the materials.

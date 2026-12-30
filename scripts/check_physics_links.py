@@ -103,8 +103,12 @@ def main():
     if not pdf.is_file() or hashlib.sha256(pdf.read_bytes()).hexdigest() != certificate['sha256']:
         problems.append('Local DGU.pdf is missing or differs from the reviewed certificate')
     workshop = json.loads((ROOT / 'scripts/workshop.json').read_text())
-    if workshop.get('published') is not False:
-        problems.append('The superseded notebook workshop must retain published:false')
+    if not workshop.get('published') or workshop.get('certificate_id') != 'dgu-72830':
+        problems.append('The practicum must use its own registration DGU 72830')
+    for relative in ('workshop/index.html', 'workshop/ru/index.html'):
+        source = (ROOT / relative).read_text()
+        if 'DGU 72830' not in source or 'DGU 71479' in source or 'dgu-71479.' in source:
+            problems.append(f'{relative}: incorrect practicum registration')
 
     for relative in ('physics/index.html', 'physics/ru/index.html'):
         page = ROOT / relative
@@ -115,6 +119,8 @@ def main():
         tree = Page(source).tree
         elements = list(nodes(tree))
         text = normalize(visible_text(tree))
+        if 'DGU 71479' not in text or 'DGU 72830' in source or 'dgu-72830.' in source:
+            problems.append(f'{relative}: incorrect study guide registration')
         for field in ('title', 'authors', 'university', 'audience'):
             if normalize(manifest['source'][field]) not in text:
                 problems.append(f'{relative}: original {field} changed or missing')

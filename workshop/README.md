@@ -1,4 +1,9 @@
-# Computer workshop
+# Улыўма физика курсы бойынша компьютерлик практикум
+
+Computer practicum in general physics · DGU 72830
+
+ABDIKAMALOV B. A., TAGAEV M. B., XOJANAZAROVA R. M., JUMABAYEVA G. K., KALILAEV A. S., KALMAGANBETOVA B. A.
+
 
 This collection contains 105 Wolfram Mathematica notebooks across six physics subjects.
 The notebook contents remain unchanged from the supplied workshop archive.
@@ -7,7 +12,7 @@ The catalogue corrects the mechanics link to `m14_Kepler.nb` and includes `molec
 ## Open a notebook on any desktop system
 
 1. Install and activate Wolfram Mathematica or the Wolfram desktop application with Mathematica access.
-2. Download a `.nb` file from the workshop page.
+2. Download a `.nb` file from the practicum page.
 3. Open Mathematica. Choose **File > Open** and select the downloaded file.
 
 You can also double-click the file when your system associates `.nb` files with Mathematica.
@@ -15,17 +20,17 @@ The website provides notebook files. It does not install Mathematica or include 
 
 ## Open directly from the catalogue on Windows
 
-1. Download the complete workshop ZIP.
+1. Download the complete practicum ZIP.
 2. Extract the entire ZIP to a permanent folder. Do not open the catalogue inside the ZIP.
 3. Keep `index.html`, the six subject folders, and the `wolfram` folder together.
 4. Run `wolfram\install.cmd` once. Administrator rights are not required.
-5. Open `index.html` in your browser, or return to the online workshop page.
+5. Open `index.html` in your browser, or return to the online practicum page.
 6. In the opening instructions, select **I installed the Windows opener on this computer.**
 7. Choose a subject, then choose **Open in Mathematica** beside a notebook.
 8. Allow the browser to open the application when it asks.
 
 The opening link uses the local copy from the extracted folder. It does not fetch a newer online copy.
-If you move the folder or download a new workshop ZIP, run `wolfram\install.cmd` from the new folder.
+If you move the folder or download a new practicum ZIP, run `wolfram\install.cmd` from the new folder.
 To remove this link handler, run `wolfram\uninstall.cmd` before deleting or moving the folder.
 Only one extracted workshop folder can supply the `wolframnb:` handler at a time.
 

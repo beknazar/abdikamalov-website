@@ -488,11 +488,11 @@ Copy a whole `<section class="cat">` (heading with `data-n` and `data-i18n="sec.
 - `classic.htm`: the previous page, linked from the footer, not maintained.
 
 
-## Computer workshop and landing page update — 2026-12-12
+## Physics practicum and landing page — 2026-12-30
 
-Historical implementation: the computer workshop is now hidden. The correct registration document is displayed with the physics study guide described below.
+The practicum uses the Karakalpak Cyrillic title in both languages. Each of the six authors’ names stays together when the line wraps.
 
-The profile now spans the header width. Library search sits in its own row below a thin rule. Computer workshop and Interviews & media appear beside each other below the contact details. Both remain available during library filtering. Phone controls have larger touch targets, and Google Scholar remains visible. Enter in the search field focuses and scrolls to the results.
+The profile now spans the header width. Library search sits in its own row below a thin rule. Physics study guide, Physics practicum and Interviews & media appear below the contact details. All three remain available during library filtering. Phone controls have larger touch targets, and Google Scholar remains visible. Enter in the search field focuses and scrolls to the results.
 
 The workshop uses the existing black, off-white, red, and self-hosted Fira Sans system. A subject rail sits beside notebook topics on desktop. The rail becomes a disclosure control on phones. Each topic shows its original Karakalpak title and description, filename, file size, download link, and optional Mathematica action. Search covers all six subjects. Without JavaScript, all 105 notebook links remain available.
 
@@ -500,11 +500,11 @@ The workshop header contains only navigation and language links. It omits the pe
 
 The Windows opening instructions appear within an expandable panel. The Mathematica action opens this panel until the visitor confirms setup. Download links remain available independently. The offline package contains the same page layout and local fonts.
 
-The original certificate treatment used a prominent introductory panel. Its association with the old workshop was incorrect; the corrected physics guide now uses this treatment.
+The practicum shows DGU 72830 alongside the heading on desktop and above the downloads on phones. The document details list six authors and two rights holders separately.
 
 ## Physics study guide — 2026-12-13
 
-The homepage links to Physics study guide alongside Interviews & media. The old workshop remains hidden. The new guide uses the established black, off-white, red, and Fira Sans visual system, with a compact navigation header and no personal identity banner.
+The study guide uses DGU 71479. It follows the established black, off-white, red, and Fira Sans visual system, with a compact navigation header and no personal identity banner.
 
 The correct registration document replaces the Einstein and Newton portraits. Its preview, document number, date, issuer, and PDF action appear beside the guide title on desktop and before the materials on phones. A disclosure preserves both named authors and the original Uzbek registration title. There is no separate awards category. Old certificate URLs redirect to this guide.
 

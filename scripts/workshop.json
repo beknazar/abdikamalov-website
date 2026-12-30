@@ -1,18 +1,22 @@
 {
-  "published": false,
-  "updated": "2026-12-12",
+  "published": true,
+  "updated": "2026-12-30",
+  "certificate_id": "dgu-72830",
   "source": {
     "archive": "computer workshop.zip",
     "index": "computer workshop/index.html",
     "index_sha256": "e54020f447aefa1e728dac2639466f50cbacd83af3e2390534ea81ad1176f076"
   },
-  "title": "ULIWMA FIZIKA KURSI BOYINSHA KOMPYUTERLIK PRAKTIKUM",
+  "title": "Улыўма физика курсы бойынша компьютерлик практикум",
   "language": "kaa",
   "authors": [
-    "B.A. Abdikamalov",
-    "R.M. Xojanazarova"
+    "ABDIKAMALOV B. A.",
+    "TAGAEV M. B.",
+    "XOJANAZAROVA R. M.",
+    "JUMABAYEVA G. K.",
+    "KALILAEV A. S.",
+    "KALMAGANBETOVA B. A."
   ],
-  "authors_display": "B.A. Abdikamalov, R.M. Xojanazarova",
   "original_counts": {
     "indexed_notebooks": 104,
     "notebook_files": 105,

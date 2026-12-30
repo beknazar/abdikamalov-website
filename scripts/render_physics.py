@@ -8,7 +8,8 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / 'scripts/physics.json').read_text())
-CERTIFICATE = json.loads((ROOT / 'scripts/certificates.json').read_text())['entries'][0]
+CERTIFICATES = json.loads((ROOT / 'scripts/certificates.json').read_text())['entries']
+CERTIFICATE = next(item for item in CERTIFICATES if item['id'] == 'dgu-71479')
 RELEASE = 'https://github.com/beknazar/abdikamalov-website/releases/download/physics-2026-12-13/'
 PDF_BASE = 'https://beknazar.github.io/abdikamalov-physics-files/'
 SUBJECT_NAMES = {
